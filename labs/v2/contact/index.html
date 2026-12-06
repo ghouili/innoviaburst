@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<!--@head-->
+<title>Start a project · innoviaBURST (V2 prototype)</title>
+<meta name="description" content="Tell InnoviaBurst what you want to build. Four short steps." />
+<script type="module" src="/src/contact.js"></script>
+</head>
+<body class="page" data-page="contact">
+<!--@header-->
+<main id="main">
+  <div class="container intake-wrap">
+    <div class="intake">
+      <p class="crumb"><b>Start a project</b> /</p>
+      <h1 class="display xl" style="font-size:clamp(3rem,1.4rem + 6vw,7.2rem)" id="intake-title">What shall<br />we build<i>?</i></h1>
+      <form id="intake" novalidate aria-labelledby="intake-title" style="margin-top:var(--s-8)">
+        <div class="progress" aria-hidden="true"><span id="step-n">1/4</span><span class="bars"><span class="on"></span><span></span><span></span><span></span></span></div>
+        <p class="sr-only" id="step-live" aria-live="polite">Step 1 of 4</p>
+
+        <fieldset data-step="0">
+          <legend><b>01</b> / Your goal</legend>
+          <label class="opt"><input type="radio" name="goal" value="Automate a workflow" data-key="automate" /> Automate a workflow</label>
+          <label class="opt"><input type="radio" name="goal" value="Launch a digital product" data-key="product" /> Launch a digital product</label>
+          <label class="opt"><input type="radio" name="goal" value="Build a web experience" data-key="web" /> Build a web experience</label>
+          <label class="opt"><input type="radio" name="goal" value="Something else" data-key="other" /> Something else</label>
+        </fieldset>
+
+        <fieldset data-step="1" hidden>
+          <legend><b>02</b> / The idea</legend>
+          <label class="field"><span>What should it do?</span><textarea name="idea" maxlength="1200" placeholder="A few lines is plenty. Who uses it, and what changes for them?"></textarea><small>Optional, but it helps us come back with a useful scope.</small></label>
+        </fieldset>
+
+        <fieldset data-step="2" hidden>
+          <legend><b>03</b> / Timing</legend>
+          <label class="opt"><input type="radio" name="timing" value="As soon as possible" /> As soon as possible</label>
+          <label class="opt"><input type="radio" name="timing" value="In the next three months" /> In the next three months</label>
+          <label class="opt"><input type="radio" name="timing" value="Just exploring" /> Just exploring</label>
+        </fieldset>
+
+        <fieldset data-step="3" hidden>
+          <legend><b>04</b> / How to reach you</legend>
+          <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
+          <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label class="field"><span>Company</span><input name="company" autocomplete="organization" /><small>Optional.</small></label>
+        </fieldset>
+
+        <div data-step="4" hidden>
+          <p class="legend label" style="margin-bottom:var(--s-5)"><b>Review</b> / Ready to send</p>
+          <dl class="summary" id="summary"></dl>
+          <p class="note">In this prototype nothing is sent from the page. The button opens an email to hello@innoviaburst.com with your answers, so you can check them before sending.</p>
+        </div>
+
+        <p class="err" id="err" role="alert"></p>
+        <div class="form-nav">
+          <button class="btn btn-ghost" type="button" id="back" hidden>← Back</button>
+          <button class="btn btn-primary" type="submit" id="next">Next <span aria-hidden="true">→</span></button>
+          <a class="btn btn-primary" id="send" href="#" hidden>Send by email <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-link" href="mailto:hello@innoviaburst.com">Prefer email? <span aria-hidden="true">→</span></a>
+        </div>
+      </form>
+    </div>
+    <div class="intake-art" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M53.45 33.44 L56.21 5.84 L43.79 5.84 L46.55 33.44 Z M66.24 45.27 L89.96 35.79 L84.13 24.82 L63.00 39.18 Z M62.22 61.70 L83.22 78.08 L89.80 67.55 L65.87 55.85 Z M46.55 66.56 L43.79 94.16 L56.21 94.16 L53.45 66.56 Z M34.13 55.85 L11.60 66.67 L18.18 77.21 L37.78 61.70 Z M37.78 38.30 L17.01 22.06 L10.43 32.60 L34.13 44.15 Z" /></svg></div>
+  </div>
+</main>
+<!--@footer-->
+</body>
+</html>

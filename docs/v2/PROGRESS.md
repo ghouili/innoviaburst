@@ -1,5 +1,8 @@
 # InnoviaBurst V2 — Progress
 
+## Phase 2: Inner pages · 6 Dec 2026
+Lamella and the hero were approved. Work, the Sabboura case study, Capabilities, Lab, About and Contact are built, with a shared header, footer and mobile menu. Details, checks and copy to confirm are in `phase2/PAGES.md`.
+
 ## Phase 1.5: Art direction aligned to the approved boards · 6 Dec 2026
 
 Scope agreed with Walid: homepage hero plus the Spark, System, Product and Impact states only. Work stops here for visual approval before any other page is built. Nothing merged, nothing deployed, production files untouched.

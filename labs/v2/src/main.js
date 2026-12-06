@@ -9,6 +9,7 @@ import './style.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
 import { BurstStage, PARTS } from './burst-stage.js';
+import { initChrome } from './chrome.js';
 
 const root = document.documentElement;
 const params = new URLSearchParams(location.search);
@@ -41,7 +42,7 @@ function setTheme(next, origin) {
     document.startViewTransition(apply);
   } else apply();
 }
-themeBtn.addEventListener('click', () => setTheme(root.dataset.theme === 'light' ? 'dark' : 'light', themeBtn));
+initChrome({ themeHandler: setTheme });
 
 // ------------------------------------------------------------------ layout
 let anchors = [], holds = [], bp = 'd', dyn = null;

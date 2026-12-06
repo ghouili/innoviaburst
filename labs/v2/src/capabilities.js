@@ -1,0 +1,21 @@
+import './page.js';
+// Illustrative automation flow: request → AI classification → human approval. No data leaves the page.
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nodes = [...document.querySelectorAll('#sim .node')], wires = [...document.querySelectorAll('#sim .wire')];
+const log = document.getElementById('sim-log'), run = document.getElementById('sim-run');
+const steps = [
+  'Request received: "Our invoice INV-1041 shows the wrong address, can you resend it?"',
+  'Classified as Billing · address correction. Draft reply and corrected invoice prepared.',
+  'Waiting for a person to approve. Nothing is sent until they do.',
+];
+const wait = (ms) => new Promise((r) => setTimeout(r, reduced ? 0 : ms));
+run.addEventListener('click', async () => {
+  run.disabled = true;
+  nodes.forEach((n) => n.classList.remove('active', 'done')); wires.forEach((w) => w.style.setProperty('--w', 0));
+  for (let i = 0; i < nodes.length; i++) {
+    nodes[i].classList.add('active'); log.textContent = steps[i];
+    await wait(1500);
+    if (i < nodes.length - 1) { nodes[i].classList.replace('active', 'done'); wires[i].style.setProperty('--w', 1); await wait(450); }
+  }
+  run.disabled = false; run.textContent = '↻ Run again';
+});

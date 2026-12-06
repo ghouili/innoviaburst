@@ -21,8 +21,7 @@
   })();
 </script>
 </head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
+<body data-page="home">
 
 <!-- static poster: first paint, and the fallback when WebGL is unavailable -->
 <div class="poster" aria-hidden="true"><img id="poster-img" alt="" width="1600" height="1056" fetchpriority="high" /></div>
@@ -36,19 +35,7 @@
 <div id="annotations" aria-hidden="true"></div>
 <div class="gizmo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 48 L16 12 M16 48 L54 48 M16 48 L38 36" /><text x="11" y="9">Z</text><text x="56" y="52">X</text><text x="40" y="33">Y</text></svg></div>
 
-<header class="site-header">
-  <a class="brand" href="#hero" aria-label="innoviaBURST, back to top">
-    <svg class="brand-symbol" viewBox="0 0 100 100" aria-hidden="true"><path d="M53.45 33.44 L56.21 5.84 L43.79 5.84 L46.55 33.44 Z M66.24 45.27 L89.96 35.79 L84.13 24.82 L63.00 39.18 Z M62.22 61.70 L83.22 78.08 L89.80 67.55 L65.87 55.85 Z M46.55 66.56 L43.79 94.16 L56.21 94.16 L53.45 66.56 Z M34.13 55.85 L11.60 66.67 L18.18 77.21 L37.78 61.70 Z M37.78 38.30 L17.01 22.06 L10.43 32.60 L34.13 44.15 Z" /></svg>
-    <span class="brand-word">innovia<b>BURST</b></span>
-  </a>
-  <nav class="nav" aria-label="Primary">
-    <a href="#product">Work</a><a href="#system">Services</a><a href="#spark">Lab</a><a href="#impact">About</a><a href="#contact">Contact</a>
-  </nav>
-  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
-  </button>
-  <button class="menu" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
-</header>
+<!--@header-->
 
 <main id="main">
   <section id="hero" class="chapter hero" data-ch="0" aria-labelledby="hero-title">
@@ -59,8 +46,8 @@
         <h1 id="hero-title" class="display xl"><span class="line"><span>Ideas into</span></span><span class="line"><span>impact<i>.</i></span></span></h1>
         <p class="lede reveal">We design and build digital products that move businesses forward.</p>
         <div class="cta-row reveal">
-          <a class="btn btn-primary" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-link" href="#spark">Explore our work <span aria-hidden="true">↓</span></a>
+          <a class="btn btn-primary" href="/contact/">Start a project <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-link" href="/work/">Explore our work <span aria-hidden="true">→</span></a>
         </div>
       </div>
       <p class="fig-label reveal" aria-hidden="true"><span></span>01 / The Burst</p>
@@ -124,7 +111,7 @@
         <p class="kicker"><b>05</b> Start</p>
         <h2 id="contact-title" class="display xl">What shall<br />we build<i>?</i></h2>
         <div class="cta-row">
-          <a class="btn btn-primary" href="mailto:hello@innoviaburst.com?subject=New%20project">Start a project <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary" href="/contact/">Start a project <span aria-hidden="true">↗</span></a>
           <a class="btn btn-link" href="mailto:hello@innoviaburst.com">hello@innoviaburst.com</a>
         </div>
       </div>
