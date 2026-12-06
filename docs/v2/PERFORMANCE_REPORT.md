@@ -1,5 +1,13 @@
 # InnoviaBurst V2 — Performance Report (Phase 1)
 
+## Phase 1.5 figures (software renderer only)
+- Burst GLB after meshopt: 480 KB (01 Lamella), 640 KB (02 Ribbon), 455 KB (03 Machined). Parts, morph targets and metadata kept.
+- About 95 draw calls on desktop, 135 on mobile with the product scene. About 110k triangles.
+- SwiftShader / llvmpipe frame times are 170–450 ms and say nothing about real GPUs. The renderer drops to the low tier when it detects them.
+- Poster fallback: WebP 1600 px per theme. The page is readable before the 3D loads.
+- Not verified: real-device GPU frame rate, battery and thermal behaviour. These need a device pass before launch.
+
+
 > **Hardware GPU performance has NOT been verified.** Every number below was measured in the cloud workspace with Chrome 158 rendering WebGL 2 on the CPU (ANGLE → Vulkan → llvmpipe, 2 vCPU Xeon @ 2.1 GHz, no GPU). Frame times here are an upper bound of cost, not a prediction of what a real GPU will do. Real-device testing is listed under next steps.
 
 ## 1. Load (production build of `labs/v2`, local preview server, no network throttling)

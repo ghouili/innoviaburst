@@ -1,5 +1,14 @@
 # InnoviaBurst V2 — Design System
 
+## Phase 1.5 changes
+- Corners are square: `--r-1` and `--r-2` are 0. Buttons are sharp rectangles: primary is a vermilion fill with graphite text, secondary is an underlined link.
+- New display size `--fs-xl: clamp(3.4rem, 1.2rem + 8.6vw, 10.5rem)`. Space Grotesk 700, tracking −0.045 to −0.055em.
+- Semantic tokens now switch for the whole page with `:root[data-theme]`, plus `.tone-dark` and `.tone-light` for local surfaces.
+- 12-column hairline grid on the body, 72 px header, numbered chapter rail with a progress bar.
+- Logo: innovia + bold BURST with a six-ray tapered asterisk, redrawn as SVG (`public/brand/burst-symbol.svg`).
+- Materials on the sculpture: brushed titanium, graphite metal, ivory ceramic, optical glass, vermilion energy. No cyan or blue.
+
+
 Direction: **The Burst × The Living Blueprint**. Source of truth: `labs/v2/src/tokens.css`.
 
 ## 1. Principle

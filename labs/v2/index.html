@@ -5,149 +5,134 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="robots" content="noindex, nofollow" />
 <meta name="theme-color" content="#101114" />
-<title>InnoviaBurst — From spark to system (V2 prototype)</title>
-<meta name="description" content="InnoviaBurst is a creative engineering studio in Tunis building AI automation, MVPs and digital products for teams across Europe and Africa." />
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23101114'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23ff5c35'/%3E%3C/svg%3E" />
+<title>innoviaBURST — Ideas into impact (V2 prototype)</title>
+<meta name="description" content="InnoviaBurst designs and builds digital products that move businesses forward. AI, product and engineering studio in Tunis." />
+<link rel="icon" href="/brand/burst-symbol.svg" type="image/svg+xml" />
 <script>
-  // theme before paint: saved choice, else dark (the narrative opens in graphite)
-  try { const t = localStorage.getItem('ib-theme'); if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t; } catch (e) {}
-  // preload only the sculpture this page will use
-  (function () { var v = (new URLSearchParams(location.search).get('variant') || 'C').toUpperCase(); if (!/^[ABC]$/.test(v)) v = 'C';
-    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = '/models/sculpture-' + v + '.web.glb'; document.head.appendChild(l); })();
+  // theme before paint: saved choice, else the system preference, else dark
+  (function () {
+    var t; try { t = localStorage.getItem('ib-theme'); } catch (e) {}
+    if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
+    document.documentElement.dataset.theme = t;
+    var v = (new URLSearchParams(location.search).get('variant') || '1'); if (!/^[123]$/.test(v)) v = '1';
+    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = '/models/burst-' + v + '.web.glb'; document.head.appendChild(l);
+  })();
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
+<!-- static poster: first paint, and the fallback when WebGL is unavailable -->
+<div class="poster" aria-hidden="true"><img id="poster-img" alt="" width="1600" height="1056" fetchpriority="high" /></div>
 <canvas id="stage-canvas" aria-hidden="true"></canvas>
 <div id="stage" tabindex="0" role="group" aria-roledescription="interactive 3D object"
-     aria-label="InnoviaBurst signature sculpture" aria-describedby="stage-help"></div>
-<p id="stage-help" class="sr-only">Drag, or use the left and right arrow keys, to turn the object. Press Space to open or close the aperture.</p>
-
+     aria-label="The Burst, InnoviaBurst signature sculpture" aria-describedby="stage-help"></div>
+<p id="stage-help" class="sr-only">Drag, or use the left and right arrow keys, to turn the sculpture. Press Space to open or close it.</p>
 <svg id="blueprint" aria-hidden="true"></svg>
-<div id="annotations" role="list" aria-label="System parts"></div>
+<div id="annotations" aria-hidden="true"></div>
+<div class="gizmo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 48 L16 12 M16 48 L54 48 M16 48 L38 36" /><text x="11" y="9">Z</text><text x="56" y="52">X</text><text x="40" y="33">Y</text></svg></div>
 
-<header class="site-header" data-surface="base">
-  <a class="brand" href="#hero" aria-label="InnoviaBurst, back to top">
-    <span class="brand-mark" aria-hidden="true"></span><span class="brand-word">InnoviaBurst</span>
+<header class="site-header">
+  <a class="brand" href="#hero" aria-label="innoviaBURST, back to top">
+    <svg class="brand-symbol" viewBox="0 0 100 100" aria-hidden="true"><path d="M53.45 33.44 L56.21 5.84 L43.79 5.84 L46.55 33.44 Z M66.24 45.27 L89.96 35.79 L84.13 24.82 L63.00 39.18 Z M62.22 61.70 L83.22 78.08 L89.80 67.55 L65.87 55.85 Z M46.55 66.56 L43.79 94.16 L56.21 94.16 L53.45 66.56 Z M34.13 55.85 L11.60 66.67 L18.18 77.21 L37.78 61.70 Z M37.78 38.30 L17.01 22.06 L10.43 32.60 L34.13 44.15 Z" /></svg>
+    <span class="brand-word">innovia<b>BURST</b></span>
   </a>
-  <nav class="chapters" aria-label="Chapters">
-    <a href="#spark" data-ch="1"><span>01</span>Spark</a>
-    <a href="#system" data-ch="2"><span>02</span>System</a>
-    <a href="#product" data-ch="3"><span>03</span>Product</a>
-    <a href="#impact" data-ch="4"><span>04</span>Impact</a>
+  <nav class="nav" aria-label="Primary">
+    <a href="#product">Work</a><a href="#system">Services</a><a href="#spark">Lab</a><a href="#impact">About</a><a href="#contact">Contact</a>
   </nav>
-  <div class="header-actions">
-    <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Light theme">
-      <span class="tt-track" aria-hidden="true"><span class="tt-knob"></span></span>
-    </button>
-    <a class="btn btn-accent btn-sm" href="#contact">Start a project</a>
-  </div>
-  <div class="progress" aria-hidden="true"><span></span></div>
+  <button class="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.2" /><path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+  </button>
+  <button class="menu" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
 </header>
 
 <main id="main">
-  <section id="hero" class="chapter hero" data-surface="base" data-ch="0" aria-labelledby="hero-title">
-    <div class="wrap"><div class="copy fit">
-      <p class="eyebrow reveal"><span class="dot" aria-hidden="true"></span>Creative engineering studio · Tunis</p>
-      <h1 id="hero-title" class="display">
-        <span class="line"><span>We turn a spark</span></span>
-        <span class="line"><span>into a working</span></span>
-        <span class="line"><span><em>system.</em></span></span>
-      </h1>
-      <p class="lede reveal">AI automation, MVPs and digital products for founders and teams across Europe and Africa. Designed like objects. Built to be audited.</p>
-      <div class="cta-row reveal">
-        <a class="btn btn-accent" href="#contact">Get a fixed scope in 48h</a>
-        <a class="btn btn-ghost" href="#spark">See how it's made</a>
-      </div>
-    </div></div>
-    <dl class="hero-meta reveal" aria-label="Studio facts">
-      <div><dt>Base</dt><dd>36.80° N · 10.18° E</dd></div>
-      <div><dt>Delivery</dt><dd>First workflow in ~10 days</dd></div>
-      <div><dt>Compliance</dt><dd>GDPR · EU AI Act</dd></div>
-    </dl>
-    <p class="scroll-cue reveal" aria-hidden="true"><span></span>Scroll</p>
-  </section>
-
-  <section id="spark" class="chapter" data-surface="base" data-ch="1" aria-labelledby="spark-title">
-    <div class="wrap grid">
-      <div class="copy col-left">
-        <p class="kicker"><span>01</span> Spark</p>
-        <h2 id="spark-title" class="display">It starts as a spark.</h2>
-        <p class="lede">An idea. A bottleneck. A manual process eating your week. We meet it in one scoping session and come back with a fixed scope in 48 hours.</p>
-        <ul class="facts">
-          <li><b>48h</b><span>Fixed scope and price</span></li>
-          <li><b>1</b><span>Session to frame the problem</span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section id="system" class="chapter tall" data-surface="base" data-ch="2" aria-labelledby="system-title">
-    <div class="wrap grid sticky">
-      <div class="copy col-right">
-        <p class="kicker"><span>02</span> System</p>
-        <h2 id="system-title" class="display">Then we draw the system.</h2>
-        <p class="lede">Before a line of code, every part is named. Data, architecture, automation, interface. You see the whole machine and who owns each piece.</p>
-        <ol class="parts-list" id="parts-list" aria-label="Parts of the system"></ol>
-        <p class="hint" aria-hidden="true">Hover or tab through the parts</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="product" class="chapter" data-surface="inverse" data-ch="3" aria-labelledby="product-title">
-    <div class="wrap grid">
-      <div class="copy col-left">
-        <p class="kicker"><span>03</span> Product</p>
-        <h2 id="product-title" class="display">Then it becomes a product.</h2>
-        <p class="lede">Web platforms, mobile apps and AI copilots, shipped in weeks with the decisions written down as we go.</p>
-        <ul class="offers">
-          <li><span>A</span>Workflow automation</li>
-          <li><span>B</span>MVPs for founders</li>
-          <li><span>C</span>AI copilots</li>
-          <li><span>D</span>Web &amp; mobile platforms</li>
-        </ul>
-        <div class="control">
-          <label for="aperture">Aperture <output id="aperture-out" for="aperture">60%</output></label>
-          <input id="aperture" type="range" min="0" max="100" value="60" />
-          <p class="hint">Drag the object to turn it</p>
+  <section id="hero" class="chapter hero" data-ch="0" aria-labelledby="hero-title">
+    <div class="wrap">
+      <div class="copy fit">
+        <p class="eyebrow reveal">AI / Product / Engineering</p>
+        <h1 id="hero-title" class="display xl"><span class="line"><span>Ideas into</span></span><span class="line"><span>impact<i>.</i></span></span></h1>
+        <p class="lede reveal">We design and build digital products that move businesses forward.</p>
+        <div class="cta-row reveal">
+          <a class="btn btn-primary" href="#contact">Start a project <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-link" href="#spark">Explore our work <span aria-hidden="true">↓</span></a>
         </div>
       </div>
+      <p class="fig-label reveal" aria-hidden="true"><span></span>01 / The Burst</p>
     </div>
   </section>
 
-  <section id="impact" class="chapter" data-surface="inverse" data-ch="4" aria-labelledby="impact-title">
-    <div class="wrap"><div class="copy fit">
-      <p class="kicker"><span>04</span> Impact</p>
-      <h2 id="impact-title" class="display impact-title">And it keeps<br/>working.</h2>
-      <p class="lede">Measured after launch, maintained by the people who built it, with the audit trail built in.</p>
+  <section id="spark" class="chapter" data-ch="1" aria-labelledby="spark-title">
+    <div class="wrap grid">
+      <div class="copy col-left">
+        <p class="kicker"><b>01</b> Spark <span>/ Core energy</span></p>
+        <h2 id="spark-title" class="display">Every product starts as a spark<i>.</i></h2>
+        <p class="lede">An idea, a bottleneck, a process worth rethinking. We begin by understanding it, then shape it into a clear and buildable scope.</p>
       </div>
-      <ul class="impact-grid copy flat">
-        <li><b>~10<small>days</small></b><span>to the first live workflow</span></li>
-        <li><b>48<small>h</small></b><span>to a fixed scope</span></li>
-        <li><b>EU</b><span>data residency available</span></li>
-        <li><b>AI Act</b><span>and GDPR by design</span></li>
-      </ul>
     </div>
   </section>
 
-  <footer id="contact" class="chapter footer" data-surface="base" data-ch="5" aria-labelledby="contact-title">
-    <div class="wrap"><div class="copy fit">
-      <p class="kicker"><span>05</span> Start</p>
-      <h2 id="contact-title" class="display mega">Bring us<br/>the <em>spark.</em></h2>
-      <div class="cta-row">
-        <a class="btn btn-accent" href="mailto:hello@innoviaburst.com?subject=Fixed%20scope%20request">Get a fixed scope in 48h</a>
-        <a class="btn btn-ghost" href="mailto:hello@innoviaburst.com?subject=15-min%20call">Book a 15-min call</a>
+  <section id="system" class="chapter tall" data-ch="2" aria-labelledby="system-title">
+    <div class="wrap grid sticky">
+      <div class="copy col-right">
+        <p class="kicker"><b>02</b> System <span>/ Orchestration</span></p>
+        <h2 id="system-title" class="display">Then we engineer the system<i>.</i></h2>
+        <p class="lede">Every part is named before it is built, so you can see how strategy, data, automation and interface fit together.</p>
+        <ol class="parts-list" id="parts-list" aria-label="Parts of the system"></ol>
       </div>
+    </div>
+  </section>
+
+  <section id="product" class="chapter" data-ch="3" aria-labelledby="product-title">
+    <div class="wrap grid">
+      <div class="copy col-left">
+        <p class="kicker"><b>03</b> Product <span>/ Built outcome</span></p>
+        <h2 id="product-title" class="display">Until it becomes a product<i>.</i></h2>
+        <p class="lede">Web platforms, mobile apps, automation and AI products, designed and engineered end to end.</p>
+        <ul class="offers">
+          <li><span>A.01</span>Interface</li>
+          <li><span>A.02</span>Data flow</li>
+          <li><span>A.03</span>AI workflow</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="impact" class="chapter" data-ch="4" aria-labelledby="impact-title">
+    <div class="wrap">
+      <div class="copy fit">
+        <p class="kicker"><b>04</b> Impact <span>/ In use</span></p>
+        <h2 id="impact-title" class="display xl">Built to move<br />you forward<i>.</i></h2>
+        <p class="lede">An independent technology studio in Tunis, working with teams worldwide.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact" class="chapter footer" data-ch="5" aria-labelledby="contact-title">
+    <div class="wrap">
+      <div class="copy fit">
+        <p class="kicker"><b>05</b> Start</p>
+        <h2 id="contact-title" class="display xl">What shall<br />we build<i>?</i></h2>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="mailto:hello@innoviaburst.com?subject=New%20project">Start a project <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-link" href="mailto:hello@innoviaburst.com">hello@innoviaburst.com</a>
+        </div>
       </div>
       <div class="foot copy flat">
-        <span>InnoviaBurst SUARL · Tunis</span>
-        <a href="mailto:hello@innoviaburst.com">hello@innoviaburst.com</a>
+        <span class="brand-word">innovia<b>BURST</b></span>
+        <span>Tunis · Worldwide</span>
         <span>V2 prototype · not production</span>
       </div>
     </div>
   </footer>
 </main>
+
+<nav class="rail" aria-label="Story">
+  <a href="#spark" data-ch="1"><b>01</b> Spark</a>
+  <a href="#system" data-ch="2"><b>02</b> System</a>
+  <a href="#product" data-ch="3"><b>03</b> Product</a>
+  <a href="#impact" data-ch="4"><b>04</b> Impact</a>
+</nav>
 <script type="module" src="/src/main.js"></script>
 </body>
 </html>

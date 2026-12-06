@@ -23,6 +23,7 @@
 
   /* fluid type scale (min @320px → max @1440px) */
   --fs-mega: clamp(3.1rem, 1.6rem + 7.4vw, 9.75rem);
+  --fs-xl: clamp(3.4rem, 1.2rem + 8.6vw, 10.5rem);
   --fs-h1: clamp(2.5rem, 1.4rem + 5.4vw, 7rem);
   --fs-h2: clamp(2rem, 1.25rem + 3.6vw, 4.75rem);
   --fs-h3: clamp(1.25rem, 1.05rem + 0.9vw, 1.875rem);
@@ -42,7 +43,7 @@
   --maxw: 1440px;
 
   /* shape */
-  --r-pill: 999px; --r-1: 2px; --r-2: 6px;
+  --r-pill: 999px; --r-1: 0px; --r-2: 0px; /* architectural: square corners */
 
   /* motion */
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
@@ -50,10 +51,8 @@
   --dur-1: 160ms; --dur-2: 320ms; --dur-3: 640ms; --dur-4: 1100ms;
 }
 
-/* ---- semantic tokens by resolved tone --------------------------------- */
-/* dark tone: theme dark + base surface, or theme light + inverse surface */
-:root[data-theme="dark"] [data-surface="base"],
-:root[data-theme="light"] [data-surface="inverse"],
+/* ---- semantic tokens by theme (Phase 1.5: the page follows the user's theme) ---- */
+:root[data-theme="dark"],
 .tone-dark {
   --bg: var(--c-graphite);
   --bg-raised: var(--c-graphite-2);
@@ -67,8 +66,7 @@
   --focus: var(--c-vermilion);
   color-scheme: dark;
 }
-:root[data-theme="light"] [data-surface="base"],
-:root[data-theme="dark"] [data-surface="inverse"],
+:root[data-theme="light"],
 .tone-light {
   --bg: var(--c-ivory);
   --bg-raised: var(--c-ivory-2);

@@ -1,5 +1,42 @@
 # InnoviaBurst V2 — Progress
 
+## Phase 1.5: Art direction aligned to the approved boards · 6 Dec 2026
+
+Scope agreed with Walid: homepage hero plus the Spark, System, Product and Impact states only. Work stops here for visual approval before any other page is built. Nothing merged, nothing deployed, production files untouched.
+
+### Inputs
+- The ChatGPT conversation and its eight approved boards, saved as `docs/v2/references/01–08`. Folder access to Downloads was refused, so the boards were cropped from browser screenshots at about 800 px wide. Fine detail on them is approximate.
+- A measured 3D reference sheet generated in Walid's ChatGPT (`references/09*`): torus 4:1, 40 blades, 35° twist, six exploded parts.
+
+### What changed
+| Area | Result |
+|---|---|
+| Sculpture | New toroidal twisted-blade Burst, modelled in Blender 5.2 from the sheet. Blades carry a morph target so the torus physically unfolds into the fan. Hub parts: split band, perforated band, slotted ring, core, optical glass, energy channel. Three variants: 01 Lamella (recommended), 02 Ribbon, 03 Machined |
+| Hero | "Ideas into impact." restored at display scale, sharp rectangular buttons, 12-column hairline grid, authentic innoviaBURST wordmark with the redrawn asterisk. The open Burst sits on the right like board 01 |
+| Spark | Assembled torus head-on with the vermilion core and orbit |
+| System | Vertical exploded stack with A.01–A.06 callouts in the free column, parts list beside it |
+| Product | New Living Blueprint scene: ceramic base, glass floors, titanium frame, two UI panels, vermilion data flows, blueprint edges and annotations |
+| Impact / footer | Assembled Burst, three-quarter view, beside the large headline |
+| Theme | Whole page follows the saved or system theme. Light and dark verified |
+| Mobile | Each chapter reserves its own sculpture band. The hero puts the Burst between the lede and the buttons |
+| Fallback | Static Blender poster per theme (`public/posters`) shown until WebGL is ready or when it is unavailable. Reduced motion kept |
+
+### Verification
+- Widths 1440 and 390, both themes, all six chapters: `phase1.5/screens/`. No page errors, no horizontal overflow. Console shows only SwiftShader readback warnings.
+- Pixel contrast audit at 390: 78 text boxes, median 6.42:1. Two flags, both the decorative vermilion full stop of the Product heading sitting near the 3D scene.
+- Side-by-side with the references: `phase1.5/compare/`.
+- Motion: `phase1.5/motion/` (intro, desktop journey, mobile journey), frame-stepped on a software renderer. It shows the authored choreography, not a measured frame rate. Real-device GPU performance has not been verified.
+
+### Known gaps for review
+- The System stack is cropped on mobile: the band shows the fan and the first rings, the full tower only on desktop.
+- The Product scene bleeds past the right edge at 390.
+- A.05 Engineering core has no on-object callout because the core sits inside the stack. It stays in the parts list.
+- Tablet widths (1024, 768) and 320 were not rechecked after the Phase 1.5 changes.
+
+### Approval checkpoint
+Please choose a sculpture variant and approve or correct the hero and the four states. The remaining pages (Work, Services, Lab, About, Contact) start only after that.
+
+
 ## Phase 1: Creative Foundation · 6 Dec 2026
 
 Branch: `v2/phase1-foundation` (from `v2/readiness-lab`, from `production`). Not pushed: GitHub write access is still missing, so the branch is delivered as a git bundle. Production files untouched.

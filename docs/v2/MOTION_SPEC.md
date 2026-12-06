@@ -1,5 +1,18 @@
 # InnoviaBurst V2 — Motion Spec
 
+## Phase 1.5 choreography
+| Chapter | Burst state | Camera / placement |
+|---|---|---|
+| Hero | Fan open, hub 78% exploded, channel lit | Right side, axis tilted toward the viewer |
+| 01 Spark | Assembled torus, core and orbit on | Head-on, right |
+| 02 System | Fully exploded vertical stack, blueprint callouts | Left of the copy, callouts stacked in the free column |
+| 03 Product | Burst shrinks away, Living Blueprint product rises in stages | Product on the right with annotations |
+| 04 Impact | Assembled, core boosted, orbit on | Three-quarter view beside the headline |
+| Footer | Assembled, calm | Right |
+
+Intro: the spark ignites, then the torus unfolds into the fan over 3.2 s while the headline lines rise. Geometry changes first in each segment and the object travels later. Space toggles open and closed on the stage. Reduced motion skips the intro and the travel and snaps between states.
+
+
 ## 1. Story: Spark → System → Product → Impact
 
 Scroll position maps to a continuous **chapter value** `c` (0 hero, 1 Spark, 2 System, 3 Product, 4 Impact, 5 Start). Each chapter is a keyframe. Between keyframes the state is interpolated with a **hold**, so the object settles while its copy is being read:

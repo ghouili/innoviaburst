@@ -1,4 +1,4 @@
-// Interaction states: hover/pin a part, keyboard focus, aperture extremes, drag, reduced motion, theme toggle (real-time video).
+// Interaction states: hover/pin a part, keyboard focus, parts list, drag, reduced motion, theme toggle (real-time video).
 import { chromium } from 'playwright';
 import fs from 'fs';
 const URL = process.env.URL || 'http://localhost:4175/'; const OUT = process.env.OUT || 'states'; fs.mkdirSync(OUT, { recursive: true });
@@ -14,10 +14,10 @@ await p.evaluate(() => window.__lab.goto(2)); await p.screenshot({ path: `${OUT}
 await btn.press('Enter'); const s = await p.evaluate(() => { const st = window.__lab.stage(); return st.screenRadius(); });
 await p.mouse.move(s.cx + s.r * 0.15, s.cy - s.r * 0.35); await p.waitForTimeout(900); await p.evaluate(() => window.__lab.goto(2));
 await p.screenshot({ path: `${OUT}/system-hover-part.png` });
-// 3 product: aperture 0 and 100 via keyboard on the slider
-await p.evaluate(() => window.__lab.goto(3)); const sl = p.locator('#aperture'); await sl.focus();
-await p.keyboard.press('Home'); await p.waitForTimeout(1200); await p.evaluate(() => window.__lab.goto(3)); await p.screenshot({ path: `${OUT}/product-aperture-0.png` });
-await p.keyboard.press('End'); await p.waitForTimeout(1200); await p.evaluate(() => window.__lab.goto(3)); await p.screenshot({ path: `${OUT}/product-aperture-100.png` });
+// 3 system: activate a part from the parts list by keyboard
+await p.evaluate(() => window.__lab.goto(2)); const pl = p.locator('#parts-list button').nth(2); await pl.focus();
+await p.keyboard.press('Enter'); await p.waitForTimeout(1200); await p.evaluate(() => window.__lab.goto(2)); await p.screenshot({ path: `${OUT}/system-part-focus.png` });
+await p.keyboard.press('Space'); await p.waitForTimeout(1200); await p.screenshot({ path: `${OUT}/system-space-toggle.png` });
 // 4 drag to rotate
 await p.mouse.move(1000, 450); await p.mouse.down(); for (let i = 0; i < 12; i++) { await p.mouse.move(1000 - i * 18, 450); } await p.mouse.up(); await p.waitForTimeout(300);
 await p.screenshot({ path: `${OUT}/product-after-drag.png` });

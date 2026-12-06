@@ -5,7 +5,7 @@ const OUT = process.env.OUT || 'qa-out';
 const widths = (process.env.WIDTHS || '1440,1024,768,390,320').split(',').map(Number);
 const themes = (process.env.THEMES || 'dark,light').split(',');
 const chapters = (process.env.CH || '0,1,2,3,4,5').split(',').map(Number);
-const variant = process.env.VARIANT || 'C';
+const variant = process.env.VARIANT || '1';
 const heights = { 1440: 900, 1024: 768, 768: 1024, 390: 844, 320: 568 };
 const b = await chromium.launch({ executablePath: process.env.CHROME || undefined, args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
 const report = { errors: [], shots: [], perf: [], contrast: [] };
@@ -15,7 +15,7 @@ for (const w of widths) for (const theme of themes) {
   const p = await ctx.newPage();
   p.on('console', (m) => { if (m.type() === 'error' || m.type() === 'warning') report.errors.push(`${w}/${theme} ${m.type()}: ${m.text()}`); });
   p.on('pageerror', (e) => report.errors.push(`${w}/${theme} pageerror: ${e.message}`));
-  await p.goto(URL + '?variant=' + variant + '&q=' + (process.env.Q || 'high'), { waitUntil: 'networkidle' });
+  await p.goto(URL + '?variant=' + (process.env.VARIANT || '1') + '&q=' + (process.env.Q || 'high'), { waitUntil: 'networkidle' });
   await p.waitForFunction(() => window.__lab?.ready, null, { timeout: 30000 });
   await p.evaluate(() => window.__lab.finishIntro());
   await p.waitForTimeout(300);
