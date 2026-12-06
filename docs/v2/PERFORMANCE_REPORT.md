@@ -1,5 +1,19 @@
 # InnoviaBurst V2 — Performance Report (Phase 1)
 
+## Phase 2.4 performance pass (software renderer, same scenes)
+| Measure | Before | After |
+|---|---|---|
+| Draw calls, home Burst chapters (desktop and mobile) | 97 | 19 |
+| Draw calls, Product chapter | 161 | 51 |
+| Home JS before first paint (main chunk) | 212 KB | 108 KB |
+| three.js on home | loaded eagerly | loaded after the page is up |
+
+- The 40 blades are merged into one mesh per material. Each blade's transform is baked into its geometry and its unfold morph, so the unfold is unchanged. One hidden original blade keeps the A.01 callout anchor.
+- The Burst stops drawing when it has shrunk away in the Product chapter.
+- The 16 flow lines are one mesh (Phase 2.3).
+- Triangle counts are unchanged. These are draw-call and loading wins, not simplification.
+- Still to do before launch: real-device GPU checks, and a strict CSP for the two inline boot scripts.
+
 ## Phase 1.5 figures (software renderer only)
 - Burst GLB after meshopt: 480 KB (01 Lamella), 640 KB (02 Ribbon), 455 KB (03 Machined). Parts, morph targets and metadata kept.
 - About 95 draw calls on desktop, 135 on mobile with the product scene. About 110k triangles.

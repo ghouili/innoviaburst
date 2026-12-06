@@ -1,5 +1,9 @@
 # InnoviaBurst V2 — Progress
 
+## Phase 2.4: Lighter home, clean handoff · 6 Dec 2026
+- Home draw calls cut by about 80%, and three.js now loads after first paint. See PERFORMANCE_REPORT.
+- The System copy now fades before the Product builds, and the product labels wait until it has gone.
+
 ## Phase 2.2: Agent critique and the Living Blueprint · 6 Dec 2026
 The home Product chapter is rebuilt to match reference 10. It is interactive and explodes on scroll. Three critics reviewed the site, and the agreed fixes are applied. Details are in `phase2/CRITIQUE.md`.
 

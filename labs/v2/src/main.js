@@ -9,7 +9,7 @@ import '@fontsource/ibm-plex-mono/latin-500.css';
 import './style.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
-import { BurstStage, PARTS } from './burst-stage.js';
+import { PARTS } from './parts.js';
 import { initChrome } from './chrome.js';
 
 const root = document.documentElement;
@@ -75,7 +75,8 @@ function chapterAt(y) {
 
 // ------------------------------------------------------------------ stage
 const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
-if (webgl) {
+// three.js and the stage load after the page is up: the poster covers first paint
+if (webgl) import('./burst-stage.js').then(({ BurstStage }) => {
   stage = new BurstStage(document.getElementById('stage-canvas'), { variant, reduced, quality: params.get('q') });
   const cvEl = document.getElementById('stage-canvas');
   cvEl.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('stage-ready'); root.classList.add('gl-lost'); });
@@ -83,7 +84,9 @@ if (webgl) {
   stage.setTheme(root.dataset.theme);
   stage.load().then(() => { buildParts(); measure(); frame(true); requestAnimationFrame(() => root.classList.add('stage-ready')); startIntro(); })
     .catch((e) => { console.error(e); root.classList.add('no-webgl'); });
-} else root.classList.add('no-webgl');
+  attachFit();
+}).catch((e) => { console.error(e); root.classList.add('no-webgl'); });
+else root.classList.add('no-webgl');
 syncTheme();
 
 // ------------------------------------------------------------------ scroll
@@ -166,12 +169,13 @@ function toggleExplode() {
 }
 explodeBtn?.addEventListener('click', toggleExplode);
 const prodSec = document.getElementById('product');
+const sysCopy = document.querySelector('#system .copy');
 function productProgress(y) { const top = prodSec.offsetTop, h = prodSec.offsetHeight - innerHeight; return Math.max(0, Math.min(1, (y - top) / Math.max(1, h))); }
 
 function callout(key, html) { let el = callouts.get(key); if (!el) { el = document.createElement('div'); el.className = 'callout'; el.innerHTML = html; annoLayer.appendChild(el); callouts.set(key, el); } return el; }
 function drawBlueprint(c) {
   if (!stage || !stage.ready) return;
-  const visSys = Math.max(0, 1 - Math.abs(c - 2) / 0.4), visProd = Math.max(0, 1 - Math.abs(c - 3) / 0.4), wide = bp === 'd' || bp === 'l';
+  const visSys = Math.max(0, 1 - Math.abs(c - 2) / 0.4), visProd = c < 3 ? Math.max(0, (c - 2.88) / 0.12) : Math.max(0, 1 - (c - 3) / 0.4), wide = bp === 'd' || bp === 'l';
   const light = root.dataset.theme === 'light'; const ink = light ? 'rgba(16,17,20,.6)' : 'rgba(243,241,235,.6)', acc = light ? '#c23a17' : '#ff5c35';
   let html = ''; const used = new Set();
   const place = (key, label, scr, vis, dir) => {
@@ -233,12 +237,15 @@ function frame(force) {
   railLinks.forEach((a) => { const n = +a.dataset.ch; a.style.setProperty('--p', Math.max(0, Math.min(1, chapter - n + 1)).toFixed(3)); n === cur && cur > 0 ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
   root.classList.toggle('rail-hidden', chapter > 4.6);
   root.style.setProperty('--gizmo-o', Math.max(0, 1 - chapter * 2).toFixed(2));
+  if (sysCopy) { const f = Math.max(0, Math.min(1, (chapter - 2.45) / 0.35)); sysCopy.style.opacity = (1 - f).toFixed(3); sysCopy.style.visibility = f > 0.99 ? 'hidden' : ''; }
   if (stage?.product) { const pr = productProgress(y), sc = bp === 'm' ? 0 : Math.max(0, Math.min(1, (pr - 0.42) / 0.4)); stage.product.setExplode(Math.max(explodeBias, sc * sc * (3 - 2 * sc))); }
   if (stage && stage.ready) { stage.setChapter(Math.min(5, chapter), bp, dyn); if (force === true) stage.snap(); stage.render(); drawBlueprint(chapter); veil(); }
 }
 function loop(t) { if (lenis) lenis.raf(t); frame(); requestAnimationFrame(loop); }
 measure(); addEventListener('resize', measure);
-if (stage) { const cv = document.getElementById('stage-canvas'); const fit = () => { stage.resize(cv.clientWidth, cv.clientHeight); measure(); }; new ResizeObserver(fit).observe(cv); fit(); }
+let stageFit = null;
+function attachFit() { if (!stage || stageFit) return; const cv = document.getElementById('stage-canvas'); stageFit = () => { stage.resize(cv.clientWidth, cv.clientHeight); measure(); }; new ResizeObserver(stageFit).observe(cv); stageFit(); }
+attachFit();
 requestAnimationFrame(loop); document.fonts?.ready.then(measure);
 
 // ------------------------------------------------------------------ hooks for automated capture

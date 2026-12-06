@@ -7,6 +7,7 @@ import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
 import { buildProduct } from './product.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 
 const C = { graphite: '#101114', ivory: '#f3f1eb', vermilion: '#ff5c35', titanium: '#92979d' };
 const col = (h) => new THREE.Color(h);
@@ -45,14 +46,7 @@ export const COMP = {
 };
 export const PROD_COMP = { d: { x: 0.22, y: -0.02, s: 0.74 }, l: { x: 0.23, y: -0.02, s: 0.68 }, t: { x: 0.14, y: 0.3, s: 0.52 }, m: { x: 0, y: 0.26, s: 0.62 } };
 
-export const PARTS = [
-  { id: 'fan', code: 'A.01', t: 'Discovery', d: 'Ideas unfolded' },
-  { id: 'SplitBand', code: 'A.02', t: 'Strategy', d: 'Scope and roadmap' },
-  { id: 'PerforatedBand', code: 'A.03', t: 'Data flow', d: 'Integrations and data' },
-  { id: 'SlottedRing', code: 'A.04', t: 'AI workflow', d: 'Automation and agents' },
-  { id: 'Core', code: 'A.05', t: 'Engineering core', d: 'Architecture and code' },
-  { id: 'Glass', code: 'A.06', t: 'Interface', d: 'Web, mobile, copilot' },
-];
+export { PARTS } from './parts.js';
 
 function brushedTexture() {
   const c = document.createElement('canvas'); c.width = 512; c.height = 512; const g = c.getContext('2d'); const img = g.createImageData(512, 512);
@@ -153,6 +147,7 @@ export class BurstStage {
       else if (role === 'channel') { o.material = mats.Vermilion.clone(); this.energy.channel = { obj: o, s: o.scale.clone() }; }
     });
     this.toBlender.add(gltf.scene);
+    this.mergeLamellae();
     // energy arcs in the gaps of the exploded hub (debate round 2: make the vermilion read without bloom)
     this.arcs = [];
     const chain = ['SplitBand', 'PerforatedBand', 'SlottedRing', 'Core'].map((k) => this.hub[k]).filter(Boolean);
@@ -215,10 +210,11 @@ export class BurstStage {
     this.shift.position.set(0, 0, 0.55 * ex - 0.1 * fan);
     const exC = Math.min(1, ex);
     const R0 = 2.4; const size = c.s * 0.3 * Math.min(this.view.w, this.view.h) / R0 * (this.reduced ? 1 : 0.6 + 0.4 * smooth(0, 0.5, I));
-    this.place.scale.setScalar(size);
+    this.place.scale.setScalar(size); this.place.visible = c.s > 0.02; // the Burst steps aside in the Product chapter: stop drawing it
     this.place.position.set(c.x * this.view.w, c.y * this.view.h, 0);
     // parts
     for (const m of this.lamellae) { if (m.morphTargetInfluences) m.morphTargetInfluences[0] = fan; }
+    if (this.lamellaAnchor?.morphTargetInfluences) this.lamellaAnchor.morphTargetInfluences[0] = fan;
     for (const key in this.hub) { const h = this.hub[key]; h.obj.position.copy(h.rest).addScaledVector(h.exp, ex); h.obj.scale.setScalar(h.restS * (1 + (h.es - 1) * Math.min(1, ex))); }
     for (const r of this.arcs || []) {
       const pa = r.a.obj.position, pb = r.b.obj.position, sa = r.a.obj.scale.x * r.ra, sb = r.b.obj.scale.x * r.rb;
@@ -251,7 +247,7 @@ export class BurstStage {
       const pg = this.product.group; const ps = c.ps * 0.3 * Math.min(this.view.w, this.view.h) / 2.0 * (1 + (0.14 - 0.08 * this.product.explodeAmount()) * push);
       this.product.setPointer(this.tilt.x * 2, this.tilt.y * 2);
       pg.position.set(c.px * this.view.w, c.py * this.view.h, 0); pg.scale.setScalar(ps); pg.rotation.y = -0.62 + lean * push + this.tilt.x * 0.38 + this.userYaw * 0.5; pg.rotation.x = 0.36 + this.tilt.y * 0.14 + this.userTilt * 0.5;
-      this.product.update(c.prod, t, dt, this.reduced);
+      this.product.update(smooth(0.45, 1, c.prod), t, dt, this.reduced); // wait until the System copy has left before building
     }
     // backdrop
     const u = this.bg.material.uniforms; u.uTime.value = t; this.toneCur = damp(this.toneCur, this.theme === 'light' ? 1 : 0, 8, dt);
@@ -264,7 +260,7 @@ export class BurstStage {
   project(v) { const p = v.clone().project(this.camera); return { x: (p.x * 0.5 + 0.5) * this.w, y: (-p.y * 0.5 + 0.5) * this.h, z: p.z }; }
   screenRadius() { const a = this.project(this.centre); const b = this.project(this.centre.clone().add(new THREE.Vector3(this.sizeWorld, 0, 0))); return { cx: a.x, cy: a.y, r: Math.abs(b.x - a.x) }; }
   anchor(id) {
-    let obj = id === 'fan' ? this.lamellae[Math.floor(this.lamellae.length * 0.5)] : this.hub[id]?.obj; if (!obj) return null;
+    let obj = id === 'fan' ? (this.lamellaAnchor || this.lamellae[Math.floor(this.lamellae.length * 0.5)]) : this.hub[id]?.obj; if (!obj) return null;
     obj.geometry.computeBoundingSphere(); const v = obj.geometry.boundingSphere.center.clone();
     if (id === 'fan' && obj.morphTargetInfluences) { /* fan petal tip approximated by bounding centre of the morphed state */ }
     v.applyMatrix4(obj.matrixWorld); return { world: v, screen: this.project(v) };
@@ -273,6 +269,33 @@ export class BurstStage {
   pick(x, y) {
     if (!this.ready) return null; const ndc = new THREE.Vector2((x / this.w) * 2 - 1, -(y / this.h) * 2 + 1); this.raycaster.setFromCamera(ndc, this.camera);
     const hit = this.raycaster.intersectObjects(this.pickables, false)[0]; return hit ? hit.object.userData.cat : null;
+  }
+  // 40 blades -> one mesh per material, morph target kept, so the unfold still works (40 draw calls -> 1 or 2)
+  mergeLamellae() {
+    const src = this.lamellae.filter((m) => m.geometry.morphAttributes.position?.length); if (src.length < 2) { this.lamellaMeshes = this.lamellae; return; }
+    const toFloat = (attr) => { const a = new Float32Array(attr.count * attr.itemSize); for (let i = 0; i < attr.count; i++) for (let k = 0; k < attr.itemSize; k++) a[i * attr.itemSize + k] = attr.getComponent(i, k); return new THREE.BufferAttribute(a, attr.itemSize); };
+    const byMat = new Map();
+    for (const m of src) {
+      m.updateMatrix(); const s = m.scale.x, t = m.position; const g = new THREE.BufferGeometry();
+      const pos = toFloat(m.geometry.attributes.position); for (let i = 0; i < pos.count; i++) pos.setXYZ(i, pos.getX(i) * s + t.x, pos.getY(i) * s + t.y, pos.getZ(i) * s + t.z);
+      g.setAttribute('position', pos); g.setAttribute('normal', toFloat(m.geometry.attributes.normal));
+      if (m.geometry.attributes.uv) g.setAttribute('uv', toFloat(m.geometry.attributes.uv));
+      if (m.geometry.index) g.setIndex(Array.from(m.geometry.index.array));
+      const mp = toFloat(m.geometry.morphAttributes.position[0]); for (let i = 0; i < mp.count; i++) mp.setXYZ(i, mp.getX(i) * s, mp.getY(i) * s, mp.getZ(i) * s);
+      g.morphAttributes.position = [mp]; if (m.geometry.morphAttributes.normal) g.morphAttributes.normal = [toFloat(m.geometry.morphAttributes.normal[0])];
+      g.morphTargetsRelative = m.geometry.morphTargetsRelative;
+      if (!byMat.has(m.material)) byMat.set(m.material, { parent: m.parent, geos: [] }); byMat.get(m.material).geos.push(g);
+    }
+    const merged = [];
+    for (const [mat, { parent, geos }] of byMat) {
+      const geo = mergeGeometries(geos, false); geos.forEach((g) => g.dispose()); if (!geo) continue;
+      geo.morphTargetsRelative = geos[0].morphTargetsRelative; geo.computeBoundingSphere();
+      const mesh = new THREE.Mesh(geo, mat); mesh.updateMorphTargets(); mesh.userData.cat = 'fan'; mesh.frustumCulled = false; parent.add(mesh); merged.push(mesh);
+    }
+    if (!merged.length) { this.lamellaMeshes = this.lamellae; return; }
+    // originals stay in the graph, hidden, so the A.01 callout keeps a real anchor
+    for (const m of src) m.visible = false;
+    this.lamellaMeshes = merged; this.lamellae = [...merged, ...this.lamellae.filter((m) => !src.includes(m))]; this.lamellaAnchor = src[Math.floor(src.length * 0.5)];
   }
   pickProduct(x, y) {
     if (!this.ready || !this.product || this.cur.prod < 0.5) return null; const ndc = new THREE.Vector2((x / this.w) * 2 - 1, -(y / this.h) * 2 + 1); this.raycaster.setFromCamera(ndc, this.camera);
