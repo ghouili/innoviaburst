@@ -186,3 +186,6 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 ::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
 ::view-transition-new(root) { animation: vt-reveal 760ms var(--ease-in-out); }
 @keyframes vt-reveal { from { clip-path: circle(0 at var(--vt-x, 50%) var(--vt-y, 0)); } to { clip-path: circle(var(--vt-r, 150vmax) at var(--vt-x, 50%) var(--vt-y, 0)); } }
+
+/* very short or narrow screens: the fixed chapter rail would sit on the copy */
+@media (max-height: 640px), (max-width: 340px) { .rail { display: none; } }

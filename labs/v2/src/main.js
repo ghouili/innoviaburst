@@ -58,11 +58,11 @@ function measure() {
       let a, b;
       if (i === 0) { const st = sec.getBoundingClientRect().top; a = sec.querySelector('.lede').getBoundingClientRect().bottom - st + 8; b = sec.querySelector('.cta-row').getBoundingClientRect().top - st - 8; }
       else { const w = sec.querySelector('.wrap'); a = top + 8; b = w.firstElementChild.getBoundingClientRect().top - w.getBoundingClientRect().top - 12; }
-      const share = [1.08, 0.95, 0.5, 0.9, 0.95, 0.9][i];
+      const share = [1.08, 0.95, 0.62, 0.9, 0.95, 0.9][i];
       const r = Math.min((b - a) / 2, vw * 0.5) * share;
       return { x: 0, y: 0.5 - (a + b) / 2 / vh, s: Math.max(0.3, r / (0.3 * vw)) };
     });
-    dyn.product = { x: 0, y: dyn[3].y, s: dyn[3].s * 1.1 };
+    dyn.product = { x: -0.02, y: dyn[3].y, s: dyn[3].s * 0.85 };
     dyn[3] = { x: 0.62, y: dyn[3].y + 0.3, s: 0.001 }; // mobile product: the burst steps aside
   }
 }
@@ -113,7 +113,8 @@ stageEl.addEventListener('keydown', (e) => {
 // ------------------------------------------------------------------ Living Blueprint annotations
 let hoverCat = null, focusCat = null; const listButtons = new Map(); const callouts = new Map();
 function setHover(c) { hoverCat = c; if (stage) stage.hover = c; stageEl.style.cursor = c ? 'pointer' : ''; }
-function setFocus(c) { focusCat = c; if (stage) stage.focus = c; for (const [id, b] of listButtons) b.setAttribute('aria-pressed', String(id === c)); }
+const partLive = document.getElementById('part-live');
+function setFocus(c) { focusCat = c; const P = PARTS.find((x) => x.id === c); if (partLive) partLive.textContent = P ? `${P.code} ${P.t} selected` : ''; if (stage) stage.focus = c; for (const [id, b] of listButtons) b.setAttribute('aria-pressed', String(id === c)); }
 function buildParts() {
   PARTS.forEach((p) => {
     const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
@@ -133,8 +134,12 @@ function drawBlueprint(c) {
   const place = (key, label, scr, vis, dir) => {
     const el = callout(key, label); used.add(key);
     if (!wide) { el.classList.remove('on'); return; }
-    const L = dir.L || 70, dx = dir.x * L, dy = dir.y * 42; const lx = scr.x + dx + (dir.x < 0 ? -8 : 8), ly = scr.y + dy;
-    const w = el.offsetWidth || 120; el.style.transform = `translate(${dir.x < 0 ? lx - w : lx}px, ${ly - 7}px)`; el.classList.toggle('on', vis > 0.35);
+    const w = el.offsetWidth || 120; let L = dir.L || 70;
+    // keep every label inside the viewport: shorten the leader, and flip side if it still does not fit
+    if (dir.x < 0 && scr.x - L - 8 - w < 12) { L = scr.x - 8 - w - 12; if (L < 16) { dir = { ...dir, x: 1 }; L = dir.L ? 70 : L; } }
+    if (dir.x > 0 && scr.x + L + 8 + w > innerWidth - 12) { L = innerWidth - 12 - w - 8 - scr.x; if (L < 16) { dir = { ...dir, x: -1 }; L = 70; } }
+    L = Math.max(16, L);
+    const dx = dir.x * L, dy = dir.y * 42; const lx = scr.x + dx + (dir.x < 0 ? -8 : 8), ly = scr.y + dy; el.style.transform = `translate(${dir.x < 0 ? lx - w : lx}px, ${ly - 7}px)`; el.classList.toggle('on', vis > 0.35);
     if (vis > 0.01) { const hi = !!(focusCat || hoverCat) && key.endsWith(focusCat || hoverCat); html += `<polyline points="${scr.x},${scr.y} ${scr.x + dx * 0.55},${scr.y + dy} ${scr.x + dx},${scr.y + dy}" fill="none" stroke="${hi ? acc : ink}" stroke-width="${hi ? 1.5 : 1}" opacity="${vis}"/><circle cx="${scr.x}" cy="${scr.y}" r="${hi ? 4 : 2.5}" fill="${acc}" opacity="${vis}"/>`; }
   };
   if (visSys > 0.01) {

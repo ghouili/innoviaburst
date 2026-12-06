@@ -46,7 +46,7 @@ export function buildProduct(THREE, { mats, theme }) {
   // base slab with engineering grid
   const gridT = tex(gridCanvas(theme)); gridT.wrapS = gridT.wrapT = THREE.RepeatWrapping; gridT.repeat.set(2, 1.4);
   const baseMats = [new THREE.MeshPhysicalMaterial({ color: 0xe9e6dd, roughness: 0.5, clearcoat: 0.4 })];
-  const base = add(new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.16, 2.9), [baseMats[0], baseMats[0], new THREE.MeshPhysicalMaterial({ map: gridT, roughness: 0.55, clearcoat: 0.3 }), baseMats[0], baseMats[0], baseMats[0]]), 0, 0.3);
+  const base = add(new THREE.Mesh(new THREE.BoxGeometry(4.2, 0.08, 2.9), [baseMats[0], baseMats[0], new THREE.MeshPhysicalMaterial({ map: gridT, roughness: 0.55, clearcoat: 0.3 }), baseMats[0], baseMats[0], baseMats[0]]), 0, 0.3);
   base.position.set(0, -1.2, 0); base.userData.rest = base.position.clone();
   // perforated sub-floor
   const perfT = mats.PerforatedBand.map.clone(); perfT.wrapS = perfT.wrapT = THREE.RepeatWrapping; perfT.repeat.set(1.2, 3);

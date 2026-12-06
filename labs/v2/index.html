@@ -14,6 +14,8 @@
     var t; try { t = localStorage.getItem('ib-theme'); } catch (e) {}
     if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
     document.documentElement.dataset.theme = t;
+    var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.fetchPriority = 'high'; pl.href = '/posters/hero-' + t + '.webp'; document.head.appendChild(pl);
+    window.__posterSrc = pl.href;
     var v = (new URLSearchParams(location.search).get('variant') || '1'); if (!/^[123]$/.test(v)) v = '1';
     var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = '/models/burst-' + v + '.web.glb'; document.head.appendChild(l);
   })();
@@ -24,9 +26,11 @@
 
 <!-- static poster: first paint, and the fallback when WebGL is unavailable -->
 <div class="poster" aria-hidden="true"><img id="poster-img" alt="" width="1600" height="1056" fetchpriority="high" /></div>
+<script>document.getElementById('poster-img').src = window.__posterSrc;</script>
 <canvas id="stage-canvas" aria-hidden="true"></canvas>
 <div id="stage" tabindex="0" role="group" aria-roledescription="interactive 3D object"
      aria-label="The Burst, InnoviaBurst signature sculpture" aria-describedby="stage-help"></div>
+<p id="part-live" class="sr-only" aria-live="polite"></p>
 <p id="stage-help" class="sr-only">Drag, or use the left and right arrow keys, to turn the sculpture. Press Space to open or close it.</p>
 <svg id="blueprint" aria-hidden="true"></svg>
 <div id="annotations" aria-hidden="true"></div>
@@ -48,6 +52,7 @@
 
 <main id="main">
   <section id="hero" class="chapter hero" data-ch="0" aria-labelledby="hero-title">
+    <p class="sr-only" id="hero-visual">Visual: the Burst, a titanium torus of forty twisted blades, opened into a fan with its rings spread apart.</p>
     <div class="wrap">
       <div class="copy fit">
         <p class="eyebrow reveal">AI / Product / Engineering</p>
@@ -63,6 +68,7 @@
   </section>
 
   <section id="spark" class="chapter" data-ch="1" aria-labelledby="spark-title">
+    <p class="sr-only" id="spark-visual">Visual: the Burst closed into a ring, with a vermilion core glowing at its centre.</p>
     <div class="wrap grid">
       <div class="copy col-left">
         <p class="kicker"><b>01</b> Spark <span>/ Core energy</span></p>
@@ -73,6 +79,7 @@
   </section>
 
   <section id="system" class="chapter tall" data-ch="2" aria-labelledby="system-title">
+    <p class="sr-only" id="system-visual">Visual: the Burst taken apart into six labelled parts: the blade fan, split band, perforated band, slotted ring, engineering core and optical glass.</p>
     <div class="wrap grid sticky">
       <div class="copy col-right">
         <p class="kicker"><b>02</b> System <span>/ Orchestration</span></p>
@@ -84,6 +91,7 @@
   </section>
 
   <section id="product" class="chapter" data-ch="3" aria-labelledby="product-title">
+    <p class="sr-only" id="product-visual">Visual: a digital product assembled on a ceramic base, with glass floors, interface panels and vermilion data flows.</p>
     <div class="wrap grid">
       <div class="copy col-left">
         <p class="kicker"><b>03</b> Product <span>/ Built outcome</span></p>
@@ -99,6 +107,7 @@
   </section>
 
   <section id="impact" class="chapter" data-ch="4" aria-labelledby="impact-title">
+    <p class="sr-only" id="impact-visual">Visual: the Burst whole again, turning slowly, with its core at full brightness.</p>
     <div class="wrap">
       <div class="copy fit">
         <p class="kicker"><b>04</b> Impact <span>/ In use</span></p>
@@ -109,6 +118,7 @@
   </section>
 
   <footer id="contact" class="chapter footer" data-ch="5" aria-labelledby="contact-title">
+    <p class="sr-only" id="contact-visual">Visual: the assembled Burst at rest.</p>
     <div class="wrap">
       <div class="copy fit">
         <p class="kicker"><b>05</b> Start</p>

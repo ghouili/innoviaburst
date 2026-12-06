@@ -20,7 +20,7 @@ SAMPLES = int(os.environ.get('SAMPLES', '48')); RES = int(os.environ.get('RES', 
 os.makedirs(OUT, exist_ok=True)
 
 P = {  # three refinements within the approved direction
-    '1': dict(N=40, beta=35, Rc=1.5, r=0.5, frac=0.9, thick=0.034, curve=0.05, alt=False, orbits=1, name='Lamella'),
+    '1': dict(N=40, beta=35, Rc=1.5, r=0.5, frac=0.9, thick=0.04, curve=0.05, alt=False, orbits=1, name='Lamella'),
     '2': dict(N=56, beta=46, Rc=1.45, r=0.56, frac=0.84, thick=0.026, curve=0.09, alt=False, orbits=1, name='Ribbon'),
     '3': dict(N=36, beta=30, Rc=1.5, r=0.5, frac=0.92, thick=0.04, curve=0.03, alt=True, orbits=2, name='Machined'),
 }[VAR]
@@ -228,10 +228,10 @@ def export():
 # ------------------------------------------------------------------ staging
 def stage(state, theme):
     exploded = state in ('system', 'hero')
-    e = {'system': 1.0, 'hero': 0.78}.get(state, 0.0)
+    e = {'system': 1.0, 'hero': 1.15}.get(state, 0.0)
     for o in lams: o.data.shape_keys.key_blocks['fan'].value = 1.0 if exploded else 0.0
     for o in hub:
-        sa = 1 / o['exp_scale']; s = sa + (1 - sa) * e
+        sa = 1 / o['exp_scale']; s = sa + (1 - sa) * min(1.0, e)
         o.scale = (s, s, s); o.location.z += o['explode'][1] * e
     core.hide_render = exploded
     for o in orbits: o.hide_render = exploded
@@ -240,7 +240,7 @@ def stage(state, theme):
     for o in list(COLL.objects):
         if o is not root and o.parent is None: o.parent = root
     if exploded:  # axis toward camera-left, rings receding right/back (as the hero board)
-        a = Vector((-0.93, -0.33, 0.15) if state == 'hero' else (-0.86, -0.42, 0.16)).normalized()
+        a = Vector((-0.98, -0.12, 0.12) if state == 'hero' else (-0.86, -0.42, 0.16)).normalized()
         root.rotation_mode = 'QUATERNION'; root.rotation_quaternion = Vector((0, 0, 1)).rotation_difference(a)
         root.location = (0.25, 0, 0)
     else:
