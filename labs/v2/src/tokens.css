@@ -1,0 +1,84 @@
+/* InnoviaBurst V2 design tokens — The Burst × The Living Blueprint
+   Primitives are fixed. Semantic tokens resolve per surface tone, so any
+   element marked data-surface="base|inverse" gets correct contrast in both
+   themes. Contrast ratios (WCAG 2.x) are noted next to each text pairing. */
+
+:root {
+  /* primitives */
+  --c-graphite: #101114;
+  --c-graphite-2: #1a1b1f;      /* raised surface on graphite */
+  --c-graphite-3: #2a2c31;      /* hairline on graphite (decorative, 1.35:1) */
+  --c-ivory: #f3f1eb;
+  --c-ivory-2: #e9e6dd;         /* raised surface on ivory */
+  --c-ivory-3: #d9d6cd;         /* hairline on ivory (decorative, 1.29:1) */
+  --c-vermilion: #ff5c35;
+  --c-vermilion-deep: #c23a17;  /* vermilion for TEXT on ivory: 4.75:1 */
+  --c-titanium: #92979d;
+  --c-titanium-ink: #5d6268;    /* titanium for TEXT on ivory: 5.45:1 */
+
+  /* type */
+  --font-display: "Space Grotesk", "Inter", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  /* fluid type scale (min @320px → max @1440px) */
+  --fs-mega: clamp(3.1rem, 1.6rem + 7.4vw, 9.75rem);
+  --fs-h1: clamp(2.5rem, 1.4rem + 5.4vw, 7rem);
+  --fs-h2: clamp(2rem, 1.25rem + 3.6vw, 4.75rem);
+  --fs-h3: clamp(1.25rem, 1.05rem + 0.9vw, 1.875rem);
+  --fs-lede: clamp(1.0625rem, 0.98rem + 0.4vw, 1.375rem);
+  --fs-body: 1rem;
+  --fs-label: 0.75rem;
+  --lh-tight: 0.92;
+  --lh-snug: 1.08;
+  --lh-body: 1.55;
+  --tracking-display: -0.035em;
+  --tracking-label: 0.14em;
+
+  /* space (4px base) */
+  --s-1: 4px; --s-2: 8px; --s-3: 12px; --s-4: 16px; --s-5: 24px;
+  --s-6: 32px; --s-7: 48px; --s-8: 64px; --s-9: 96px; --s-10: 144px;
+  --gutter: clamp(20px, 4.2vw, 64px);
+  --maxw: 1440px;
+
+  /* shape */
+  --r-pill: 999px; --r-1: 2px; --r-2: 6px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-1: 160ms; --dur-2: 320ms; --dur-3: 640ms; --dur-4: 1100ms;
+}
+
+/* ---- semantic tokens by resolved tone --------------------------------- */
+/* dark tone: theme dark + base surface, or theme light + inverse surface */
+:root[data-theme="dark"] [data-surface="base"],
+:root[data-theme="light"] [data-surface="inverse"],
+.tone-dark {
+  --bg: var(--c-graphite);
+  --bg-raised: var(--c-graphite-2);
+  --ink: var(--c-ivory);              /* 16.72:1 */
+  --ink-muted: var(--c-titanium);     /* 6.42:1 */
+  --accent: var(--c-vermilion);       /* 6.14:1, text-safe */
+  --accent-text: var(--c-vermilion);
+  --on-accent: var(--c-graphite);     /* 6.14:1 */
+  --line: var(--c-graphite-3);
+  --line-strong: var(--c-titanium);   /* 6.42:1 for UI boundaries */
+  --focus: var(--c-vermilion);
+  color-scheme: dark;
+}
+:root[data-theme="light"] [data-surface="base"],
+:root[data-theme="dark"] [data-surface="inverse"],
+.tone-light {
+  --bg: var(--c-ivory);
+  --bg-raised: var(--c-ivory-2);
+  --ink: var(--c-graphite);           /* 16.72:1 */
+  --ink-muted: var(--c-titanium-ink); /* 5.45:1 */
+  --accent: var(--c-vermilion);       /* fills / large marks only */
+  --accent-text: var(--c-vermilion-deep); /* 4.75:1 */
+  --on-accent: var(--c-graphite);     /* 6.14:1 on vermilion fill */
+  --line: var(--c-ivory-3);
+  --line-strong: var(--c-titanium-ink);
+  --focus: var(--c-vermilion-deep);
+  color-scheme: light;
+}

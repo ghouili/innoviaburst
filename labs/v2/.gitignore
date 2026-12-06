@@ -1,5 +1,11 @@
 node_modules/
 dist/
 capture/
+qa-out/
+qa-mid/
+qa-chk*/
+final/
+motion/
+states/
 blender/*.glb
 blender/*.png
