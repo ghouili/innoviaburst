@@ -1,5 +1,11 @@
 {
   "nav": {
+    "aiOpsSprint": "AI Ops Sprint",
+    "automationBuild": "Automation Build",
+    "mvpLaunch": "MVP Launch",
+    "contact": "Contact",
+    "about": "À propos",
+    "toggleTheme": "Basculer thème clair ou sombre",
     "capabilities": "Expertises",
     "lab": "Lab",
     "services": "Services",

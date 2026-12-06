@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Menu, X, ChevronDown } from "lucide-react";
+import { Menu, X, ChevronDown, Sun } from "lucide-react";
 import { Link, useLocation } from "react-router-dom";
 import { hashLinkProps, isHashLink } from "@/lib/hash-nav";
 import { Button } from "@/components/ui/button";
@@ -11,8 +11,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import logo from "@/assets/innoviaburst-logo.webp";
-import logoT from "@/assets/Logo-Text.webp";
+import { BurstWordmark } from "@/components/layout/BurstWordmark";
 
 interface NavChild {
   labelKey: string;
@@ -32,22 +31,33 @@ interface NavItem {
  * "Services" dropdown: six flat links overflowed the bar at the `lg` breakpoint
  * (1024px), where the desktop nav first appears, by ~72px.
  */
+// V2 information architecture (same as the V2 pages) plus a Services dropdown for the
+// offer pages, which live in this React app. Trust and Resources moved to the footer.
 const navItems: NavItem[] = [
   {
     labelKey: "nav.services",
     children: [
-      { labelKey: "nav.capabilities", href: "/capabilities" },
       { labelKey: "nav.automations", href: "/automations" },
-      { labelKey: "nav.mvp", href: "/mvp-launch" },
-      { labelKey: "nav.offers", href: "/capabilities#offers" },
+      { labelKey: "nav.aiOpsSprint", href: "/ai-ops-sprint" },
+      { labelKey: "nav.automationBuild", href: "/automation-build" },
+      { labelKey: "nav.mvpLaunch", href: "/mvp-launch" },
       { labelKey: "nav.training", href: "/training" },
     ],
   },
   { labelKey: "nav.work", href: "/works" },
+  { labelKey: "nav.capabilities", href: "/capabilities" },
   { labelKey: "nav.lab", href: "/lab" },
-  { labelKey: "nav.trust", href: "/trust" },
-  { labelKey: "nav.resources", href: "/resources" },
+  { labelKey: "nav.about", href: "/about" },
+  { labelKey: "nav.contact", href: "/contact" },
 ];
+
+/** Theme shared with the V2 pages: data-theme on <html>, persisted as ib-theme. */
+function toggleTheme() {
+  const root = document.documentElement;
+  const next = root.dataset.theme === "dark" ? "light" : "dark";
+  root.dataset.theme = next;
+  try { localStorage.setItem("ib-theme", next); } catch { /* storage blocked */ }
+}
 
 /** Flat list of every destination — used by the mobile menu and active checks. */
 const allLinks: NavChild[] = navItems.flatMap((item) =>
@@ -177,31 +187,27 @@ export function Navbar({ onBookingClick }: NavbarProps = {}) {
   // secondary/10 measures 4.11:1, under the 4.5 AA floor. It only showed up on
   // pages that are nav children (e.g. /mvp-launch under Services), so it sat
   // unnoticed. deep-blue-dark on the same tint is 8.1:1.
+  // V2 style: square, no tint, a vermilion underline marks the current page.
   const desktopItemClasses = (active: boolean) =>
-    `px-3 xl:px-4 py-2 text-sm font-medium rounded-lg transition-colors min-h-[40px] flex items-center gap-1 focus:outline-none focus:ring-2 focus:ring-ring ${
-      active ? "text-deep-blue-dark bg-secondary/10" : "text-foreground/80 hover:text-secondary hover:bg-muted"
+    `px-2.5 xl:px-3.5 py-2 text-sm font-medium transition-colors min-h-[40px] flex items-center gap-1 border-b-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+      active ? "text-foreground border-primary" : "text-foreground/85 border-transparent hover:text-foreground hover:border-primary/60"
     }`;
 
   return (
     <header
       className={`fixed top-0 left-0 right-0 z-[90] transition-all duration-300 ${
-        isScrolled ? "bg-card/95 backdrop-blur-md shadow-card border-b border-border" : "bg-transparent"
+        isScrolled ? "bg-background/95 backdrop-blur-md border-b border-border" : "bg-transparent"
       }`}
     >
       <nav className="container mx-auto px-4 lg:px-6">
         <div className="flex items-center justify-between h-16 lg:h-20">
           {/* Logo */}
-          <Link 
-            to="/" 
-            className="flex items-end gap-0.5 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-lg"
+          <Link
+            to="/"
+            aria-label="innoviaBURST, home"
+            className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
-            {/* Slightly smaller at lg: at 1024px the full-size lockup costs
-                224px of bar, which pushes the longer FR labels into overflow. */}
-            <img src={logo} alt="InnoviaBurst - Home" width={256} height={256} className="h-10 lg:h-12 xl:h-16 w-auto " />
-            <div className="h-full flex items-end ">
-
-            <img src={logoT} alt="InnoviaBurst - Home" width={480} height={96} className="h-5 lg:h-6 xl:h-8 w-auto" />
-            </div>
+            <BurstWordmark />
           </Link>
 
           {/* Desktop Navigation */}
@@ -269,8 +275,16 @@ export function Navbar({ onBookingClick }: NavbarProps = {}) {
           </div>
 
           {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-3">
+          <div className="hidden lg:flex items-center gap-2 xl:gap-3">
             <LanguageSwitcher />
+            <button
+              type="button"
+              onClick={toggleTheme}
+              aria-label={t("nav.toggleTheme", "Switch light or dark theme")}
+              className="w-10 h-10 min-h-[40px] grid place-items-center border border-border text-foreground hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <Sun className="w-4 h-4" aria-hidden="true" />
+            </button>
             <Button
               variant="hero"
               size="default"
@@ -284,7 +298,7 @@ export function Navbar({ onBookingClick }: NavbarProps = {}) {
           {/* Mobile Menu Button */}
           <button
             ref={menuButtonRef}
-            className="lg:hidden p-2 text-foreground min-w-[44px] min-h-[44px] flex items-center justify-center rounded-lg focus:outline-none focus:ring-2 focus:ring-ring"
+            className="lg:hidden p-2 text-foreground min-w-[44px] min-h-[44px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? t("nav.closeMenu", "Close menu") : t("nav.openMenu", "Open menu")}
             aria-expanded={isOpen}
@@ -311,7 +325,7 @@ export function Navbar({ onBookingClick }: NavbarProps = {}) {
             role="dialog"
             aria-modal="true"
             aria-label={t("nav.menuLabel", "Navigation menu")}
-            className="lg:hidden absolute top-full left-0 right-0 bg-card border-b border-border shadow-lg animate-fade-in z-50"
+            className="lg:hidden absolute top-full left-0 right-0 bg-background border-b border-border animate-fade-in z-50"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="container mx-auto px-4 py-6 flex flex-col gap-1">
@@ -327,10 +341,8 @@ export function Navbar({ onBookingClick }: NavbarProps = {}) {
                     key={link.href}
                     href={link.href}
                     onClick={() => handleNavLinkClick(link.href)}
-                    className={`text-base font-medium py-3 px-4 rounded-lg min-h-[48px] flex items-center focus:outline-none focus:ring-2 focus:ring-ring ${
-                      active 
-                        ? "text-deep-blue-dark bg-secondary/10" 
-                        : "text-foreground/80 hover:text-secondary hover:bg-muted"
+                    className={`font-display text-2xl font-bold tracking-tight py-3 px-1 min-h-[48px] flex items-center border-b border-border focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      active ? "text-primary" : "text-foreground hover:text-primary"
                     }`}
                   >
                     {label}
@@ -340,18 +352,24 @@ export function Navbar({ onBookingClick }: NavbarProps = {}) {
                     key={link.href}
                     to={link.href}
                     onClick={() => setIsOpen(false)}
-                    className={`text-base font-medium py-3 px-4 rounded-lg min-h-[48px] flex items-center focus:outline-none focus:ring-2 focus:ring-ring ${
-                      active 
-                        ? "text-deep-blue-dark bg-secondary/10" 
-                        : "text-foreground/80 hover:text-secondary hover:bg-muted"
+                    className={`font-display text-2xl font-bold tracking-tight py-3 px-1 min-h-[48px] flex items-center border-b border-border focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                      active ? "text-primary" : "text-foreground hover:text-primary"
                     }`}
                   >
                     {label}
                   </Link>
                 );
               })}
-              <div className="pt-4 border-t border-border mt-2">
+              <div className="pt-4 mt-2 flex items-center gap-3">
                 <LanguageSwitcher />
+                <button
+                  type="button"
+                  onClick={toggleTheme}
+                  aria-label={t("nav.toggleTheme", "Switch light or dark theme")}
+                  className="w-11 h-11 grid place-items-center border border-border text-foreground"
+                >
+                  <Sun className="w-4 h-4" aria-hidden="true" />
+                </button>
               </div>
               <Button 
                 variant="hero" 

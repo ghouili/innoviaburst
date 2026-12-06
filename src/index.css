@@ -41,8 +41,155 @@
   src: url("/fonts/inter-800.woff2") format("woff2");
 }
 
+/* V2 display and mono faces (self-hosted like Inter) */
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-500.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/fonts/space-grotesk-700.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-400.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url("/fonts/ibm-plex-mono-500.woff2") format("woff2");
+}
+
 @layer base {
-  :root {
+  :root,
+  [data-theme="light"] {
+    /* V2 design system (labs/v2/src/tokens.css): graphite, ivory, vermilion, titanium.
+       Every shadcn token maps onto it, so all React pages follow. Light is the default;
+       [data-theme="dark"] (shared with the V2 pages through the ib-theme key) flips it. */
+    --background: 45 25% 94%;
+    --foreground: 225 11% 7%;
+    --card: 45 33% 98%;
+    --card-foreground: 225 11% 7%;
+    --popover: 45 33% 98%;
+    --popover-foreground: 225 11% 7%;
+    /* Primary: vermilion fill with graphite text (6.14:1), as on V2 buttons */
+    --primary: 12 100% 60%;
+    --primary-foreground: 225 11% 7%;
+    --secondary: 225 11% 7%;
+    --secondary-foreground: 45 25% 94%;
+    --muted: 45 21% 89%;
+    --muted-foreground: 213 6% 39%;
+    /* Accent: titanium for decorative marks; text-safe accent is vermilion-deep (4.75:1) */
+    --accent: 213 5% 59%;
+    --accent-foreground: 225 11% 7%;
+    --accent-strong: 12 79% 40%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --destructive-strong: 0 72% 40%;
+    --border: 45 14% 83%;
+    --input: 213 6% 39%;
+    --ring: 12 79% 43%;
+
+    /* Square, architectural corners (V2). `full` stays round: dots, avatars, toggles. */
+    --radius-sm: 0px;
+    --radius-md: 0px;
+    --radius-lg: 0px;
+    --radius-xl: 0px;
+    --radius-2xl: 0px;
+    --radius-full: 9999px;
+    --radius: 0px;
+
+    /* Legacy brand names now point at the V2 palette (no cyan or blue left) */
+    --cyan: 213 6% 39%;
+    --cyan-light: 213 5% 59%;
+    --cyan-dark: 223 8% 18%;
+    --deep-blue: 225 11% 7%;
+    --deep-blue-dark: 225 11% 7%;
+    --orange: 12 100% 60%;
+    --orange-light: 12 100% 60%;
+    --orange-dark: 12 79% 43%;
+
+    /* Gradients flattened to V2 surfaces */
+    --gradient-hero: linear-gradient(hsl(45 25% 94%), hsl(45 25% 94%));
+    --gradient-card: linear-gradient(hsl(45 33% 98%), hsl(45 33% 98%));
+    --gradient-cta: linear-gradient(hsl(12 100% 60%), hsl(12 100% 60%));
+    --gradient-cta-hover: linear-gradient(hsl(12 100% 66%), hsl(12 100% 66%));
+    --gradient-blue: linear-gradient(hsl(225 11% 7%), hsl(225 11% 7%));
+    --gradient-glow: none;
+
+    /* Flat, hairline-led depth instead of soft glows */
+    --shadow-sm: none;
+    --shadow-md: 0 1px 0 hsl(45 14% 83%);
+    --shadow-lg: 0 24px 48px -32px hsl(228 11% 7% / 0.35);
+    --shadow-glow: none;
+    --shadow-orange: none;
+
+    --font-display: "Space Grotesk", Inter, system-ui, sans-serif;
+    --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+
+    --sidebar-background: 45 25% 94%;
+    --sidebar-foreground: 225 11% 7%;
+    --sidebar-primary: 225 11% 7%;
+    --sidebar-primary-foreground: 45 25% 94%;
+    --sidebar-accent: 45 21% 89%;
+    --sidebar-accent-foreground: 225 11% 7%;
+    --sidebar-border: 45 14% 83%;
+    --sidebar-ring: 12 79% 43%;
+  }
+
+  .dark,
+  [data-theme="dark"] {
+    --background: 225 11% 7%;
+    --foreground: 45 25% 94%;
+    --card: 228 9% 11%;
+    --card-foreground: 45 25% 94%;
+    --popover: 228 9% 11%;
+    --popover-foreground: 45 25% 94%;
+    --primary: 12 100% 60%;
+    --primary-foreground: 225 11% 7%;
+    --secondary: 45 25% 94%;
+    --secondary-foreground: 225 11% 7%;
+    --muted: 228 9% 11%;
+    --muted-foreground: 213 5% 59%;
+    --accent: 213 5% 59%;
+    --accent-foreground: 225 11% 7%;
+    --accent-strong: 12 100% 66%;
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 225 11% 7%;
+    --destructive-strong: 0 85% 70%;
+    --border: 223 8% 18%;
+    --input: 213 5% 59%;
+    --ring: 12 100% 60%;
+    --cyan: 213 5% 59%;
+    --cyan-light: 213 5% 59%;
+    --cyan-dark: 223 8% 18%;
+    --deep-blue: 45 25% 94%;
+    --deep-blue-dark: 45 25% 94%;
+    --orange-dark: 12 100% 60%;
+    --gradient-hero: linear-gradient(hsl(225 11% 7%), hsl(225 11% 7%));
+    --gradient-card: linear-gradient(hsl(228 9% 11%), hsl(228 9% 11%));
+    --gradient-blue: linear-gradient(hsl(228 9% 11%), hsl(228 9% 11%));
+    --shadow-md: 0 1px 0 hsl(223 8% 18%);
+    --shadow-lg: 0 24px 48px -32px hsl(0 0% 0% / 0.6);
+    --sidebar-background: 225 11% 7%;
+    --sidebar-foreground: 45 25% 94%;
+    --sidebar-border: 223 8% 18%;
+  }
+
+  /* Paid-ads landing pages (/lp/*) keep their campaign look until a planned re-skin
+     between campaigns: this scope pins the previous token values. */
+  .legacy-skin, [data-theme] .legacy-skin {
     /* Brand Colors - Cyan to Deep Blue with Orange Accent */
     /* Brightness pass: warmer/less-cool near-white base (was 200 40% 98%). */
     --background: 200 22% 99%;
@@ -145,38 +292,7 @@
     --sidebar-accent-foreground: 240 5.9% 10%;
     --sidebar-border: 220 13% 91%;
     --sidebar-ring: 217.2 91.2% 59.8%;
-  }
-
-  .dark {
-    --background: 215 30% 8%;
-    --foreground: 200 20% 95%;
-
-    --card: 215 30% 12%;
-    --card-foreground: 200 20% 95%;
-
-    --popover: 215 30% 12%;
-    --popover-foreground: 200 20% 95%;
-
-    /* Primary: logo blue (matches light mode); white text clears AA. */
-    --primary: 210 77% 35%;
-    --primary-foreground: 0 0% 100%;
-
-    --secondary: 210 60% 50%;
-    --secondary-foreground: 0 0% 100%;
-
-    --muted: 215 25% 18%;
-    --muted-foreground: 200 15% 60%;
-
-    --accent: 192 75% 45%;
-    --accent-foreground: 0 0% 100%;
-    --accent-strong: 192 80% 64%;
-
-    --destructive: 0 62% 30%;
-    --destructive-foreground: 0 0% 100%;
-
-    --border: 215 25% 20%;
-    --input: 215 25% 20%;
-    --ring: 192 75% 45%;
+    --font-display: Inter, system-ui, sans-serif;
   }
 }
 
@@ -228,6 +344,12 @@
     @apply bg-background text-foreground font-sans antialiased;
   }
 
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    letter-spacing: -0.03em;
+  }
+  .legacy-skin h1, .legacy-skin h2, .legacy-skin h3 { font-family: Inter, system-ui, sans-serif; letter-spacing: normal; }
+
   /* Enhanced focus states for accessibility */
   :focus-visible {
     @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background;
@@ -264,7 +386,8 @@
        headings (and one 24px-extrabold stat), so the WCAG bar is 3:1 (large
        text), not 4.5:1 — both stops clear it on the near-white hero bg. Do NOT
        reuse this utility on sub-24px copy (use text-accent-strong for that). */
-    background-image: linear-gradient(135deg, hsl(190 92% 35%) 0%, hsl(210 85% 42%) 100%);
+    /* V2: one ink, vermilion-deep (theme-aware). Legacy /lp pages get their teal back via .legacy-skin's --accent-strong. */
+    background-image: linear-gradient(135deg, hsl(var(--accent-strong)) 0%, hsl(var(--accent-strong)) 100%);
   }
 
   .text-gradient-orange {

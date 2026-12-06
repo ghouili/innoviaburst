@@ -24,7 +24,11 @@ const STATIC_HEAD = `
     <!-- Inter is self-hosted (see src/index.css @font-face, /public/fonts). No
          third-party font origin. Preload ONLY the headline weight (700, the hero
          H1 / LCP element); other weights load on demand with font-display:swap. -->
-    <link rel="preload" href="/fonts/inter-700.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/space-grotesk-700.woff2" as="font" type="font/woff2" crossorigin />
+    <!-- Theme before first paint, shared with the V2 pages: saved ib-theme, else the
+         system preference, else light. Sets data-theme on <html>, which React does not
+         hydrate, so there is no flash and no hydration mismatch. -->
+    <script>(function(){var t;try{t=localStorage.getItem('ib-theme')}catch(e){}if(t!=='light'&&t!=='dark')t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';document.documentElement.dataset.theme=t})()</script>
     <!-- Meta Pixel is NOT injected here. Deny-by-default: it loads client-side
          ONLY after explicit marketing consent (src/lib/meta-pixel.ts, gated by
          CookieConsent) — no Meta/Facebook network request fires before opt-in.

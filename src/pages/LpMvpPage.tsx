@@ -127,7 +127,8 @@ export default function LpMvpPage() {
 
       <SkipLink />
 
-      <div className="min-h-screen bg-background">
+      {/* legacy-skin: campaign page keeps its previous look until a planned re-skin between campaigns */}
+      <div className="legacy-skin min-h-screen bg-background text-foreground">
         <LpNavbar ctaLabel={navCta} onCtaClick={scrollToForm} />
 
         <main id="main-content">

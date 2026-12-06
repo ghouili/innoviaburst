@@ -50,7 +50,7 @@ export function BookingProcessRail({ steps }: { steps: Step[] }) {
                   <Icon className="h-5 w-5 text-primary-foreground" aria-hidden="true" />
                 </span>
                 <span
-                  className="text-[2.75rem] font-bold leading-none text-muted-foreground/25 tabular-nums"
+                  className="text-[2.75rem] font-bold leading-none text-muted-foreground tabular-nums"
                   aria-hidden="true"
                 >
                   {String(i + 1).padStart(2, "0")}

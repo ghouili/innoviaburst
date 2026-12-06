@@ -12,7 +12,7 @@ try {
   const page = await ctx.newPage();
   const hits = [];
   page.on("request", (r) => { if (FB.test(r.url())) hits.push(r.url()); });
-  await page.goto(`http://localhost:${PORT}/en/`, { waitUntil: "load" }).catch(() => {});
+  await page.goto(`http://localhost:${PORT}${process.env.CONSENT_PATH || "/en/"}`, { waitUntil: "load" }).catch(() => {});
   await sleep(1800);
   R.bannerShown = await page.getByRole("button", { name: /accept all/i }).isVisible().catch(() => false);
   R.fbBeforeConsent = hits.length;

@@ -32,3 +32,4 @@ reports/seo-verification.*
 
 # esbuild temp bundles of vite.config.ts; survive a crashed run
 vite.config.ts.timestamp-*
+qa-unify/

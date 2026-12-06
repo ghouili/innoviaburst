@@ -3,7 +3,7 @@ import { Mail, Linkedin, Instagram, ShieldCheck, Scale, BadgeCheck, CalendarCloc
 import { Link, useNavigate, useLocation } from "react-router-dom";
 import { useMemo } from "react";
 import { useTranslation } from "react-i18next";
-import logo from "@/assets/innoviaburst-logo.webp";
+import { BurstWordmark } from "@/components/layout/BurstWordmark";
 import { Button } from "@/components/ui/button";
 import { PillBadge } from "@/components/ui/pill-badge";
 import { openCookieSettings } from "@/components/CookieConsent";
@@ -204,7 +204,9 @@ export function Footer({ onBookingClick }: FooterProps = {}) {
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="py-16 pb-24 bg-foreground text-background">
+    // data-theme="light" pins the light tokens inside the footer, so bg-foreground stays
+    // graphite and text-background stays ivory in both themes, like the V2 footer.
+    <footer data-theme="light" className="py-16 pb-24 bg-foreground text-background">
       {/* Extra bottom padding for sticky CTA bar */}
       <div className="container mx-auto px-4 lg:px-6">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-12 mb-12">
@@ -212,14 +214,7 @@ export function Footer({ onBookingClick }: FooterProps = {}) {
           <div className="sm:col-span-2 lg:col-span-2 space-y-6">
             {/* Logo + one-line identity blurb beside it (wraps under on narrow) */}
             <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <img
-                src={logo}
-                alt="InnoviaBurst"
-                width={256}
-                height={256}
-                className="h-12 w-auto brightness-0 invert"
-                loading="lazy"
-              />
+              <BurstWordmark tone="onDark" />
               <p className="text-sm text-background/70 leading-snug max-w-[15rem]">
                 {t("footer.blurb")}
               </p>
@@ -260,7 +255,7 @@ export function Footer({ onBookingClick }: FooterProps = {}) {
                   title={label}
                   target={external ? "_blank" : undefined}
                   rel={external ? "noopener noreferrer" : undefined}
-                  className="w-12 h-12 flex justify-center items-center rounded-xl border border-background/10 bg-background/5 hover:bg-background/10 hover:border-background/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background/60 focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
+                  className="w-12 h-12 flex justify-center items-center border border-background/10 bg-background/5 hover:bg-background/10 hover:border-background/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background/60 focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
                 >
                   <Icon className="w-5 h-5" aria-hidden="true" />
                 </a>
@@ -333,7 +328,7 @@ export function Footer({ onBookingClick }: FooterProps = {}) {
             />
           </div>
 
-          <div className="rounded-2xl border border-background/10 bg-background/5 p-6 lg:justify-self-end lg:max-w-md">
+          <div className="border border-background/10 bg-background/5 p-6 lg:justify-self-end lg:max-w-md">
             <h3 className="flex items-center gap-2 font-semibold text-background">
               <CalendarClock className="w-5 h-5 shrink-0 text-background/70" aria-hidden="true" />
               {t("footer.booking.headline")}

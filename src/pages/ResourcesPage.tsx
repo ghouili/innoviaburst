@@ -461,7 +461,7 @@ export default function ResourcesPage() {
                           </div>
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2 mb-1">
-                              <span className="text-xs font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
+                              <span className="text-xs font-semibold text-accent-strong bg-primary/10 px-2 py-0.5">
                                 {featured.type}
                               </span>
                               {featured.timeToComplete && (
@@ -593,7 +593,7 @@ export default function ResourcesPage() {
                         {resource.description}
                       </p>
                       <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
-                        <span className="px-2 py-1 rounded-full bg-muted font-semibold text-black/70">
+                        <span className="px-2 py-1 bg-muted font-semibold text-foreground/80">
                           {resource.translatedType}
                         </span>
                         {resource.updatedAt && (
@@ -645,7 +645,7 @@ export default function ResourcesPage() {
                           {t("resourcesPage.featured.badge")}
                         </span>
                       )}
-                      <span className="text-xs font-semibold text-black/70 bg-muted px-3 py-1 rounded-full">
+                      <span className="text-xs font-semibold text-foreground/80 bg-muted px-3 py-1">
                         {resource.translatedType}
                       </span>
                     </div>
