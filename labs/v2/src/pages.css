@@ -295,3 +295,5 @@ legend b { color: var(--accent-text); font-weight: 500; }
 @media (max-width: 767px) { .page-hero .ph-visual img.render { max-width: 78%; max-height: 46vh; } .proj .shot .mock { transform: none; } }
 #material { touch-action: pan-y; }
 .sim-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s-5); }
+
+.foot-row .legal { display: flex; flex-wrap: wrap; gap: var(--s-4); } .foot-row .legal a { color: var(--ink-muted); text-decoration: none; } .foot-row .legal a:hover { color: var(--accent-text); }

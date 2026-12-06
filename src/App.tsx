@@ -5,6 +5,7 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { Routes, Route } from "react-router-dom";
 import { ScrollToTop } from "@/components/ScrollToTop";
+import { V2Gate } from "@/components/V2Gate";
 import "@/i18n";
 import "./index.css";
 
@@ -55,10 +56,14 @@ export function AppShell() {
         <ScrollToTop />
         <Suspense fallback={<PageLoader />}>
           <Routes>
-            <Route path="/" element={<Index />} />
-            <Route path="/about" element={<AboutPage />} />
+            <Route path="/" element={<V2Gate><Index /></V2Gate>} />
+            <Route path="/about" element={<V2Gate><AboutPage /></V2Gate>} />
             <Route path="/automations" element={<AutomationsPage />} />
-            <Route path="/works" element={<ComingSoonPage />} />
+            <Route path="/works" element={<V2Gate><ComingSoonPage /></V2Gate>} />
+            <Route path="/work/sabboura" element={<V2Gate><NotFound /></V2Gate>} />
+            <Route path="/capabilities" element={<V2Gate><NotFound /></V2Gate>} />
+            <Route path="/lab" element={<V2Gate><NotFound /></V2Gate>} />
+            <Route path="/contact" element={<V2Gate><NotFound /></V2Gate>} />
             <Route path="/work/:slug" element={<ComingSoonPage />} />
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/industries" element={<IndustriesPage />} />

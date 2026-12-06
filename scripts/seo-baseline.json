@@ -9,6 +9,26 @@
     "canonical": "https://innoviaburst.com/en/about",
     "description": "InnoviaBurst builds GDPR-by-design AI automation, AI copilots and MVPs for UK and EU SMEs. Fixed scope, delivered in weeks, with the audit trail built in."
   },
+  "/en/capabilities": {
+    "title": "Capabilities · innoviaBURST",
+    "canonical": "https://innoviaburst.com/en/capabilities",
+    "description": "AI, automation and software engineering that turn ideas into working, real-world impact. AI Ops Sprint, Automation Build and MVP Launch."
+  },
+  "/en/lab": {
+    "title": "The Lab · innoviaBURST",
+    "canonical": "https://innoviaburst.com/en/lab",
+    "description": "The InnoviaBurst Lab: experiments in code, design and intelligence. Kinetic Form, Automation Playground and Material Study."
+  },
+  "/en/contact": {
+    "title": "Start a project · innoviaBURST",
+    "canonical": "https://innoviaburst.com/en/contact",
+    "description": "Tell InnoviaBurst what you want to build. Four short steps."
+  },
+  "/en/work/sabboura": {
+    "title": "Sabboura case study · innoviaBURST",
+    "canonical": "https://innoviaburst.com/en/work/sabboura",
+    "description": "Sabboura: a learning product that explains, draws and animates as it teaches. Designed and engineered by InnoviaBurst."
+  },
   "/en/automations": {
     "title": "AI Workflow Automation for UK &amp; EU SMEs | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/automations",
@@ -54,6 +74,11 @@
     "canonical": "https://innoviaburst.com/en/terms",
     "description": "InnoviaBurst Terms of Service: terms and conditions for using our website and services."
   },
+  "/en/works": {
+    "title": "Coming Soon | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/en/works",
+    "description": "We&#x27;re building this page to help you pick the right automation faster."
+  },
   "/en/ai-ops-sprint": {
     "title": "Workflow Automation Sprint: Automate One Workflow in 10 Days | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/ai-ops-sprint",
@@ -78,6 +103,26 @@
     "title": "About InnoviaBurst | GDPR-by-design AI automation for UK &amp; EU SMEs",
     "canonical": "https://innoviaburst.com/fr/about",
     "description": "InnoviaBurst builds GDPR-by-design AI automation, AI copilots and MVPs for UK and EU SMEs. Fixed scope, delivered in weeks, with the audit trail built in."
+  },
+  "/fr/capabilities": {
+    "title": "Expertises · innoviaBURST",
+    "canonical": "https://innoviaburst.com/fr/capabilities",
+    "description": "IA, automatisation et ingénierie logicielle qui transforment les idées en impact concret. AI Ops Sprint, Automation Build et MVP Launch."
+  },
+  "/fr/lab": {
+    "title": "Le Lab · innoviaBURST",
+    "canonical": "https://innoviaburst.com/fr/lab",
+    "description": "Le Lab InnoviaBurst : expériences en code, design et intelligence. Kinetic Form, Automation Playground et Material Study."
+  },
+  "/fr/contact": {
+    "title": "Démarrer un projet · innoviaBURST",
+    "canonical": "https://innoviaburst.com/fr/contact",
+    "description": "Dites à InnoviaBurst ce que vous voulez construire. Quatre étapes courtes."
+  },
+  "/fr/work/sabboura": {
+    "title": "Étude de cas Sabboura · innoviaBURST",
+    "canonical": "https://innoviaburst.com/fr/work/sabboura",
+    "description": "Sabboura : un produit d&#x27;apprentissage qui explique, dessine et anime pendant qu&#x27;il enseigne. Conçu et développé par InnoviaBurst."
   },
   "/fr/automations": {
     "title": "Bibliothèque d&#x27;Automatisations | InnoviaBurst",
@@ -123,6 +168,11 @@
     "title": "Conditions d&#x27;utilisation | InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/terms",
     "description": "Conditions d&#x27;utilisation d&#x27;InnoviaBurst, conditions générales d&#x27;utilisation de notre site et de nos services."
+  },
+  "/fr/works": {
+    "title": "Bientôt disponible | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/fr/works",
+    "description": "Nous construisons cette page pour vous aider à choisir la bonne automatisation plus rapidement."
   },
   "/fr/ai-ops-sprint": {
     "title": "Workflow Automation Sprint: Automate One Workflow in 10 Days | InnoviaBurst",

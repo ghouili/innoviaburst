@@ -36,13 +36,15 @@ const navItems: NavItem[] = [
   {
     labelKey: "nav.services",
     children: [
+      { labelKey: "nav.capabilities", href: "/capabilities" },
       { labelKey: "nav.automations", href: "/automations" },
       { labelKey: "nav.mvp", href: "/mvp-launch" },
-      { labelKey: "nav.offers", href: "/#offers" },
+      { labelKey: "nav.offers", href: "/capabilities#offers" },
       { labelKey: "nav.training", href: "/training" },
     ],
   },
   { labelKey: "nav.work", href: "/works" },
+  { labelKey: "nav.lab", href: "/lab" },
   { labelKey: "nav.trust", href: "/trust" },
   { labelKey: "nav.resources", href: "/resources" },
 ];

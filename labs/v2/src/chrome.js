@@ -46,7 +46,7 @@ export function initChrome({ themeHandler } = {}) {
     addEventListener('resize', () => { if (innerWidth >= 1024 && !sheet.hidden) setOpen(false); });
   }
 
-  document.querySelector('.lang')?.addEventListener('click', (e) => { if (location.hash) { e.preventDefault(); location.href = e.currentTarget.getAttribute('href') + location.hash; } });
+  document.querySelector('.lang')?.addEventListener('click', (e) => { try { document.cookie = `locale=${e.currentTarget.getAttribute('hreflang')}; path=/; max-age=31536000; samesite=lax`; } catch (err) {} if (location.hash) { e.preventDefault(); location.href = e.currentTarget.getAttribute('href') + location.hash; } });
 
   const header = document.querySelector('.site-header');
   const onScroll = () => header && header.classList.toggle('scrolled', scrollY > 8);

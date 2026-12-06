@@ -25,8 +25,13 @@ export const caseStudies = [
 // Canonical flat (locale-less) routes that are pre-rendered for every locale.
 // `/work` is intentionally absent — it 301-redirects to `/works`.
 export const flatRoutes = [
-  { path: "/", source: "src/pages/Index.tsx", changefreq: "weekly", priority: 1.0 },
-  { path: "/about", source: "src/pages/AboutPage.tsx", changefreq: "monthly", priority: 0.6 },
+  { path: "/", source: "labs/v2/index.html", changefreq: "weekly", priority: 1.0 },
+  { path: "/about", source: "labs/v2/about/index.html", changefreq: "monthly", priority: 0.6 },
+  // V2 pages (labs/v2, placed by scripts/integrate-v2.mjs over the React pre-render)
+  { path: "/capabilities", source: "labs/v2/capabilities/index.html", changefreq: "monthly", priority: 0.9 },
+  { path: "/lab", source: "labs/v2/lab/index.html", changefreq: "monthly", priority: 0.6 },
+  { path: "/contact", source: "labs/v2/contact/index.html", changefreq: "yearly", priority: 0.7 },
+  { path: "/work/sabboura", source: "labs/v2/work/sabboura/index.html", changefreq: "monthly", priority: 0.7, newRoute: true },
   { path: "/automations", source: "src/pages/AutomationsPage.tsx", changefreq: "weekly", priority: 0.9 },
   { path: "/resources", source: "src/pages/ResourcesPage.tsx", changefreq: "weekly", priority: 0.85 },
   { path: "/industries", source: "src/pages/IndustriesPage.tsx", changefreq: "monthly", priority: 0.6 },
@@ -38,7 +43,7 @@ export const flatRoutes = [
   { path: "/terms", source: "src/pages/TermsPage.tsx", changefreq: "yearly", priority: 0.4 },
   // Coming-soon listing — noindex (out of sitemap) until real cases exist, but
   // still 301s legacy flat /works -> /en/works (not a newRoute).
-  { path: "/works", source: "src/pages/WorkPage.tsx", changefreq: "monthly", priority: 0.7, noindex: true },
+  { path: "/works", source: "labs/v2/work/index.html", changefreq: "monthly", priority: 0.8 },
   // Emits noindex,nofollow (it's a placeholder state), so keep it OUT of the
   // sitemap to match its robots meta — same rule as the case-study routes.
   { path: "/coming-soon", source: "src/pages/ComingSoonPage.tsx", changefreq: "monthly", priority: 0.3, noindex: true },

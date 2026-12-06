@@ -1,5 +1,7 @@
 {
   "nav": {
+    "capabilities": "Capabilities",
+    "lab": "Lab",
     "services": "Services",
     "training": "Training",
     "automations": "Automations",

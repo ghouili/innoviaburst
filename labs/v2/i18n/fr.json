@@ -274,5 +274,10 @@
  "Sample request": "Demande d'exemple",
  "Billing": "Facturation",
  "Support": "Support",
- "Sales": "Ventes"
+ "Sales": "Ventes",
+ "Legal": "Informations légales",
+ "Privacy": "Confidentialité",
+ "Terms": "Conditions",
+ "Cookies": "Cookies",
+ "Trust": "Confiance"
 }

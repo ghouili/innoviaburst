@@ -1,0 +1,156 @@
+#!/usr/bin/env node
+/**
+ * Integrate the V2 design (labs/v2) into the production web root.
+ *
+ * Runs after the Vike pre-render (postbuild). It builds labs/v2 in integrated mode, then
+ * moves its pages onto the production URL scheme and overwrites the React pages they
+ * replace. Every other production route (offers, legal, training, landing pages, 404)
+ * stays exactly as Vike rendered it.
+ *
+ *   V2 source page        ->  /en/...                     /fr/...
+ *   /                     ->  /en/                        /fr/
+ *   /work/                ->  /en/works/                  /fr/works/
+ *   /work/sabboura/       ->  /en/work/sabboura/          /fr/work/sabboura/
+ *   /capabilities/        ->  /en/capabilities/           /fr/capabilities/
+ *   /lab/                 ->  /en/lab/                    /fr/lab/
+ *   /about/               ->  /en/about/                  /fr/about/
+ *   /contact/             ->  /en/contact/                /fr/contact/
+ *
+ * Links inside the pages are rewritten with the same map. Any other internal link
+ * (/privacy/, /ai-ops-sprint/ ...) is prefixed with the page's locale so it lands on the
+ * production React page. V2's own robots.txt and sitemap.xml are never copied: the
+ * production ones (scripts/generate-sitemap.mjs) stay authoritative.
+ *
+ * Skip with IB_SKIP_V2=1 (rollback switch: rebuild without it and the old pages return).
+ */
+import { execSync } from "node:child_process";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const LAB = path.join(ROOT, "labs/v2");
+const SRC = path.join(LAB, "dist-integrated");
+const WEB = fs.existsSync(path.join(ROOT, "dist/client")) ? path.join(ROOT, "dist/client") : path.join(ROOT, "dist");
+const SITE = (process.env.VITE_SITE_URL || "https://innoviaburst.com").replace(/\/$/, "");
+const log = (...a) => console.log("[integrate-v2]", ...a);
+
+if (process.env.IB_SKIP_V2 === "1") { log("IB_SKIP_V2=1, keeping the React pages."); process.exit(0); }
+// labs/v2 builds with Vite 8, which needs Node ^20.19 or >=22.12 (the production app itself is on Vite 5)
+const [maj, min] = process.versions.node.split(".").map(Number);
+if (!((maj === 20 && min >= 19) || (maj === 22 && min >= 12) || maj > 22)) {
+  console.error(`[integrate-v2] Node ${process.versions.node} is too old for the V2 build (needs ^20.19 or >=22.12). Upgrade Node on the server, or build with IB_SKIP_V2=1 to ship the React pages.`);
+  process.exit(1);
+}
+
+// 1. build V2 (its own dependencies live in labs/v2)
+if (!fs.existsSync(path.join(LAB, "node_modules/vite"))) {
+  log("installing labs/v2 dependencies");
+  execSync("npm install --no-audit --no-fund", { cwd: LAB, stdio: "inherit" });
+}
+log("building labs/v2 (integrated)");
+execSync("npx vite build", { cwd: LAB, stdio: "inherit", env: { ...process.env, IB_INTEGRATED: "1", SITE_URL: SITE } });
+
+// 2. page map: V2 path (no locale) -> production flat path
+const PAGES = { "": "", "work/": "works/", "work/sabboura/": "work/sabboura/", "capabilities/": "capabilities/", "lab/": "lab/", "about/": "about/", "contact/": "contact/" };
+const v2Paths = Object.keys(PAGES);
+
+function mapPath(p, loc) {
+  // p is an absolute site path as written in V2 (/, /work/, /fr/lab/, /privacy/ ...)
+  let rest = p.replace(/^\/+/, "");
+  let l = loc;
+  // an explicit locale prefix wins (keeps the mapping idempotent)
+  if (/^(en|fr)(\/|$)/.test(rest)) { l = rest.slice(0, 2); rest = rest.slice(3); }
+  const [pathOnly, hash = ""] = rest.split("#");
+  const [clean, query = ""] = pathOnly.split("?");
+  const key = clean === "" ? "" : clean.endsWith("/") ? clean : clean + "/";
+  // static assets are served from the root unchanged
+  if (/^(assets|renders|posters|models|brand|tex|og|fonts)\//.test(clean) || /\.[a-z0-9]{2,5}$/i.test(clean)) return p;
+  const target = key in PAGES ? PAGES[key] : key;
+  // production style: no trailing slash except the locale home (/en/), same as the sitemap
+  const tgt = target.replace(/\/$/, "");
+  return `/${l}/${tgt}${query ? "?" + query : ""}${hash ? "#" + hash : ""}`;
+}
+
+function rewrite(html, loc) {
+  const esc0 = SITE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  // language switch and hreflang alternates point at the other locale
+  html = html.replace(/<a class="lang" href="([^"]*)" hreflang="(en|fr)"/g, (_, p, l) => `<a class="lang" href="${mapPath(p, l)}" hreflang="${l}"`);
+  html = html.replace(new RegExp(`<link rel="alternate" hreflang="(en|fr|x-default)" href="${esc0}(/[^"]*)"`, "g"), (_, l, p) => `<link rel="alternate" hreflang="${l}" href="${SITE}${mapPath(p, l === "fr" ? "fr" : "en")}"`);
+  // internal hrefs
+  html = html.replace(/href="(\/[^"]*)"/g, (_, p) => `href="${mapPath(p, loc)}"`);
+  // absolute canonical / alternate / og:url on the production domain
+  const esc = SITE.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  html = html.replace(new RegExp(`(href|content)="${esc}(/[^"]*)"`, "g"), (_, a, p) => {
+    if (/\.(jpg|png|webp|svg)$/i.test(p)) return `${a}="${SITE}${p}"`;
+    return `${a}="${SITE}${mapPath(p, loc)}"`;
+  });
+  // the language links point at the counterpart page in the other locale
+  return html;
+}
+
+// 3. structured data: keep what production emitted. Pages V2 replaces (home, about, works)
+// carry their React JSON-LD over unchanged. New pages get the Organization and WebSite blocks
+// from the locale's home plus a BreadcrumbList.
+const LD = /<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/script>/gi;
+const harvest = (file) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8").match(LD) || [] : []);
+const NAMES = { en: { "": "Home", "works/": "Work", "work/sabboura/": "Sabboura", "capabilities/": "Capabilities", "lab/": "Lab", "about/": "About", "contact/": "Contact" },
+  fr: { "": "Accueil", "works/": "Réalisations", "work/sabboura/": "Sabboura", "capabilities/": "Expertises", "lab/": "Lab", "about/": "À propos", "contact/": "Contact" } };
+const ld = {}, meta = {};
+for (const loc of ["en", "fr"]) {
+  const home = harvest(path.join(WEB, loc, "index.html"));
+  const org = home.filter((b) => /"(Organization|WebSite|ProfessionalService)"/.test(b));
+  for (const p of v2Paths) {
+    const prev = harvest(path.join(WEB, loc, PAGES[p], "index.html"));
+    const keep = prev.length && /"(Organization|WebSite|WebPage|BreadcrumbList|AboutPage|CollectionPage)"/.test(prev.join(" ")) && !/NotFound|404/.test(prev.join(" "));
+    // pages that already rank keep their search title and description
+    if (["", "works/", "about/"].includes(PAGES[p]) && fs.existsSync(path.join(WEB, loc, PAGES[p], "index.html"))) {
+      const old = fs.readFileSync(path.join(WEB, loc, PAGES[p], "index.html"), "utf8");
+      const t = (old.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1];
+      const d = (old.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i) || [])[1];
+      if (t && !/not found|404/i.test(t)) meta[loc + p] = { t, d };
+    }
+    if (keep && ["", "works/", "about/"].includes(PAGES[p])) { ld[loc + p] = prev; continue; }
+    const crumbs = [{ name: NAMES[loc][""], url: `${SITE}/${loc}/` }];
+    if (PAGES[p] === "work/sabboura/") crumbs.push({ name: NAMES[loc]["works/"], url: `${SITE}/${loc}/works` });
+    if (PAGES[p]) crumbs.push({ name: NAMES[loc][PAGES[p]], url: `${SITE}/${loc}/${PAGES[p].replace(/\/$/, "")}` });
+    const bc = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })) };
+    ld[loc + p] = [...org, `<script type="application/ld+json">${JSON.stringify(bc)}</script>`];
+  }
+}
+
+// 4. pages
+let n = 0;
+for (const loc of ["en", "fr"]) {
+  for (const p of v2Paths) {
+    const from = path.join(SRC, loc === "fr" ? "fr" : "", p, "index.html");
+    if (!fs.existsSync(from)) throw new Error(`missing V2 page ${from}`);
+    const to = path.join(WEB, loc, PAGES[p], "index.html");
+    fs.mkdirSync(path.dirname(to), { recursive: true });
+    let html = rewrite(fs.readFileSync(from, "utf8"), loc);
+    if (ld[loc + p]?.length) html = html.replace("</head>", ld[loc + p].join("\n") + "\n</head>");
+    const m = meta[loc + p];
+    if (m) {
+      html = html.replace(/<title>[^<]*<\/title>/, `<title>${m.t}</title>`).replace(/(<meta property="og:title" content=")[^"]*"/, `$1${m.t}"`);
+      if (m.d) html = html.replace(/(<meta name="description" content=")[^"]*"/, `$1${m.d}"`).replace(/(<meta property="og:description" content=")[^"]*"/, `$1${m.d}"`);
+    }
+    fs.writeFileSync(to, html);
+    n++;
+  }
+}
+
+// 5. assets and media (never robots.txt / sitemap.xml / page HTML)
+const SKIP = new Set(["robots.txt", "sitemap.xml", "index.html", "fr", ...v2Paths.filter(Boolean).map((p) => p.split("/")[0])]);
+function copyDir(a, b) {
+  fs.mkdirSync(b, { recursive: true });
+  for (const e of fs.readdirSync(a, { withFileTypes: true })) {
+    const s = path.join(a, e.name), d = path.join(b, e.name);
+    if (e.isDirectory()) copyDir(s, d); else fs.copyFileSync(s, d);
+  }
+}
+for (const e of fs.readdirSync(SRC, { withFileTypes: true })) {
+  if (SKIP.has(e.name)) continue;
+  const s = path.join(SRC, e.name), d = path.join(WEB, e.name);
+  if (e.isDirectory()) copyDir(s, d); else fs.copyFileSync(s, d);
+}
+log(`${n} pages placed under ${path.relative(ROOT, WEB)}/{en,fr}, assets copied.`);
