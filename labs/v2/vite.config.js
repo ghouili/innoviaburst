@@ -23,7 +23,11 @@ export default defineConfig({
       if (active) header = header.replace(`data-nav="${active}"`, `data-nav="${active}" aria-current="page"`);
       const lang = fr ? `<a class="lang" href="${enPath}" hreflang="en" lang="en" >EN<span class="sr-only"> · English version</span></a>` : `<a class="lang" href="${frPath}" hreflang="fr" lang="fr" >FR<span class="sr-only"> · version française</span></a>`;
       header = header.replace('<!--@lang-->', lang);
-      const alt = `<link rel="alternate" hreflang="en" href="${enPath}" />\n<link rel="alternate" hreflang="fr" href="${frPath}" />\n`;
+      const SITE = process.env.SITE_URL || 'https://innoviaburst.com';
+      const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'innoviaBURST';
+      const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
+      const alt = `<link rel="canonical" href="${SITE}${path}" />\n<link rel="alternate" hreflang="en" href="${SITE}${enPath}" />\n<link rel="alternate" hreflang="fr" href="${SITE}${frPath}" />\n<link rel="alternate" hreflang="x-default" href="${SITE}${enPath}" />\n`
+        + `<meta property="og:type" content="website" />\n<meta property="og:site_name" content="innoviaBURST" />\n<meta property="og:title" content="${title}" />\n<meta property="og:description" content="${desc}" />\n<meta property="og:url" content="${SITE}${path}" />\n<meta property="og:image" content="${SITE}/og/innoviaburst-${fr ? 'fr' : 'en'}.jpg" />\n<meta property="og:locale" content="${fr ? 'fr_FR' : 'en_GB'}" />\n<meta name="twitter:card" content="summary_large_image" />\n`;
       return html.replace('<!--@head-->', part('head', fr)).replace('<!--@header-->', header).replace('<!--@footer-->', part('footer', fr)).replace('</head>', alt + '</head>');
     },
   }],

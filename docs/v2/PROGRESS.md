@@ -1,5 +1,8 @@
 # InnoviaBurst V2 — Progress
 
+## Phase 2.2: Agent critique and the Living Blueprint · 6 Dec 2026
+The home Product chapter is rebuilt to match reference 10. It is interactive and explodes on scroll. Three critics reviewed the site, and the agreed fixes are applied. Details are in `phase2/CRITIQUE.md`.
+
 ## Phase 2: Inner pages · 6 Dec 2026
 Lamella and the hero were approved. Work, the Sabboura case study, Capabilities, Lab, About and Contact are built, with a shared header, footer and mobile menu. Details, checks and copy to confirm are in `phase2/PAGES.md`.
 

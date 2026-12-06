@@ -14,6 +14,10 @@ let cur = 0;
 const pre = new URLSearchParams(location.search).get('goal');
 if (pre) { const r = form.querySelector(`input[data-key="${pre}"]`); if (r) r.checked = true; }
 
+// answers survive a reload for this session only
+const KEY = 'ib-intake';
+try { const saved = JSON.parse(sessionStorage.getItem(KEY) || '{}'); for (const [k, v] of Object.entries(saved)) { const els = form.querySelectorAll(`[name="${k}"]`); els.forEach((el) => { if (el.type === 'radio') el.checked = el.value === v; else el.value = v; }); } } catch (e) {}
+form.addEventListener('input', () => { const d = {}; new FormData(form).forEach((v, k) => { d[k] = v; }); try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} });
 const val = (n) => (form.elements[n]?.value || '').trim();
 function check(i) {
   if (i === 0 && !form.querySelector('input[name="goal"]:checked')) return t('Choose the option closest to your goal.');
@@ -48,7 +52,7 @@ submit.addEventListener('click', async () => {
   submit.disabled = true; submit.firstChild.textContent = t('Sending… '); err.textContent = '';
   const r = await submitLead({ name: val('name'), email: val('email'), rows: rowsNow });
   submit.disabled = false; submit.firstChild.textContent = t('Send brief ');
-  if (r.ok) { document.getElementById('done-email').textContent = val('email'); show(5); return; }
+  if (r.ok) { try { sessionStorage.removeItem(KEY); } catch (e) {} document.getElementById('done-email').textContent = val('email'); show(5); return; }
   // never a silent failure: say so, and offer the email route with the same answers
   err.textContent = t('That did not go through. You can send the same answers by email instead.');
   send.hidden = false;

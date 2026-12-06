@@ -43,7 +43,7 @@ export const COMP = {
   t: [{ x: 0.12, y: 0.2, s: 0.86 }, { x: 0.18, y: 0.24, s: 0.72 }, { x: -0.1, y: 0.26, s: 0.5 }, { x: 0.42, y: 0.36, s: 0.001 }, { x: 0.16, y: 0.24, s: 0.72 }, { x: 0.2, y: 0.24, s: 0.6 }],
   m: null, // measured at runtime (mobile bands)
 };
-export const PROD_COMP = { d: { x: 0.21, y: -0.07, s: 1.0 }, l: { x: 0.23, y: -0.07, s: 0.88 }, t: { x: 0.14, y: 0.3, s: 0.52 }, m: { x: 0, y: 0.26, s: 0.62 } };
+export const PROD_COMP = { d: { x: 0.22, y: -0.02, s: 0.74 }, l: { x: 0.23, y: -0.02, s: 0.68 }, t: { x: 0.14, y: 0.3, s: 0.52 }, m: { x: 0, y: 0.26, s: 0.62 } };
 
 export const PARTS = [
   { id: 'fan', code: 'A.01', t: 'Discovery', d: 'Ideas unfolded' },
@@ -247,8 +247,8 @@ export class BurstStage {
     // product blueprint
     if (this.product) {
       const pg = this.product.group; const ps = c.ps * 0.3 * Math.min(this.view.w, this.view.h) / 2.0;
-      pg.position.set(c.px * this.view.w, c.py * this.view.h, 0); pg.scale.setScalar(ps); pg.rotation.y = -0.62 + this.tilt.x * 0.2 + this.userYaw * 0.5; pg.rotation.x = 0.36 + this.tilt.y * 0.08;
-      this.product.update(c.prod, t, dt);
+      pg.position.set(c.px * this.view.w, c.py * this.view.h, 0); pg.scale.setScalar(ps); pg.rotation.y = -0.62 + this.tilt.x * 0.38 + this.userYaw * 0.5; pg.rotation.x = 0.36 + this.tilt.y * 0.14 + this.userTilt * 0.5;
+      this.product.update(c.prod, t, dt, this.reduced);
     }
     // backdrop
     const u = this.bg.material.uniforms; u.uTime.value = t; this.toneCur = damp(this.toneCur, this.theme === 'light' ? 1 : 0, 8, dt);
@@ -270,6 +270,10 @@ export class BurstStage {
   pick(x, y) {
     if (!this.ready) return null; const ndc = new THREE.Vector2((x / this.w) * 2 - 1, -(y / this.h) * 2 + 1); this.raycaster.setFromCamera(ndc, this.camera);
     const hit = this.raycaster.intersectObjects(this.pickables, false)[0]; return hit ? hit.object.userData.cat : null;
+  }
+  pickProduct(x, y) {
+    if (!this.ready || !this.product || this.cur.prod < 0.5) return null; const ndc = new THREE.Vector2((x / this.w) * 2 - 1, -(y / this.h) * 2 + 1); this.raycaster.setFromCamera(ndc, this.camera);
+    return this.product.pick(this.raycaster);
   }
   render() {
     const t0 = performance.now(); this.timer.update(); const dt = Math.min(this.timer.getDelta(), 0.05), t = this.timer.getElapsed();

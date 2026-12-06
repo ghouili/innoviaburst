@@ -31,6 +31,7 @@
      aria-label="The Burst, InnoviaBurst signature sculpture" aria-describedby="stage-help"></div>
 <p id="part-live" class="sr-only" aria-live="polite"></p>
 <p id="stage-help" class="sr-only">Drag, or use the left and right arrow keys, to turn the sculpture. Press Space to open or close it.</p>
+<p class="stage-hint" id="stage-hint" aria-hidden="true">Drag to turn · Space to open</p>
 <svg id="blueprint" aria-hidden="true"></svg>
 <div id="annotations" aria-hidden="true"></div>
 <div class="gizmo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 48 L16 12 M16 48 L54 48 M16 48 L38 36" /><text x="11" y="9">Z</text><text x="56" y="52">X</text><text x="40" y="33">Y</text></svg></div>
@@ -42,6 +43,7 @@
     <p class="sr-only" id="hero-visual">Visual: the Burst, a titanium torus of forty twisted blades, opened into a fan with its rings spread apart.</p>
     <div class="wrap">
       <div class="copy fit">
+        <p class="coords reveal">TN — 36.8065° N / 10.1815° E · REF — IB / V2</p>
         <p class="eyebrow reveal">AI / Product / Engineering</p>
         <h1 id="hero-title" class="display xl"><span class="line"><span>Ideas into</span></span><span class="line"><span>impact<i>.</i></span></span></h1>
         <p class="lede reveal">We design and build digital products that move businesses forward.</p>
@@ -77,18 +79,19 @@
     </div>
   </section>
 
-  <section id="product" class="chapter" data-ch="3" aria-labelledby="product-title">
+  <section id="product" class="chapter tall" data-ch="3" aria-labelledby="product-title">
     <p class="sr-only" id="product-visual">Visual: a digital product assembled on a ceramic base, with glass floors, interface panels and vermilion data flows.</p>
-    <div class="wrap grid">
+    <div class="wrap grid sticky">
       <div class="copy col-left">
         <p class="kicker"><b>03</b> Product <span>/ Built outcome</span></p>
         <h2 id="product-title" class="display">Until it becomes a product<i>.</i></h2>
         <p class="lede">Web platforms, mobile apps, automation and AI products, designed and engineered end to end.</p>
-        <ul class="offers">
-          <li><span>A.01</span>Interface</li>
-          <li><span>A.02</span>Data flow</li>
-          <li><span>A.03</span>AI workflow</li>
+        <ul class="offers" id="prod-list" aria-label="Parts of the product">
+          <li><button type="button" data-part="interface" aria-pressed="false"><span>A.01</span>Interface</button></li>
+          <li><button type="button" data-part="dataflow" aria-pressed="false"><span>A.02</span>Data flow</button></li>
+          <li><button type="button" data-part="workflow" aria-pressed="false"><span>A.03</span>AI workflow</button></li>
         </ul>
+        <button class="btn btn-ghost explode-btn" type="button" id="prod-explode" aria-pressed="false"><span class="ex-ico" aria-hidden="true">⇕</span> Explode the view</button>
       </div>
     </div>
   </section>

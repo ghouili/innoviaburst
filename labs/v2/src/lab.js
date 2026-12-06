@@ -15,6 +15,7 @@ function kinetic() {
   let renderer;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) { host.classList.add('no-gl'); return; }
+  canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); host.classList.add('no-gl'); }); canvas.addEventListener('webglcontextrestored', () => host.classList.remove('no-gl'));
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2)); renderer.toneMapping = THREE.AgXToneMapping; renderer.toneMappingExposure = 1.1;
   const scene = new THREE.Scene(), cam = new THREE.PerspectiveCamera(30, 4 / 3, 0.1, 50); cam.position.set(0, 0.5, 6.4); cam.lookAt(0, 0, 0);
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(new RoomEnvironment(), 0.04).texture;
@@ -60,7 +61,7 @@ function kinetic() {
   const clock = new THREE.Clock();
   renderer.setAnimationLoop(() => {
     const dt = Math.min(0.05, clock.getDelta());
-    if (visible.get('k') === false) return;
+    if (visible.get('k') === false || document.hidden) return;
     if (!drag) { vel *= Math.exp(-dt * 3); yaw += vel + (reduced ? 0 : dt * P.speed * 0.6); }
     group.rotation.set(pitch, yaw, Math.sin(clock.elapsedTime * 0.3) * (reduced ? 0 : 0.06));
     renderer.render(scene, cam);
@@ -126,12 +127,13 @@ function material() {
   const S = { holes: 18, brush: 0.6, energy: 0.55, mx: 0.62, tx: 0.62 };
   const bind = (id, fn) => { const el = document.getElementById(id), out = el.nextElementSibling; el.addEventListener('input', () => { out.value = el.value; fn(+el.value); }); };
   bind('m-holes', (x) => { S.holes = x; }); bind('m-brush', (x) => { S.brush = x / 100; }); bind('m-energy', (x) => { S.energy = x / 100; });
-  host.addEventListener('pointermove', (e) => { const r = host.getBoundingClientRect(); S.tx = (e.clientX - r.left) / r.width; });
+  host.addEventListener('pointermove', (e) => { if (e.pointerType !== 'mouse' && !e.pressure) return; const r = host.getBoundingClientRect(); S.tx = (e.clientX - r.left) / r.width; });
+  host.addEventListener('pointerdown', (e) => { const r = host.getBoundingClientRect(); S.tx = (e.clientX - r.left) / r.width; });
   const fit = () => { const r = host.getBoundingClientRect(), d = Math.min(devicePixelRatio, 1.5); canvas.width = r.width * d; canvas.height = r.height * d; gl.viewport(0, 0, canvas.width, canvas.height); };
   new ResizeObserver(fit).observe(host); fit(); watch(host, 'm');
   const t0 = performance.now();
   const loop = () => {
-    requestAnimationFrame(loop); if (visible.get('m') === false) return;
+    requestAnimationFrame(loop); if (visible.get('m') === false || document.hidden) return;
     S.mx += (S.tx - S.mx) * 0.08;
     gl.uniform2f(U.res, canvas.width, canvas.height); gl.uniform2f(U.mouse, S.mx, 0.5); gl.uniform1f(U.t, reduced ? 0 : (performance.now() - t0) / 1000);
     gl.uniform1f(U.holes, S.holes); gl.uniform1f(U.brush, S.brush); gl.uniform1f(U.energy, S.energy); gl.uniform1f(U.light, document.documentElement.dataset.theme === 'light' ? 1 : 0);

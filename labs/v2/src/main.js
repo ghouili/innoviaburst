@@ -77,6 +77,9 @@ function chapterAt(y) {
 const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
 if (webgl) {
   stage = new BurstStage(document.getElementById('stage-canvas'), { variant, reduced, quality: params.get('q') });
+  const cvEl = document.getElementById('stage-canvas');
+  cvEl.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('stage-ready'); root.classList.add('gl-lost'); });
+  cvEl.addEventListener('webglcontextrestored', () => { root.classList.remove('gl-lost'); root.classList.add('stage-ready'); });
   stage.setTheme(root.dataset.theme);
   stage.load().then(() => { buildParts(); measure(); frame(true); requestAnimationFrame(() => root.classList.add('stage-ready')); startIntro(); })
     .catch((e) => { console.error(e); root.classList.add('no-webgl'); });
@@ -93,6 +96,11 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('cli
   const h = el.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); setTimeout(() => h.focus({ preventScroll: true }), lenis ? 1200 : 0); }
 }));
 
+// ------------------------------------------------------------------ first-visit hint (hidden after the first interaction or 7 s)
+const hint = document.getElementById('stage-hint');
+const hideHint = () => hint?.classList.add('gone');
+if (hint) { setTimeout(() => hint.classList.add('on'), 3600); setTimeout(hideHint, 10600); ['pointerdown', 'keydown'].forEach((ev) => stageEl.addEventListener(ev, hideHint, { once: true })); addEventListener('scroll', hideHint, { once: true, passive: true }); }
+
 // ------------------------------------------------------------------ interaction
 let dragging = false, lastX = 0, downX = 0;
 stageEl.addEventListener('pointerdown', (e) => { dragging = true; lastX = downX = e.clientX; stageEl.setPointerCapture(e.pointerId); stageEl.classList.add('dragging'); if (stage) stage.dragging = true; });
@@ -100,15 +108,18 @@ stageEl.addEventListener('pointermove', (e) => {
   if (stage && e.pointerType === 'mouse') stage.setPointer(e.clientX / innerWidth - 0.5, e.clientY / innerHeight - 0.5);
   if (dragging && stage) { const dx = e.clientX - lastX; lastX = e.clientX; stage.userYaw += dx * 0.0085; stage.yawVel = dx * 0.5; }
   else if (stage && e.pointerType === 'mouse' && Math.abs(chapter - 2) < 0.5) setHover(stage.pick(e.clientX, e.clientY));
+  else if (stage && e.pointerType === 'mouse' && Math.abs(chapter - 3) < 0.5) setProdHover(stage.pickProduct(e.clientX, e.clientY));
 });
 const endDrag = (e) => { if (!dragging) return; dragging = false; stageEl.classList.remove('dragging'); if (stage) stage.dragging = false;
-  if (Math.abs(e.clientX - downX) < 4 && stage && Math.abs(chapter - 2) < 0.5) { const c = stage.pick(e.clientX, e.clientY); setFocus(c && c === focusCat ? null : c); } };
+  if (Math.abs(e.clientX - downX) < 4 && stage && Math.abs(chapter - 2) < 0.5) { const c = stage.pick(e.clientX, e.clientY); setFocus(c && c === focusCat ? null : c); }
+  if (Math.abs(e.clientX - downX) < 4 && stage && Math.abs(chapter - 3) < 0.5) { const c = stage.pickProduct(e.clientX, e.clientY); setProdFocus(c && c === prodFocus ? null : c); } };
 stageEl.addEventListener('pointerup', endDrag); stageEl.addEventListener('pointercancel', endDrag);
-stageEl.addEventListener('pointerleave', () => { if (stage) { stage.setPointer(0, 0); setHover(null); } });
+stageEl.addEventListener('pointerleave', () => { if (stage) { stage.setPointer(0, 0); setHover(null); setProdHover(null); } });
 stageEl.addEventListener('keydown', (e) => {
   if (!stage) return;
   if (e.key === 'ArrowLeft') { stage.nudgeYaw(-2.4); e.preventDefault(); } else if (e.key === 'ArrowRight') { stage.nudgeYaw(2.4); e.preventDefault(); }
   else if (e.key === 'ArrowUp') { stage.userTilt = Math.max(-0.6, stage.userTilt - 0.12); e.preventDefault(); } else if (e.key === 'ArrowDown') { stage.userTilt = Math.min(0.6, stage.userTilt + 0.12); e.preventDefault(); }
+  else if ((e.key === ' ' || e.key === 'Enter') && Math.abs(chapter - 3) < 0.5) { toggleExplode(); e.preventDefault(); }
   else if (e.key === ' ' || e.key === 'Enter') { gsap.to(stage, { openBias: stage.openBias > 0.3 ? 0 : 0.6, duration: 1.2, ease: 'power3.inOut' }); e.preventDefault(); }
 });
 
@@ -127,6 +138,30 @@ function buildParts() {
     li.appendChild(b); partsList.appendChild(li); listButtons.set(p.id, b);
   });
 }
+// ------------------------------------------------------------------ product chapter: parts list, focus, explode
+let prodHover = null, prodFocus = null, explodeBias = 0;
+const prodButtons = [...document.querySelectorAll('#prod-list button')], explodeBtn = document.getElementById('prod-explode');
+const PROD_NAMES = { interface: ['A.01', 'Interface'], dataflow: ['A.02', 'Data flow'], workflow: ['A.03', 'AI workflow'] };
+function prodSync() {
+  const hot = prodHover || prodFocus; if (stage?.product) stage.product.setFocus(hot);
+  prodButtons.forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.part === prodFocus)); b.classList.toggle('hot', b.dataset.part === hot); });
+  stageEl.style.cursor = prodHover ? 'pointer' : stageEl.style.cursor;
+}
+function setProdHover(c) { if (c === prodHover) return; prodHover = c; if (!c && Math.abs(chapter - 2) >= 0.5) stageEl.style.cursor = ''; prodSync(); }
+function setProdFocus(c) { prodFocus = c; const n = PROD_NAMES[c]; if (partLive) partLive.textContent = n ? `${n[0]} ${t(n[1])} ${t('selected')}` : ''; prodSync(); }
+prodButtons.forEach((b) => {
+  b.addEventListener('mouseenter', () => setProdHover(b.dataset.part)); b.addEventListener('mouseleave', () => setProdHover(null));
+  b.addEventListener('focus', () => setProdHover(b.dataset.part)); b.addEventListener('blur', () => setProdHover(null));
+  b.addEventListener('click', () => setProdFocus(prodFocus === b.dataset.part ? null : b.dataset.part));
+});
+function toggleExplode() {
+  explodeBias = explodeBias > 0.5 ? 0 : 1; explodeBtn?.setAttribute('aria-pressed', String(explodeBias > 0.5));
+  if (explodeBtn) explodeBtn.lastChild.textContent = ' ' + t(explodeBias > 0.5 ? 'Assemble the view' : 'Explode the view');
+}
+explodeBtn?.addEventListener('click', toggleExplode);
+const prodSec = document.getElementById('product');
+function productProgress(y) { const top = prodSec.offsetTop, h = prodSec.offsetHeight - innerHeight; return Math.max(0, Math.min(1, (y - top) / Math.max(1, h))); }
+
 function callout(key, html) { let el = callouts.get(key); if (!el) { el = document.createElement('div'); el.className = 'callout'; el.innerHTML = html; annoLayer.appendChild(el); callouts.set(key, el); } return el; }
 function drawBlueprint(c) {
   if (!stage || !stage.ready) return;
@@ -142,7 +177,7 @@ function drawBlueprint(c) {
     if (dir.x > 0 && scr.x + L + 8 + w > innerWidth - 12) { L = innerWidth - 12 - w - 8 - scr.x; if (L < 16) { dir = { ...dir, x: -1 }; L = 70; } }
     L = Math.max(16, L);
     const dx = dir.x * L, dy = dir.y * 42; const lx = scr.x + dx + (dir.x < 0 ? -8 : 8), ly = scr.y + dy; el.style.transform = `translate(${dir.x < 0 ? lx - w : lx}px, ${ly - 7}px)`; el.classList.toggle('on', vis > 0.35);
-    if (vis > 0.01) { const hi = !!(focusCat || hoverCat) && key.endsWith(focusCat || hoverCat); html += `<polyline points="${scr.x},${scr.y} ${scr.x + dx * 0.55},${scr.y + dy} ${scr.x + dx},${scr.y + dy}" fill="none" stroke="${hi ? acc : ink}" stroke-width="${hi ? 1.5 : 1}" opacity="${vis}"/><circle cx="${scr.x}" cy="${scr.y}" r="${hi ? 4 : 2.5}" fill="${acc}" opacity="${vis}"/>`; }
+    if (vis > 0.01) { const ph = prodHover || prodFocus; const hi = (!!(focusCat || hoverCat) && key.endsWith(focusCat || hoverCat)) || (!!ph && key === 'prod-' + ph); html += `<polyline points="${scr.x},${scr.y} ${scr.x + dx * 0.55},${scr.y + dy} ${scr.x + dx},${scr.y + dy}" fill="none" stroke="${hi ? acc : ink}" stroke-width="${hi ? 1.5 : 1}" opacity="${vis}"/><circle cx="${scr.x}" cy="${scr.y}" r="${hi ? 4 : 2.5}" fill="${acc}" opacity="${vis}"/>`; }
   };
   if (visSys > 0.01) {
     const { cx, cy, r } = stage.screenRadius();
@@ -192,6 +227,7 @@ function frame(force) {
   railLinks.forEach((a) => { const n = +a.dataset.ch; a.style.setProperty('--p', Math.max(0, Math.min(1, chapter - n + 1)).toFixed(3)); n === cur && cur > 0 ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
   root.classList.toggle('rail-hidden', chapter > 4.6);
   root.style.setProperty('--gizmo-o', Math.max(0, 1 - chapter * 2).toFixed(2));
+  if (stage?.product) { const pr = productProgress(y), sc = bp === 'm' ? 0 : Math.max(0, Math.min(1, (pr - 0.42) / 0.4)); stage.product.setExplode(Math.max(explodeBias, sc * sc * (3 - 2 * sc))); }
   if (stage && stage.ready) { stage.setChapter(Math.min(5, chapter), bp, dyn); if (force === true) stage.snap(); stage.render(); drawBlueprint(chapter); veil(); }
 }
 function loop(t) { if (lenis) lenis.raf(t); frame(); requestAnimationFrame(loop); }
@@ -212,6 +248,7 @@ window.__lab = {
     scrollNow = y; override = c; frame(true); return y;
   },
   release() { override = null; },
+  prodAt(pr, focus) { const y = prodSec.offsetTop + pr * (prodSec.offsetHeight - innerHeight); if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y); scrollNow = y; override = 3; if (focus !== undefined) setProdFocus(focus); for (let i = 0; i < (window.__prodSteps ?? 24); i++) { if (stage) stage.render(); } frame(true); return y; },
   introAt(p) { if (window.__intro) window.__intro.pause().progress(p); override = 0; frame(true); },
   finishIntro() { if (window.__intro) window.__intro.progress(1); if (stage) stage.intro = 1; },
   setTheme(t) { root.dataset.theme = t; syncTheme(); if (stage) stage.toneCur = t === 'light' ? 1 : 0; frame(true); },

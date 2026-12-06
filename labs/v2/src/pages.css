@@ -279,3 +279,19 @@ legend b { color: var(--accent-text); font-weight: 500; }
 /* French titles run longer: one step smaller so they never touch the visual */
 :root[lang="fr"] .page-hero .display.xl { font-size: clamp(2.7rem, 0.9rem + 5.6vw, 6.8rem); }
 :root[lang="fr"] .site-footer .display.xl { font-size: clamp(2.6rem, 1rem + 5.4vw, 7rem); }
+
+/* critique pass */
+.proj:focus-visible { outline-offset: -2px; }
+:root[data-theme="light"] .page-hero .render.light { filter: drop-shadow(0 40px 50px rgb(16 17 20 / 0.18)) contrast(1.06); }
+.card { transition: border-color var(--dur-2); }
+.card:hover, .card:focus-within { border-top-color: var(--accent); }
+.proj .shot .mock { transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); transition: transform 600ms var(--ease-out); }
+.proj:hover .shot .mock, .proj:focus-visible .shot .mock { transform: none; }
+@media (prefers-reduced-motion: reduce) { .proj .shot .mock { transform: none; transition: none; } }
+.about-figure img.render { filter: grayscale(1) contrast(1.06); }
+[data-page="lab"] .hero-controls { grid-column: 1 / span 5; grid-row: 2; align-self: start; margin-top: 0; }
+[data-page="lab"] .page-hero .ph-visual { grid-row: 1 / span 2; }
+@media (max-width: 1023px) { [data-page="lab"] .hero-controls, [data-page="lab"] .page-hero .ph-visual { grid-column: 1 / -1; grid-row: auto; } [data-page="lab"] .hero-controls { margin-top: var(--s-6); } }
+@media (max-width: 767px) { .page-hero .ph-visual img.render { max-width: 78%; max-height: 46vh; } .proj .shot .mock { transform: none; } }
+#material { touch-action: pan-y; }
+.sim-pick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: var(--s-5); }

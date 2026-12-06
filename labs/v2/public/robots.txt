@@ -1,0 +1,4 @@
+User-agent: *
+Disallow: /
+# V2 prototype: do not index. Switch to Allow and point to the sitemap at launch.
+# Sitemap: https://innoviaburst.com/sitemap.xml

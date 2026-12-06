@@ -16,7 +16,11 @@
         <h1 id="lab-title" class="display xl">The Lab<i>.</i></h1>
         <p class="lede">Experiments in code, design and intelligence.</p>
         <hr class="rule" />
-        <div class="hero-controls" id="exp-kinetic">
+      </div>
+      <div class="ph-visual">
+        <div class="lab-stage" id="kinetic" tabindex="0" role="img" aria-label="Kinetic Form: a twisted titanium ribbon. Drag, or use the arrow keys, to turn it."><canvas id="kinetic-canvas"></canvas></div>
+      </div>
+      <div class="hero-controls" id="exp-kinetic">
           <p class="label"><b>001</b> Kinetic Form · drag to turn</p>
           <div class="controls">
             <label>Twist <input type="range" id="k-twist" min="1" max="5" step="1" value="3" /><output for="k-twist">3</output></label>
@@ -24,10 +28,6 @@
             <label>Motion <input type="range" id="k-speed" min="0" max="100" step="1" value="40" /><output for="k-speed">40</output></label>
           </div>
         </div>
-      </div>
-      <div class="ph-visual">
-        <div class="lab-stage" id="kinetic" tabindex="0" role="img" aria-label="Kinetic Form: a twisted titanium ribbon. Drag, or use the arrow keys, to turn it."><canvas id="kinetic-canvas"></canvas></div>
-      </div>
     </div>
   </section>
 

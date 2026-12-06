@@ -125,7 +125,13 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 
 /* product */
 .offers { list-style: none; padding: 0; margin: var(--s-6) 0 0; border-top: 1px solid var(--line-strong); }
-.offers li { display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font: 600 17px/1.2 var(--font-display); }
+.offers li { border-bottom: 1px solid var(--line); }
+.offers button { all: unset; box-sizing: border-box; display: flex; gap: 16px; align-items: baseline; width: 100%; padding: 12px 0; cursor: pointer; font: 600 17px/1.2 var(--font-display); color: var(--ink); transition: color var(--dur-1), padding var(--dur-1); }
+.offers button:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+.offers button.hot, .offers button[aria-pressed="true"] { color: var(--accent-text); padding-left: 8px; }
+.offers button[aria-pressed="true"]::after { content: "●"; margin-left: auto; font-size: 10px; color: var(--accent); }
+.explode-btn { margin-top: var(--s-5); min-height: 44px; padding: 0 16px; border: 1px solid var(--line-strong); background: none; color: var(--ink); cursor: pointer; font: 600 14px/1 var(--font-body); display: inline-flex; gap: 10px; align-items: center; }
+.explode-btn:hover, .explode-btn[aria-pressed="true"] { border-color: var(--accent); color: var(--accent-text); }
 .offers span { font: 500 12px var(--font-mono); color: var(--accent-text); }
 
 /* impact + footer */
@@ -205,3 +211,17 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 .lang:hover { border-color: var(--accent); color: var(--accent-text); }
 @media (max-width: 1023px) { .lang { margin-left: auto; } .lang + .theme-toggle { margin-left: 0; } }
 :root[lang="fr"] .hero .display.xl { font-size: clamp(3rem, 1rem + 7.2vw, 9rem); }
+
+/* phones: the product block is taller than the screen, so it scrolls normally and the button drives the explode */
+@media (max-width: 767px) { #product.tall { min-height: 100svh; } #product .wrap.sticky { position: relative; height: auto; } }
+
+/* critique pass */
+[id] { scroll-margin-top: 88px; }
+.hero .coords { margin: 0 0 var(--s-4); font: 400 11px/1.6 var(--font-mono); letter-spacing: 0.06em; color: var(--ink-muted); text-transform: uppercase; }
+.rail { grid-template-columns: auto repeat(4, 1fr); }
+.rail::before { content: "/////"; align-self: end; padding: 14px 28px 0 0; font: 500 12px/1 var(--font-mono); letter-spacing: 0.1em; color: var(--ink-muted); }
+.stage-hint { position: fixed; left: 50%; bottom: 84px; z-index: 6; margin: 0; padding: 9px 14px; transform: translate(-50%, 8px); border: 1px solid var(--line-strong); background: color-mix(in srgb, var(--bg) 86%, transparent); font: 500 12px/1 var(--font-mono); letter-spacing: 0.04em; color: var(--ink); opacity: 0; pointer-events: none; transition: opacity var(--dur-3) var(--ease-out), transform var(--dur-3) var(--ease-out); }
+.stage-hint.on { opacity: 1; transform: translate(-50%, 0); }
+.stage-hint.gone { opacity: 0; }
+.gl-lost #stage-canvas { opacity: 0; }
+@media (max-width: 767px) { .rail::before { display: none; } .rail { grid-template-columns: repeat(4, 1fr); } .stage-hint { bottom: 70px; } }

@@ -19,7 +19,7 @@
       </div>
       <div class="ph-visual cap-visual">
         <img class="render dark" src="/renders/burst-system-dark.webp" alt="" width="661" height="700" fetchpriority="high" />
-        <img class="render light" src="/renders/burst-system-light.webp" alt="" width="661" height="700" />
+        <img class="render light" src="/renders/burst-system-light.webp" alt="" width="661" height="700" loading="lazy" />
         <p class="annot l" style="left:84%;top:22%;--lead:70px"><i>01</i>AI &amp; Automation</p>
         <p class="annot l" style="left:84%;top:48%;--lead:44px"><i>02</i>Software Engineering</p>
         <p class="annot l" style="left:84%;top:74%;--lead:90px"><i>03</i>Digital Experiences</p>
@@ -76,6 +76,7 @@
           <div class="wire" data-wire="1"></div>
           <div class="node" data-step="2"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Human<br />approval</div>
         </div>
+        <div class="sim-pick" role="group" aria-label="Sample request"><button class="chip" type="button" aria-pressed="true" data-s="billing">Billing</button><button class="chip" type="button" aria-pressed="false" data-s="support">Support</button><button class="chip" type="button" aria-pressed="false" data-s="sales">Sales</button></div>
         <p class="sim-log" id="sim-log" aria-live="polite">Press Run demo to send a sample request through the flow.</p>
         <button class="btn btn-primary" type="button" id="sim-run">▷ Run demo</button>
       </div>

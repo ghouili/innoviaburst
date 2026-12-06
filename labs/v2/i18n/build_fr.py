@@ -43,6 +43,7 @@ for p in PAGES:
     open(out, 'w').write(t[:i] + '<!-- generated from /' + p + ' by i18n/build_fr.py: edit the English source and fr.json -->\n' + t[i:])
 for p in PARTS:
     open(os.path.join(ROOT, 'partials', p + '.fr.html'), 'w').write(translate(open(os.path.join(ROOT, 'partials', p + '.html')).read()))
-ignore = {'innovia', 'BURST', 'hello@innoviaburst.com', 'Sabboura', 'Facturra', 'Zorro Services', 'INV-1042', 'INV-1041', 'INV-1040', 'Atlas Trading', 'Medina Studio', 'Nord Logistics', 'WG', 'Walid Ghouili'}
+ignore = {'innovia', 'BURST', 'hello@innoviaburst.com', 'Sabboura', 'Facturra', 'Zorro Services', 'INV-1042', 'INV-1041', 'INV-1040', 'Atlas Trading', 'Medina Studio', 'Nord Logistics', 'WG', 'Walid Ghouili', 'TN — 36.8065° N / 10.1815° E · REF — IB / V2'}
 left = sorted(m for m in missing if m not in ignore)
 print('fr pages written;', 'untranslated:', left if left else 'none')
+if left: sys.exit(1)

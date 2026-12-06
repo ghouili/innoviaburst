@@ -32,6 +32,7 @@
      aria-label="Le Burst, sculpture signature d&#x27;InnoviaBurst" aria-describedby="stage-help"></div>
 <p id="part-live" class="sr-only" aria-live="polite"></p>
 <p id="stage-help" class="sr-only">Faites glisser, ou utilisez les flèches gauche et droite, pour faire tourner la sculpture. Appuyez sur Espace pour l'ouvrir ou la fermer.</p>
+<p class="stage-hint" id="stage-hint" aria-hidden="true">Glissez pour tourner · Espace pour ouvrir</p>
 <svg id="blueprint" aria-hidden="true"></svg>
 <div id="annotations" aria-hidden="true"></div>
 <div class="gizmo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 48 L16 12 M16 48 L54 48 M16 48 L38 36" /><text x="11" y="9">Z</text><text x="56" y="52">X</text><text x="40" y="33">Y</text></svg></div>
@@ -43,6 +44,7 @@
     <p class="sr-only" id="hero-visual">Visuel : le Burst, un tore en titane de quarante lames torsadées, ouvert en éventail, ses anneaux écartés.</p>
     <div class="wrap">
       <div class="copy fit">
+        <p class="coords reveal">TN — 36.8065° N / 10.1815° E · REF — IB / V2</p>
         <p class="eyebrow reveal">IA / Produit / Ingénierie</p>
         <h1 id="hero-title" class="display xl"><span class="line"><span>Des idées à</span></span><span class="line"><span>l'impact<i>.</i></span></span></h1>
         <p class="lede reveal">Nous concevons et développons des produits numériques qui font avancer les entreprises.</p>
@@ -78,18 +80,19 @@
     </div>
   </section>
 
-  <section id="product" class="chapter" data-ch="3" aria-labelledby="product-title">
+  <section id="product" class="chapter tall" data-ch="3" aria-labelledby="product-title">
     <p class="sr-only" id="product-visual">Visuel : un produit numérique assemblé sur un socle en céramique, avec des plateaux de verre, des écrans d'interface et des flux de données vermillon.</p>
-    <div class="wrap grid">
+    <div class="wrap grid sticky">
       <div class="copy col-left">
         <p class="kicker"><b>03</b> Produit <span>/ Résultat livré</span></p>
         <h2 id="product-title" class="display">Jusqu'à devenir un produit<i>.</i></h2>
         <p class="lede">Plateformes web, applications mobiles, automatisations et produits IA, conçus et développés de bout en bout.</p>
-        <ul class="offers">
-          <li><span>A.01</span>Interface</li>
-          <li><span>A.02</span>Flux de données</li>
-          <li><span>A.03</span>Workflow IA</li>
+        <ul class="offers" id="prod-list" aria-label="Pièces du produit">
+          <li><button type="button" data-part="interface" aria-pressed="false"><span>A.01</span>Interface</button></li>
+          <li><button type="button" data-part="dataflow" aria-pressed="false"><span>A.02</span>Flux de données</button></li>
+          <li><button type="button" data-part="workflow" aria-pressed="false"><span>A.03</span>Workflow IA</button></li>
         </ul>
+        <button class="btn btn-ghost explode-btn" type="button" id="prod-explode" aria-pressed="false"><span class="ex-ico" aria-hidden="true">⇕</span> Éclater la vue</button>
       </div>
     </div>
   </section>
