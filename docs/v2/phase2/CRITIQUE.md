@@ -23,6 +23,14 @@ Three critics reviewed the whole site independently: an art director, an interac
 - **Phones.** The block is taller than the screen, so the chapter scrolls normally and the button drives the explode.
 - **Reduced motion.** Pulses and light flicker stop, and changes snap.
 
+## Going further (round 2)
+- **Blueprint build-up.** As the chapter arrives, orange wireframe outlines of every slab, shelf and panel appear first, a scan plane sweeps upward, and each solid part rises into its outline.
+- **Live data.** Glowing packets travel along all 16 flow lines and the three base pipes (66 in total, instanced). They speed up when Data flow is selected.
+- **Live screens.** The Digital Product chart keeps moving, and the AI Workflow panel runs a request → AI → review cycle. Both canvases redraw about 8 times a second, only while the product is on screen, and stay still under reduced motion.
+- **Inspect.** Selecting a part leans the camera toward it and zooms in slightly (less when exploded). A one-line description of what we build at that layer appears under the list and is announced to screen readers, in EN and FR.
+- **Cursor light.** A soft warm light follows the pointer across the glass, and gets brighter on the selected part.
+- **Lighter.** The 16 flow lines are merged into one mesh. Home mobile draw calls dropped from 174 to 168 despite the new effects.
+
 ## Applied from the critiques
 - Footer link back to the home story (↖ The Burst) on every inner page.
 - A first-visit hint chip on the home stage (drag, Space), hidden after the first interaction, scroll or 7 s.

@@ -1,4 +1,5 @@
 import { t } from './i18n.js';
+import { mergeGeometries } from 'three/addons/utils/BufferGeometryUtils.js';
 // The Living Blueprint (reference 10): a digital product built as an architectural model.
 // Stacked stone and graphite slabs, a perforated ceramic block on an engineering grid, a glass
 // cage with shelves, three glass panels (Digital Product, data flow sheaf, AI Workflow), a
@@ -10,8 +11,8 @@ import { t } from './i18n.js';
 
 const V = (THREE, a) => new THREE.Vector3(...a);
 
-function panelCanvas(kind, theme) {
-  const W = 640, H = 430, c = document.createElement('canvas'); c.width = W; c.height = H; const g = c.getContext('2d');
+function panelCanvas(kind, theme, ph = 0, c = null) {
+  const W = 640, H = 430; if (!c) { c = document.createElement('canvas'); c.width = W; c.height = H; } const g = c.getContext('2d'); g.clearRect(0, 0, W, H);
   const dark = theme === 'dark';
   const ink = dark ? '#f3f1eb' : '#101114', mute = dark ? 'rgba(243,241,235,0.55)' : 'rgba(16,17,20,0.55)', line = dark ? 'rgba(243,241,235,0.16)' : 'rgba(16,17,20,0.14)';
   g.fillStyle = dark ? 'rgba(18,19,23,0.78)' : 'rgba(252,251,248,0.72)'; g.fillRect(0, 0, W, H);
@@ -23,17 +24,21 @@ function panelCanvas(kind, theme) {
     for (let i = 0; i < 5; i++) { g.fillStyle = i === 1 ? '#ff5c35' : mute; g.beginPath(); g.arc(48, 120 + i * 46, 8, 0, 7); g.fill(); g.fillStyle = line; g.fillRect(66, 114 + i * 46, 80, 12); }
     g.fillStyle = line; g.fillRect(190, 100, 260, 14); g.fillRect(190, 126, 180, 10);
     g.strokeStyle = line; g.lineWidth = 1; for (let i = 0; i < 5; i++) { g.beginPath(); g.moveTo(190, 170 + i * 46); g.lineTo(W - 36, 170 + i * 46); g.stroke(); }
-    const pts = [[190, 370], [240, 340], [280, 352], [330, 300], [372, 318], [420, 250], [470, 268], [520, 200], [W - 36, 176]];
+    // live chart: each point breathes, the line keeps climbing
+    const pts = [[190, 370], [240, 340], [280, 352], [330, 300], [372, 318], [420, 250], [470, 268], [520, 200], [W - 36, 176]].map(([x, y], i) => [x, y + Math.sin(ph * 1.3 + i * 0.9) * 14 * (i > 0 ? 1 : 0)]);
     const grad = g.createLinearGradient(0, 170, 0, 380); grad.addColorStop(0, 'rgba(255,92,53,0.7)'); grad.addColorStop(1, 'rgba(255,92,53,0)');
     g.beginPath(); g.moveTo(190, 390); pts.forEach(([x, y]) => g.lineTo(x, y)); g.lineTo(W - 36, 390); g.closePath(); g.fillStyle = grad; g.fill();
     g.beginPath(); pts.forEach(([x, y], i) => (i ? g.lineTo(x, y) : g.moveTo(x, y))); g.strokeStyle = '#ff5c35'; g.lineWidth = 4; g.stroke();
   } else {
     g.fillText(t('AI Workflow'), 36, 62);
     const node = (x, y, on) => { g.lineWidth = 3; g.strokeStyle = on ? '#ff5c35' : mute; g.fillStyle = on ? '#ff5c35' : 'transparent'; g.beginPath(); g.roundRect(x, y, 96, 52, 10); if (on) g.fill(); g.stroke(); };
-    node(60, 140, false); node(60, 280, false); node(272, 210, true); node(484, 140, false); node(484, 280, false);
-    g.strokeStyle = mute; g.lineWidth = 3; g.beginPath();
-    g.moveTo(156, 166); g.bezierCurveTo(220, 166, 220, 236, 272, 236); g.moveTo(156, 306); g.bezierCurveTo(220, 306, 220, 236, 272, 236);
-    g.moveTo(368, 236); g.bezierCurveTo(430, 236, 430, 166, 484, 166); g.moveTo(368, 236); g.bezierCurveTo(430, 236, 430, 306, 484, 306); g.stroke();
+    // live run: request -> AI -> review, one step lit at a time
+    const step = Math.floor(ph * 1.4) % 4; // 0 inputs, 1 wires in, 2 AI, 3 outputs
+    node(60, 140, step === 0); node(60, 280, step === 0); node(272, 210, true); node(484, 140, step === 3); node(484, 280, step === 3);
+    const wire = (on, f) => { g.strokeStyle = on ? '#ff5c35' : mute; g.lineWidth = on ? 4 : 3; g.beginPath(); f(); g.stroke(); };
+    wire(step === 1, () => { g.moveTo(156, 166); g.bezierCurveTo(220, 166, 220, 236, 272, 236); g.moveTo(156, 306); g.bezierCurveTo(220, 306, 220, 236, 272, 236); });
+    wire(step === 3, () => { g.moveTo(368, 236); g.bezierCurveTo(430, 236, 430, 166, 484, 166); g.moveTo(368, 236); g.bezierCurveTo(430, 236, 430, 306, 484, 306); });
+    if (step === 2) { g.strokeStyle = 'rgba(255,92,53,0.45)'; g.lineWidth = 2; g.strokeRect(262, 200, 116, 72); }
     g.fillStyle = dark ? '#101114' : '#fff'; g.beginPath(); g.moveTo(310, 222); g.lineTo(310, 250); g.lineTo(334, 236); g.closePath(); g.fill();
   }
   return c;
@@ -84,13 +89,15 @@ export function buildProduct(THREE, { mats, theme }) {
 
   // ---------------------------------------------------------------- titanium pipe frame with lit joints
   const ti = mats.SplitBand, lightMat = new THREE.MeshBasicMaterial({ color: 0xff7a52, toneMapped: false });
-  const pipe = (pts, r, mat, opts) => { const cv = new THREE.CatmullRomCurve3(pts.map((p) => V(THREE, p)), false, 'catmullrom', 0.02); return add(new THREE.Mesh(new THREE.TubeGeometry(cv, 64, r, 10, false), mat), opts); };
+  const pipe = (pts, r, mat, opts) => { const cv = new THREE.CatmullRomCurve3(pts.map((p) => V(THREE, p)), false, 'catmullrom', 0.02); const m = add(new THREE.Mesh(new THREE.TubeGeometry(cv, 64, r, 10, false), mat), opts); m.userData.curve = cv; return m; };
   pipe([[-1.55, -1.2, -1.05], [-1.55, 1.85, -1.05], [-1.5, 2.0, -1.05], [1.3, 2.0, -1.05], [1.35, 1.95, -1.05], [1.35, 1.65, -1.05]], 0.045, ti, { delay: 0.3, rise: 1.2, layer: 5 });
   pipe([[-1.55, 2.0, -1.0], [-1.55, 2.0, 0.6], [-1.5, 1.95, 0.65], [-1.5, 1.7, 0.65]], 0.04, ti, { delay: 0.34, rise: 1.2, layer: 5 });
   [[-1.55, 2.0, -1.05], [1.33, 2.0, -1.05], [-1.55, 2.0, 0.62], [-1.55, 0.55, -1.05]].forEach((p, i) => { const m = add(new THREE.Mesh(new THREE.SphereGeometry(0.06, 16, 12), lightMat), { delay: 0.4 + i * 0.03, rise: 1.2, layer: 5 }); m.position.copy(V(THREE, p)); });
 
   // ---------------------------------------------------------------- panels
-  const panelMat = (kind) => new THREE.MeshBasicMaterial({ map: tex(panelCanvas(kind, theme)), transparent: true, side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+  const canv = { product: panelCanvas('product', theme), workflow: panelCanvas('workflow', theme) }, ptex = { product: tex(canv.product), workflow: tex(canv.workflow) };
+  const panelMat = (kind) => new THREE.MeshBasicMaterial({ map: ptex[kind], transparent: true, side: THREE.DoubleSide, depthWrite: false, toneMapped: false });
+  const redraw = (ph) => { for (const k of ['product', 'workflow']) { panelCanvas(k, curTheme, ph, canv[k]); ptex[k].needsUpdate = true; } };
   const frameMat = new THREE.LineBasicMaterial({ color: 0xff5c35, transparent: true, opacity: 0.85 });
   const mkPanel = (kind, w, h) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), panelMat(kind)); m.add(new THREE.LineSegments(new THREE.EdgesGeometry(m.geometry), frameMat)); return m; };
   const pProduct = add(mkPanel('product', 2.0, 1.35), { delay: 0.42, rise: 1.0, layer: 4, part: 'interface' }); pProduct.position.set(-0.75, 0.45, 0.25); pProduct.rotation.y = 0.32;
@@ -102,19 +109,42 @@ export function buildProduct(THREE, { mats, theme }) {
   const dashT = tex(dashCanvas()); dashT.wrapS = THREE.RepeatWrapping; dashT.repeat.set(2, 1);
   const flowMat = new THREE.MeshBasicMaterial({ map: dashT, transparent: true, toneMapped: false, depthWrite: false, opacity: 0.95 });
   const sheaf = new THREE.Group(); sheaf.position.copy(pFlow.position);
+  const sheafCurves = [], sheafGeos = [];
   for (let i = 0; i < 16; i++) {
     const k = i / 15, sx = -0.5 + k * 1.0, w = Math.sin(k * Math.PI);
     const pts = [[-0.9 + k * 0.3, -1.45, 0.35], [sx * 0.6, -0.8, 0.15], [sx + 0.25 * w, 0.0, 0.0], [sx * 0.8 - 0.2, 0.7, -0.02], [0.2 + sx * 0.5, 1.15, 0.05]];
-    const cv = new THREE.CatmullRomCurve3(pts.map((p) => V(THREE, p)));
-    sheaf.add(new THREE.Mesh(new THREE.TubeGeometry(cv, 48, 0.007 + 0.004 * w, 5, false), flowMat));
+    const cv = new THREE.CatmullRomCurve3(pts.map((p) => V(THREE, p))); sheafCurves.push(cv);
+    sheafGeos.push(new THREE.TubeGeometry(cv, 48, 0.007 + 0.004 * w, 5, false));
   }
+  sheaf.add(new THREE.Mesh(mergeGeometries(sheafGeos), flowMat)); sheafGeos.forEach((g) => g.dispose()); // 16 tubes, one draw call
   add(sheaf, { delay: 0.55, rise: 0.0, layer: 4, part: 'dataflow' });
   const pipeMat = new THREE.MeshPhysicalMaterial({ color: 0xff5c35, roughness: 0.35, metalness: 0.2, emissive: 0xff5c35, emissiveIntensity: 0.35 });
-  pipe([[-2.3, -1.24, 1.45], [-1.2, -1.24, 1.45], [-1.15, -1.24, 1.4], [-1.15, -1.24, 0.95], [-1.1, -1.02, 0.9]], 0.032, pipeMat, { delay: 0.2, rise: 0.3, layer: 1, part: 'dataflow' });
-  pipe([[2.2, -1.24, 1.2], [1.0, -1.24, 1.2], [0.95, -1.24, 1.15], [0.95, -0.6, 0.6], [1.1, 0.5, -0.1]], 0.028, pipeMat, { delay: 0.28, rise: 0.3, layer: 1, part: 'workflow' });
-  pipe([[-1.5, -1.24, -0.8], [-1.5, -0.4, -0.8], [-1.0, -0.1, -0.2], [-0.95, 0.0, 0.1]], 0.028, pipeMat, { delay: 0.32, rise: 0.3, layer: 2, part: 'interface' });
-  // pulses travelling along the flows
-  const pulseTubes = []; group.traverse((o) => { if (o.isMesh && o.material === flowMat) pulseTubes.push(o); });
+  const flowPipes = [
+    pipe([[-2.3, -1.24, 1.45], [-1.2, -1.24, 1.45], [-1.15, -1.24, 1.4], [-1.15, -1.24, 0.95], [-1.1, -1.02, 0.9]], 0.032, pipeMat, { delay: 0.2, rise: 0.3, layer: 1, part: 'dataflow' }),
+    pipe([[2.2, -1.24, 1.2], [1.0, -1.24, 1.2], [0.95, -1.24, 1.15], [0.95, -0.6, 0.6], [1.1, 0.5, -0.1]], 0.028, pipeMat, { delay: 0.28, rise: 0.3, layer: 1, part: 'workflow' }),
+    pipe([[-1.5, -1.24, -0.8], [-1.5, -0.4, -0.8], [-1.0, -0.1, -0.2], [-0.95, 0.0, 0.1]], 0.028, pipeMat, { delay: 0.32, rise: 0.3, layer: 2, part: 'interface' }),
+  ];
+
+  // ---------------------------------------------------------------- live data: glowing packets travelling along every flow
+  const packetMat = new THREE.MeshBasicMaterial({ color: 0xffb08c, toneMapped: false, transparent: true });
+  const packetGeo = new THREE.SphereGeometry(1, 10, 8);
+  const streams = []; // { mesh, curves: [{cv, off, k}], scale }
+  const mkStream = (parent, curves, perCurve, scale) => {
+    const list = []; curves.forEach((cv, ci) => { for (let j = 0; j < perCurve; j++) list.push({ cv, off: (j / perCurve + ci * 0.137) % 1, k: 0.8 + ((ci * 7 + j * 3) % 5) * 0.1 }); });
+    const mesh = new THREE.InstancedMesh(packetGeo, packetMat, list.length); mesh.frustumCulled = false; parent.add(mesh); streams.push({ mesh, list, scale }); };
+  mkStream(sheaf, sheafCurves, 2, 0.022);
+  flowPipes.forEach((m) => mkStream(m, [m.userData.curve], 5, 0.04));
+  const _m = new THREE.Matrix4(), _p = new THREE.Vector3(), _q = new THREE.Quaternion(), _s = new THREE.Vector3();
+
+  // ---------------------------------------------------------------- blueprint build-up: orange outlines first, then the solid rises into them
+  const ghostSrc = parts.filter((q) => q.obj.isMesh && /Box|Plane/.test(q.obj.geometry.type));
+  const ghosts = [];
+  const scanMat = new THREE.MeshBasicMaterial({ color: 0xff5c35, transparent: true, opacity: 0, blending: THREE.AdditiveBlending, depthWrite: false, toneMapped: false, side: THREE.DoubleSide });
+  const scan = new THREE.Mesh(new THREE.PlaneGeometry(5.2, 3.7), scanMat); scan.rotation.x = -Math.PI / 2; group.add(scan);
+  const scanEdge = new THREE.LineSegments(new THREE.EdgesGeometry(scan.geometry), new THREE.LineBasicMaterial({ color: 0xff7a52, transparent: true, opacity: 0, toneMapped: false })); scan.add(scanEdge);
+
+  // ---------------------------------------------------------------- a warm light that follows the pointer across the glass
+  const cursor = new THREE.PointLight(0xff8a60, 0, 4.5, 2); cursor.position.set(0, 1, 2); group.add(cursor);
 
   // ---------------------------------------------------------------- annotations follow the parts they name
   const anchor = (parent, local) => { const o = new THREE.Object3D(); o.position.copy(V(THREE, local)); parent.add(o); return o; };
@@ -128,6 +158,7 @@ export function buildProduct(THREE, { mats, theme }) {
   // picking proxies: one per part
   const pickables = parts.filter((p) => p.part && (p.obj.isMesh || p.obj.isGroup)).map((p) => p.obj);
 
+  const pointer = { x: 0, y: 0 }; let lastDraw = -1;
   let prog = 0, explode = 0, expT = 0, focus = null; const fcur = { interface: 0, dataflow: 0, workflow: 0 };
   const smooth = (a, b, x) => { const k = Math.min(1, Math.max(0, (x - a) / (b - a))); return k * k * (3 - 2 * k); };
   return {
@@ -135,10 +166,12 @@ export function buildProduct(THREE, { mats, theme }) {
     setTheme(th) {
       if (th === curTheme) return; curTheme = th;
       edgeMat.color.set(th === 'dark' ? 0xd6d3cb : 0x2a2c31); glass.color.set(th === 'dark' ? 0x9fb3bf : 0xcfe0e8);
-      pProduct.material.map = tex(panelCanvas('product', th)); pWorkflow.material.map = tex(panelCanvas('workflow', th)); pProduct.material.needsUpdate = pWorkflow.material.needsUpdate = true;
+      redraw(lastDraw > 0 ? lastDraw : 0);
     },
     setExplode(e) { expT = Math.max(0, Math.min(1, e)); },
     setFocus(id) { focus = id; },
+    setPointer(x, y) { pointer.x = x; pointer.y = y; },
+    focusInfo() { const id = focus || Object.keys(fcur).reduce((a, b) => (fcur[a] > fcur[b] ? a : b)); return { id, amt: fcur[id] || 0 }; },
     get focus() { return focus; },
     pick(raycaster) {
       const hit = raycaster.intersectObjects(pickables, true)[0]; if (!hit) return null;
@@ -162,6 +195,32 @@ export function buildProduct(THREE, { mats, theme }) {
         if (q.obj.material && 'opacity' in q.obj.material && q.obj.material.transparent && q.obj.userData.baseO === undefined) q.obj.userData.baseO = q.obj.material.opacity;
         if (q.obj === pProduct || q.obj === pWorkflow) q.obj.material.opacity = q.obj.userData.baseO * (1 - dim * 0.55);
       }
+      // blueprint ghosts are created once rest positions are known
+      if (!ghosts.length && ghostSrc.length) for (const q of ghostSrc) {
+        const gm = new THREE.LineBasicMaterial({ color: 0xff5c35, transparent: true, opacity: 0, toneMapped: false, depthWrite: false });
+        const gl = new THREE.LineSegments(new THREE.EdgesGeometry(q.obj.geometry), gm); gl.rotation.copy(q.obj.rotation); gl.visible = false; group.add(gl); ghosts.push({ gl, q });
+      }
+      for (const { gl, q } of ghosts) {
+        const d = q.delay * 0.7, e = smooth(d, d + 0.45, p), o = smooth(d - 0.3, d - 0.05, p) * (1 - e);
+        gl.visible = o > 0.01; if (!gl.visible) continue;
+        gl.material.opacity = o * 0.9; gl.position.copy(q.rest); gl.position.y += explode * (q.layer * 0.3 - 0.75);
+      }
+      const sp = smooth(0, 0.85, p); scan.visible = p > 0.02 && p < 0.97;
+      if (scan.visible) { scan.position.set(0.1, -1.6 + 3.9 * sp, 0); const b = Math.sin(Math.PI * Math.min(1, p / 0.95)); scanMat.opacity = 0.07 * b; scanEdge.material.opacity = 0.75 * b; }
+      // packets
+      const live = p > 0.85;
+      for (const st of streams) {
+        st.mesh.visible = live; if (!live) continue;
+        const v = (reduced ? 0 : time) * (0.12 + 0.3 * fcur.dataflow);
+        st.list.forEach((it, i) => { const u = (it.off + v * it.k) % 1; it.cv.getPointAt(u, _p); const sc = st.scale * (0.7 + 0.3 * Math.sin(u * Math.PI)); _m.compose(_p, _q, _s.setScalar(sc)); st.mesh.setMatrixAt(i, _m); });
+        st.mesh.instanceMatrix.needsUpdate = true;
+      }
+      packetMat.opacity = 0.75 + 0.25 * fcur.dataflow;
+      // live panels, redrawn about 8 times a second while the product is on screen
+      if (live && !reduced && time - lastDraw > 0.12) { lastDraw = time; redraw(time); }
+      // pointer light
+      cursor.intensity = live ? 0.55 + 0.9 * Math.max(fcur.interface, fcur.dataflow, fcur.workflow) : 0;
+      cursor.position.set(pointer.x * 4.2, 0.9 - pointer.y * 2.6, 1.9);
       lightMat.color.setHSL(0.04, 1, 0.6 + 0.08 * Math.sin(time * 3) * (reduced ? 0 : 1));
       pipeMat.emissiveIntensity = 0.3 + 0.5 * fcur.dataflow + 0.1 * Math.sin(time * 2.4) * (reduced ? 0 : 1);
     },

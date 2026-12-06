@@ -141,9 +141,15 @@ function buildParts() {
 // ------------------------------------------------------------------ product chapter: parts list, focus, explode
 let prodHover = null, prodFocus = null, explodeBias = 0;
 const prodButtons = [...document.querySelectorAll('#prod-list button')], explodeBtn = document.getElementById('prod-explode');
+const PROD_DETAIL = {
+  interface: 'Interfaces people enjoy using: web and mobile apps, dashboards and customer portals, built on a design system.',
+  dataflow: 'Integrations that move data reliably between your tools, with logging, alerts and retries.',
+  workflow: 'AI steps inside your processes: sorting, extraction and copilots, with a person approving what matters.',
+};
 const PROD_NAMES = { interface: ['A.01', 'Interface'], dataflow: ['A.02', 'Data flow'], workflow: ['A.03', 'AI workflow'] };
 function prodSync() {
   const hot = prodHover || prodFocus; if (stage?.product) stage.product.setFocus(hot);
+  const det = document.getElementById('prod-detail'); if (det) { const txt = hot ? t(PROD_DETAIL[hot]) : ''; if (det.textContent !== txt) det.textContent = txt; det.classList.toggle('on', !!hot); }
   prodButtons.forEach((b) => { b.setAttribute('aria-pressed', String(b.dataset.part === prodFocus)); b.classList.toggle('hot', b.dataset.part === hot); });
   stageEl.style.cursor = prodHover ? 'pointer' : stageEl.style.cursor;
 }

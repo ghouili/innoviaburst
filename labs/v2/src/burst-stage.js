@@ -246,8 +246,11 @@ export class BurstStage {
     this.glow.material.blending = light ? THREE.NormalBlending : THREE.AdditiveBlending; this.glow.material.opacity = Math.min(0.9, (light ? 0.16 : 0.28) * c.core * (1 - exC) * pulse);
     // product blueprint
     if (this.product) {
-      const pg = this.product.group; const ps = c.ps * 0.3 * Math.min(this.view.w, this.view.h) / 2.0;
-      pg.position.set(c.px * this.view.w, c.py * this.view.h, 0); pg.scale.setScalar(ps); pg.rotation.y = -0.62 + this.tilt.x * 0.38 + this.userYaw * 0.5; pg.rotation.x = 0.36 + this.tilt.y * 0.14 + this.userTilt * 0.5;
+      const fi = this.product.focusInfo(), push = this.reduced ? fi.amt : fi.amt; // inspect: lean in toward the selected part
+      const lean = { interface: 0.22, dataflow: 0.05, workflow: -0.26 }[fi.id] || 0;
+      const pg = this.product.group; const ps = c.ps * 0.3 * Math.min(this.view.w, this.view.h) / 2.0 * (1 + (0.14 - 0.08 * this.product.explodeAmount()) * push);
+      this.product.setPointer(this.tilt.x * 2, this.tilt.y * 2);
+      pg.position.set(c.px * this.view.w, c.py * this.view.h, 0); pg.scale.setScalar(ps); pg.rotation.y = -0.62 + lean * push + this.tilt.x * 0.38 + this.userYaw * 0.5; pg.rotation.x = 0.36 + this.tilt.y * 0.14 + this.userTilt * 0.5;
       this.product.update(c.prod, t, dt, this.reduced);
     }
     // backdrop

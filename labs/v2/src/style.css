@@ -225,3 +225,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 .stage-hint.gone { opacity: 0; }
 .gl-lost #stage-canvas { opacity: 0; }
 @media (max-width: 767px) { .rail::before { display: none; } .rail { grid-template-columns: repeat(4, 1fr); } .stage-hint { bottom: 70px; } }
+
+.prod-detail { max-width: 44ch; min-height: 0; margin: 0; overflow: hidden; max-height: 0; opacity: 0; font-size: 15px; line-height: 1.45; color: var(--ink); border-left: 2px solid var(--accent); padding-left: 14px; transition: max-height var(--dur-3) var(--ease-out), opacity var(--dur-2), margin var(--dur-2); }
+.prod-detail.on { max-height: 6em; opacity: 0.9; margin-top: var(--s-5); }
+@media (prefers-reduced-motion: reduce) { .prod-detail { transition: none; } }
