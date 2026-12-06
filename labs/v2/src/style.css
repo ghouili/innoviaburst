@@ -201,3 +201,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 
 /* very short or narrow screens: the fixed chapter rail would sit on the copy */
 @media (max-height: 640px), (max-width: 340px) { .rail { display: none; } }
+.lang { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line-strong); font: 500 12px/1 var(--font-mono); letter-spacing: 0.06em; text-decoration: none; color: var(--ink); }
+.lang:hover { border-color: var(--accent); color: var(--accent-text); }
+@media (max-width: 1023px) { .lang { margin-left: auto; } .lang + .theme-toggle { margin-left: 0; } }
+:root[lang="fr"] .hero .display.xl { font-size: clamp(3rem, 1rem + 7.2vw, 9rem); }

@@ -1,4 +1,5 @@
 import '@fontsource/space-grotesk/latin-500.css';
+import { t } from './i18n.js';
 import '@fontsource/space-grotesk/latin-600.css';
 import '@fontsource/space-grotesk/latin-700.css';
 import '@fontsource/inter/latin-400.css';
@@ -29,7 +30,7 @@ let stage = null;
 // ------------------------------------------------------------------ theme (the whole page follows the user's choice)
 function syncTheme() {
   const light = root.dataset.theme === 'light';
-  themeBtn.setAttribute('aria-pressed', String(light)); themeBtn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
+  themeBtn.setAttribute('aria-pressed', String(light)); themeBtn.setAttribute('aria-label', t(light ? 'Switch to dark theme' : 'Switch to light theme'));
   document.querySelector('meta[name="theme-color"]').content = light ? '#f3f1eb' : '#101114';
   poster.src = `/posters/hero-${light ? 'light' : 'dark'}.webp`;
   if (stage) stage.setTheme(root.dataset.theme);
@@ -115,11 +116,11 @@ stageEl.addEventListener('keydown', (e) => {
 let hoverCat = null, focusCat = null; const listButtons = new Map(); const callouts = new Map();
 function setHover(c) { hoverCat = c; if (stage) stage.hover = c; stageEl.style.cursor = c ? 'pointer' : ''; }
 const partLive = document.getElementById('part-live');
-function setFocus(c) { focusCat = c; const P = PARTS.find((x) => x.id === c); if (partLive) partLive.textContent = P ? `${P.code} ${P.t} selected` : ''; if (stage) stage.focus = c; for (const [id, b] of listButtons) b.setAttribute('aria-pressed', String(id === c)); }
+function setFocus(c) { focusCat = c; const P = PARTS.find((x) => x.id === c); if (partLive) partLive.textContent = P ? `${P.code} ${t(P.t)} ${t('selected')}` : ''; if (stage) stage.focus = c; for (const [id, b] of listButtons) b.setAttribute('aria-pressed', String(id === c)); }
 function buildParts() {
   PARTS.forEach((p) => {
     const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = `<span class="n">${p.code}</span><span class="t">${p.t}</span><span class="d">${p.d}</span>`; b.setAttribute('aria-label', `${p.t}: ${p.d}`);
+    b.innerHTML = `<span class="n">${p.code}</span><span class="t">${t(p.t)}</span><span class="d"><span class="sr-only">: </span>${t(p.d)}</span>`;
     b.addEventListener('mouseenter', () => setHover(p.id)); b.addEventListener('mouseleave', () => setHover(null));
     b.addEventListener('focus', () => setHover(p.id)); b.addEventListener('blur', () => setHover(null));
     b.addEventListener('click', () => setFocus(focusCat === p.id ? null : p.id));
@@ -153,11 +154,11 @@ function drawBlueprint(c) {
       let lastY = -1e9;
       list.forEach((o) => { let ly = o.a.screen.y; if (ly < lastY + 26) ly = lastY + 26; lastY = ly;
         const reach = Math.max(70, o.a.screen.x - (cx - r * 1.25)); // leader reaches past the silhouette
-        place('sys-' + o.p.id, `<i>${o.p.code}</i> ${o.p.t}`, o.a.screen, visSys, { x: side, y: (ly - o.a.screen.y) / 42, L: reach }); });
+        place('sys-' + o.p.id, `<i>${o.p.code}</i> ${t(o.p.t)}`, o.a.screen, visSys, { x: side, y: (ly - o.a.screen.y) / 42, L: reach }); });
     }
     if (!wide) { const f = focusCat || hoverCat; const a = f && stage.anchor(f); if (a) html += `<circle cx="${a.screen.x}" cy="${a.screen.y}" r="7" fill="none" stroke="${acc}" stroke-width="1.5"/><circle cx="${a.screen.x}" cy="${a.screen.y}" r="2.5" fill="${acc}"/>`; }
   }
-  if (visProd > 0.01) for (const a of stage.productAnchors()) place('prod-' + a.id, a.code ? `<i>${a.code}</i> ${a.t}` : a.t, a.screen, visProd, { x: a.id === 'workflow' || a.id === 'product' ? 1 : -1, y: a.id === 'dataflow' ? 0.5 : -0.5 });
+  if (visProd > 0.01) for (const a of stage.productAnchors()) place('prod-' + a.id, a.code ? `<i>${a.code}</i> ${t(a.t)}` : t(a.t), a.screen, visProd, { x: a.id === 'workflow' || a.id === 'product' ? 1 : -1, y: a.id === 'dataflow' ? 0.5 : -0.5 });
   for (const [k, el] of callouts) if (!used.has(k)) el.classList.remove('on');
   svg.innerHTML = html;
 }

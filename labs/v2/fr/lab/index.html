@@ -1,0 +1,100 @@
+<!doctype html>
+<!-- generated from /lab/index.html by i18n/build_fr.py: edit the English source and fr.json -->
+<html lang="fr" data-theme="dark">
+<head>
+<!--@head-->
+<title>Le Lab · innoviaBURST (prototype V2)</title>
+<meta name="description" content="Le Lab InnoviaBurst : expériences en code, design et intelligence. Kinetic Form, Automation Playground et Material Study." />
+<script type="module" src="/src/lab.js"></script>
+</head>
+<body class="page" data-page="lab">
+<!--@header-->
+<main id="main">
+  <section class="page-hero" aria-labelledby="lab-title">
+    <div class="container g12">
+      <div class="ph-copy">
+        <p class="crumb"><b>Lab</b> /</p>
+        <h1 id="lab-title" class="display xl">Le Lab<i>.</i></h1>
+        <p class="lede">Expériences en code, design et intelligence.</p>
+        <hr class="rule" />
+        <div class="hero-controls" id="exp-kinetic">
+          <p class="label"><b>001</b> Kinetic Form · faites glisser pour tourner</p>
+          <div class="controls">
+            <label>Torsion <input type="range" id="k-twist" min="1" max="5" step="1" value="3" /><output for="k-twist">3</output></label>
+            <label>Largeur <input type="range" id="k-width" min="12" max="50" step="1" value="26" /><output for="k-width">26</output></label>
+            <label>Mouvement <input type="range" id="k-speed" min="0" max="100" step="1" value="40" /><output for="k-speed">40</output></label>
+          </div>
+        </div>
+      </div>
+      <div class="ph-visual">
+        <div class="lab-stage" id="kinetic" tabindex="0" role="img" aria-label="Kinetic Form : un ruban de titane torsadé. Faites glisser, ou utilisez les flèches, pour le faire tourner."><canvas id="kinetic-canvas"></canvas></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="feat-title">
+    <div class="container">
+      <div class="sec-head"><h2 id="feat-title">Expériences à la une<i>.</i></h2><p>De petites études qui fonctionnent. Chacune tourne ici, dans la page.</p></div>
+      <div class="cards3">
+        <article class="card" data-reveal>
+          <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 200" style="width:100%;height:100%"><defs><linearGradient id="ti" x1="0" x2="1"><stop offset="0" stop-color="#5c6168"/><stop offset=".5" stop-color="#d9dde1"/><stop offset="1" stop-color="#6d7279"/></linearGradient></defs><path d="M30 120 C80 20 150 40 170 100 C190 160 260 180 290 80" fill="none" stroke="url(#ti)" stroke-width="34" stroke-linecap="round"/><path d="M30 120 C80 20 150 40 170 100 C190 160 260 180 290 80" fill="none" stroke="#ff5c35" stroke-width="2" opacity=".8"/></svg></div>
+          <p class="label"><b>001</b> Kinetic Form</p>
+          <p>Une sculpture interactive en temps réel, faite de forme, de force et de mouvement.</p>
+          <a class="go" href="#kinetic">Lancer l'expérience →</a>
+        </article>
+        <article class="card" data-reveal>
+          <div class="thumb" aria-hidden="true"><svg viewBox="0 0 320 200" style="width:100%;height:100%"><g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".75"><rect x="26" y="78" width="70" height="44"/><rect x="226" y="40" width="70" height="40"/><rect x="226" y="120" width="70" height="40"/><path d="M96 100 H140 M180 100 H200 V60 H226 M200 100 V140 H226"/></g><rect x="140" y="82" width="40" height="36" fill="#ff5c35"/></svg></div>
+          <p class="label"><b>002</b> Automation Playground</p>
+          <p>Composez et lancez un petit workflow IA, visuellement.</p>
+          <a class="go" href="#exp-playground">Lancer l'expérience →</a>
+        </article>
+        <article class="card" data-reveal>
+          <div class="thumb" aria-hidden="true" style="background:repeating-linear-gradient(100deg, color-mix(in srgb, var(--c-titanium) 55%, var(--bg-raised)) 0 2px, var(--bg-raised) 2px 7px), radial-gradient(circle at 70% 60%, #ff5c3555, transparent 60%)"></div>
+          <p class="label"><b>003</b> Material Study</p>
+          <p>Explorez un matériau procédural avec des paramètres en direct.</p>
+          <a class="go" href="#exp-material">Lancer l'expérience →</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+
+  <section id="exp-playground" class="section" aria-labelledby="p-title">
+    <div class="container exp">
+      <div class="exp-copy" data-reveal>
+        <p class="label"><b>002</b> Expérience</p>
+        <h3 id="p-title">Automation Playground</h3>
+        <p>Choisissez un déclencheur, ce que l'IA doit faire et où va le résultat. Puis lancez-le. C'est une simulation illustrative : rien n'est envoyé.</p>
+      </div>
+      <div class="exp-view playground" data-reveal>
+        <p class="label" id="pg-l1">Quand</p>
+        <div class="pg-row" role="group" aria-labelledby="pg-l1" data-group="when"><button class="chip" aria-pressed="true">Un nouvel e-mail arrive</button><button class="chip" aria-pressed="false">Un formulaire est envoyé</button><button class="chip" aria-pressed="false">Une facture est en retard</button></div>
+        <p class="label" id="pg-l2">Étape IA</p>
+        <div class="pg-row" role="group" aria-labelledby="pg-l2" data-group="ai"><button class="chip" aria-pressed="true">Classer</button><button class="chip" aria-pressed="false">Extraire les données</button><button class="chip" aria-pressed="false">Résumer</button></div>
+        <p class="label" id="pg-l3">Ensuite</p>
+        <div class="pg-row" role="group" aria-labelledby="pg-l3" data-group="then"><button class="chip" aria-pressed="false">Créer un ticket</button><button class="chip" aria-pressed="false">Mettre à jour le CRM</button><button class="chip" aria-pressed="true">Demander une validation</button></div>
+        <div class="pg-flow" id="pg-flow" aria-live="polite"></div>
+        <button class="btn btn-primary" type="button" id="pg-run">▷ Lancer le workflow</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="exp-material" class="section" aria-labelledby="m-title">
+    <div class="container exp">
+      <div class="exp-copy" data-reveal>
+        <p class="label"><b>003</b> Expérience</p>
+        <h3 id="m-title">Material Study</h3>
+        <p>La bande de titane perforée du Burst, entièrement générée dans un shader. Déplacez la lumière avec votre pointeur.</p>
+        <div class="controls">
+          <label>Perforation <input type="range" id="m-holes" min="6" max="40" step="1" value="18" /><output for="m-holes">18</output></label>
+          <label>Brossage <input type="range" id="m-brush" min="0" max="100" step="1" value="60" /><output for="m-brush">60</output></label>
+          <label>Énergie <input type="range" id="m-energy" min="0" max="100" step="1" value="55" /><output for="m-energy">55</output></label>
+        </div>
+      </div>
+      <div class="exp-view" data-reveal><div class="lab-stage" id="material" role="img" aria-label="Material Study : une surface de titane perforée procédurale, éclairée en vermillon par l&#x27;arrière."><canvas id="material-canvas"></canvas></div></div>
+    </div>
+  </section>
+</main>
+<!--@footer-->
+</body>
+</html>

@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 // The Living Blueprint product structure (approved board 02): ceramic base with an
 // engineering grid, glass floors, titanium frame, UI panels and vermilion data flow.
 // Assembles from progress p (0..1) with a staggered rise.
@@ -7,7 +8,7 @@ function uiCanvas(kind, theme) {
   const dark = theme === 'dark';
   const bg = dark ? 'rgba(22,23,27,0.92)' : 'rgba(250,249,246,0.94)', ink = dark ? '#f3f1eb' : '#101114', mute = dark ? '#92979d' : '#5d6268', line = dark ? '#2f3137' : '#d9d6cd';
   g.fillStyle = bg; g.fillRect(0, 0, W, H); g.strokeStyle = line; g.lineWidth = 2; g.strokeRect(1, 1, W - 2, H - 2);
-  g.fillStyle = ink; g.font = '600 26px "Space Grotesk", sans-serif'; g.fillText(kind === 'product' ? 'Digital Product' : 'AI Workflow', 28, 50);
+  g.fillStyle = ink; g.font = '600 26px "Space Grotesk", sans-serif'; g.fillText(t(kind === 'product' ? 'Digital Product' : 'AI Workflow'), 28, 50);
   g.fillStyle = mute; g.font = '500 15px "IBM Plex Mono", monospace'; g.fillText(kind === 'product' ? 'A.01 / INTERFACE' : 'A.03 / AI WORKFLOW', 28, 78);
   if (kind === 'product') {
     for (let i = 0; i < 4; i++) { g.fillStyle = line; g.fillRect(28, 110 + i * 36, 110, 14); }

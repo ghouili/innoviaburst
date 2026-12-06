@@ -14,3 +14,7 @@ p16/
 p16t/
 qa-pages/
 p17/
+.env
+.env.*
+!.env.example
+qa-fr/

@@ -1,4 +1,5 @@
 import './page.js';
+import { t } from './i18n.js';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
@@ -84,7 +85,7 @@ function playground() {
   run.addEventListener('click', async () => {
     run.disabled = true;
     for (let i = 0; i < 3; i++) { draw(i); await wait(900); }
-    draw(); flow.insertAdjacentHTML('beforeend', '<span class="arrow" aria-hidden="true">·</span><span class="note">Done in a simulated run. Nothing was sent.</span>');
+    draw(); flow.insertAdjacentHTML('beforeend', `<span class="arrow" aria-hidden="true">·</span><span class="note">${t('Done in a simulated run. Nothing was sent.')}</span>`);
     run.disabled = false;
   });
 }

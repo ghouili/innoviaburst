@@ -42,18 +42,26 @@
           <label class="field"><span>Name</span><input name="name" autocomplete="name" required /></label>
           <label class="field"><span>Email</span><input name="email" type="email" autocomplete="email" required /></label>
           <label class="field"><span>Company</span><input name="company" autocomplete="organization" /><small>Optional.</small></label>
+          <p class="note">We use these details only to reply about this project.</p>
         </fieldset>
 
         <div data-step="4" hidden>
           <p class="legend label" style="margin-bottom:var(--s-5)"><b>Review</b> / Ready to send</p>
           <dl class="summary" id="summary"></dl>
-          <p class="note">In this prototype nothing is sent from the page. The button opens an email to hello@innoviaburst.com with your answers, so you can check them before sending.</p>
+          <p class="note" id="send-note">The button opens an email to hello@innoviaburst.com with your answers, so you can check them before sending.</p>
+        </div>
+
+        <div data-step="5" hidden tabindex="-1" id="done">
+          <p class="legend label" style="margin-bottom:var(--s-5)"><b>Sent</b> / Thank you</p>
+          <h2 class="display" style="font-size:clamp(2rem,1.4rem + 2vw,3.2rem)">We have your brief<i>.</i></h2>
+          <p class="lede">We will reply to <span id="done-email"></span> with a first scope.</p>
         </div>
 
         <p class="err" id="err" role="alert"></p>
         <div class="form-nav">
           <button class="btn btn-ghost" type="button" id="back" hidden>← Back</button>
           <button class="btn btn-primary" type="submit" id="next">Next <span aria-hidden="true">→</span></button>
+          <button class="btn btn-primary" type="button" id="submit" hidden>Send brief <span aria-hidden="true">→</span></button>
           <a class="btn btn-primary" id="send" href="#" hidden>Send by email <span aria-hidden="true">↗</span></a>
           <a class="btn btn-link" href="mailto:hello@innoviaburst.com">Prefer email? <span aria-hidden="true">→</span></a>
         </div>

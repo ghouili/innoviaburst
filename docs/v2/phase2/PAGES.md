@@ -35,7 +35,26 @@ Approved by Walid: sculpture 01 Lamella and the Phase 1.5 hero. This phase build
 - The founder line says "Building InnoviaBurst since 2023". No team size or years-of-experience claims were added.
 - The product screens are design illustrations with sample data, and the case study says so.
 
+## Phase 2.1 additions
+- **Accessibility.** axe-core (WCAG 2.1 A and AA) runs on all 14 pages, EN and FR, at 1440 and 390, dark and light. It now reports zero violations. Fixed along the way:
+  - the parts-list buttons on home, whose spoken names did not match their visible text
+  - four small contrast misses on Work and Sabboura
+  - the language link's accessible name
+
+  Script: `labs/v2/a11y.mjs`.
+- **Contact form transport.** A port of production's `submitLead` with the same EmailJS template contract (`subject`, `from_name`, `reply_to`, `lead_type`, `message`). Keys are read only from `labs/v2/.env.local`, which is gitignored, with `.env.example` as the template. No key is committed or built in.
+  - Without keys, the form opens a pre-filled email.
+  - With keys, it sends and shows a thank-you state.
+  - A failed send says so and offers the email route with the same answers.
+  - Tested against a mocked EmailJS endpoint for both 200 and 500.
+- **French.** Every page exists under `/fr/` (14 pages in total).
+  - The French copy lives in `labs/v2/i18n/fr.json`, and strings set by JavaScript in `src/i18n.js`.
+  - `i18n/build_fr.py` generates the French pages from the English sources on every build and reports any string left untranslated. It currently reports none.
+  - Every page has an EN/FR switch and `hreflang` alternates, and uses French typography with a space before ? and :.
+  - French display titles are one step smaller so they never touch the visuals.
+- **Motion.** The cinematic clip was re-recorded with the approved hero.
+
 ## Not done
-- The intake does not submit to a backend. Production uses EmailJS, which can be wired in when the page moves into the real site, with keys kept out of the repo.
+- EmailJS needs its keys added to `.env.local` and the lab domain added to the EmailJS Domains allowlist before real sends.
 - The About board uses a photograph. A studio render stands in until a real photo is chosen.
-- No French version yet.
+- No Arabic version yet. Right-to-left needs its own layout pass.

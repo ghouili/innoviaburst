@@ -1,3 +1,4 @@
+import { t } from './i18n.js';
 // Shared page chrome: theme toggle (circular view-transition reveal), mobile menu sheet, header state.
 // The home page passes its own theme handler so the 3D stage can follow the change.
 const root = document.documentElement;
@@ -9,7 +10,7 @@ export const onThemeChange = (fn) => listeners.add(fn);
 function syncThemeUI() {
   const light = root.dataset.theme === 'light';
   const btn = document.querySelector('.theme-toggle');
-  if (btn) { btn.setAttribute('aria-pressed', String(light)); btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme'); }
+  if (btn) { btn.setAttribute('aria-pressed', String(light)); btn.setAttribute('aria-label', t(light ? 'Switch to dark theme' : 'Switch to light theme')); }
   const meta = document.querySelector('meta[name="theme-color"]'); if (meta) meta.content = light ? '#f3f1eb' : '#101114';
 }
 
@@ -35,7 +36,7 @@ export function initChrome({ themeHandler } = {}) {
   const menuBtn = document.querySelector('.menu'), sheet = document.getElementById('menu-sheet');
   if (menuBtn && sheet) {
     const setOpen = (open) => {
-      sheet.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      sheet.hidden = !open; menuBtn.setAttribute('aria-expanded', String(open)); menuBtn.setAttribute('aria-label', t(open ? 'Close menu' : 'Open menu'));
       root.classList.toggle('menu-open', open);
       if (open) sheet.querySelector('a')?.focus(); else menuBtn.focus({ preventScroll: true });
     };

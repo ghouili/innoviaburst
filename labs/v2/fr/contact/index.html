@@ -1,0 +1,76 @@
+<!doctype html>
+<!-- generated from /contact/index.html by i18n/build_fr.py: edit the English source and fr.json -->
+<html lang="fr" data-theme="dark">
+<head>
+<!--@head-->
+<title>Démarrer un projet · innoviaBURST (prototype V2)</title>
+<meta name="description" content="Dites à InnoviaBurst ce que vous voulez construire. Quatre étapes courtes." />
+<script type="module" src="/src/contact.js"></script>
+</head>
+<body class="page" data-page="contact">
+<!--@header-->
+<main id="main">
+  <div class="container intake-wrap">
+    <div class="intake">
+      <p class="crumb"><b>Démarrer un projet</b> /</p>
+      <h1 class="display xl" style="font-size:clamp(3rem,1.4rem + 6vw,7.2rem)" id="intake-title">Que construit‑on<br />ensemble <i>?</i></h1>
+      <form id="intake" novalidate aria-labelledby="intake-title" style="margin-top:var(--s-8)">
+        <div class="progress" aria-hidden="true"><span id="step-n">1/4</span><span class="bars"><span class="on"></span><span></span><span></span><span></span></span></div>
+        <p class="sr-only" id="step-live" aria-live="polite">Étape 1 sur 4</p>
+
+        <fieldset data-step="0">
+          <legend><b>01</b> / Votre objectif</legend>
+          <label class="opt"><input type="radio" name="goal" value="Automatiser un workflow" data-key="automate" /> Automatiser un workflow</label>
+          <label class="opt"><input type="radio" name="goal" value="Lancer un produit numérique" data-key="product" /> Lancer un produit numérique</label>
+          <label class="opt"><input type="radio" name="goal" value="Créer une expérience web" data-key="web" /> Créer une expérience web</label>
+          <label class="opt"><input type="radio" name="goal" value="Autre chose" data-key="other" /> Autre chose</label>
+        </fieldset>
+
+        <fieldset data-step="1" hidden>
+          <legend><b>02</b> / L'idée</legend>
+          <label class="field"><span>Que doit-il faire ?</span><textarea name="idea" maxlength="1200" placeholder="Quelques lignes suffisent. Qui l&#x27;utilise, et qu&#x27;est-ce qui change pour eux ?"></textarea><small>Facultatif, mais cela nous aide à revenir avec un périmètre utile.</small></label>
+        </fieldset>
+
+        <fieldset data-step="2" hidden>
+          <legend><b>03</b> / Calendrier</legend>
+          <label class="opt"><input type="radio" name="timing" value="Dès que possible" /> Dès que possible</label>
+          <label class="opt"><input type="radio" name="timing" value="Dans les trois prochains mois" /> Dans les trois prochains mois</label>
+          <label class="opt"><input type="radio" name="timing" value="Simple exploration" /> Simple exploration</label>
+        </fieldset>
+
+        <fieldset data-step="3" hidden>
+          <legend><b>04</b> / Comment vous joindre</legend>
+          <label class="field"><span>Nom</span><input name="name" autocomplete="name" required /></label>
+          <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required /></label>
+          <label class="field"><span>Entreprise</span><input name="company" autocomplete="organization" /><small>Facultatif.</small></label>
+          <p class="note">Nous utilisons ces informations uniquement pour vous répondre sur ce projet.</p>
+        </fieldset>
+
+        <div data-step="4" hidden>
+          <p class="legend label" style="margin-bottom:var(--s-5)"><b>Récapitulatif</b> / Prêt à envoyer</p>
+          <dl class="summary" id="summary"></dl>
+          <p class="note" id="send-note">Le bouton ouvre un e-mail à hello@innoviaburst.com avec vos réponses, pour que vous puissiez les vérifier avant l'envoi.</p>
+        </div>
+
+        <div data-step="5" hidden tabindex="-1" id="done">
+          <p class="legend label" style="margin-bottom:var(--s-5)"><b>Envoyé</b> / Merci</p>
+          <h2 class="display" style="font-size:clamp(2rem,1.4rem + 2vw,3.2rem)">Nous avons votre brief<i>.</i></h2>
+          <p class="lede">Nous répondrons à <span id="done-email"></span> avec un premier périmètre.</p>
+        </div>
+
+        <p class="err" id="err" role="alert"></p>
+        <div class="form-nav">
+          <button class="btn btn-ghost" type="button" id="back" hidden>← Retour</button>
+          <button class="btn btn-primary" type="submit" id="next">Suivant <span aria-hidden="true">→</span></button>
+          <button class="btn btn-primary" type="button" id="submit" hidden>Envoyer le brief <span aria-hidden="true">→</span></button>
+          <a class="btn btn-primary" id="send" href="#" hidden>Envoyer par e-mail <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-link" href="mailto:hello@innoviaburst.com">Vous préférez l'e-mail ? <span aria-hidden="true">→</span></a>
+        </div>
+      </form>
+    </div>
+    <div class="intake-art" aria-hidden="true"><svg viewBox="0 0 100 100"><path d="M53.45 33.44 L56.21 5.84 L43.79 5.84 L46.55 33.44 Z M66.24 45.27 L89.96 35.79 L84.13 24.82 L63.00 39.18 Z M62.22 61.70 L83.22 78.08 L89.80 67.55 L65.87 55.85 Z M46.55 66.56 L43.79 94.16 L56.21 94.16 L53.45 66.56 Z M34.13 55.85 L11.60 66.67 L18.18 77.21 L37.78 61.70 Z M37.78 38.30 L17.01 22.06 L10.43 32.60 L34.13 44.15 Z" /></svg></div>
+  </div>
+</main>
+<!--@footer-->
+</body>
+</html>
