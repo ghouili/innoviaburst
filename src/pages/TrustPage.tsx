@@ -8,6 +8,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { BookingModal } from "@/components/BookingModal";
 import { SkipLink } from "@/components/SkipLink";
 import { Button } from "@/components/ui/button";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import {
   ArrowLeft,
   ArrowRight,
@@ -200,9 +201,9 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen bg-background">
+      <main id="main-content" className="pt-20 min-h-screen">
         {/* Hero */}
-        <section className="py-14 lg:py-20 bg-gradient-hero border-b border-border/60">
+        <section className="section-y bg-gradient-hero border-b border-border/60">
           <div className="container mx-auto px-4 lg:px-6">
             <Link
               to="/"
@@ -215,8 +216,8 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
             <div className="grid lg:grid-cols-[1.1fr,0.9fr] gap-10 items-center">
               <div className="space-y-6">
                 <div className="space-y-4">
-                  <p className="text-sm font-semibold text-secondary uppercase tracking-wide">{t("trustPage.badge")}</p>
-                  <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
+                  <p className="eyebrow">{t("trustPage.badge")}</p>
+                  <h1 className="display-1">
                     {t("trustPage.title")} <span className="text-gradient-brand">{t("trustPage.titleHighlight")}</span>
                   </h1>
                   <p className="text-lg text-muted-foreground max-w-2xl">
@@ -247,7 +248,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
                     (item) => (
                       <div
                         key={item}
-                        className="flex justify-center px-3 py-2 rounded-lg border border-border/70 bg-card text-xs font-semibold text-muted-foreground min-h-[36px] items-center"
+                        className="tag tag-muted justify-center text-center min-h-[36px]"
                       >
                         {item}
                       </div>
@@ -257,7 +258,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
               </div>
 
               <div className="hidden lg:block">
-                <div className="p-6 rounded-2xl border border-border bg-card shadow-card">
+                <div className="p-6 rounded-2xl border border-border bg-card">
                   <div className="flex items-center gap-3 mb-4">
                     <Shield className="w-5 h-5 text-secondary" />
                     <p className="text-sm font-semibold text-foreground">{t("trustPage.trustPackHighlights.title")}</p>
@@ -294,8 +295,8 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
           <div className="lg:grid lg:grid-cols-[280px_minmax(0,1fr)] gap-6 lg:gap-10 lg:items-start">
             {/* Sticky Table of Contents - Desktop */}
             <aside className="hidden lg:block">
-              <nav className="lg:sticky lg:top-[88px] max-h-[calc(100vh-104px)] overflow-y-auto rounded-lg border border-border bg-card px-6 py-8 shadow-card scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
-                <p className="text-sm font-semibold text-foreground mb-3">{t("trustPage.toc.title")}</p>
+              <nav className="lg:sticky lg:top-[88px] max-h-[calc(100vh-104px)] overflow-y-auto rounded-lg border border-border bg-card px-6 py-8 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
+                <p className="eyebrow mb-3">{t("trustPage.toc.title")}</p>
                 <div className="space-y-1" aria-label="Trust and Compliance table of contents">
                   {tocItems.map((item) => {
                     const isActive = activeSection === item.id;
@@ -312,7 +313,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
                         }`}
                       >
                         <span
-                          className={`absolute left-0 top-2 bottom-2 w-1 rounded-full transition-all ${
+                          className={`absolute left-0 top-2 bottom-2 w-1 transition-all ${
                             isActive ? "bg-secondary" : "bg-transparent"
                           }`}
                           aria-hidden
@@ -334,7 +335,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
                   aria-expanded={mobileTocOpen}
                   aria-controls="mobile-toc-panel"
                   onClick={() => setMobileTocOpen((open) => !open)}
-                  className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-border bg-card text-sm font-semibold text-foreground shadow-card min-h-[44px]"
+                  className="w-full flex items-center justify-between gap-3 px-4 py-3 rounded-xl border border-border bg-card text-sm font-semibold text-foreground min-h-[44px]"
                 >
                   <span>{t("trustPage.toc.title")}</span>
                   <ChevronDown
@@ -362,7 +363,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
                           <span className="pl-1">{item.label}</span>
                           <ArrowRight className="w-4 h-4" />
                           <span
-                            className={`absolute left-0 top-2 bottom-2 w-1 rounded-full ${
+                            className={`absolute left-0 top-2 bottom-2 w-1 ${
                               isActive ? "bg-secondary" : "bg-transparent"
                             }`}
                             aria-hidden
@@ -376,21 +377,20 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
 
               {/* Trust Pack at a glance */}
               <section id="trust-pack" className="scroll-mt-24 space-y-6">
-                <div className="flex items-start gap-3">
-                  <div className="w-1.5 h-12 bg-secondary rounded-full" aria-hidden />
-                  <div className="space-y-2">
-                    <h2 className="text-2xl font-bold text-foreground">{t("trustPage.trustPack.title")}</h2>
-                    <p className="text-muted-foreground max-w-2xl">
-                      {t("trustPage.trustPack.subtitle")}
-                    </p>
-                  </div>
-                </div>
+                <SectionHeader
+                  index="01"
+                  label={t("sectionLabels.overview")}
+                  title={t("trustPage.trustPack.title")}
+                  aside={t("trustPage.trustPack.subtitle")}
+                  size="md"
+                  className="mb-0"
+                />
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                   {trustPackItems.map((item) => (
                     <div
                       key={item.key}
-                      className="p-5 bg-card rounded-xl border border-border shadow-card h-full flex flex-col gap-3"
+                      className="row-top h-full flex flex-col gap-3"
                     >
                       <h3 className="font-semibold text-foreground">{item.title}</h3>
                       <p className="text-sm text-muted-foreground">{item.subtitle}</p>
@@ -402,24 +402,20 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
 
               {/* Security posture */}
               <section id="security" className="scroll-mt-24 space-y-6">
-                <div className="flex items-start gap-3">
-                  <div className="w-1.5 h-12 bg-secondary rounded-full" aria-hidden />
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-secondary">
-                      <Shield className="w-4 h-4" />
-                      {t("trustPage.security.title")}
-                    </div>
-                    <p className="text-muted-foreground max-w-3xl">
-                      {t("trustPage.security.subtitle")}
-                    </p>
-                  </div>
-                </div>
+                <SectionHeader
+                  index="02"
+                  label={t("sectionLabels.security")}
+                  title={t("trustPage.security.title")}
+                  aside={t("trustPage.security.subtitle")}
+                  size="md"
+                  className="mb-0"
+                />
 
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                   {securityItems.map((item) => (
                     <div
                       key={item.key}
-                      className="p-5 bg-card rounded-xl border border-border shadow-card h-full flex flex-col gap-3"
+                      className="row-top h-full flex flex-col gap-3"
                     >
                       <h3 className="font-semibold text-foreground">{item.title}</h3>
                       <ul className="space-y-2 text-sm text-muted-foreground">
@@ -437,18 +433,14 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
 
               {/* Sub-processors */}
               <section id="subprocessors" className="scroll-mt-24 space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-1.5 h-12 bg-secondary rounded-full" aria-hidden />
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-secondary">
-                      <Users className="w-4 h-4" />
-                      {t("trustPage.subprocessors.title")}
-                    </div>
-                    <p className="text-muted-foreground max-w-3xl">
-                      {t("trustPage.subprocessors.subtitle")}
-                    </p>
-                  </div>
-                </div>
+                <SectionHeader
+                  index="03"
+                  label={t("sectionLabels.vendors")}
+                  title={t("trustPage.subprocessors.title")}
+                  aside={t("trustPage.subprocessors.subtitle")}
+                  size="md"
+                  className="mb-0"
+                />
 
                 <div className="grid gap-3 max-w-3xl">
                   {(t("trustPage.subprocessors.bullets", { returnObjects: true }) as string[]).map(
@@ -478,23 +470,19 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
 
               {/* Contracts & DPA */}
               <section id="contracts" className="scroll-mt-24 space-y-6">
-                <div className="flex items-start gap-3">
-                  <div className="w-1.5 h-12 bg-secondary rounded-full" aria-hidden />
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-secondary">
-                      <Scale className="w-4 h-4" />
-                      {t("trustPage.contracts.title")}
-                    </div>
-                    <p className="text-muted-foreground max-w-3xl">
-                      {t("trustPage.contracts.subtitle")}
-                    </p>
-                  </div>
-                </div>
+                <SectionHeader
+                  index="04"
+                  label={t("sectionLabels.contracts")}
+                  title={t("trustPage.contracts.title")}
+                  aside={t("trustPage.contracts.subtitle")}
+                  size="md"
+                  className="mb-0"
+                />
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {(t("trustPage.contracts.items", { returnObjects: true }) as string[]).map(
                     (item) => (
-                      <div key={item} className="flex items-start gap-2 p-3 bg-card rounded-lg border border-border">
+                      <div key={item} className="flex items-start gap-2 py-3 border-t border-border">
                         <FileText className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
                         <span className="text-sm text-muted-foreground">{item}</span>
                       </div>
@@ -505,18 +493,14 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
 
               {/* International transfers */}
               <section id="transfers" className="scroll-mt-24 space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-1.5 h-12 bg-secondary rounded-full" aria-hidden />
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-secondary">
-                      <Globe2 className="w-4 h-4" />
-                      {t("trustPage.transfers.title")}
-                    </div>
-                    <p className="text-muted-foreground max-w-3xl">
-                      {t("trustPage.transfers.subtitle")}
-                    </p>
-                  </div>
-                </div>
+                <SectionHeader
+                  index="05"
+                  label={t("sectionLabels.transfers")}
+                  title={t("trustPage.transfers.title")}
+                  aside={t("trustPage.transfers.subtitle")}
+                  size="md"
+                  className="mb-0"
+                />
                 <div className="p-5 bg-card rounded-xl border border-border max-w-3xl space-y-3">
                   <div className="flex items-start gap-3">
                     <FileCheck className="w-4 h-4 text-secondary mt-1" />
@@ -534,25 +518,21 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
 
               {/* AI oversight */}
               <section id="ai" className="scroll-mt-24 space-y-6">
-                <div className="flex items-start gap-3">
-                  <div className="w-1.5 h-12 bg-secondary rounded-full" aria-hidden />
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-secondary">
-                      <Bot className="w-4 h-4" />
-                      {t("trustPage.ai.title")}
-                    </div>
-                    <p className="text-muted-foreground max-w-3xl">
-                      {t("trustPage.ai.subtitle")}
-                    </p>
-                  </div>
-                </div>
+                <SectionHeader
+                  index="06"
+                  label={t("sectionLabels.aiOversight")}
+                  title={t("trustPage.ai.title")}
+                  aside={t("trustPage.ai.subtitle")}
+                  size="md"
+                  className="mb-0"
+                />
 
                 <ul className="space-y-3 max-w-3xl">
                   {(t("trustPage.ai.items", { returnObjects: true }) as string[]).map(
                     (item, index) => (
                       <li key={index} className="flex items-start gap-3">
-                        <div className="w-6 h-6 rounded-full bg-accent/20 text-accent-strong flex items-center justify-center text-xs font-bold shrink-0">
-                          {index + 1}
+                        <div className="w-7 pt-0.5 font-mono text-xs font-medium text-accent-strong shrink-0">
+                          {String(index + 1).padStart(2, "0")}
                         </div>
                         <p className="text-sm text-muted-foreground">{item}</p>
                       </li>
@@ -563,23 +543,19 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
 
               {/* DPIA support */}
               <section id="dpia" className="scroll-mt-24 space-y-6">
-                <div className="flex items-start gap-3">
-                  <div className="w-1.5 h-12 bg-secondary rounded-full" aria-hidden />
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-secondary">
-                      <ClipboardList className="w-4 h-4" />
-                      {t("trustPage.dpia.title")}
-                    </div>
-                    <p className="text-muted-foreground max-w-3xl">
-                      {t("trustPage.dpia.subtitle")}
-                    </p>
-                  </div>
-                </div>
+                <SectionHeader
+                  index="07"
+                  label={t("sectionLabels.dpia")}
+                  title={t("trustPage.dpia.title")}
+                  aside={t("trustPage.dpia.subtitle")}
+                  size="md"
+                  className="mb-0"
+                />
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
                   {(t("trustPage.dpia.items", { returnObjects: true }) as string[]).map(
                     (item) => (
-                      <div key={item} className="flex items-start gap-2 p-3 bg-card rounded-lg border border-border">
+                      <div key={item} className="flex items-start gap-2 py-3 border-t border-border">
                         <FileText className="w-4 h-4 text-secondary shrink-0 mt-0.5" />
                         <span className="text-sm text-muted-foreground">{item}</span>
                       </div>
@@ -590,22 +566,18 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
 
               {/* What you can request */}
               <section id="requests" className="scroll-mt-24 space-y-4">
-                <div className="flex items-start gap-3">
-                  <div className="w-1.5 h-12 bg-secondary rounded-full" aria-hidden />
-                  <div className="space-y-2">
-                    <div className="flex items-center gap-2 text-sm font-semibold text-secondary">
-                      <FileCheck className="w-4 h-4" />
-                      {t("trustPage.requests.title")}
-                    </div>
-                    <p className="text-muted-foreground max-w-3xl">
-                      {t("trustPage.requests.subtitle")}
-                    </p>
-                  </div>
-                </div>
+                <SectionHeader
+                  index="08"
+                  label={t("sectionLabels.documents")}
+                  title={t("trustPage.requests.title")}
+                  aside={t("trustPage.requests.subtitle")}
+                  size="md"
+                  className="mb-0"
+                />
 
                 <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   {requestItems.map((item) => (
-                    <div key={item} className="p-4 rounded-lg border border-border bg-card text-sm text-foreground font-semibold">
+                    <div key={item} className="row-top pb-2 text-sm text-foreground font-semibold">
                       {item}
                     </div>
                   ))}
@@ -614,8 +586,8 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
 
               {/* Contact */}
               <section id="contact" className="scroll-mt-24 space-y-6">
-                <div className="p-6 rounded-2xl border border-border bg-gradient-hero shadow-card text-center">
-                  <h2 className="text-2xl font-bold text-foreground mb-3">{t("trustPage.contact.title")}</h2>
+                <div className="row-top pt-10 pb-4 text-center">
+                  <h2 className="display-2 mb-3">{t("trustPage.contact.title")}</h2>
                   <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
                     {t("trustPage.contact.subtitle")}
                   </p>

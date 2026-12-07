@@ -53,29 +53,30 @@ export default function SubprocessorsPage() {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen bg-background">
-        <section className="py-16 lg:py-24">
+      <main id="main-content" className="pt-20 min-h-screen">
+        <section className="section-y">
           <div className="container mx-auto px-4 lg:px-6 max-w-5xl">
             <Link to="/trust" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
               <ArrowLeft className="w-4 h-4" />
               {t("subprocessorsPage.back")}
             </Link>
 
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t("subprocessorsPage.title")}</h1>
-            <p className="text-muted-foreground mb-8 max-w-2xl">
+            <p className="eyebrow mb-5">{t("sectionLabels.legal")}</p>
+            <h1 className="display-1 mb-6">{t("subprocessorsPage.title")}</h1>
+            <p className="lede mb-12 max-w-2xl">
               {t("subprocessorsPage.intro")}
             </p>
 
             {/* Sub-processors Table */}
             <div className="overflow-x-auto mb-12">
-              <table className="w-full text-sm border border-border rounded-xl overflow-hidden">
-                <thead className="bg-muted">
+              <table className="w-full text-sm border-t border-input">
+                <thead>
                   <tr>
-                    <th className="py-4 px-4 text-left font-semibold text-foreground">{t("subprocessorsPage.table.vendor")}</th>
-                    <th className="py-4 px-4 text-left font-semibold text-foreground">{t("subprocessorsPage.table.purpose")}</th>
-                    <th className="py-4 px-4 text-left font-semibold text-foreground">{t("subprocessorsPage.table.dataCategories")}</th>
-                    <th className="py-4 px-4 text-left font-semibold text-foreground">{t("subprocessorsPage.table.location")}</th>
-                    <th className="py-4 px-4 text-left font-semibold text-foreground">{t("subprocessorsPage.table.notes")}</th>
+                    <th className="py-4 px-4 text-left font-mono text-xs font-medium uppercase tracking-[0.06em] text-muted-foreground">{t("subprocessorsPage.table.vendor")}</th>
+                    <th className="py-4 px-4 text-left font-mono text-xs font-medium uppercase tracking-[0.06em] text-muted-foreground">{t("subprocessorsPage.table.purpose")}</th>
+                    <th className="py-4 px-4 text-left font-mono text-xs font-medium uppercase tracking-[0.06em] text-muted-foreground">{t("subprocessorsPage.table.dataCategories")}</th>
+                    <th className="py-4 px-4 text-left font-mono text-xs font-medium uppercase tracking-[0.06em] text-muted-foreground">{t("subprocessorsPage.table.location")}</th>
+                    <th className="py-4 px-4 text-left font-mono text-xs font-medium uppercase tracking-[0.06em] text-muted-foreground">{t("subprocessorsPage.table.notes")}</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -94,15 +95,15 @@ export default function SubprocessorsPage() {
 
             {/* Notes */}
             <div className="space-y-4">
-              <div className="p-4 bg-muted rounded-xl">
-                <h3 className="font-semibold text-foreground mb-2">{t("subprocessorsPage.updates.title")}</h3>
+              <div className="row-top pb-4">
+                <h3 className="display-3 mb-3">{t("subprocessorsPage.updates.title")}</h3>
                 <p className="text-sm text-muted-foreground">
                   {t("subprocessorsPage.updates.body")}
                 </p>
               </div>
 
-              <div className="p-4 bg-card rounded-xl border border-border">
-                <h3 className="font-semibold text-foreground mb-2">{t("subprocessorsPage.fullList.title")}</h3>
+              <div className="row-top pb-4">
+                <h3 className="display-3 mb-3">{t("subprocessorsPage.fullList.title")}</h3>
                 <p className="text-sm text-muted-foreground mb-4">
                   {t("subprocessorsPage.fullList.body")}
                 </p>

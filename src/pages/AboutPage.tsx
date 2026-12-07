@@ -54,28 +54,28 @@ export default function AboutPage() {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen bg-background">
+      <main id="main-content" className="pt-20 min-h-screen">
         {/* Hero */}
-        <section className="py-16 lg:py-24 bg-gradient-hero">
+        <section className="section-y bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6 max-w-3xl">
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent-strong mb-4">{t("about.hero.eyebrow")}</p>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground mb-6">{t("about.hero.title")}</h1>
+            <p className="eyebrow eyebrow-accent mb-4">{t("about.hero.eyebrow")}</p>
+            <h1 className="display-1 mb-6">{t("about.hero.title")}</h1>
             <p className="text-lg text-muted-foreground">{t("about.hero.lede")}</p>
           </div>
         </section>
 
         {/* Mission */}
-        <section className="py-12 lg:py-16 border-b border-border">
+        <section className="section-y-sm border-b border-border">
           <div className="container mx-auto px-4 lg:px-6 max-w-3xl">
-            <h2 className="text-2xl font-bold text-foreground mb-4">{t("about.mission.title")}</h2>
+            <h2 className="display-2 mb-4">{t("about.mission.title")}</h2>
             <p className="text-base text-muted-foreground leading-relaxed">{t("about.mission.body")}</p>
           </div>
         </section>
 
         {/* What we do */}
-        <section className="py-12 lg:py-16">
+        <section className="section-y-sm">
           <div className="container mx-auto px-4 lg:px-6 max-w-4xl">
-            <h2 className="text-2xl font-bold text-foreground mb-3">{t("about.what.title")}</h2>
+            <h2 className="display-2 mb-3">{t("about.what.title")}</h2>
             <p className="text-base text-muted-foreground mb-8 max-w-2xl">{t("about.what.body")}</p>
             <div className="grid sm:grid-cols-2 gap-6">
               {whatItems.map((item, i) => {
@@ -93,9 +93,9 @@ export default function AboutPage() {
         </section>
 
         {/* How we work */}
-        <section className="py-12 lg:py-16 bg-muted/30">
+        <section className="section-y-sm bg-muted/30">
           <div className="container mx-auto px-4 lg:px-6 max-w-4xl">
-            <h2 className="text-2xl font-bold text-foreground mb-8">{t("about.approach.title")}</h2>
+            <h2 className="display-2 mb-8">{t("about.approach.title")}</h2>
             <div className="grid sm:grid-cols-2 gap-6">
               {approachItems.map((item, i) => {
                 const Icon = APPROACH_ICONS[i] ?? ShieldCheck;
@@ -116,9 +116,9 @@ export default function AboutPage() {
         </section>
 
         {/* Leadership / founder */}
-        <section className="py-12 lg:py-16 border-t border-border">
+        <section className="section-y-sm border-t border-border">
           <div className="container mx-auto px-4 lg:px-6 max-w-3xl">
-            <h2 className="text-2xl font-bold text-foreground mb-6">{t("about.founder.title")}</h2>
+            <h2 className="display-2 mb-6">{t("about.founder.title")}</h2>
             {hasFounder() ? (
               <div className="p-6 bg-card rounded-2xl border border-border">
                 <p className="text-lg font-bold text-foreground">{ORG_FACTS.founder.name}</p>
@@ -145,9 +145,9 @@ export default function AboutPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-16 lg:py-24 bg-gradient-hero">
+        <section className="section-y bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6 text-center max-w-2xl">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">{t("about.cta.title")}</h2>
+            <h2 className="display-2 mb-4">{t("about.cta.title")}</h2>
             <p className="text-muted-foreground mb-8">{t("about.cta.body")}</p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button variant="hero" size="lg" onClick={() => setBookingOpen(true)} className="min-h-[48px] sm:min-h-[52px] px-5 sm:px-8">

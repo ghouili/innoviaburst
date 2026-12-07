@@ -1,4 +1,34 @@
 {
+  "sectionLabels": {
+    "method": "Method",
+    "scope": "Scope",
+    "answers": "Answers",
+    "timeline": "Timeline",
+    "objections": "Objections",
+    "founder": "Founder note",
+    "builds": "Representative builds",
+    "outcomes": "Outcomes",
+    "inputs": "Your inputs",
+    "faq": "FAQ",
+    "tracks": "Tracks",
+    "formats": "Formats",
+    "audience": "Audience",
+    "process": "Process",
+    "sectors": "Sectors",
+    "upcoming": "In preparation",
+    "overview": "Overview",
+    "security": "Security",
+    "vendors": "Vendors",
+    "contracts": "Contracts",
+    "transfers": "Transfers",
+    "aiOversight": "AI oversight",
+    "dpia": "DPIA",
+    "documents": "Documents",
+    "library": "Library",
+    "catalogue": "Catalogue",
+    "legal": "Legal",
+    "allWork": "All work"
+  },
   "nav": {
     "aiOpsSprint": "AI Ops Sprint",
     "automationBuild": "Automation Build",
@@ -785,7 +815,7 @@
     "pilotLabel": "Pilot Case Study",
     "founderCredibility": {
       "title": "Built by Engineers",
-      "point1": "10+ years in software delivery & automation",
+      "point1": "5+ years in software delivery & automation",
       "point2": "Deep technical expertise in AI/ML systems",
       "point3": "Proven delivery process with UK/EU clients"
     },
@@ -2649,7 +2679,7 @@
     "viewFullCaseStudy": "View full case study",
     "founderHeading": "Built by Engineers, for Business Impact",
     "founderBullets": [
-      "10+ years of software engineering and automation experience",
+      "5+ years of software engineering and automation experience",
       "Proven delivery process: scope → build → handover → support",
       "Deep expertise in integration patterns and AI/ML workflows"
     ],
@@ -3165,7 +3195,7 @@
         "ip": "Own your IP"
       },
       "founderName": "Walid Ghouili",
-      "founderRole": "Founder & CEO, InnoviaBurst"
+      "founderRole": "Founder & CTO, InnoviaBurst"
     }
   },
   "notFound": {

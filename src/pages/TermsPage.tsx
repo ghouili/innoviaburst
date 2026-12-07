@@ -37,41 +37,42 @@ export default function TermsPage() {
       <SkipLink />
       <Navbar />
 
-      <main id="main-content" className="pt-20 min-h-screen bg-background">
-        <section className="py-16 lg:py-24">
+      <main id="main-content" className="pt-20 min-h-screen">
+        <section className="section-y">
           <div className="container mx-auto px-4 lg:px-6 max-w-4xl">
             <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
               <ArrowLeft className="w-4 h-4" />
               {t("common.backToHome")}
             </Link>
 
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t("termsPage.title")}</h1>
-            <p className="text-sm text-muted-foreground mb-8">{t("termsPage.lastUpdated")}</p>
+            <p className="eyebrow mb-5">{t("sectionLabels.legal")}</p>
+            <h1 className="display-1 mb-6">{t("termsPage.title")}</h1>
+            <p className="plate mb-12">{t("termsPage.lastUpdated")}</p>
 
             <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8">
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("termsPage.sections.agreement.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("termsPage.sections.agreement.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("termsPage.sections.agreement.body")}
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("termsPage.sections.aboutUs.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("termsPage.sections.aboutUs.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("termsPage.sections.aboutUs.body")}
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("termsPage.sections.services.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("termsPage.sections.services.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("termsPage.sections.services.body")}
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("termsPage.sections.websiteUse.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("termsPage.sections.websiteUse.title")}</h2>
                 <p className="text-muted-foreground mb-3">{t("termsPage.sections.websiteUse.intro")}</p>
                 <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
                   {(t("termsPage.sections.websiteUse.items", { returnObjects: true }) as string[]).map((item, i) => (
@@ -80,44 +81,44 @@ export default function TermsPage() {
                 </ul>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("termsPage.sections.ip.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("termsPage.sections.ip.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("termsPage.sections.ip.body")}
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("termsPage.sections.liability.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("termsPage.sections.liability.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("termsPage.sections.liability.body")}
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("termsPage.sections.privacy.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("termsPage.sections.privacy.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("termsPage.sections.privacy.body")}{" "}
                   <Link to="/privacy" className="text-accent-strong hover:underline">{t("termsPage.sections.privacy.linkText")}</Link>.
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("termsPage.sections.changes.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("termsPage.sections.changes.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("termsPage.sections.changes.body")}
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("termsPage.sections.governingLaw.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("termsPage.sections.governingLaw.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("termsPage.sections.governingLaw.body")}
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("termsPage.sections.contact.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("termsPage.sections.contact.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("termsPage.sections.contact.body")}
                 </p>

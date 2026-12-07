@@ -31,12 +31,12 @@ export function OfferProofStrip({ headline, items }: { headline?: string; items?
   ];
 
   return (
-    <section className="border-y border-border bg-muted/20" aria-label={t("offerPage.ui.proof.label")}>
+    <section className="border-y border-border" aria-label={t("offerPage.ui.proof.label")}>
       <div className="container mx-auto px-4 lg:px-6 py-6">
         {hasTools ? (
           <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground mb-3">
+              <p className="eyebrow mb-3">
                 {headline ?? t("offerPage.ui.proof.headline")}
               </p>
               <ul className="flex flex-wrap items-center gap-2.5">
@@ -46,7 +46,7 @@ export function OfferProofStrip({ headline, items }: { headline?: string; items?
                     /* grayscale/hover applies to real logo marks once they drop in.
                        No resting opacity: dimming the text put it at 3.38:1, under
                        the 4.5 AA floor — greyscale must not cost legibility. */
-                    className="inline-flex h-9 items-center rounded-lg border border-border bg-card px-3 text-sm font-semibold text-muted-foreground grayscale transition-[filter] hover:grayscale-0"
+                    className="tag tag-muted h-9"
                   >
                     <span>{tool}</span>
                   </li>
@@ -58,7 +58,7 @@ export function OfferProofStrip({ headline, items }: { headline?: string; items?
               {compliance.slice(0, 2).map(({ Icon, label }) => (
                 <li
                   key={label}
-                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-border bg-card px-3 text-sm font-medium text-muted-foreground"
+                  className="tag tag-muted h-9"
                 >
                   <Icon className="w-4 h-4 shrink-0" aria-hidden="true" />
                   {label}
@@ -70,10 +70,10 @@ export function OfferProofStrip({ headline, items }: { headline?: string; items?
           <ul className="grid gap-4 sm:grid-cols-3">
             {compliance.map(({ Icon, label }) => (
               <li key={label} className="flex items-center gap-3">
-                <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-border bg-card">
-                  <Icon className="w-4 h-4 text-accent" aria-hidden="true" />
+                <span className="icon-tile icon-tile-outline h-9 w-9">
+                  <Icon className="w-4 h-4" aria-hidden="true" />
                 </span>
-                <span className="text-sm font-medium text-muted-foreground">{label}</span>
+                <span className="eyebrow">{label}</span>
               </li>
             ))}
           </ul>

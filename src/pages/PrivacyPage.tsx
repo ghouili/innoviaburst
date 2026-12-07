@@ -37,20 +37,21 @@ export default function PrivacyPage() {
       <SkipLink />
       <Navbar />
 
-      <main id="main-content" className="pt-20 min-h-screen bg-background">
-        <section className="py-16 lg:py-24">
+      <main id="main-content" className="pt-20 min-h-screen">
+        <section className="section-y">
           <div className="container mx-auto px-4 lg:px-6 max-w-4xl">
             <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
               <ArrowLeft className="w-4 h-4" />
               {t("common.backToHome")}
             </Link>
 
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t("privacyPage.title")}</h1>
-            <p className="text-sm text-muted-foreground mb-8">{t("privacyPage.lastUpdated")}</p>
+            <p className="eyebrow mb-5">{t("sectionLabels.legal")}</p>
+            <h1 className="display-1 mb-6">{t("privacyPage.title")}</h1>
+            <p className="plate mb-12">{t("privacyPage.lastUpdated")}</p>
 
             <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8">
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("privacyPage.sections.whoWeAre.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("privacyPage.sections.whoWeAre.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("privacyPage.sections.whoWeAre.body")}
                 </p>
@@ -59,8 +60,8 @@ export default function PrivacyPage() {
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("privacyPage.sections.whatWeCollect.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("privacyPage.sections.whatWeCollect.title")}</h2>
                 <p className="text-muted-foreground mb-3">{t("privacyPage.sections.whatWeCollect.intro")}</p>
                 <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
                   {(t("privacyPage.sections.whatWeCollect.items", { returnObjects: true }) as { label: string; text: string }[]).map((item, i) => (
@@ -69,8 +70,8 @@ export default function PrivacyPage() {
                 </ul>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("privacyPage.sections.howWeUse.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("privacyPage.sections.howWeUse.title")}</h2>
                 <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
                   {(t("privacyPage.sections.howWeUse.items", { returnObjects: true }) as string[]).map((item, i) => (
                     <li key={i}>{item}</li>
@@ -78,8 +79,8 @@ export default function PrivacyPage() {
                 </ul>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("privacyPage.sections.legalBasis.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("privacyPage.sections.legalBasis.title")}</h2>
                 <p className="text-muted-foreground">{t("privacyPage.sections.legalBasis.intro")}</p>
                 <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
                   {(t("privacyPage.sections.legalBasis.items", { returnObjects: true }) as { label: string; text: string }[]).map((item, i) => (
@@ -88,8 +89,8 @@ export default function PrivacyPage() {
                 </ul>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("privacyPage.sections.dataSharing.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("privacyPage.sections.dataSharing.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("privacyPage.sections.dataSharing.body")}{" "}
                   <Link to="/subprocessors" className="text-accent-strong hover:underline">{t("privacyPage.sections.dataSharing.linkText")}</Link>.
@@ -99,15 +100,15 @@ export default function PrivacyPage() {
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("privacyPage.sections.retention.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("privacyPage.sections.retention.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("privacyPage.sections.retention.body")}
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("privacyPage.sections.yourRights.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("privacyPage.sections.yourRights.title")}</h2>
                 <p className="text-muted-foreground mb-3">{t("privacyPage.sections.yourRights.intro")}</p>
                 <ul className="list-disc pl-6 space-y-2 text-muted-foreground">
                   {(t("privacyPage.sections.yourRights.items", { returnObjects: true }) as string[]).map((item, i) => (
@@ -119,22 +120,22 @@ export default function PrivacyPage() {
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("privacyPage.sections.transfers.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("privacyPage.sections.transfers.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("privacyPage.sections.transfers.body")}
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("privacyPage.sections.complaints.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("privacyPage.sections.complaints.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("privacyPage.sections.complaints.body")}
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("privacyPage.sections.changes.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("privacyPage.sections.changes.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("privacyPage.sections.changes.body")}
                 </p>

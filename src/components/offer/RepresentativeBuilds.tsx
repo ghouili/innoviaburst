@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Clock } from "lucide-react";
 
 interface Build {
@@ -19,23 +20,31 @@ interface Build {
  */
 export function RepresentativeBuilds({
   data,
+  index,
 }: {
   data: { heading: string; disclaimer: string; items: Build[] };
+  /** Section number, supplied by the page so numbering follows render order. */
+  index?: string;
 }) {
   const { t } = useTranslation();
 
   return (
     <div>
-      <h2 className="text-xl font-bold text-foreground mb-2">{data.heading}</h2>
-      <p className="text-sm text-muted-foreground mb-6 max-w-2xl">{data.disclaimer}</p>
+      <SectionHeader
+        index={index}
+        label={t("sectionLabels.builds")}
+        title={data.heading}
+        aside={data.disclaimer}
+        size="md"
+      />
 
-      <ul className="grid gap-4 sm:grid-cols-3">
+      <ul className="grid gap-x-8 gap-y-8 sm:grid-cols-3">
         {data.items.map((b, i) => (
           <li
             key={i}
-            className="flex flex-col rounded-xl border border-border bg-card p-5 shadow-card"
+            className="row-top flex flex-col"
           >
-            <p className="text-xs font-semibold uppercase tracking-wide text-accent-strong mb-2">
+            <p className="eyebrow eyebrow-accent mb-2">
               {b.tag}
             </p>
             <p className="text-sm leading-relaxed text-muted-foreground flex-1">{b.desc}</p>

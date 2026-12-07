@@ -9,6 +9,7 @@ import { RequestModal } from "@/components/RequestModal";
 import { AutomationQuickView } from "@/components/AutomationQuickView";
 import { SkipLink } from "@/components/SkipLink";
 import { Button } from "@/components/ui/button";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FlowText } from "@/components/ui/flow-text";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
@@ -408,9 +409,9 @@ export default function AutomationsPage() {
 
       <Navbar onBookingClick={() => setRequestOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen bg-background">
+      <main id="main-content" className="pt-20 min-h-screen">
         {/* Hero */}
-        <section className="py-12 lg:py-16 bg-gradient-hero">
+        <section className="section-y bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6">
             <Link
               to="/"
@@ -419,7 +420,7 @@ export default function AutomationsPage() {
               <ArrowLeft className="w-4 h-4" />
               {t("automationsPage.backToHome")}
             </Link>
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+            <h1 className="display-1 mb-4">
               {t("automationsPage.title")} <span className="text-gradient-brand">{t("automationsPage.titleHighlight")}</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl">
@@ -484,10 +485,10 @@ export default function AutomationsPage() {
                   <button
                     key={cat}
                     onClick={() => setSelectedCategory(cat)}
-                    className={`px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-colors min-h-[44px] snap-start focus:outline-none focus:ring-2 focus:ring-ring ${
+                    className={`px-4 py-2 border font-mono text-xs font-medium uppercase tracking-[0.06em] whitespace-nowrap transition-colors min-h-[44px] snap-start focus:outline-none focus:ring-2 focus:ring-ring ${
                       selectedCategory === cat
-                        ? "bg-secondary text-secondary-foreground"
-                        : "bg-muted text-muted-foreground hover:bg-muted/80"
+                        ? "border-secondary bg-secondary text-secondary-foreground"
+                        : "border-input text-muted-foreground hover:border-foreground hover:text-foreground"
                     }`}
                     aria-pressed={selectedCategory === cat}
                     aria-current={selectedCategory === cat ? "true" : undefined}
@@ -638,7 +639,7 @@ export default function AutomationsPage() {
                   .map((chip) => (
                     <span
                       key={chip as string}
-                      className="px-3 py-1 rounded-full bg-muted text-foreground min-h-[32px] flex items-center"
+                      className="tag min-h-[32px]"
                     >
                       {chip as string}
                     </span>
@@ -655,8 +656,15 @@ export default function AutomationsPage() {
         </section>
 
         {/* Results count */}
-        <div className="container mx-auto px-4 lg:px-6 py-4">
-          <div className="text-sm text-muted-foreground" aria-live="polite">
+        <div className="container mx-auto px-4 lg:px-6 pt-10 pb-6">
+          <div className="section-header__label">
+            <p className="eyebrow">
+              <b>01</b>
+              <span>{t("sectionLabels.catalogue")}</span>
+            </p>
+            <span className="section-header__rule" aria-hidden="true" />
+          </div>
+          <div className="eyebrow mt-4" aria-live="polite">
             {isLoading ? (
               <Skeleton className="h-4 w-32 inline-block" />
             ) : (
@@ -711,25 +719,25 @@ export default function AutomationsPage() {
 
         {/* FAQ — definitional + practical Q&A. Native <details> keeps answers in
             the DOM even when collapsed, so the FAQPage schema maps 1:1. */}
-        <section className="py-16 lg:py-20 bg-muted/30">
+        <section className="section-y border-t border-border">
           <div className="container mx-auto px-4 lg:px-6 max-w-3xl">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
-              {t("automationsPage.faq.heading")}
-            </h2>
-            <p className="text-muted-foreground mb-8 max-w-2xl leading-relaxed">
-              {t("automationsPage.faq.intro")}
-            </p>
-            <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+            <SectionHeader
+              index="02"
+              label={t("sectionLabels.faq")}
+              title={t("automationsPage.faq.heading")}
+              aside={t("automationsPage.faq.intro")}
+            />
+            <div className="rows">
               {Array.isArray(faqItems) &&
                 faqItems.map((item) => (
                   <details key={item.q} className="group">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-muted/40 [&::-webkit-details-marker]:hidden">
-                      <h3 className="text-[0.95rem] font-semibold text-foreground">{item.q}</h3>
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-secondary/10 text-secondary transition-transform duration-200 group-open:rotate-180">
+                    <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-5 transition-colors hover:text-accent-strong [&::-webkit-details-marker]:hidden">
+                      <h3 className="font-display text-lg font-bold tracking-tight">{item.q}</h3>
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center text-foreground transition-transform duration-200 group-open:rotate-180">
                         <ChevronDown className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </summary>
-                    <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
+                    <p className="max-w-2xl pb-6 text-sm leading-relaxed text-muted-foreground">{item.a}</p>
                   </details>
                 ))}
             </div>
@@ -737,9 +745,9 @@ export default function AutomationsPage() {
         </section>
 
         {/* CTA */}
-        <section className="py-16 bg-gradient-hero">
+        <section className="section-y bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+            <h2 className="display-2 mb-4">
               {t("automationsPage.cta.title")}
             </h2>
             <p className="text-muted-foreground mb-6 max-w-md mx-auto">
@@ -801,10 +809,10 @@ function AutomationCard({
       className={[
         // container
         "group relative flex flex-col cursor-pointer",
-        "rounded-2xl border border-border/60 bg-card",
-        "p-5 shadow-card transition-all",
-        "hover:-translate-y-0.5 hover:shadow-card-hover hover:border-primary/20",
-        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/30",
+        "border border-border bg-card",
+        "p-5 transition-all",
+        "hover:border-foreground",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         "overflow-hidden",
       ].join(" ")}
       onClick={handleCardClick}
@@ -818,30 +826,23 @@ function AutomationCard({
         }
       }}
     >
-      {/* subtle top glow on hover */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"
-      >
-        <div className="absolute -top-24 left-1/2 h-40 w-[120%] -translate-x-1/2 rounded-full bg-primary/10 blur-2xl" />
-      </div>
 
       <div className="relative space-y-4 flex-1">
         {/* Header */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <span className="inline-flex items-center rounded-full bg-accent/15 text-accent-strong px-3 py-1 text-xs font-semibold">
+            <span className="tag tag-accent">
               {automation.category}
             </span>
 
             {automation.industry && (
-              <span className="inline-flex items-center rounded-full border border-border/60 bg-muted/40 px-2.5 py-1 text-[11px] text-muted-foreground">
+              <span className="tag tag-muted">
                 {automation.industry}
               </span>
             )}
           </div>
 
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-muted/30 px-2.5 py-1 text-[11px] text-muted-foreground">
+          <div className="tag tag-muted shrink-0">
             <Clock className="h-3 w-3" />
             <span>{automation.deliveryTime}</span>
           </div>
@@ -862,7 +863,7 @@ function AutomationCard({
           {automation.tools.map((tool) => (
             <span
               key={tool}
-              className="inline-flex items-center rounded-full border border-border/60 bg-muted/35 px-2.5 py-1 text-[11px] text-muted-foreground"
+              className="tag tag-muted"
             >
               {tool}
             </span>
@@ -889,11 +890,11 @@ function AutomationCard({
       {/* CTA */}
       <div className="relative mt-4 pt-4 space-y-6 ">
         {/* KPI (more “premium” block) */}
-        <div className="mt-4 rounded-xl border border-accent/15 bg-accent/8 px-3 py-2">
+        <div className="mt-4 border-t border-border pt-3">
           <div className="flex items-start gap-2">
             <Zap className="mt-0.5 h-4 w-4 text-accent" aria-hidden="true" />
             <div className="min-w-0">
-              <div className="text-[11px] font-semibold tracking-wide text-accent-strong">
+              <div className="eyebrow eyebrow-accent text-[11px]">
                 {t("automationsPage.card.exampleImpact")}
               </div>
               <div className="text-sm font-semibold text-muted-foreground line-clamp-1">
@@ -927,17 +928,17 @@ function AutomationCard({
 function AutomationCardSkeleton() {
   return (
     <article
-      className="relative flex flex-col rounded-2xl border border-border/60 bg-card p-5 shadow-card overflow-hidden"
+      className="relative flex flex-col rounded-2xl border border-border/60 bg-card p-5 overflow-hidden"
       aria-hidden="true"
     >
       <div className="space-y-4 flex-1">
         {/* Header badges */}
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
-            <Skeleton className="h-6 w-16 rounded-full" />
-            <Skeleton className="h-5 w-12 rounded-full" />
+            <Skeleton className="h-6 w-16" />
+            <Skeleton className="h-5 w-12" />
           </div>
-          <Skeleton className="h-5 w-20 rounded-full" />
+          <Skeleton className="h-5 w-20" />
         </div>
 
         {/* Title + Outcome */}
@@ -949,9 +950,9 @@ function AutomationCardSkeleton() {
 
         {/* Tools */}
         <div className="flex flex-wrap gap-1.5">
-          <Skeleton className="h-5 w-14 rounded-full" />
-          <Skeleton className="h-5 w-16 rounded-full" />
-          <Skeleton className="h-5 w-12 rounded-full" />
+          <Skeleton className="h-5 w-14" />
+          <Skeleton className="h-5 w-16" />
+          <Skeleton className="h-5 w-12" />
         </div>
 
         {/* Actions row */}

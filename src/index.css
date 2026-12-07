@@ -121,7 +121,8 @@
     --orange-dark: 12 79% 43%;
 
     /* Gradients flattened to V2 surfaces */
-    --gradient-hero: linear-gradient(hsl(45 25% 94%), hsl(45 25% 94%));
+    /* Hero bands are transparent so the 12-column blueprint grid shows through */
+    --gradient-hero: none;
     --gradient-card: linear-gradient(hsl(45 33% 98%), hsl(45 33% 98%));
     --gradient-cta: linear-gradient(hsl(12 100% 60%), hsl(12 100% 60%));
     --gradient-cta-hover: linear-gradient(hsl(12 100% 66%), hsl(12 100% 66%));
@@ -130,10 +131,17 @@
 
     /* Flat, hairline-led depth instead of soft glows */
     --shadow-sm: none;
-    --shadow-md: 0 1px 0 hsl(45 14% 83%);
-    --shadow-lg: 0 24px 48px -32px hsl(228 11% 7% / 0.35);
+    --shadow-md: none;
+    --shadow-lg: none;
     --shadow-glow: none;
     --shadow-orange: none;
+    --primary-hover: 12 100% 66%;
+
+    /* V2 layout tokens (labs/v2/src/tokens.css) */
+    --gutter: clamp(20px, 4.2vw, 60px);
+    --maxw: 1440px;
+    --grid-line: hsl(var(--border));
+    --line-strong: hsl(var(--input));
 
     --font-display: "Space Grotesk", Inter, system-ui, sans-serif;
     --font-mono: "IBM Plex Mono", ui-monospace, monospace;
@@ -177,11 +185,13 @@
     --deep-blue: 45 25% 94%;
     --deep-blue-dark: 45 25% 94%;
     --orange-dark: 12 100% 60%;
-    --gradient-hero: linear-gradient(hsl(225 11% 7%), hsl(225 11% 7%));
+    --gradient-hero: none;
     --gradient-card: linear-gradient(hsl(228 9% 11%), hsl(228 9% 11%));
-    --gradient-blue: linear-gradient(hsl(228 9% 11%), hsl(228 9% 11%));
-    --shadow-md: 0 1px 0 hsl(223 8% 18%);
-    --shadow-lg: 0 24px 48px -32px hsl(0 0% 0% / 0.6);
+    /* Inverse tile: always the --secondary surface, so text-secondary-foreground
+       on bg-gradient-blue contrasts in both themes (ivory tile, graphite icon here). */
+    --gradient-blue: linear-gradient(hsl(45 25% 94%), hsl(45 25% 94%));
+    --shadow-md: none;
+    --shadow-lg: none;
     --sidebar-background: 225 11% 7%;
     --sidebar-foreground: 45 25% 94%;
     --sidebar-border: 223 8% 18%;
@@ -205,6 +215,7 @@
        clears WCAG AA (~7:1). Orange (--orange) is kept for ACCENTS only. */
     --primary: 210 77% 35%;
     --primary-foreground: 0 0% 100%;
+    --primary-hover: 210 77% 28%;
 
     /* Secondary: Deep blue */
     --secondary: 210 70% 45%;
@@ -767,4 +778,209 @@
     display: none !important;
     animation: none !important;
   }
+}
+
+
+/* ==========================================================================
+   V2 alignment layer (non-legacy pages)
+   ==========================================================================
+   Brings the React pages onto the type, rhythm and surfaces of the static V2
+   pages (labs/v2/src/{tokens,style,pages}.css). Everything layout-affecting is
+   scoped with :not(.legacy-skin *) so the frozen /lp/* campaign pages keep
+   their look. Classes live in the components layer so a Tailwind utility on
+   the same element still wins.
+   ========================================================================== */
+
+/* Architectural grid: 12 columns of hairlines behind the content, aligned to
+   the container (same box: max width minus gutters). */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  z-index: -1;
+  width: calc(min(100%, var(--maxw)) - 2 * var(--gutter));
+  margin-inline: auto;
+  pointer-events: none;
+  opacity: 0.5;
+  border-right: 1px solid var(--grid-line);
+  background-image: linear-gradient(to right, var(--grid-line) 1px, transparent 1px);
+  background-size: calc(100% / 12) 100%;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+  mask-image: linear-gradient(to bottom, transparent, #000 12%, #000 88%, transparent);
+}
+body:has(.legacy-skin)::before { display: none; }
+@media print { body::before { display: none; } }
+
+/* Container: V2 gutter (60px desktop, 20px phones) and 1440 max width. The
+   specificity (0,2,0) beats the px-* utilities the pages still carry. */
+.container:not(.legacy-skin *) {
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
+}
+/* Containers that carry their own max-w-* (legal pages, FAQ columns) keep it. */
+.container:not(.legacy-skin *):not([class*="max-w-"]) {
+  max-width: var(--maxw);
+}
+
+@layer components {
+  /* Mono label, as V2 .kicker / .label. <b> (or .eyebrow-index) is the accent index. */
+  .eyebrow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: hsl(var(--muted-foreground));
+  }
+  .eyebrow b,
+  .eyebrow-index,
+  .eyebrow-accent {
+    font-weight: 500;
+    color: hsl(var(--accent-strong));
+  }
+
+  /* Display headings */
+  .display-1,
+  .display-2,
+  .display-3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: hsl(var(--foreground));
+    text-wrap: balance;
+    overflow-wrap: break-word;
+  }
+  .display-1 {
+    font-size: clamp(2.5rem, 1.5rem + 3.6vw, 5.5rem);
+    line-height: 0.98;
+    letter-spacing: -0.045em;
+  }
+  .display-2 {
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
+    line-height: 1.02;
+    letter-spacing: -0.04em;
+  }
+  .display-3 {
+    font-size: clamp(1.25rem, 1.05rem + 0.9vw, 1.875rem);
+    line-height: 1.12;
+    letter-spacing: -0.025em;
+  }
+  .lede {
+    font-size: clamp(1.0625rem, 0.98rem + 0.4vw, 1.375rem);
+    line-height: 1.45;
+    color: hsl(var(--muted-foreground));
+  }
+
+  /* Section rhythm: 64px on phones, 96 to 144px on desktop */
+  .section-y {
+    padding-top: clamp(4rem, 10vw, 9rem);
+    padding-bottom: clamp(4rem, 10vw, 9rem);
+  }
+  .section-y-sm {
+    padding-top: clamp(3rem, 6.5vw, 6rem);
+    padding-bottom: clamp(3rem, 6.5vw, 6rem);
+  }
+
+  /* Section header: index + mono label + hairline, then H2 and optional aside */
+  .section-header { margin-bottom: clamp(2rem, 4vw, 4rem); }
+  .section-header__label { display: flex; align-items: center; gap: 16px; }
+  .section-header__label .eyebrow { flex: none; max-width: 100%; }
+  .section-header__rule { flex: 1 1 auto; height: 1px; min-width: 24px; background: var(--line-strong); opacity: 0.45; }
+  .section-header__body {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 16px 48px;
+    margin-top: clamp(1.25rem, 2.4vw, 2rem);
+  }
+  .section-header__body > :first-child { max-width: 22ch; }
+  .section-header__aside { max-width: 44ch; color: hsl(var(--muted-foreground)); font-size: 1rem; line-height: 1.55; }
+
+  /* Square mono tag with a hairline border (replaces rounded pills / chips) */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 9px;
+    border: 1px solid hsl(var(--border));
+    border-radius: 0;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.25;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: hsl(var(--foreground));
+  }
+  .tag-muted { color: hsl(var(--muted-foreground)); }
+  .tag-accent { color: hsl(var(--accent-strong)); border-color: hsl(var(--accent-strong) / 0.45); }
+
+  /* Repeating items as top-hairline rows instead of boxed cards */
+  .rows { border-top: 1px solid var(--line-strong); }
+  .rows > * { border-bottom: 1px solid hsl(var(--border)); }
+  .row-top { border-top: 1px solid var(--line-strong); padding-top: 20px; }
+
+  /* Icon tiles: contrast holds in both themes */
+  .icon-tile {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+  }
+  .icon-tile-accent {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+  }
+  .icon-tile-outline {
+    background: transparent;
+    color: hsl(var(--foreground));
+    border: 1px solid var(--line-strong);
+  }
+
+  /* Mono metadata plate (legal pages: last updated / version) */
+  .plate {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 16px;
+    padding: 9px 12px;
+    border: 1px solid var(--line-strong);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    font-weight: 500;
+    line-height: 1.3;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: hsl(var(--foreground));
+  }
+  .plate::before { content: ""; width: 7px; height: 7px; background: hsl(var(--primary)); }
+
+  /* Underlined text link, as V2 .btn-link */
+  .link-rule {
+    color: hsl(var(--foreground));
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+  .link-rule:hover { color: hsl(var(--accent-strong)); }
+}
+
+/* PillBadge is shared with the legacy hero, so it is squared off here rather
+   than in the component. */
+.pill-badge:not(.legacy-skin *) {
+  border-radius: 0;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }

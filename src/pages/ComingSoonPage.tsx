@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useLocation } from "react-router-dom";
 import { SeoHead, buildAlternates, siteUrl } from "@/components/SeoHead";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -18,6 +19,9 @@ import { breadcrumbJsonLd, orgJsonLd, websiteJsonLd } from "@/seo/jsonld";
 export default function ComingSoonPage() {
   const { t, i18n } = useTranslation();
   const [bookingOpen, setBookingOpen] = useState(false);
+  // The work index link is pointless on /works itself.
+  const { pathname } = useLocation();
+  const onWorksIndex = /\/works\/?$/.test(pathname);
 
   return (
     <>
@@ -40,15 +44,15 @@ export default function ComingSoonPage() {
 
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-background focus:px-4 focus:py-2 focus:text-foreground focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:bg-background focus:px-4 focus:py-2 focus:text-foreground"
       >
         {t("comingSoon.skipLink")}
       </a>
 
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="min-h-screen bg-gradient-hero pt-20">
-        <ComingSoon onBookCall={() => setBookingOpen(true)} />
+      <main id="main-content" className="min-h-screen pt-20">
+        <ComingSoon onBookCall={() => setBookingOpen(true)} worksHref={onWorksIndex ? null : "/works"} />
       </main>
 
       <Footer onBookingClick={() => setBookingOpen(true)} />

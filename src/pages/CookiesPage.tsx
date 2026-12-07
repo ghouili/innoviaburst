@@ -37,27 +37,28 @@ export default function CookiesPage() {
       <SkipLink />
       <Navbar />
 
-      <main id="main-content" className="pt-20 min-h-screen bg-background">
-        <section className="py-16 lg:py-24">
+      <main id="main-content" className="pt-20 min-h-screen">
+        <section className="section-y">
           <div className="container mx-auto px-4 lg:px-6 max-w-4xl">
             <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
               <ArrowLeft className="w-4 h-4" />
               {t("common.backToHome")}
             </Link>
 
-            <h1 className="text-3xl md:text-4xl font-bold text-foreground mb-4">{t("cookiesPage.title")}</h1>
-            <p className="text-sm text-muted-foreground mb-8">{t("cookiesPage.lastUpdated")}</p>
+            <p className="eyebrow mb-5">{t("sectionLabels.legal")}</p>
+            <h1 className="display-1 mb-6">{t("cookiesPage.title")}</h1>
+            <p className="plate mb-12">{t("cookiesPage.lastUpdated")}</p>
 
             <div className="prose prose-neutral dark:prose-invert max-w-none space-y-8">
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("cookiesPage.sections.whatAreCookies.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("cookiesPage.sections.whatAreCookies.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("cookiesPage.sections.whatAreCookies.body")}
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("cookiesPage.sections.howWeUse.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("cookiesPage.sections.howWeUse.title")}</h2>
                 <p className="text-muted-foreground mb-4">
                   {t("cookiesPage.sections.howWeUse.intro")}
                 </p>
@@ -89,8 +90,8 @@ export default function CookiesPage() {
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("cookiesPage.sections.managing.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("cookiesPage.sections.managing.title")}</h2>
                 <p className="text-muted-foreground mb-4">
                   {t("cookiesPage.sections.managing.intro")}
                 </p>
@@ -104,22 +105,22 @@ export default function CookiesPage() {
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("cookiesPage.sections.pecr.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("cookiesPage.sections.pecr.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("cookiesPage.sections.pecr.body")}
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("cookiesPage.sections.changes.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("cookiesPage.sections.changes.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("cookiesPage.sections.changes.body")}
                 </p>
               </section>
 
-              <section>
-                <h2 className="text-xl font-bold text-foreground mb-3">{t("cookiesPage.sections.contact.title")}</h2>
+              <section className="border-t border-border pt-8">
+                <h2 className="display-3 mb-4">{t("cookiesPage.sections.contact.title")}</h2>
                 <p className="text-muted-foreground">
                   {t("cookiesPage.sections.contact.body")}
                 </p>

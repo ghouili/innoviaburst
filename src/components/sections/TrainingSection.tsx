@@ -101,11 +101,11 @@ export function TrainingSection({ onRequestClick, onBookingClick }: TrainingSect
                         </span>
                         <div
                           className={`w-11 h-11 rounded-xl flex items-center justify-center ${
-                            isAccent ? "bg-gradient-cta" : "bg-gradient-blue"
+                            isAccent ? "bg-gradient-cta text-primary-foreground" : "bg-gradient-blue text-secondary-foreground"
                           }`}
                         >
                           <Icon
-                            className="w-5 h-5 text-primary-foreground"
+                            className="w-5 h-5"
                             aria-hidden="true"
                           />
                         </div>

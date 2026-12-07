@@ -35,6 +35,8 @@
 <p class="stage-hint" id="stage-hint" aria-hidden="true">Glissez pour tourner · Espace pour ouvrir</p>
 <svg id="blueprint" aria-hidden="true"></svg>
 <div id="annotations" aria-hidden="true"></div>
+<div class="bp-layer" aria-hidden="true"><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i><div class="ruler"><i id="ruler-mark"></i></div></div>
+<p class="sheet-tag" id="sheet-tag" data-n="01" aria-hidden="true"></p>
 <div class="gizmo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 48 L16 12 M16 48 L54 48 M16 48 L38 36" /><text x="11" y="9">Z</text><text x="56" y="52">X</text><text x="40" y="33">Y</text></svg></div>
 
 <!--@header-->
@@ -53,7 +55,15 @@
           <a class="btn btn-link" href="/fr/work/">Voir nos réalisations <span aria-hidden="true">→</span></a>
         </div>
       </div>
-      <p class="fig-label reveal" aria-hidden="true"><span></span>01 / Le Burst</p>
+      <p class="fig-label reveal" aria-hidden="true"><span></span>FIG. 00 / Le Burst</p>
+      <dl class="facts">
+        <div class="reveal f-min"><dt>Studio</dt><dd>Tunis, TN</dd></div>
+        <div class="reveal"><dt>Depuis</dt><dd>2023</dd></div>
+        <div class="reveal"><dt>Livrés</dt><dd>Plus de 20 produits</dd></div>
+        <div class="reveal"><dt>Mission la plus courte</dt><dd>10 jours ouvrés</dd></div>
+        <div class="reveal f-min"><dt>Langues</dt><dd>FR · EN · AR</dd></div>
+        <div class="reveal"><dt>Réponse</dt><dd>sous 48 heures</dd></div>
+      </dl>
     </div>
   </section>
 
@@ -65,6 +75,12 @@
         <h2 data-reveal="2" id="spark-title" class="display">Chaque produit commence par une étincelle<i>.</i></h2>
         <p data-reveal="3" class="lede">Une idée, un point de blocage, un processus à repenser. Nous commençons par le comprendre, puis nous en faisons un périmètre clair et réalisable.</p>
       </div>
+      <ol class="steps" aria-label="Notre méthode">
+        <li data-reveal="1"><b>1.1</b><h3>Découverte</h3><p>Nous cartographions le problème, les personnes et les contraintes, et définissons ensemble ce qu'est la réussite.</p></li>
+        <li data-reveal="2"><b>1.2</b><h3>Prototype</h3><p>Une première version cliquable ou fonctionnelle, pour décider sur du concret.</p></li>
+        <li data-reveal="3"><b>1.3</b><h3>Développement</h3><p>Des cycles courts avec des démos régulières. La sécurité et la gestion des données font partie du développement, pas d'une étape après coup.</p></li>
+        <li data-reveal="4"><b>1.4</b><h3>Livraison</h3><p>Mise en ligne, documentation et passation, avec un accompagnement le temps que votre équipe prenne ses marques.</p></li>
+      </ol>
     </div>
   </section>
 
@@ -82,6 +98,7 @@
 
   <section id="product" class="chapter tall" data-ch="3" aria-labelledby="product-title">
     <p class="sr-only" id="product-visual">Visuel : un produit numérique assemblé sur un socle en céramique, avec des plateaux de verre, des écrans d'interface et des flux de données vermillon.</p>
+    <div class="pin">
     <div class="wrap grid sticky">
       <div class="copy col-left">
         <p data-reveal="1" class="kicker"><b>03</b> Produit <span>/ Résultat livré</span></p>
@@ -96,6 +113,38 @@
         <button class="btn btn-ghost explode-btn" type="button" id="prod-explode" aria-pressed="false"><span class="ex-ico" aria-hidden="true">⇕</span> Éclater la vue</button>
       </div>
     </div>
+    </div>
+    <div class="band band-offers">
+      <div class="band-in">
+        <div class="band-head">
+          <div><p class="kicker" data-reveal="1"><b>03.1</b> Offres</p><h3 class="display" data-reveal="2">Trois façons de démarrer<i>.</i></h3></div>
+          <p class="band-note" data-reveal="3">Un périmètre fixe et un calendrier clair. Chaque projet est chiffré après un court appel de cadrage.</p>
+        </div>
+        <div class="offer-grid">
+          <article class="offer" data-reveal="1">
+            <p class="label"><b>S.01</b> Gain rapide</p>
+            <p class="tl"><b>10</b> <span>jours ouvrés</span></p>
+            <h4><a href="/ai-ops-sprint/">AI Ops Sprint</a></h4>
+            <p class="for"><span>Idéal pour</span> Les équipes ops submergées de tâches manuelles</p>
+            <span class="go" aria-hidden="true">Découvrir →</span>
+          </article>
+          <article class="offer" data-reveal="2">
+            <p class="label"><b>S.02</b> Workflows complexes</p>
+            <p class="tl"><b>4–6</b> <span>semaines</span></p>
+            <h4><a href="/automation-build/">Automation Build</a></h4>
+            <p class="for"><span>Idéal pour</span> Une automatisation multi-outils avec validations et reporting</p>
+            <span class="go" aria-hidden="true">Découvrir →</span>
+          </article>
+          <article class="offer" data-reveal="3">
+            <p class="label"><b>S.03</b> Nouveaux produits</p>
+            <p class="tl"><b>6–10</b> <span>semaines</span></p>
+            <h4><a href="/mvp-launch/">MVP Launch</a></h4>
+            <p class="for"><span>Idéal pour</span> Les startups et PME qui lancent un nouveau produit</p>
+            <span class="go" aria-hidden="true">Découvrir →</span>
+          </article>
+        </div>
+      </div>
+    </div>
   </section>
 
   <section id="impact" class="chapter" data-ch="4" aria-labelledby="impact-title">
@@ -105,6 +154,63 @@
         <p data-reveal="1" class="kicker"><b>04</b> Impact <span>/ En usage</span></p>
         <h2 data-reveal="2" id="impact-title" class="display xl">Conçu pour vous<br />faire avancer<i>.</i></h2>
         <p data-reveal="3" class="lede">Un studio technologique indépendant à Tunis, qui travaille avec des équipes du monde entier.</p>
+      </div>
+    </div>
+    <div class="band band-work">
+      <div class="band-in">
+        <div class="band-head">
+          <div><p class="kicker" data-reveal="1"><b>04.1</b> Projets choisis</p><h3 class="display" data-reveal="2">Du travail<br />qui marche<i>.</i></h3></div>
+          <a class="btn btn-link" data-reveal="3" href="/fr/work/">Toutes les réalisations →</a>
+        </div>
+        <ol class="work-list">
+          <li class="work-row" data-reveal>
+            <p class="wr-code"><b>W.01</b> <span>FinTech / Facturation électronique, France</span></p>
+            <div class="wr-main"><h4>Facturra</h4><p>La facturation électronique Factur-X pour les indépendants et les petites entreprises, conçue pour l'obligation française de 2026.</p></div>
+            <ul class="tags"><li>Next.js</li><li>Node.js</li><li>MongoDB</li><li>Factur-X</li></ul>
+            <p class="wr-status"><i aria-hidden="true"></i>En ligne</p>
+            <a class="go" href="https://facturra.com" rel="noopener">Visiter facturra.com ↗</a>
+          </li>
+          <li class="work-row" data-reveal>
+            <p class="wr-code"><b>W.02</b> <span>EdTech / IA, Tunisie</span></p>
+            <div class="wr-main"><h4>Sabboura</h4><p>Un tuteur IA vocal pour les maths et la physique du bac, qui explique, dessine et anime pendant qu'il enseigne.</p></div>
+            <ul class="tags"><li>Next.js</li><li>Flutter</li><li>Node.js</li><li>MongoDB</li></ul>
+            <p class="wr-status"><i aria-hidden="true"></i>En production</p>
+            <a class="go" href="/fr/work/sabboura/">Lire l'étude de cas →</a>
+          </li>
+          <li class="work-row" data-reveal>
+            <p class="wr-code"><b>W.03</b> <span>EdTech / IA</span></p>
+            <div class="wr-main"><h4>Simplify for Kids</h4><p>Transforme la leçon d'un enfant en histoire racontée, en quiz et en bilan pour les parents, en français, en arabe et en anglais.</p></div>
+            <ul class="tags"><li>Next.js</li><li>Flutter</li><li>Node.js</li></ul>
+            <p class="wr-status beta"><i aria-hidden="true"></i>Bêta fermée</p>
+          </li>
+          <li class="work-row" data-reveal>
+            <p class="wr-code"><b>W.04</b> <span>Marketplace de soutien scolaire, Tunisie</span></p>
+            <div class="wr-main"><h4>Tnajem</h4><p>Des enseignants vérifiés animent des cours en visio en direct et les élèves réservent leur place.</p></div>
+            <ul class="tags"><li>Next.js</li><li>Node.js</li><li>MongoDB</li><li>vidéo en direct</li></ul>
+            <p class="wr-status"><i aria-hidden="true"></i>En ligne</p>
+            <a class="go" href="https://tnajem.com" rel="noopener">Voir tnajem.com ↗</a>
+          </li>
+          <li class="work-row" data-reveal>
+            <p class="wr-code"><b>W.05</b> <span>Marketplace, mobile</span></p>
+            <div class="wr-main"><h4>Styly</h4><p>Une application marketplace où les marques touchent leurs clients.</p></div>
+            <ul class="tags"><li>React Native</li><li>Node.js</li><li>MongoDB</li></ul>
+            <p class="wr-status"><i aria-hidden="true"></i>Sur Google Play</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+    <div class="band band-trust">
+      <div class="band-in">
+        <div class="trust-head">
+          <p class="kicker" data-reveal="1"><b>04.2</b> Confiance</p>
+          <h3 class="display" data-reveal="2">Conçu pour de vraies entreprises<i>.</i></h3>
+          <a class="btn btn-link" data-reveal="3" href="/trust/">Confiance et conformité →</a>
+        </div>
+        <ul class="trust-grid">
+          <li data-reveal="1"><b>T.01</b><h4>Sécurité dès la conception</h4><p>Accès au moindre privilège. Les données du projet sont conservées le temps de la livraison plus 30 jours, puis restituées ou supprimées.</p></li>
+          <li data-reveal="2"><b>T.02</b><h4>Supervision humaine</h4><p>Un humain valide chaque changement.</p></li>
+          <li data-reveal="3"><b>T.03</b><h4>Votre code, votre propriété</h4><p>Au paiement final, tout le code source et la propriété intellectuelle vous sont transférés par écrit.</p></li>
+        </ul>
       </div>
     </div>
   </section>
@@ -122,6 +228,7 @@
       </div>
       <div class="foot copy flat">
         <span class="brand-word">innovia<b>BURST</b></span>
+        <nav aria-label="Pied de page" class="foot-nav"><a href="/fr/work/">Réalisations</a><a href="/fr/capabilities/">Expertises</a><a href="/fr/lab/">Lab</a><a href="/fr/about/">À propos</a><a href="/fr/contact/">Contact</a></nav>
         <nav aria-label="Informations légales" class="legal"><a href="/privacy/">Confidentialité</a><a href="/terms/">Conditions</a><a href="/cookies/">Cookies</a><a href="/trust/">Confiance</a></nav>
         <span>Tunis · Monde entier</span>
         <span>Prototype V2 · hors production</span>

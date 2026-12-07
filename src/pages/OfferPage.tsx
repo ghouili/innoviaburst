@@ -9,6 +9,7 @@ import { BookingModal } from "@/components/BookingModal";
 import { RequestModal } from "@/components/RequestModal";
 import { SkipLink } from "@/components/SkipLink";
 import { Button } from "@/components/ui/button";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 
 
 
@@ -198,6 +199,10 @@ export default function OfferPage() {
         })
       : null;
 
+  // Section numbers follow render order, since several sections are optional.
+  let sectionCount = 0;
+  const nextIndex = () => String(++sectionCount).padStart(2, "0");
+
   if (!offer) {
     return (
       <>
@@ -208,9 +213,9 @@ export default function OfferPage() {
         />
         <SkipLink />
         <Navbar onBookingClick={() => setBookingOpen(true)} />
-        <main id="main-content" className="pt-20 min-h-screen bg-background flex items-center justify-center">
+        <main id="main-content" className="pt-20 min-h-screen flex items-center justify-center">
           <div className="text-center">
-            <h1 className="text-2xl font-bold text-foreground mb-4">{t("offerPage.notFound.heading")}</h1>
+            <h1 className="display-1 mb-4">{t("offerPage.notFound.heading")}</h1>
             <Link to="/" className="text-accent-strong hover:underline">{t("offerPage.notFound.returnHome")}</Link>
           </div>
         </main>
@@ -242,7 +247,7 @@ export default function OfferPage() {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen bg-background">
+      <main id="main-content" className="pt-20 min-h-screen">
         {/*
           /mvp-launch runs the ported animated hero; the other offers keep the
           original one until their own design lands. Everything below the hero is
@@ -255,7 +260,7 @@ export default function OfferPage() {
             onBookClick={() => setBookingOpen(true)}
           />
         ) : (
-        <section className="py-16 lg:py-24 bg-gradient-hero relative">
+        <section className="section-y bg-gradient-hero relative">
           <div className="container mx-auto px-4 lg:px-6">
             <Link to="/#offers" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
               <ArrowLeft className="w-4 h-4" />
@@ -267,30 +272,30 @@ export default function OfferPage() {
                 {/* Eyebrow — renders only where the copy pass has supplied one, so
                     no offer gets an invented label in the meantime. */}
                 {offer.eyebrow && (
-                  <p className="text-xs font-semibold uppercase tracking-wide text-accent-strong mb-3">
+                  <p className="eyebrow eyebrow-accent mb-3">
                     {offer.eyebrow}
                   </p>
                 )}
-                <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-3 text-balance">
+                <h1 className="display-1 mb-3">
                   {offer.h1}
                 </h1>
                 {/* Keyword-rich deck: the H1 is a product name, so the search
                     intent ("MVP development for European startups") lives here. */}
-                <h2 className="text-lg md:text-xl font-medium text-secondary mb-4">
+                <h2 className="font-display text-xl md:text-2xl font-medium tracking-tight text-foreground mt-5 mb-4">
                   {offer.subheading}
                 </h2>
-                <p className="text-lg text-muted-foreground mb-6">{offer.heroDescription}</p>
+                <p className="lede mb-6 max-w-xl">{offer.heroDescription}</p>
 
                 {/* Fact chips */}
                 <div className="flex flex-wrap gap-3 mb-6">
-                  <div className="flex items-center gap-2 px-4 py-2 bg-card rounded-lg border border-border">
+                  <div className="tag min-h-[36px]">
                     <Clock className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-                    <span className="text-sm font-medium">{offer.timeline}</span>
+                    <span>{offer.timeline}</span>
                   </div>
                   {offer.summaryFacts.slice(0, 1).map((fact) => (
-                    <div key={fact} className="flex items-center gap-2 px-4 py-2 bg-card rounded-lg border border-border">
+                    <div key={fact} className="tag min-h-[36px]">
                       <Check className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
-                      <span className="text-sm font-medium">{fact}</span>
+                      <span>{fact}</span>
                     </div>
                   ))}
                   {/* Pricing hidden → hide the price badge; the timeline chip + CTA remain. */}
@@ -379,30 +384,30 @@ export default function OfferPage() {
 
         {/* How we build it — icon row (P1-7). Uses the offer-specific three
             stages where the copy pass has written them, else the generic steps. */}
-        <section className="py-12 lg:py-16 bg-muted/20 border-b border-border">
+        <section className="section-y border-b border-border">
           <div className="container mx-auto px-4 lg:px-6">
-            <h2 className="text-xl font-bold text-foreground mb-2">
-              {offer.howWeBuild?.title ?? t("offerPage.ui.howItWorks.title")}
-            </h2>
-            {offer.howWeBuild && (
-              <p className="text-base text-muted-foreground mb-8 max-w-3xl">{offer.howWeBuild.intro}</p>
-            )}
-            <ol className={`grid gap-6 sm:grid-cols-3 ${offer.howWeBuild ? "" : "mt-6"}`}>
+            <SectionHeader
+              index={nextIndex()}
+              label={t("sectionLabels.method")}
+              title={offer.howWeBuild?.title ?? t("offerPage.ui.howItWorks.title")}
+              aside={offer.howWeBuild?.intro}
+            />
+            <ol className="grid gap-x-8 gap-y-10 sm:grid-cols-3">
               {(
                 offer.howWeBuild?.stages ??
                 (t("offerPage.ui.howItWorks.steps", { returnObjects: true }) as string[]).map((s) => ({ title: "", body: s }))
               ).map((stage, i) => {
                 const StepIcon = [Search, Wrench, Rocket][i] ?? Search;
                 return (
-                  <li key={i} className="flex gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-gradient-blue">
-                      <StepIcon className="w-5 h-5 text-secondary-foreground" aria-hidden="true" />
+                  <li key={i} className="row-top flex gap-4">
+                    <span className="icon-tile h-11 w-11">
+                      <StepIcon className="w-5 h-5" aria-hidden="true" />
                     </span>
                     <div className="min-w-0">
-                      <p className="text-xs font-bold uppercase tracking-wide text-accent-strong mb-1">
+                      <p className="eyebrow eyebrow-accent mb-1">
                         {t("offerPage.ui.howItWorks.stepLabel", { n: i + 1 })}
                       </p>
-                      {stage.title && <p className="font-semibold text-foreground mb-1">{stage.title}</p>}
+                      {stage.title && <p className="font-display text-xl font-bold tracking-tight text-foreground mt-2 mb-2">{stage.title}</p>}
                       <p className="text-sm text-muted-foreground leading-relaxed">{stage.body}</p>
                     </div>
                   </li>
@@ -410,7 +415,7 @@ export default function OfferPage() {
               })}
             </ol>
 
-            <div className="mt-8 flex flex-wrap gap-4 text-sm">
+            <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm">
               <Link to="/automations" className="text-secondary hover:underline">
                 {t("offerPage.ui.links.automations")}
               </Link>
@@ -440,7 +445,8 @@ export default function OfferPage() {
                   occupy, so on that page the scope boundary leads the body
                   instead — same card, same position in the reading order. */}
               {hasAnimatedHero && (
-                <section className="py-12 lg:py-16 border-b border-border">
+                <section className="section-y-sm border-b border-border">
+                  <SectionHeader index={nextIndex()} label={t("sectionLabels.scope")} className="mb-8" />
                   <OfferComparisonCard
                     included={offer.whatYouGet?.items ?? offer.deliverables}
                     excluded={offer.outOfScope?.items ?? offer.exclusions}
@@ -450,13 +456,13 @@ export default function OfferPage() {
               )}
 
               {/* AEO: answer-first, question-led blocks (mapped 1:1 to FAQPage schema) */}
-              <section className="py-12 lg:py-16 border-b border-border">
+              <section className="section-y-sm border-b border-border">
+                <SectionHeader index={nextIndex()} label={t("offerPage.ui.aeoEyebrow")} className="mb-8" />
                 <div className="max-w-3xl">
-                  <p className="text-xs font-semibold uppercase tracking-wide text-accent-strong mb-8">{t("offerPage.ui.aeoEyebrow")}</p>
-                  <div className="space-y-8">
+                  <div className="space-y-10">
                     {offer.aeo.map((item, i) => (
                       <div key={i}>
-                        <h2 className="text-xl md:text-2xl font-bold text-foreground mb-2">{item.q}</h2>
+                        <h2 className="display-3 mb-3">{item.q}</h2>
                         <p className="text-base text-muted-foreground leading-relaxed">{item.a}</p>
                       </div>
                     ))}
@@ -468,8 +474,8 @@ export default function OfferPage() {
                   "how long does this take" is the question that follows "what is
                   it", and the rail answers it visually. The AEO answer stays short
                   and defers here rather than restating every week range. */}
-              <section className="py-12 lg:py-16 border-b border-border">
-                <h2 className="text-xl font-bold text-foreground mb-8">{t("offerPage.ui.timeline")}</h2>
+              <section className="section-y-sm border-b border-border">
+                <SectionHeader index={nextIndex()} label={t("sectionLabels.timeline")} title={t("offerPage.ui.timeline")} size="md" />
                 <OfferTimelineRail steps={offer.weekByWeek} />
 
                 {/* Primary CTA repeated at peak desire — right after the reader
@@ -487,12 +493,12 @@ export default function OfferPage() {
                   the FAQPage schema: that schema is locked byte-identical, and
                   these are sales objections rather than the indexed Q&A set. */}
               {offer.objections && (
-                <section className="py-12 lg:py-16 border-b border-border">
-                  <h2 className="text-xl font-bold text-foreground mb-6">{t("offerPage.ui.objectionsTitle")}</h2>
-                  <dl className="space-y-6 max-w-3xl">
+                <section className="section-y-sm border-b border-border">
+                  <SectionHeader index={nextIndex()} label={t("sectionLabels.objections")} title={t("offerPage.ui.objectionsTitle")} size="md" />
+                  <dl className="rows max-w-3xl">
                     {offer.objections.map((item, i) => (
-                      <div key={i}>
-                        <dt className="font-semibold text-foreground mb-1">{item.q}</dt>
+                      <div key={i} className="py-5">
+                        <dt className="font-semibold text-foreground mb-1.5">{item.q}</dt>
                         <dd className="text-sm text-muted-foreground leading-relaxed">{item.a}</dd>
                       </div>
                     ))}
@@ -502,25 +508,26 @@ export default function OfferPage() {
 
               {/* Founder's note + clearly-marked proof placeholder (spec P1-10) */}
               {offer.credibilityNote && (
-                <section className="py-12 lg:py-16 border-b border-border">
-                  <FounderNote note={offer.credibilityNote} placeholder={offer.proofPlaceholder} />
+                <section className="section-y-sm border-b border-border">
+                  <SectionHeader index={nextIndex()} label={t("sectionLabels.founder")} className="mb-8" />
+                  <FounderNote note={offer.credibilityNote} />
                 </section>
               )}
 
               {/* Representative (illustrative) builds — not named case studies */}
               {offer.representativeBuilds && (
-                <section className="py-12 lg:py-16 border-b border-border">
-                  <RepresentativeBuilds data={offer.representativeBuilds} />
+                <section className="section-y-sm border-b border-border">
+                  <RepresentativeBuilds data={offer.representativeBuilds} index={nextIndex()} />
                 </section>
               )}
 
               {/* Success Metrics — big-number cards (P1) */}
-              <section className="py-12 lg:py-16 border-b border-border">
-                <h2 className="text-xl font-bold text-foreground mb-6">{t("offerPage.ui.successMetrics")}</h2>
-                <div className="grid sm:grid-cols-3 gap-4">
+              <section className="section-y-sm border-b border-border">
+                <SectionHeader index={nextIndex()} label={t("sectionLabels.outcomes")} title={t("offerPage.ui.successMetrics")} size="md" />
+                <div className="grid sm:grid-cols-3 gap-x-8 gap-y-8">
                   {offer.successMetrics.map((metric, i) => (
-                    <div key={i} className="p-5 bg-card rounded-xl border border-border">
-                      <p className="text-2xl font-extrabold text-gradient-orange leading-tight mb-1 text-balance">
+                    <div key={i} className="row-top">
+                      <p className="font-display text-2xl font-bold tracking-tight text-accent-strong leading-tight mb-2 text-balance">
                         {metric.example}
                       </p>
                       <p className="text-sm font-medium text-muted-foreground">{metric.metric}</p>
@@ -530,8 +537,8 @@ export default function OfferPage() {
               </section>
 
               {/* Client Inputs */}
-              <section className="py-12 lg:py-16 border-b border-border">
-                <h2 className="text-xl font-bold text-foreground mb-6">{t("offerPage.ui.clientInputs")}</h2>
+              <section className="section-y-sm border-b border-border">
+                <SectionHeader index={nextIndex()} label={t("sectionLabels.inputs")} title={t("offerPage.ui.clientInputs")} size="md" />
                 <ul className="grid sm:grid-cols-2 gap-x-8 gap-y-3">
                   {offer.clientInputs.map((input, i) => (
                     <FeatureRow key={i} Icon={ClipboardCheck} body={input} />
@@ -540,26 +547,26 @@ export default function OfferPage() {
               </section>
 
               {/* FAQ */}
-              <section className="py-12 lg:py-16">
-                <h2 className="text-xl font-bold text-foreground mb-6">{t("offerPage.ui.faq")}</h2>
-                <div className="space-y-3 max-w-3xl">
+              <section className="section-y-sm">
+                <SectionHeader index={nextIndex()} label={t("sectionLabels.faq")} title={t("offerPage.ui.faq")} size="md" />
+                <div className="rows max-w-3xl">
                   {offer.faq.map((item, i) => (
-                    <div key={i} className="border border-border rounded-xl overflow-hidden">
+                    <div key={i}>
                       <button
                         onClick={() => setOpenFaq(openFaq === i ? null : i)}
                         aria-expanded={openFaq === i}
-                        className="w-full p-4 flex items-center justify-between text-left bg-card hover:bg-muted/50 transition-colors min-h-[48px]"
+                        className="w-full py-5 flex items-center justify-between gap-4 text-left hover:text-accent-strong transition-colors min-h-[48px]"
                       >
-                        <span className="font-medium text-foreground">{item.q}</span>
+                        <span className="font-display text-lg font-bold tracking-tight">{item.q}</span>
                         {openFaq === i ? (
-                          <ChevronUp className="w-5 h-5 text-muted-foreground shrink-0" />
+                          <ChevronUp className="w-5 h-5 shrink-0" aria-hidden="true" />
                         ) : (
-                          <ChevronDown className="w-5 h-5 text-muted-foreground shrink-0" />
+                          <ChevronDown className="w-5 h-5 shrink-0" aria-hidden="true" />
                         )}
                       </button>
                       {/* Answer stays in the DOM (CSS-hidden) so it is crawlable and
                           maps 1:1 to the FAQPage schema, even while collapsed. */}
-                      <div className={`p-4 bg-muted/30 border-t border-border ${openFaq === i ? "" : "hidden"}`}>
+                      <div className={`pb-6 ${openFaq === i ? "" : "hidden"}`}>
                         <p className="text-sm text-muted-foreground">{item.a}</p>
                       </div>
                     </div>
@@ -570,12 +577,12 @@ export default function OfferPage() {
 
             {/* Sticky summary + conversion card (desktop only) */}
             <aside className="hidden lg:block py-12 lg:py-16" aria-label={t("offerPage.ui.summary.label")}>
-              <div className="sticky top-24 rounded-2xl border border-border bg-card shadow-card overflow-hidden">
+              <div className="sticky top-24 border border-input bg-card overflow-hidden">
                 {/* Product view fills what was dead space at the top of the rail */}
                 <OfferProductVisual className="block" />
 
                 <div className="p-6">
-                <p className="text-xs font-semibold uppercase tracking-wide text-accent-strong mb-3">
+                <p className="eyebrow eyebrow-accent mb-3">
                   {offer.stickyCard?.label ?? t("offerPage.ui.summary.title")}
                 </p>
 
@@ -619,11 +626,11 @@ export default function OfferPage() {
         </div>
 
         {/* Billing */}
-        <section className="py-12 bg-card border-y border-border">
+        <section className="section-y-sm border-y border-border">
           <div className="container mx-auto px-4 lg:px-6">
             <div className="flex items-center gap-4 max-w-2xl">
-              <div className="p-3 rounded-xl bg-accent/20">
-                <CreditCard className="w-6 h-6 text-accent" />
+              <div className="icon-tile icon-tile-outline h-12 w-12">
+                <CreditCard className="w-5 h-5" aria-hidden="true" />
               </div>
               <div>
                 <h3 className="font-semibold text-foreground mb-1">{t("offerPage.ui.billing.title")}</h3>
@@ -637,9 +644,9 @@ export default function OfferPage() {
         </section>
 
         {/* Final CTA */}
-        <section className="py-16 lg:py-24 bg-gradient-hero">
+        <section className="section-y bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+            <h2 className="display-2 mb-4">
               {offer.finalCta?.title ?? t("offerPage.ui.finalCta.title")}
             </h2>
             <p className="text-muted-foreground mb-8 max-w-xl mx-auto">

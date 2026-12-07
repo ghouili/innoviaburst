@@ -79,6 +79,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 .chapter { position: relative; min-height: 100vh; min-height: 100svh; }
 .chapter.tall { min-height: 230vh; }
 @media (min-width: 768px) { #system.tall { min-height: 170vh; } } /* shorter rest: the sculpture keeps turning through it */
+/* Product owns a band after its pin: the tall, pinned part is the inner .pin, so the band is not part of the pin length */
+#product.tall { min-height: 0; }
+.pin { position: relative; min-height: 230vh; }
 .wrap { position: relative; max-width: var(--maxw); margin: 0 auto; padding: 120px var(--gutter) 120px; min-height: 100vh; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; }
 .wrap.sticky { position: sticky; top: 0; height: 100vh; height: 100svh; }
 .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); align-content: center; }
@@ -222,7 +225,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 :root[lang="fr"] .hero .display.xl { font-size: clamp(3rem, 1rem + 7.2vw, 9rem); }
 
 /* phones: the product block is taller than the screen, so it scrolls normally and the button drives the explode */
-@media (max-width: 767px) { #product.tall { min-height: 100svh; } #product .wrap.sticky { position: relative; height: auto; } }
+@media (max-width: 767px) { #product .pin { min-height: 100svh; } #product .wrap.sticky { position: relative; height: auto; } }
 
 /* critique pass */
 [id] { scroll-margin-top: 88px; }

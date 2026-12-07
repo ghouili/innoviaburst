@@ -33,10 +33,10 @@ export function FourTracksVisual({ className = "" }: FourTracksVisualProps) {
           >
             <div
               className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 ${
-                accent ? "bg-gradient-cta" : "bg-gradient-blue"
+                accent ? "bg-gradient-cta text-primary-foreground" : "bg-gradient-blue text-secondary-foreground"
               }`}
             >
-              <Icon className="w-4 h-4 text-primary-foreground" />
+              <Icon className="w-4 h-4" />
             </div>
             <div className="flex-1 min-w-0 space-y-1.5">
               <div

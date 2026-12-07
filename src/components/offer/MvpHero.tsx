@@ -1,8 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { Link } from "react-router-dom";
-import { ArrowLeft, ArrowRight, Clock, ShieldCheck, CalendarDays, Sparkles, CircleCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, Clock, ShieldCheck, CalendarDays, CircleCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { PillBadge } from "@/components/ui/pill-badge";
 import { MvpHeroVisual } from "./MvpHeroVisual";
 import { useRevealOnView } from "./useRevealOnView";
 
@@ -41,31 +40,8 @@ export function MvpHero({
     <section
       ref={ref}
       data-play={playing ? "on" : undefined}
-      className="ib-hero relative overflow-hidden bg-background py-12 lg:py-20"
+      className="ib-hero relative overflow-hidden section-y"
     >
-      {/* Ambient wash + blueprint grid, both pure CSS */}
-      <div
-        className="pointer-events-none absolute inset-0"
-        aria-hidden="true"
-        style={{
-          background:
-            "radial-gradient(1100px 620px at 78% -12%, hsl(var(--accent) / 0.16), transparent 62%)," +
-            "radial-gradient(760px 520px at 4% 8%, hsl(var(--secondary) / 0.1), transparent 60%)",
-        }}
-      />
-      <div
-        className="pointer-events-none absolute inset-0 opacity-50"
-        aria-hidden="true"
-        style={{
-          backgroundImage:
-            "linear-gradient(to right, hsl(var(--deep-blue-dark) / 0.05) 1px, transparent 1px)," +
-            "linear-gradient(to bottom, hsl(var(--deep-blue-dark) / 0.05) 1px, transparent 1px)",
-          backgroundSize: "64px 64px",
-          maskImage: "linear-gradient(180deg, rgba(0,0,0,0.85), rgba(0,0,0,0) 78%)",
-          WebkitMaskImage: "linear-gradient(180deg, rgba(0,0,0,0.85), rgba(0,0,0,0) 78%)",
-        }}
-      />
-
       <div className="container relative mx-auto px-4 lg:px-6">
         <Link
           to="/#offers"
@@ -78,19 +54,13 @@ export function MvpHero({
         <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:gap-14">
           {/* ---- Copy column ---- */}
           <div className="flex min-w-0 flex-col items-start gap-5">
-            <PillBadge
-              variant="category"
-              className="ib-pop border-secondary/20 bg-secondary/10 py-1.5 pl-1.5 pr-4 text-[13px] font-semibold text-deep-blue-dark"
-              style={{ animationDelay: "0.05s" }}
-            >
-              <span className="inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-gradient-blue">
-                <Sparkles className="h-3 w-3 text-secondary-foreground" aria-hidden="true" />
-              </span>
+            <p className="eyebrow ib-pop" style={{ animationDelay: "0.05s" }}>
+              <b aria-hidden="true">/</b>
               <span className="text-balance text-left">{t(`offerDetails.${slug}.eyebrow`)}</span>
-            </PillBadge>
+            </p>
 
             <h1
-              className="ib-pop text-3xl font-extrabold leading-[1.06] tracking-tight text-foreground text-balance md:text-5xl"
+              className="display-1 ib-pop"
               style={{ animationDelay: "0.12s" }}
             >
               {t(`offerDetails.${slug}.h1Pre`)}
@@ -99,14 +69,14 @@ export function MvpHero({
             </h1>
 
             <h2
-              className="ib-pop text-base font-semibold text-secondary md:text-lg"
+              className="ib-pop font-display text-xl font-medium tracking-tight text-foreground md:text-2xl"
               style={{ animationDelay: "0.18s" }}
             >
               {t(`offerDetails.${slug}.subheading`)}
             </h2>
 
             <p
-              className="ib-pop max-w-[47ch] text-base leading-relaxed text-muted-foreground text-pretty md:text-[17px]"
+              className="ib-pop lede max-w-[47ch] text-pretty"
               style={{ animationDelay: "0.24s" }}
             >
               {t(`offerDetails.${slug}.heroDescription`)}
@@ -114,14 +84,14 @@ export function MvpHero({
 
             {/* Fact chips */}
             <ul className="ib-pop flex flex-wrap items-center gap-2.5" style={{ animationDelay: "0.3s" }}>
-              <li className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-[13.5px] font-semibold text-deep-blue-dark shadow-sm">
+              <li className="tag min-h-[36px]">
                 <Clock className="h-3.5 w-3.5 shrink-0 text-secondary" aria-hidden="true" />
                 {t(`offerDetails.${slug}.timeline`)}
               </li>
               {facts.slice(0, 1).map((fact) => (
                 <li
                   key={fact}
-                  className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-3.5 py-2 text-[13.5px] font-semibold text-deep-blue-dark shadow-sm"
+                  className="tag min-h-[36px]"
                 >
                   <ShieldCheck className="h-3.5 w-3.5 shrink-0 text-secondary" aria-hidden="true" />
                   {fact}
@@ -161,7 +131,7 @@ export function MvpHero({
               style={{ animationDelay: "0.44s" }}
             >
               {trust.map(({ key, Icon }) => (
-                <li key={key} className="inline-flex items-center gap-2 text-[13.5px] font-semibold text-muted-foreground">
+                <li key={key} className="eyebrow items-center">
                   <Icon className="h-4 w-4 shrink-0 text-secondary" aria-hidden="true" />
                   {t(`offerPage.ui.trustRow.${key}`)}
                 </li>

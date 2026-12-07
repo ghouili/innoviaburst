@@ -56,9 +56,9 @@ export default function CaseStudyPage() {
     return (
       <>
         <Navbar onBookingClick={() => setBookingOpen(true)} />
-        <main className="pt-20 min-h-screen bg-background flex items-center justify-center">
+        <main className="pt-20 min-h-screen flex items-center justify-center">
           <div className="text-center">
-            <h1 className="text-2xl font-bold text-foreground mb-4">{t("caseStudyPage.notFoundTitle")}</h1>
+            <h1 className="display-1 mb-4">{t("caseStudyPage.notFoundTitle")}</h1>
             <Link to="/" className="text-accent-strong hover:underline">{t("caseStudyPage.returnHome")}</Link>
           </div>
         </main>
@@ -96,9 +96,9 @@ export default function CaseStudyPage() {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen bg-background">
+      <main id="main-content" className="pt-20 min-h-screen">
         {/* Hero */}
-        <section className="py-16 lg:py-24 bg-gradient-hero">
+        <section className="section-y bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6">
             <Link to="/#work" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
               <ArrowLeft className="w-4 h-4" />
@@ -110,7 +110,7 @@ export default function CaseStudyPage() {
               <span className="text-xs font-semibold text-accent-strong">{t("caseStudyPage.pilotBadge")}</span>
             </div>
 
-            <h1 className="text-3xl md:text-4xl lg:text-5xl font-bold text-foreground mb-6">
+            <h1 className="display-1 mb-6">
               {study.title}
             </h1>
 
@@ -132,7 +132,7 @@ export default function CaseStudyPage() {
         </section>
 
         {/* Content */}
-        <section className="py-12 lg:py-16">
+        <section className="section-y-sm">
           <div className="container mx-auto px-4 lg:px-6">
             <div className="grid lg:grid-cols-3 gap-12">
               {/* Main content */}

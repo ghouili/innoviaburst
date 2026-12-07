@@ -97,7 +97,7 @@ export function OfferTimelineRail({ steps }: { steps: TimelineStep[] }) {
                     }`}
                     aria-hidden="true"
                   />
-                  <p className={`text-sm font-bold mb-2 ${isLast ? "text-orange-dark" : "text-accent-strong"}`}>
+                  <p className={`font-mono text-xs font-medium uppercase tracking-[0.08em] mb-2 ${isLast ? "text-orange-dark" : "text-accent-strong"}`}>
                     {step.week}
                   </p>
                   <ul className="space-y-1.5">
@@ -145,7 +145,7 @@ export function OfferTimelineRail({ steps }: { steps: TimelineStep[] }) {
                     }`}
                     aria-hidden="true"
                   />
-                  <p className={`text-sm font-bold mb-2 ${isLast ? "text-orange-dark" : "text-accent-strong"}`}>
+                  <p className={`font-mono text-xs font-medium uppercase tracking-[0.08em] mb-2 ${isLast ? "text-orange-dark" : "text-accent-strong"}`}>
                     {step.week}
                   </p>
                   <ul className="space-y-1.5">

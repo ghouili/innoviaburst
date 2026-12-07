@@ -27,7 +27,7 @@ import { TrainingRequestModal } from "@/components/training/TrainingRequestModal
 import type { TrainingModalMode } from "@/components/training/TrainingRequestModal";
 import { SkipLink } from "@/components/SkipLink";
 import { Button } from "@/components/ui/button";
-import { UnifiedCard } from "@/components/ui/unified-card";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { PillBadge } from "@/components/ui/pill-badge";
 import { FourTracksVisual } from "@/components/sections/heroes/FourTracksVisual";
 import { TrackExplorer } from "@/components/training/TrackExplorer";
@@ -127,9 +127,9 @@ export default function TrainingPage() {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen bg-background">
+      <main id="main-content" className="pt-20 min-h-screen">
         {/* Hero */}
-        <section className="py-16 lg:py-24 bg-gradient-hero">
+        <section className="section-y bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6">
             <Link
               to="/"
@@ -146,12 +146,12 @@ export default function TrainingPage() {
                   {t("trainingPage.eyebrow")}
                 </PillBadge>
 
-                <h1 className="mt-6 text-4xl md:text-5xl font-bold text-foreground text-balance">
+                <h1 className="display-1 mt-6">
                   {t("trainingPage.headingPrefix")}
                   <span className="text-gradient-brand">{t("trainingPage.headingHighlight")}</span>
                 </h1>
 
-                <p className="mt-5 text-lg text-muted-foreground">
+                <p className="lede mt-6 max-w-xl">
                   {t("trainingPage.intro")}
                 </p>
 
@@ -160,7 +160,7 @@ export default function TrainingPage() {
                     and gets its own strip further down rather than competing
                     with the booking action. */}
                 <div className="mt-8">
-                  <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-strong">
+                  <p className="eyebrow eyebrow-accent">
                     {t("trainingPage.forTeamsEyebrow")}
                   </p>
                   <div className="mt-3">
@@ -198,48 +198,46 @@ export default function TrainingPage() {
 
         {/* Training tracks as a tabbed explorer. Every panel is force-mounted
             so all four tracks stay in the pre-rendered HTML. */}
-        <section id="tracks" className="py-16 lg:py-20 bg-muted/20">
+        <section id="tracks" className="section-y border-t border-border">
           <div className="container mx-auto px-4 lg:px-6">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">
-              {t("trainingPage.tracks.heading")}
-            </h2>
-            <p className="text-muted-foreground max-w-2xl mb-8">{t("trainingPage.tracks.intro")}</p>
+            <SectionHeader
+              index="01"
+              label={t("sectionLabels.tracks")}
+              title={t("trainingPage.tracks.heading")}
+              aside={t("trainingPage.tracks.intro")}
+            />
             <TrackExplorer tracks={tracks} icons={TRACK_ICONS} />
           </div>
         </section>
 
         {/* Ways to learn (formats) */}
-        <section className="py-16 lg:py-20">
+        <section className="section-y">
           <div className="container mx-auto px-4 lg:px-6">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-10">
-              {t("trainingPage.formatsHeading")}
-            </h2>
-            <div className="grid sm:grid-cols-3 gap-5">
+            <SectionHeader index="02" label={t("sectionLabels.formats")} title={t("trainingPage.formatsHeading")} />
+            <div className="grid sm:grid-cols-3 gap-x-8 gap-y-10">
               {Array.isArray(formats) &&
                 formats.map((format, i) => {
                   const Icon = FORMAT_ICONS[i] ?? MonitorPlay;
                   const isAccent = i === 2;
                   return (
-                    <UnifiedCard key={format.title} variant="default" padding="none" className="p-6">
+                    <div key={format.title} className="row-top">
                       <div className="flex items-center justify-between gap-3">
                         <div
-                          className={`w-11 h-11 rounded-xl flex items-center justify-center ${
-                            isAccent ? "bg-gradient-cta" : "bg-gradient-blue"
-                          }`}
+                          className={`icon-tile w-11 h-11 ${isAccent ? "icon-tile-accent" : ""}`}
                         >
-                          <Icon className="w-5 h-5 text-primary-foreground" aria-hidden="true" />
+                          <Icon className="w-5 h-5" aria-hidden="true" />
                         </div>
                         {/* No /60 opacity: it measured 2.37:1. aria-hidden hides
                             it from AT but sighted users still read it. */}
-                        <span className="text-sm font-bold tabular-nums text-muted-foreground" aria-hidden="true">
+                        <span className="font-mono text-xs font-medium tabular-nums text-accent-strong" aria-hidden="true">
                           {String(i + 1).padStart(2, "0")}
                         </span>
                       </div>
-                      <h3 className="mt-4 text-base font-semibold text-foreground">{format.title}</h3>
+                      <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-foreground">{format.title}</h3>
                       <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                         {format.description}
                       </p>
-                    </UnifiedCard>
+                    </div>
                   );
                 })}
             </div>
@@ -247,19 +245,17 @@ export default function TrainingPage() {
         </section>
 
         {/* Who it's for */}
-        <section className="py-16 lg:py-20 bg-muted/30">
+        <section className="section-y border-t border-border">
           <div className="container mx-auto px-4 lg:px-6">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-10">
-              {t("trainingPage.audience.heading")}
-            </h2>
-            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <SectionHeader index="03" label={t("sectionLabels.audience")} title={t("trainingPage.audience.heading")} />
+            <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-10">
               {Array.isArray(audience) &&
                 audience.map((item, i) => {
                   const Icon = AUDIENCE_ICONS[i] ?? Cog;
                   return (
-                    <div key={item.title} className="flex items-start gap-3">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-blue flex items-center justify-center shrink-0">
-                        <Icon className="w-5 h-5 text-primary-foreground" aria-hidden="true" />
+                    <div key={item.title} className="row-top flex items-start gap-3">
+                      <div className="icon-tile w-10 h-10">
+                        <Icon className="w-5 h-5" aria-hidden="true" />
                       </div>
                       <div>
                         <h3 className="text-base font-semibold text-foreground">{item.title}</h3>
@@ -273,11 +269,9 @@ export default function TrainingPage() {
         </section>
 
         {/* Booking process rail */}
-        <section className="py-16 lg:py-20">
+        <section className="section-y">
           <div className="container mx-auto px-4 lg:px-6">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-10">
-              {t("trainingPage.how.heading")}
-            </h2>
+            <SectionHeader index="04" label={t("sectionLabels.process")} title={t("trainingPage.how.heading")} />
             <BookingProcessRail steps={steps} />
           </div>
         </section>
@@ -287,19 +281,17 @@ export default function TrainingPage() {
 
         {/* Partner journey: one visually distinct strip, kept away from the
             booking CTA so the two audiences never compete. */}
-        <section className="pb-16 lg:pb-20">
-          <div className="container mx-auto px-4 lg:px-6 max-w-4xl">
-            <UnifiedCard variant="highlight" padding="none" className="p-6 lg:p-8">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-accent-strong">
-                {t("trainingPage.forProvidersEyebrow")}
-              </p>
+        <section className="section-y-sm border-t border-border">
+          <div className="container mx-auto px-4 lg:px-6">
+            <div>
+              <SectionHeader index="05" label={t("trainingPage.forProvidersEyebrow")} className="mb-8" />
               <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-center sm:justify-between">
                 <div className="flex items-start gap-4 min-w-0">
-                  <span className="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-blue">
-                    <Handshake className="h-5 w-5 text-primary-foreground" aria-hidden="true" />
+                  <span className="icon-tile h-12 w-12">
+                    <Handshake className="h-5 w-5" aria-hidden="true" />
                   </span>
                   <div className="min-w-0">
-                    <h2 className="text-lg font-bold text-foreground">
+                    <h2 className="display-3">
                       {t("trainingPage.partnerStrip.heading")}
                     </h2>
                     <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">
@@ -317,27 +309,25 @@ export default function TrainingPage() {
                   {t("trainingPage.ctaPartner")}
                 </Button>
               </div>
-            </UnifiedCard>
+            </div>
           </div>
         </section>
 
         {/* FAQ — visible content mirrors the FAQPage schema 1:1 */}
-        <section className="py-16 lg:py-20 bg-muted/30">
+        <section className="section-y border-t border-border">
           <div className="container mx-auto px-4 lg:px-6 max-w-3xl">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-8">
-              {t("trainingPage.faq.heading")}
-            </h2>
-            <div className="divide-y divide-border overflow-hidden rounded-2xl border border-border bg-card shadow-card">
+            <SectionHeader index="06" label={t("sectionLabels.faq")} title={t("trainingPage.faq.heading")} />
+            <div className="rows">
               {Array.isArray(faq) &&
                 faq.map((item) => (
                   <details key={item.question} className="group">
-                    <summary className="flex cursor-pointer list-none items-center justify-between gap-4 px-5 py-4 transition-colors hover:bg-muted/40 [&::-webkit-details-marker]:hidden">
-                      <h3 className="text-[0.95rem] font-semibold text-foreground">{item.question}</h3>
-                      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-secondary/10 text-secondary transition-transform duration-200 group-open:rotate-180">
+                    <summary className="flex min-h-[44px] cursor-pointer list-none items-center justify-between gap-4 py-5 transition-colors hover:text-accent-strong [&::-webkit-details-marker]:hidden">
+                      <h3 className="font-display text-lg font-bold tracking-tight">{item.question}</h3>
+                      <span className="flex h-7 w-7 shrink-0 items-center justify-center text-foreground transition-transform duration-200 group-open:rotate-180">
                         <ChevronDown className="h-4 w-4" aria-hidden="true" />
                       </span>
                     </summary>
-                    <p className="px-5 pb-5 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
+                    <p className="max-w-2xl pb-6 text-sm leading-relaxed text-muted-foreground">{item.answer}</p>
                   </details>
                 ))}
             </div>
@@ -345,9 +335,9 @@ export default function TrainingPage() {
         </section>
 
         {/* Final CTA */}
-        <section className="py-16 bg-gradient-hero">
+        <section className="section-y bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6 text-center">
-            <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-4">
+            <h2 className="display-2 mb-4">
               {t("trainingPage.finalHeading")}
             </h2>
             <p className="text-muted-foreground mb-6 max-w-xl mx-auto">{t("trainingPage.finalText")}</p>

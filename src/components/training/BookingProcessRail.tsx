@@ -24,40 +24,38 @@ export function BookingProcessRail({ steps }: { steps: Step[] }) {
   if (!Array.isArray(steps) || steps.length === 0) return null;
 
   return (
-    <ol className="relative grid gap-6 md:grid-cols-3 md:gap-5">
+    <ol className="relative grid gap-y-10 md:grid-cols-3 md:gap-x-8">
       {steps.map((step, i) => {
         const isLast = i === steps.length - 1;
         const Icon = STEP_ICONS[i] ?? CalendarPlus;
         return (
           <li key={step.title} className="relative min-w-0">
-            {/* Connector to the next card. Decorative, desktop only. */}
+            {/* Connector to the next step. Decorative, desktop only. */}
             {!isLast && (
               <span
-                className="pointer-events-none absolute -right-4 top-9 z-10 hidden md:flex h-7 w-7 items-center justify-center rounded-full border border-border bg-background text-secondary shadow-sm"
+                className="pointer-events-none absolute -right-5 -top-[10px] z-10 hidden md:flex h-5 w-5 items-center justify-center bg-background text-foreground"
                 aria-hidden="true"
               >
                 <ChevronRight className="h-4 w-4" />
               </span>
             )}
 
-            <div className="group h-full rounded-2xl border border-border bg-card p-6 shadow-card transition-shadow duration-200 hover:shadow-lg">
+            <div className="row-top h-full">
               <div className="flex items-start justify-between">
                 <span
-                  className={`inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-xl ${
-                    isLast ? "bg-gradient-cta" : "bg-gradient-blue"
-                  }`}
+                  className={`icon-tile h-12 w-12 ${isLast ? "icon-tile-accent" : ""}`}
                 >
-                  <Icon className="h-5 w-5 text-primary-foreground" aria-hidden="true" />
+                  <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
                 <span
-                  className="text-[2.75rem] font-bold leading-none text-muted-foreground tabular-nums"
+                  className="font-mono text-xs font-medium text-accent-strong tabular-nums"
                   aria-hidden="true"
                 >
                   {String(i + 1).padStart(2, "0")}
                 </span>
               </div>
 
-              <h3 className="mt-5 text-base font-semibold text-foreground">{step.title}</h3>
+              <h3 className="mt-5 font-display text-xl font-bold tracking-tight text-foreground">{step.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{step.description}</p>
             </div>
           </li>

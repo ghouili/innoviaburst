@@ -32,11 +32,11 @@ export function OfferComparisonCard({
   const { t } = useTranslation();
 
   return (
-    <div className="rounded-2xl border border-border bg-card shadow-lg overflow-hidden">
+    <div className="border border-input bg-card overflow-hidden">
       <div className="grid sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-border">
         {/* Included */}
         <div className="p-5 lg:p-6">
-          <h2 className="flex items-center gap-2 text-sm font-bold text-foreground mb-4">
+          <h2 className="eyebrow mb-5">
             <Check className="w-4 h-4 text-accent shrink-0" aria-hidden="true" />
             {t("offerPage.ui.comparison.included")}
           </h2>
@@ -48,8 +48,8 @@ export function OfferComparisonCard({
         </div>
 
         {/* Out of scope, on purpose */}
-        <div className="p-5 lg:p-6 bg-muted/30">
-          <h2 className="flex items-center gap-2 text-sm font-bold text-foreground mb-2">
+        <div className="p-5 lg:p-6">
+          <h2 className="eyebrow mb-3">
             <Circle className="w-4 h-4 text-muted-foreground shrink-0" aria-hidden="true" />
             {t("offerPage.ui.comparison.excluded")}
           </h2>

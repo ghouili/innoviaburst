@@ -43,28 +43,28 @@ export default function WorkPage() {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen bg-background">
+      <main id="main-content" className="pt-20 min-h-screen">
         {/* Hero */}
-        <section className="py-16 lg:py-24 bg-gradient-hero">
+        <section className="section-y bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6">
             <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
               <ArrowLeft className="w-4 h-4" />
               {t("workPage.backToHome")}
             </Link>
-            <h1 className="text-4xl md:text-5xl font-bold text-foreground">
+            <h1 className="display-1">
               {t("workPage.headingPrefix")}<span className="text-gradient-brand">{t("workPage.headingHighlight")}</span>
             </h1>
           </div>
         </section>
 
         {/* Coming soon */}
-        <section className="py-16 lg:py-24">
+        <section className="section-y">
           <div className="container mx-auto px-4 lg:px-6">
             <div className="max-w-xl mx-auto text-center">
-              <div className="mx-auto mb-6 flex h-14 w-14 items-center justify-center rounded-2xl bg-secondary/15">
-                <FileText className="h-7 w-7 text-secondary" aria-hidden="true" />
+              <div className="icon-tile icon-tile-outline mx-auto mb-6 h-14 w-14">
+                <FileText className="h-6 w-6" aria-hidden="true" />
               </div>
-              <h2 className="text-2xl md:text-3xl font-bold text-foreground mb-3">{t("workPage.comingSoon.title")}</h2>
+              <h2 className="display-2 mb-3">{t("workPage.comingSoon.title")}</h2>
               <p className="text-muted-foreground mb-8">{t("workPage.comingSoon.body")}</p>
               <div className="flex flex-col flex-wrap justify-center gap-3 sm:flex-row">
                 <Button variant="hero" size="lg" onClick={() => setBookingOpen(true)} className="min-h-[48px]">

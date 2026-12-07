@@ -7,6 +7,7 @@ import '@fontsource/inter/latin-500.css';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import '@fontsource/ibm-plex-mono/latin-500.css';
 import './style.css';
+import './home-bands.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
 import { PARTS } from './parts.js';
@@ -47,6 +48,14 @@ initChrome({ themeHandler: setTheme });
 
 // ------------------------------------------------------------------ layout
 let anchors = [], holds = [], bp = 'd', dyn = null;
+// bands: solid content blocks that sit inside a chapter, after its .wrap. They make the section taller,
+// so the chapter keeps its object until the band has scrolled past and the next chapter enters the screen.
+const bandEls = [...document.querySelectorAll('main .band')];
+const ownBand = (s) => s.querySelector(':scope > .band');
+const stageH = (s) => { const b = ownBand(s); return b ? b.offsetTop : s.offsetHeight; }; // chapter height without its bands
+let bandRuns = [], maxScroll = 1, rulerLen = 0; // bandRuns: document [top, bottom] of each run of touching bands
+const rulerEl = document.querySelector('.ruler'), rulerMark = document.getElementById('ruler-mark'), sheetTag = document.getElementById('sheet-tag');
+const bandAt = (docY) => { for (const r of bandRuns) if (docY >= r[0] && docY <= r[1]) return true; return false; };
 const breakpoint = () => (innerWidth >= 1280 ? 'd' : innerWidth >= 1024 ? 'l' : innerWidth >= 768 ? 't' : 'm');
 function measure() {
   bp = breakpoint(); const vh = innerHeight;
@@ -57,6 +66,12 @@ function measure() {
   if (bp !== 'm' && pi > 0 && pi < sections.length - 1) holds[pi] = Math.min(0.86, (vh * 0.38 + Math.max(0, sections[pi].offsetHeight - vh)) / Math.max(1, anchors[pi + 1] - anchors[pi]));
   // phones: nothing pins, so a chapter keeps its object until its own section is about half out of view
   if (bp === 'm') holds = sections.map((s, i) => (i >= sections.length - 1 ? 0.1 : Math.min(0.75, Math.max(0.08, (s.offsetHeight - vh * 0.55) / Math.max(1, anchors[i + 1] - anchors[i])))));
+  // a chapter that owns a band holds until the top of the next chapter reaches the bottom of the screen,
+  // so the move to the next object plays as the band scrolls away, never behind it
+  sections.forEach((s, i) => { if (i < sections.length - 1 && ownBand(s)) holds[i] = Math.min(0.88, Math.max(0.08, (sections[i + 1].offsetTop - vh - anchors[i]) / Math.max(1, anchors[i + 1] - anchors[i]))); });
+  const sy = scrollY; bandRuns = [];
+  for (const b of bandEls) { const r = b.getBoundingClientRect(), top = r.top + sy, last = bandRuns[bandRuns.length - 1]; if (last && Math.abs(last[1] - top) < 2) last[1] = top + r.height; else bandRuns.push([top, top + r.height]); }
+  maxScroll = Math.max(1, document.documentElement.scrollHeight - vh); rulerLen = rulerEl ? rulerEl.clientHeight : 0;
   dyn = null;
   if (bp === 'm') {
     // mobile: the sculpture owns a measured band in each chapter
@@ -118,7 +133,7 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('cli
 // ------------------------------------------------------------------ first-visit hint (hidden after the first interaction or 7 s)
 const hint = document.getElementById('stage-hint');
 const hideHint = () => hint?.classList.add('gone');
-if (hint) { const showHint = (n) => { if (root.classList.contains('stage-ready')) hint.classList.add('on'); else if (n > 0 && !root.classList.contains('no-webgl')) setTimeout(() => showHint(n - 1), 1000); }; setTimeout(() => showHint(6), 3600); setTimeout(hideHint, 10600); ['pointerdown', 'keydown'].forEach((ev) => stageEl.addEventListener(ev, hideHint, { once: true })); addEventListener('scroll', hideHint, { once: true, passive: true }); }
+if (hint) { const showHint = (n) => { if (root.classList.contains('stage-ready')) { if (innerWidth < 768) { const c = document.querySelector('.hero .cta-row'); if (c) { hint.style.top = Math.round(c.getBoundingClientRect().top - 48) + 'px'; hint.style.bottom = 'auto'; } } hint.classList.add('on'); } else if (n > 0 && !root.classList.contains('no-webgl')) setTimeout(() => showHint(n - 1), 1000); }; setTimeout(() => showHint(6), 3600); setTimeout(hideHint, 10600); ['pointerdown', 'keydown'].forEach((ev) => stageEl.addEventListener(ev, hideHint, { once: true })); addEventListener('scroll', hideHint, { once: true, passive: true }); }
 
 // ------------------------------------------------------------------ interaction
 let dragging = false, lastX = 0, downX = 0;
@@ -191,11 +206,14 @@ explodeBtn?.addEventListener('click', toggleExplode);
 const prodSec = document.getElementById('product');
 const sysCopy = document.querySelector('#system .copy');
 // build: starts as the Product copy enters and finishes a third of the way into the pin; explode owns the rest
-function productBuild(y) { if (bp === 'm') return 1; const top = prodSec.offsetTop, pin = Math.max(1, prodSec.offsetHeight - innerHeight), a = top - innerHeight * 0.7, b = top + pin * 0.35; return Math.max(0, Math.min(1, (y - a) / Math.max(1, b - a))); }
-function productProgress(y) { const top = prodSec.offsetTop, h = prodSec.offsetHeight - innerHeight; return Math.max(0, Math.min(1, (y - top) / Math.max(1, h))); }
+// the pin length is read from the pinned area only (.pin), never from the section, which also holds the offers band
+const prodPin = prodSec.querySelector('.pin') || prodSec;
+const pinLen = () => Math.max(1, prodPin.offsetHeight - innerHeight);
+function productBuild(y) { if (bp === 'm') return 1; const top = prodSec.offsetTop, pin = pinLen(), a = top - innerHeight * 0.7, b = top + pin * 0.35; return Math.max(0, Math.min(1, (y - a) / Math.max(1, b - a))); }
+function productProgress(y) { const top = prodSec.offsetTop; return Math.max(0, Math.min(1, (y - top) / pinLen())); }
 
 function callout(key, html) { let el = callouts.get(key); if (!el) { el = document.createElement('div'); el.className = 'callout'; el.innerHTML = html; annoLayer.appendChild(el); callouts.set(key, el); } return el; }
-let prodBuilt = 1;
+let prodBuilt = 1, frameY = 0, wasCovered = false, sheetN = 1;
 function drawBlueprint(c) {
   if (!stage || !stage.ready) return;
   const visSys = Math.max(0, 1 - Math.abs(c - 2) / 0.25), visProd = (c < 3 ? Math.max(0, (c - 2.88) / 0.12) : Math.max(0, 1 - (c - 3) / 0.4)) * Math.max(0, Math.min(1, (prodBuilt - 0.8) / 0.2)), wide = bp === 'd' || bp === 'l';
@@ -209,7 +227,7 @@ function drawBlueprint(c) {
     if (dir.x < 0 && scr.x - L - 8 - w < 12) { L = scr.x - 8 - w - 12; if (L < 16) { dir = { ...dir, x: 1 }; L = dir.L ? 70 : L; } }
     if (dir.x > 0 && scr.x + L + 8 + w > innerWidth - 12) { L = innerWidth - 12 - w - 8 - scr.x; if (L < 16) { dir = { ...dir, x: -1 }; L = 70; } }
     L = Math.max(16, L);
-    const dx = dir.x * L, dy = dir.y * 42; const lx = scr.x + dx + (dir.x < 0 ? -8 : 8), ly = scr.y + dy; el.style.transform = `translate(${dir.x < 0 ? lx - w : lx}px, ${ly - 7}px)`; el.classList.toggle('on', vis > 0.35);
+    const dx = dir.x * L, dy = dir.y * 42; const lx = scr.x + dx + (dir.x < 0 ? -8 : 8), ly = scr.y + dy; el.style.transform = `translate(${dir.x < 0 ? lx - w : lx}px, ${ly - 7}px)`; el.classList.toggle('on', vis > 0.35 && !bandAt(frameY + ly));
     if (vis > 0.01) { const ph = prodHover || prodFocus; const hc = focusCat || hoverCat || autoCat; const hi = (!!hc && key.endsWith(hc)) || (!!ph && key === 'prod-' + ph); html += `<polyline points="${scr.x},${scr.y} ${scr.x + dx * 0.55},${scr.y + dy} ${scr.x + dx},${scr.y + dy}" fill="none" stroke="${hi ? acc : ink}" stroke-width="${hi ? 1.5 : 1}" opacity="${vis}"/><circle cx="${scr.x}" cy="${scr.y}" r="${hi ? 4 : 2.5}" fill="${acc}" opacity="${vis}"/>`; }
   };
   if (visSys > 0.01) {
@@ -253,8 +271,14 @@ function startIntro() {
 
 // ------------------------------------------------------------------ frame
 function frame(force) {
-  const y = lenis ? scrollNow : scrollY;
+  const y = lenis ? scrollNow : scrollY, vh = innerHeight; frameY = y;
   chapter = override != null ? override : chapterAt(y);
+  // bands: is one under the fixed rail, and does one cover the whole screen (then the stage is not drawn)
+  let covered = false, underRail = false;
+  for (const r of bandRuns) { if (y >= r[0] && y + vh <= r[1]) covered = true; if (r[0] < y + vh - 8 && r[1] > y + vh - 64) underRail = true; }
+  root.classList.toggle('over-band', underRail);
+  if (rulerMark) rulerMark.style.transform = `translateY(${(Math.max(0, Math.min(1, y / maxScroll)) * rulerLen).toFixed(1)}px)`;
+  const sn = Math.min(sections.length, Math.round(chapter) + 1); if (sheetTag && sn !== sheetN) { sheetN = sn; sheetTag.dataset.n = '0' + sn; }
   header.classList.toggle('scrolled', y > 8);
   const cur = Math.round(Math.min(4, chapter));
   railLinks.forEach((a) => { const n = +a.dataset.ch; a.style.setProperty('--p', Math.max(0, Math.min(1, chapter - n + 1)).toFixed(3)); n === cur && cur > 0 ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
@@ -271,11 +295,16 @@ function frame(force) {
   const hp = Math.min(1, seg.t / Math.max(0.001, seg.h)), inSys = override == null && seg.i === 2 && seg.e === 0 && stage && stage.ready;
   if (inSys && !autoParts) autoParts = PARTS.filter((p) => stage.anchor(p.id)); // only parts that have a callout on the object
   setAuto(inSys && autoParts.length && !focusCat && !hoverCat && hp > 0.04 && hp < 0.98 ? autoParts[Math.min(autoParts.length - 1, Math.floor(hp * autoParts.length))].id : null);
-  if (stage && stage.ready) { stage.setChapter(Math.min(5, chapter), bp, dyn); if (force === true) stage.snap(); stage.render(); drawBlueprint(chapter); veil(); }
+  if (stage && stage.ready) {
+    stage.setChapter(Math.min(5, chapter), bp, dyn); if (force === true) stage.snap();
+    if (covered && force !== true) { if (!wasCovered) { wasCovered = true; svg.innerHTML = ''; for (const el of callouts.values()) el.classList.remove('on'); } } // a band hides the whole stage: skip the draw
+    else { if (wasCovered) { wasCovered = false; stage.snap(); } stage.render(); drawBlueprint(chapter); veil(); }
+  }
 }
 let loopErrs = 0;
 function loop(t) { requestAnimationFrame(loop); try { if (lenis) lenis.raf(t); frame(); } catch (e) { if (loopErrs++ < 3) console.error(e); } } // one bad frame must not stop the page
 measure(); addEventListener('resize', measure);
+if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.getElementById('main')); // band heights change with fonts and wrapping
 let stageFit = null;
 function attachFit() { if (!stage || stageFit) return; const cv = document.getElementById('stage-canvas'); stageFit = () => { stage.resize(cv.clientWidth, cv.clientHeight); measure(); }; new ResizeObserver(stageFit).observe(cv); stageFit(); }
 attachFit();
@@ -290,14 +319,16 @@ window.__lab = {
   stage: () => stage,
   goto(c) {
     const i = Math.floor(c), f = c - i, s = sections[Math.min(i, sections.length - 1)]; let y;
-    if (f === 0) y = i === 0 ? 0 : s.offsetTop + Math.max(0, s.offsetHeight - innerHeight) * 0.35;
+    if (f === 0) y = i === 0 ? 0 : s.offsetTop + Math.max(0, stageH(s) - innerHeight) * 0.35; // lands on the chapter copy, not in its band
     else { const a = anchors[i], b = anchors[Math.min(i + 1, anchors.length - 1)], h = holds[i] || 0; y = a + (b - a) * (h + f * (0.94 - h)); }
     y = Math.min(y, document.documentElement.scrollHeight - innerHeight);
     if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y);
     scrollNow = y; override = c; frame(true); return y;
   },
   release() { override = null; },
-  prodAt(pr, focus) { const y = prodSec.offsetTop + pr * (prodSec.offsetHeight - innerHeight); if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y); scrollNow = y; override = 3; if (focus !== undefined) setProdFocus(focus); for (let i = 0; i < (window.__prodSteps ?? 24); i++) { if (stage) stage.render(); } frame(true); return y; },
+  to(y) { override = null; y = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight)); if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y); scrollNow = y; frame(true); return y; },
+  layout: () => ({ anchors, holds, bandRuns, bp, seg: { ...seg }, chapter }),
+  prodAt(pr, focus) { const y = prodSec.offsetTop + pr * pinLen(); if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y); scrollNow = y; override = 3; if (focus !== undefined) setProdFocus(focus); for (let i = 0; i < (window.__prodSteps ?? 24); i++) { if (stage) stage.render(); } frame(true); return y; },
   introAt(p) { if (window.__intro) window.__intro.pause().progress(p); override = 0; frame(true); },
   finishIntro() { if (window.__intro) window.__intro.progress(1); if (stage) stage.intro = 1; },
   setTheme(t) { root.dataset.theme = t; syncTheme(); if (stage) stage.toneCur = t === 'light' ? 1 : 0; frame(true); },

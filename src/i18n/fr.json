@@ -1,4 +1,34 @@
 {
+  "sectionLabels": {
+    "method": "Méthode",
+    "scope": "Périmètre",
+    "answers": "Réponses",
+    "timeline": "Calendrier",
+    "objections": "Objections",
+    "founder": "Mot du fondateur",
+    "builds": "Réalisations types",
+    "outcomes": "Résultats",
+    "inputs": "Vos apports",
+    "faq": "FAQ",
+    "tracks": "Parcours",
+    "formats": "Formats",
+    "audience": "Public",
+    "process": "Processus",
+    "sectors": "Secteurs",
+    "upcoming": "En préparation",
+    "overview": "Aperçu",
+    "security": "Sécurité",
+    "vendors": "Prestataires",
+    "contracts": "Contrats",
+    "transfers": "Transferts",
+    "aiOversight": "Supervision IA",
+    "dpia": "AIPD",
+    "documents": "Documents",
+    "library": "Bibliothèque",
+    "catalogue": "Catalogue",
+    "legal": "Mentions légales",
+    "allWork": "Tous les projets"
+  },
   "nav": {
     "aiOpsSprint": "AI Ops Sprint",
     "automationBuild": "Automation Build",
@@ -485,7 +515,7 @@
     "pilotLabel": "Étude de cas pilote",
     "founderCredibility": {
       "title": "Conçu par des Ingénieurs",
-      "point1": "10+ ans en delivery logiciel & automatisation",
+      "point1": "5+ ans en delivery logiciel & automatisation",
       "point2": "Expertise technique approfondie en IA/ML",
       "point3": "Processus de livraison éprouvé avec clients UK/EU"
     }
@@ -1536,6 +1566,7 @@
   "offerPage": {
     "ui": {
       "bookCall": "Réserver un appel (15 min)",
+      "founderRole": "Fondateur & CTO, InnoviaBurst",
       "billing": {
         "bodyNoPrice": "Missions à prix fixe, facturées en EUR ou GBP, un acompte pour démarrer, puis des paiements par jalons."
       },

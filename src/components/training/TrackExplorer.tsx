@@ -47,19 +47,16 @@ export function TrackExplorer({ tracks, icons }: { tracks: Track[]; icons: Lucid
               <TabsTrigger
                 key={track.title}
                 value={valueOf(i)}
-                className="group flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-xl border border-border bg-card px-3.5 py-2.5 text-sm font-semibold text-muted-foreground data-[state=active]:border-secondary data-[state=active]:bg-secondary/10 data-[state=active]:text-foreground data-[state=active]:shadow-none lg:justify-start"
+                className="group flex min-h-[44px] shrink-0 items-center gap-2.5 rounded-none border border-input bg-transparent px-3.5 py-2.5 text-sm font-semibold text-muted-foreground data-[state=active]:border-foreground data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none lg:justify-start"
               >
                 <span
-                  className={`inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg transition-colors ${
+                  className={`inline-flex h-8 w-8 shrink-0 items-center justify-center bg-muted text-muted-foreground transition-colors ${
                     isAccent
-                      ? "bg-muted group-data-[state=active]:bg-gradient-cta"
-                      : "bg-muted group-data-[state=active]:bg-gradient-blue"
+                      ? "group-data-[state=active]:bg-primary group-data-[state=active]:text-primary-foreground"
+                      : "group-data-[state=active]:bg-foreground group-data-[state=active]:text-background"
                   }`}
                 >
-                  <Icon
-                    className="h-4 w-4 text-muted-foreground group-data-[state=active]:text-primary-foreground"
-                    aria-hidden="true"
-                  />
+                  <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
                 <span className="whitespace-nowrap lg:whitespace-normal lg:text-left">{track.title}</span>
               </TabsTrigger>
@@ -73,15 +70,15 @@ export function TrackExplorer({ tracks, icons }: { tracks: Track[]; icons: Lucid
           key={track.title}
           value={valueOf(i)}
           forceMount
-          className="mt-6 rounded-2xl border border-border bg-card p-6 shadow-card data-[state=inactive]:hidden lg:p-8"
+          className="mt-3 border border-input bg-card p-6 data-[state=inactive]:hidden lg:p-10"
         >
           <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
             <div className="min-w-0">
-              <h3 className="text-lg font-semibold text-foreground">{track.title}</h3>
+              <h3 className="display-3">{track.title}</h3>
               <p className="mt-2 text-sm leading-relaxed text-muted-foreground">{track.description}</p>
 
               {track.outcome && (
-                <div className="mt-5 flex items-start gap-3 rounded-xl bg-accent/10 p-4">
+                <div className="mt-6 flex items-start gap-3 border-l-2 border-primary pl-4">
                   <Target className="mt-0.5 h-4 w-4 shrink-0 text-accent-strong" aria-hidden="true" />
                   <p className="text-sm leading-relaxed text-foreground">
                     <span className="font-semibold">{t("trainingPage.tracks.outcomeLabel")}: </span>
@@ -92,7 +89,7 @@ export function TrackExplorer({ tracks, icons }: { tracks: Track[]; icons: Lucid
             </div>
 
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
+              <p className="eyebrow">
                 {t("trainingPage.tracks.topicsLabel")}
               </p>
               <ul className="mt-3 space-y-2.5">

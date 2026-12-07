@@ -8,6 +8,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { BookingModal } from "@/components/BookingModal";
 import { SkipLink } from "@/components/SkipLink";
 import { Button } from "@/components/ui/button";
+import { SectionHeader } from "@/components/ui/SectionHeader";
 import { FlowText } from "@/components/ui/flow-text";
 import {
   ArrowLeft,
@@ -367,11 +368,9 @@ export default function ResourcesPage() {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen bg-background">
+      <main id="main-content" className="pt-20 min-h-screen">
         {/* Hero */}
-        <section className="py-16 lg:py-20 bg-gradient-hero relative overflow-hidden">
-          {/* Subtle background glow */}
-          <div className="absolute inset-0 bg-gradient-glow pointer-events-none" aria-hidden="true" />
+        <section className="section-y bg-gradient-hero relative overflow-hidden">
           
           <div className="container mx-auto px-4 lg:px-6 relative">
             <Link
@@ -387,7 +386,7 @@ export default function ResourcesPage() {
               <div className="space-y-8">
                 {/* Title + Subtitle */}
                 <div className="space-y-4">
-                  <h1 className="text-4xl md:text-5xl font-bold text-foreground leading-tight">
+                  <h1 className="display-1">
                     <span className="text-gradient-brand">{t("resourcesPage.hero.title")}</span> {t("resourcesPage.hero.titleHighlight")}
                   </h1>
                   <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
@@ -397,12 +396,12 @@ export default function ResourcesPage() {
 
                 {/* What you'll find here - 4 bullets */}
                 <div className="space-y-3">
-                  <p className="text-sm font-semibold text-foreground uppercase tracking-wide">
+                  <p className="eyebrow">
                     {t("resourcesPage.whatYouFind.title")}
                   </p>
                   <div className="grid grid-cols-1 xs:grid-cols-2 gap-3">
-                    <div className="flex items-center gap-3 p-3 rounded-xl bg-card/60 border border-border/50">
-                      <div className="p-2 rounded-lg bg-secondary/10">
+                    <div className="flex items-center gap-3 border-t border-border py-3">
+                      <div className="icon-tile icon-tile-outline h-9 w-9">
                         <BookOpen className="w-4 h-4 text-secondary" />
                       </div>
                       <div>
@@ -410,8 +409,8 @@ export default function ResourcesPage() {
                         <p className="text-xs text-muted-foreground">{t("resourcesPage.whatYouFind.playbooks.description")}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 p-3 rounded-xl bg-card/60 border border-border/50">
-                      <div className="p-2 rounded-lg bg-secondary/10">
+                    <div className="flex items-center gap-3 border-t border-border py-3">
+                      <div className="icon-tile icon-tile-outline h-9 w-9">
                         <LayoutTemplate className="w-4 h-4 text-secondary" />
                       </div>
                       <div>
@@ -419,8 +418,8 @@ export default function ResourcesPage() {
                         <p className="text-xs text-muted-foreground">{t("resourcesPage.whatYouFind.templates.description")}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 p-3 rounded-xl bg-card/60 border border-border/50">
-                      <div className="p-2 rounded-lg bg-secondary/10">
+                    <div className="flex items-center gap-3 border-t border-border py-3">
+                      <div className="icon-tile icon-tile-outline h-9 w-9">
                         <ListChecks className="w-4 h-4 text-secondary" />
                       </div>
                       <div>
@@ -428,8 +427,8 @@ export default function ResourcesPage() {
                         <p className="text-xs text-muted-foreground">{t("resourcesPage.whatYouFind.checklists.description")}</p>
                       </div>
                     </div>
-                    <div className="flex items-center gap-3 p-3 rounded-xl bg-card/60 border border-border/50">
-                      <div className="p-2 rounded-lg bg-secondary/10">
+                    <div className="flex items-center gap-3 border-t border-border py-3">
+                      <div className="icon-tile icon-tile-outline h-9 w-9">
                         <Workflow className="w-4 h-4 text-secondary" />
                       </div>
                       <div>
@@ -454,7 +453,7 @@ export default function ResourcesPage() {
                         <a
                           href={featured.href}
                           onClick={() => handleResourceClick(featured.title)}
-                          className="group flex items-start gap-4 p-4 rounded-2xl bg-card border border-border hover:border-primary/30 hover:shadow-card-hover transition-all"
+                          className="group flex items-start gap-4 p-4 rounded-2xl bg-card border border-border hover:border-primary/30 transition-all"
                         >
                           <div className="p-3 rounded-xl bg-primary/10 group-hover:bg-primary/15 transition-colors shrink-0">
                             <FeaturedIcon className="w-5 h-5 text-primary" />
@@ -547,10 +546,11 @@ export default function ResourcesPage() {
                   <button
                     key={cat.id}
                     onClick={() => setActiveCategory(cat.id as CategoryKey)}
-                    className={`px-4 py-2 rounded-full text-sm font-medium whitespace-nowrap transition-colors min-h-[44px] ${
+                    aria-pressed={activeCategory === cat.id}
+                    className={`px-4 py-2 border font-mono text-xs font-medium uppercase tracking-[0.06em] whitespace-nowrap transition-colors min-h-[44px] ${
                       activeCategory === cat.id
-                        ? "bg-secondary text-secondary-foreground"
-                        : "bg-muted text-muted-foreground hover:bg-muted/80"
+                        ? "border-secondary bg-secondary text-secondary-foreground"
+                        : "border-input text-muted-foreground hover:border-foreground hover:text-foreground"
                     }`}
                   >
                     {cat.label}
@@ -562,38 +562,33 @@ export default function ResourcesPage() {
         </section>
 
         {/* Resources Grid */}
-        <section className="py-16 lg:py-20">
+        <section className="section-y">
           <div className="container mx-auto px-4 lg:px-6">
             {startHere.length > 0 && (
               <div className="mb-10">
-                <div className="flex items-center gap-2 mb-4">
-                  <Star className="w-4 h-4 text-secondary" />
-                  <p className="text-sm font-semibold text-secondary">
-                    {t("resourcesPage.startHere.title")}
-                  </p>
-                </div>
+                <SectionHeader index="01" label={t("resourcesPage.startHere.title")} className="mb-8" />
                 <div className="grid md:grid-cols-3 gap-6">
                   {startHere.map((resource) => (
                     <div
                       key={resource.key}
-                      className="group p-6 bg-card rounded-2xl border border-border shadow-card hover:shadow-card-hover transition-all duration-300"
+                      className="group p-6 bg-card border border-border transition-colors duration-300 hover:border-foreground"
                     >
                       <div className="flex items-center justify-between mb-4">
                         <div className="p-3 rounded-xl bg-muted group-hover:bg-accent/20 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center">
                           <resource.icon className="w-5 h-5 text-secondary group-hover:text-accent transition-colors" />
                         </div>
-                        <span className="text-xs font-semibold text-accent-strong bg-accent/10 px-2 py-1 rounded-full">
+                        <span className="tag tag-accent">
                           {t("resourcesPage.featured.badge")}
                         </span>
                       </div>
-                      <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-secondary transition-colors">
+                      <h3 className="font-display text-xl font-bold tracking-tight text-foreground mb-2">
                         {resource.title}
                       </h3>
                       <p className="text-sm text-muted-foreground mb-4">
                         {resource.description}
                       </p>
                       <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
-                        <span className="px-2 py-1 bg-muted font-semibold text-foreground/80">
+                        <span className="tag tag-muted">
                           {resource.translatedType}
                         </span>
                         {resource.updatedAt && (
@@ -629,11 +624,12 @@ export default function ResourcesPage() {
               </div>
             )}
 
+            <SectionHeader index={startHere.length > 0 ? "02" : "01"} label={t("sectionLabels.library")} className="mb-8" />
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
               {mainResources.map((resource) => (
                 <div
                   key={resource.key}
-                  className="group p-6 bg-card rounded-2xl border border-border shadow-card hover:shadow-card-hover transition-all duration-300"
+                  className="group p-6 bg-card border border-border transition-colors duration-300 hover:border-foreground"
                 >
                   <div className="flex items-center justify-between mb-4">
                     <div className="p-3 rounded-xl bg-muted group-hover:bg-accent/20 transition-colors min-h-[44px] min-w-[44px] flex items-center justify-center">
@@ -641,16 +637,16 @@ export default function ResourcesPage() {
                     </div>
                     <div className="flex items-center gap-2">
                       {resource.featured && (
-                        <span className="text-xs font-semibold text-accent-strong bg-accent/10 px-2 py-1 rounded-full">
+                        <span className="tag tag-accent">
                           {t("resourcesPage.featured.badge")}
                         </span>
                       )}
-                      <span className="text-xs font-semibold text-foreground/80 bg-muted px-3 py-1">
+                      <span className="tag tag-muted">
                         {resource.translatedType}
                       </span>
                     </div>
                   </div>
-                  <h3 className="text-lg font-bold text-foreground mb-2 group-hover:text-secondary transition-colors">
+                  <h3 className="font-display text-xl font-bold tracking-tight text-foreground mb-2">
                     {resource.title}
                   </h3>
                   <p className="text-sm text-muted-foreground mb-4">
@@ -698,7 +694,7 @@ export default function ResourcesPage() {
             )}
 
             {/* Request custom */}
-            <div className="text-center p-8 bg-muted/30 rounded-2xl">
+            <div className="row-top text-center pt-10">
               <h3 className="text-lg font-bold text-foreground mb-2">
                 {t("resourcesPage.customRequest.title")}
               </h3>
@@ -810,7 +806,7 @@ function ResourcesNewsletterCard() {
   // Success state
   if (isSuccess) {
     return (
-      <div className="p-6 rounded-2xl bg-card border border-border shadow-card">
+      <div className="p-6 rounded-2xl bg-card border border-border">
         <div className="text-center space-y-4">
           <div className="w-12 h-12 mx-auto rounded-full bg-green-100 flex items-center justify-center">
             <CheckCircle className="w-6 h-6 text-green-600" />
@@ -835,7 +831,7 @@ function ResourcesNewsletterCard() {
   const benefits = t("resourcesPage.newsletter.benefits", { returnObjects: true }) as string[];
 
   return (
-    <div className="p-6 rounded-2xl bg-card border border-border shadow-card space-y-5">
+    <div className="p-6 rounded-2xl bg-card border border-border space-y-5">
       {/* Header */}
       <div className="space-y-2">
         <div className="flex items-center gap-2">

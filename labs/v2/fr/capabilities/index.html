@@ -29,8 +29,36 @@
     </div>
   </section>
 
+  <section id="what" class="section" aria-labelledby="what-title">
+    <div class="container">
+      <p class="sec-top label"><b>01</b><span>Expertises</span><i aria-hidden="true"></i><span>3 parties</span></p>
+      <div class="sec-head"><h2 id="what-title">Ce que nous faisons<i>.</i></h2><p>Trois parties d'un même système. Un projet peut en utiliser une ou les trois.</p></div>
+      <div class="caprows">
+        <article class="caprow" data-reveal>
+          <p class="label"><b>C.01</b></p>
+          <h3>IA et automatisation</h3>
+          <p>Des étapes IA dans vos processus : tri, extraction et copilotes, avec une personne qui valide ce qui compte.</p>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" class="on"/><circle cx="32" cy="32" r="18" class=""/><circle cx="32" cy="32" r="8" class=""/><path d="M32 0v6M32 58v6M0 32h6M58 32h6"/></svg>
+        </article>
+        <article class="caprow" data-reveal>
+          <p class="label"><b>C.02</b></p>
+          <h3>Ingénierie logicielle</h3>
+          <p>Des intégrations qui font circuler les données entre vos outils de façon fiable, avec journalisation, alertes et relances.</p>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" class=""/><circle cx="32" cy="32" r="18" class="on"/><circle cx="32" cy="32" r="8" class=""/><path d="M32 0v6M32 58v6M0 32h6M58 32h6"/></svg>
+        </article>
+        <article class="caprow" data-reveal>
+          <p class="label"><b>C.03</b></p>
+          <h3>Expériences numériques</h3>
+          <p>Des interfaces agréables à utiliser : applications web et mobiles, tableaux de bord et portails clients, construits sur un design system.</p>
+          <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="28" class=""/><circle cx="32" cy="32" r="18" class=""/><circle cx="32" cy="32" r="8" class="on"/><path d="M32 0v6M32 58v6M0 32h6M58 32h6"/></svg>
+        </article>
+      </div>
+    </div>
+  </section>
+
   <section id="offers" class="section" aria-labelledby="offers-title">
     <div class="container">
+      <p class="sec-top label"><b>02</b><span>Offres</span><i aria-hidden="true"></i><span>Périmètre fixe</span></p>
       <div class="sec-head"><h2 id="offers-title">Nos offres<i>.</i></h2><p>Un périmètre fixe et un calendrier clair. Chaque projet est chiffré après un court appel de cadrage.</p></div>
       <div class="cards3">
         <article class="card" data-reveal>
@@ -64,6 +92,7 @@
 
   <section class="section" aria-labelledby="sim-title">
     <div class="container g12">
+      <p class="sec-top label" style="grid-column:1 / -1"><b>03</b><span>Démo d'automatisation</span><i aria-hidden="true"></i></p>
       <div style="grid-column:1 / span 5" data-reveal>
         <h2 id="sim-title" class="display" style="font-size:clamp(2.4rem,1.4rem + 3.4vw,5rem)">Moins de répétition.<br />Plus de progrès<i>.</i></h2>
         <p class="lede">Une demande arrive, l'IA la trie, et une personne garde la main sur la décision.</p>
@@ -71,11 +100,11 @@
       <div style="grid-column:7 / span 6" data-reveal>
         <span class="sim-tag">Simulation illustrative</span>
         <div class="sim" id="sim">
-          <div class="node" data-step="0"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 6 l9 7 9-7"/></svg>Incoming<br />entrante</div>
+          <div class="node" data-step="0"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14"/><path d="M3 6 l9 7 9-7"/></svg><span>Demande<br />entrante</span></div>
           <div class="wire" data-wire="0"></div>
-          <div class="node" data-step="1"><svg viewBox="0 0 24 24"><path d="M12 3 l2.2 6.8 6.8 2.2-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg>AI<br />par l'IA</div>
+          <div class="node" data-step="1"><svg viewBox="0 0 24 24"><path d="M12 3 l2.2 6.8 6.8 2.2-6.8 2.2L12 21l-2.2-6.8L3 12l6.8-2.2z"/></svg><span>Classement<br />par l'IA</span></div>
           <div class="wire" data-wire="1"></div>
-          <div class="node" data-step="2"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg>Human<br />humaine</div>
+          <div class="node" data-step="2"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>Validation<br />humaine</span></div>
         </div>
         <div class="sim-pick" role="group" aria-label="Demande d&#x27;exemple"><button class="chip" type="button" aria-pressed="true" data-s="billing">Facturation</button><button class="chip" type="button" aria-pressed="false" data-s="support">Support</button><button class="chip" type="button" aria-pressed="false" data-s="sales">Ventes</button></div>
         <p class="sim-log" id="sim-log" aria-live="polite">Appuyez sur Lancer la démo pour faire passer une demande d'exemple dans le flux.</p>
