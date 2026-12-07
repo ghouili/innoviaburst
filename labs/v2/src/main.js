@@ -52,9 +52,11 @@ function measure() {
   bp = breakpoint(); const vh = innerHeight;
   anchors = sections.map((s, i) => (i === 0 ? 0 : Math.max(0, s.offsetTop - vh * 0.38)));
   holds = sections.map((s, i) => (i >= sections.length - 1 ? 0.1 : Math.min(0.7, Math.max(0.08, (s.offsetHeight - vh) / Math.max(1, anchors[i + 1] - anchors[i])))));
-  // the Product model stays whole until its scroll-driven explode has finished (88% of the pin)
+  // the Product model stays whole for the whole pin; the explode finishes at 80% of it
   const pi = sections.findIndex((x) => x.id === 'product');
-  if (bp !== 'm' && pi > 0 && pi < sections.length - 1) holds[pi] = Math.min(0.8, (vh * 0.38 + 0.88 * Math.max(0, sections[pi].offsetHeight - vh)) / Math.max(1, anchors[pi + 1] - anchors[pi]));
+  if (bp !== 'm' && pi > 0 && pi < sections.length - 1) holds[pi] = Math.min(0.86, (vh * 0.38 + Math.max(0, sections[pi].offsetHeight - vh)) / Math.max(1, anchors[pi + 1] - anchors[pi]));
+  // phones: nothing pins, so a chapter keeps its object until its own section is about half out of view
+  if (bp === 'm') holds = sections.map((s, i) => (i >= sections.length - 1 ? 0.1 : Math.min(0.75, Math.max(0.08, (s.offsetHeight - vh * 0.55) / Math.max(1, anchors[i + 1] - anchors[i])))));
   dyn = null;
   if (bp === 'm') {
     // mobile: the sculpture owns a measured band in each chapter
@@ -72,12 +74,15 @@ function measure() {
   }
 }
 // The mapping is linear: the stage damps it, a second ease here only hid the start of every move.
-// holdP is how far the scroll is through the current chapter's hold (0..1): it keeps the stage moving while a chapter rests.
-let holdP = 0;
+// seg keeps the raw position inside the current chapter (index, 0..1 through it, hold share, 0..1 through its move)
+const seg = { i: 0, t: 0, h: 1, e: 0 };
 function chapterAt(y) {
-  for (let i = 0; i < anchors.length - 1; i++) if (y < anchors[i + 1]) { const t = (y - anchors[i]) / Math.max(1, anchors[i + 1] - anchors[i]); const h = holds[i]; const e = Math.min(1, Math.max(0, (t - h) / (0.94 - h))); holdP = Math.min(1, Math.max(0, t / Math.max(0.001, h))); return i + e; }
-  holdP = 1; return anchors.length - 1;
+  for (let i = 0; i < anchors.length - 1; i++) if (y < anchors[i + 1]) { const t = (y - anchors[i]) / Math.max(1, anchors[i + 1] - anchors[i]); const h = holds[i]; const e = Math.min(1, Math.max(0, (t - h) / (0.94 - h))); seg.i = i; seg.t = t; seg.h = h; seg.e = e; return i + e; }
+  seg.i = anchors.length - 1; seg.t = 0; seg.h = 1; seg.e = 0; return anchors.length - 1;
 }
+// scroll-driven turn: zero at both ends of every chapter, so it never jumps at an anchor
+const TURN = [0, 0.25, 0.6, 0, 0.25, 0];
+function scrollTurn() { const K = TURN[seg.i] || 0; if (!K) return 0; return seg.h <= 0.12 ? K * Math.sin(Math.PI * Math.min(1, seg.t)) : K * Math.min(1, seg.t / seg.h) * (1 - seg.e); }
 
 // ------------------------------------------------------------------ stage
 const webgl = (() => { try { return !!document.createElement('canvas').getContext('webgl2'); } catch (e) { return false; } })();
@@ -88,8 +93,13 @@ if (webgl) import('./burst-stage.js').then(({ BurstStage }) => {
   cvEl.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('stage-ready'); root.classList.add('gl-lost'); });
   cvEl.addEventListener('webglcontextrestored', () => { root.classList.remove('gl-lost'); root.classList.add('stage-ready'); });
   stage.setTheme(root.dataset.theme);
-  stage.load().then(() => { buildParts(); measure(); frame(true); requestAnimationFrame(() => root.classList.add('stage-ready')); startIntro(); })
-    .catch((e) => { console.error(e); root.classList.add('no-webgl'); });
+  const boot = (attempt) => {
+    // a hung model request should not leave the poster up forever: give it 25 s, then try once more
+    const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('stage load timed out')), 25000));
+    Promise.race([stage.load(), timeout]).then(() => { measure(); frame(true); requestAnimationFrame(() => root.classList.add('stage-ready')); startIntro(); })
+      .catch((e) => { console.error(e); if (attempt === 0 && !stage.ready) { stage = new BurstStage(cvEl, { variant, reduced, quality: params.get('q') }); stage.setTheme(root.dataset.theme); stageFit = null; attachFit(); setTimeout(() => boot(1), 1200); } else if (!stage.ready) root.classList.add('no-webgl', 'stage-failed'); });
+  };
+  boot(0);
   attachFit();
 }).catch((e) => { console.error(e); root.classList.add('no-webgl'); });
 else root.classList.add('no-webgl');
@@ -108,7 +118,7 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('cli
 // ------------------------------------------------------------------ first-visit hint (hidden after the first interaction or 7 s)
 const hint = document.getElementById('stage-hint');
 const hideHint = () => hint?.classList.add('gone');
-if (hint) { setTimeout(() => hint.classList.add('on'), 3600); setTimeout(hideHint, 10600); ['pointerdown', 'keydown'].forEach((ev) => stageEl.addEventListener(ev, hideHint, { once: true })); addEventListener('scroll', hideHint, { once: true, passive: true }); }
+if (hint) { const showHint = (n) => { if (root.classList.contains('stage-ready')) hint.classList.add('on'); else if (n > 0 && !root.classList.contains('no-webgl')) setTimeout(() => showHint(n - 1), 1000); }; setTimeout(() => showHint(6), 3600); setTimeout(hideHint, 10600); ['pointerdown', 'keydown'].forEach((ev) => stageEl.addEventListener(ev, hideHint, { once: true })); addEventListener('scroll', hideHint, { once: true, passive: true }); }
 
 // ------------------------------------------------------------------ interaction
 let dragging = false, lastX = 0, downX = 0;
@@ -138,9 +148,10 @@ function setHover(c) { hoverCat = c; if (stage) stage.hover = c; stageEl.style.c
 const partLive = document.getElementById('part-live');
 function setFocus(c) { focusCat = c; const P = PARTS.find((x) => x.id === c); if (partLive) partLive.textContent = P ? `${P.code} ${t(P.t)} ${t('selected')}` : ''; if (stage) stage.focus = c; for (const [id, b] of listButtons) b.setAttribute('aria-pressed', String(id === c)); }
 // while the System chapter rests, scrolling steps through the parts so the hold is never still
-let autoCat = null;
+let autoCat = null, autoParts = null;
 function setAuto(c) { if (c === autoCat) return; autoCat = c; if (stage) stage.auto = c; for (const [id, b] of listButtons) b.classList.toggle('auto', id === c); }
 function buildParts() {
+  if (listButtons.size) return;
   PARTS.forEach((p) => {
     const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
     b.innerHTML = `<span class="n">${p.code}</span><span class="t">${t(p.t)}</span><span class="d"><span class="sr-only">: </span>${t(p.d)}</span>`;
@@ -187,7 +198,7 @@ function callout(key, html) { let el = callouts.get(key); if (!el) { el = docume
 let prodBuilt = 1;
 function drawBlueprint(c) {
   if (!stage || !stage.ready) return;
-  const visSys = Math.max(0, 1 - Math.abs(c - 2) / 0.4), visProd = (c < 3 ? Math.max(0, (c - 2.88) / 0.12) : Math.max(0, 1 - (c - 3) / 0.4)) * Math.max(0, Math.min(1, (prodBuilt - 0.8) / 0.2)), wide = bp === 'd' || bp === 'l';
+  const visSys = Math.max(0, 1 - Math.abs(c - 2) / 0.25), visProd = (c < 3 ? Math.max(0, (c - 2.88) / 0.12) : Math.max(0, 1 - (c - 3) / 0.4)) * Math.max(0, Math.min(1, (prodBuilt - 0.8) / 0.2)), wide = bp === 'd' || bp === 'l';
   const light = root.dataset.theme === 'light'; const ink = light ? 'rgba(16,17,20,.6)' : 'rgba(243,241,235,.6)', acc = light ? '#c23a17' : '#ff5c35';
   let html = ''; const used = new Set();
   const place = (key, label, scr, vis, dir) => {
@@ -251,22 +262,27 @@ function frame(force) {
   root.style.setProperty('--gizmo-o', Math.max(0, 1 - chapter * 2).toFixed(2));
   if (sysCopy) { const f = Math.max(0, Math.min(1, (chapter - 2.45) / 0.35)); sysCopy.style.opacity = (1 - f).toFixed(3); sysCopy.style.visibility = f > 0.99 ? 'hidden' : ''; }
   if (stage?.product) {
-    const pr = productProgress(y), sc = bp === 'm' ? 0 : Math.max(0, Math.min(1, (pr - 0.35) / 0.5));
+    const pr = productProgress(y), sc = bp === 'm' ? 0 : Math.max(0, Math.min(1, (pr - 0.35) / 0.45));
     stage.product.setExplode(Math.max(explodeBias, sc * sc * (3 - 2 * sc)));
-    prodBuilt = productBuild(y); stage.prodBuild = prodBuilt; stage.prodTurn = bp === 'm' ? 0 : (pr - 0.5) * 0.5;
+    prodBuilt = override != null ? 1 : productBuild(y); stage.prodBuild = prodBuilt; stage.prodTurn = bp === 'm' ? 0 : (pr - 0.5) * 0.5;
   }
   // scroll keeps turning the sculpture through a hold, and unwinds as the next move takes over
-  const ci = Math.floor(Math.min(4, chapter)), ce = chapter - ci, inSys = ci === 2 && override == null;
-  if (stage) stage.scrollTurn = override != null ? 0 : (ci === 2 ? 0.6 : ci === 1 || ci === 4 ? 0.3 : 0) * holdP * (1 - ce);
-  setAuto(inSys && ce < 0.05 && !focusCat && !hoverCat && holdP > 0.04 && holdP < 0.98 ? PARTS[Math.min(PARTS.length - 1, Math.floor(holdP * PARTS.length))].id : null);
+  if (stage) stage.scrollTurn = override != null ? 0 : scrollTurn();
+  const hp = Math.min(1, seg.t / Math.max(0.001, seg.h)), inSys = override == null && seg.i === 2 && seg.e === 0 && stage && stage.ready;
+  if (inSys && !autoParts) autoParts = PARTS.filter((p) => stage.anchor(p.id)); // only parts that have a callout on the object
+  setAuto(inSys && autoParts.length && !focusCat && !hoverCat && hp > 0.04 && hp < 0.98 ? autoParts[Math.min(autoParts.length - 1, Math.floor(hp * autoParts.length))].id : null);
   if (stage && stage.ready) { stage.setChapter(Math.min(5, chapter), bp, dyn); if (force === true) stage.snap(); stage.render(); drawBlueprint(chapter); veil(); }
 }
-function loop(t) { if (lenis) lenis.raf(t); frame(); requestAnimationFrame(loop); }
+let loopErrs = 0;
+function loop(t) { requestAnimationFrame(loop); try { if (lenis) lenis.raf(t); frame(); } catch (e) { if (loopErrs++ < 3) console.error(e); } } // one bad frame must not stop the page
 measure(); addEventListener('resize', measure);
 let stageFit = null;
 function attachFit() { if (!stage || stageFit) return; const cv = document.getElementById('stage-canvas'); stageFit = () => { stage.resize(cv.clientWidth, cv.clientHeight); measure(); }; new ResizeObserver(stageFit).observe(cv); stageFit(); }
 attachFit();
+buildParts(); // the System list exists even when 3D is unavailable
 requestAnimationFrame(loop); document.fonts?.ready.then(measure);
+// a deploy can remove the chunk an open tab is about to load: reload once to pick up the new build
+addEventListener('vite:preloadError', () => { try { if (sessionStorage.getItem('ib-reloaded')) return; sessionStorage.setItem('ib-reloaded', '1'); } catch (e) { return; } location.reload(); });
 
 // ------------------------------------------------------------------ hooks for automated capture
 window.__lab = {

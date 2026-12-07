@@ -196,9 +196,9 @@ export class BurstStage {
   }
 
   apply(dt, t) {
-    const c = this.cur, T = this.target, k = this.reduced ? 30 : 9;
-    for (const key in T) c[key] = damp(c[key], T[key], key === 'x' || key === 'y' ? (this.reduced ? 30 : 8) : k, dt);
-    this.qCur.slerp(this.qTarget, 1 - Math.exp(-(this.reduced ? 30 : 8) * dt));
+    const c = this.cur, T = this.target, k = this.reduced ? 12 : 9;
+    for (const key in T) c[key] = damp(c[key], T[key], key === 'x' || key === 'y' ? (this.reduced ? 12 : 8) : k, dt);
+    this.qCur.slerp(this.qTarget, 1 - Math.exp(-(this.reduced ? 12 : 8) * dt));
     // intro: spark ignites, torus unfolds into the hero burst
     const I = this.intro; const unfold = this.reduced ? 1 : smooth(0.28, 1, I);
     const fan = Math.min(1, Math.max(0, (this.chapter < 0.5 ? c.fan * unfold : c.fan) + this.openBias));
@@ -224,7 +224,7 @@ export class BurstStage {
       r.arc.rotation.z = r.ph + (this.reduced ? 0 : t * r.spin); r.arc.material.opacity = smooth(0.25, 0.7, exC) * 0.95; r.arc.visible = exC > 0.2;
     }
     const ign = this.reduced ? 1 : smooth(0.02, 0.2, I), flash = this.reduced ? 0 : Math.exp(-Math.pow((I - 0.14) / 0.05, 2)) * 1.6;
-    const pulse = 1 + Math.sin(t * 2.2) * 0.07;
+    const pulse = this.reduced ? 1 : 1 + Math.sin(t * 2.2) * 0.07;
     if (this.energy.core) { const s = Math.max(0.001, (1 - exC) * Math.min(1, c.core + flash)); this.energy.core.scale.setScalar(s); this.mats.CoreEnergy.opacity = Math.min(1, (0.6 + 0.4 * c.core) * ign) * pulse; }
     for (const o of this.energy.orbits || []) { o.obj.visible = c.orbit > 0.02; this.mats.Vermilion.opacity = 1; o.obj.scale.copy(o.s).multiplyScalar(0.92 + 0.08 * c.orbit); o.obj.material.opacity = c.orbit; }
     if (this.energy.orbits) this.energy.orbits.forEach((o, i) => { o.obj.rotation.z += dt * (0.12 + 0.05 * i) * (this.reduced ? 0 : 1); });

@@ -52,9 +52,9 @@ export function initChrome({ themeHandler } = {}) {
   const onScroll = () => header && header.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
 
-  // reveal-on-scroll for page sections (skipped under reduced motion)
+  // reveal-on-scroll for page sections (under reduced motion it stays, as a short fade with no movement)
   const items = document.querySelectorAll('[data-reveal]');
-  if (reduced || !('IntersectionObserver' in window)) items.forEach((el) => el.classList.add('in'));
+  if (!('IntersectionObserver' in window)) items.forEach((el) => el.classList.add('in'));
   else {
     const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     items.forEach((el) => io.observe(el));
