@@ -52,6 +52,9 @@ function measure() {
   bp = breakpoint(); const vh = innerHeight;
   anchors = sections.map((s, i) => (i === 0 ? 0 : Math.max(0, s.offsetTop - vh * 0.38)));
   holds = sections.map((s, i) => (i >= sections.length - 1 ? 0.1 : Math.min(0.7, Math.max(0.08, (s.offsetHeight - vh) / Math.max(1, anchors[i + 1] - anchors[i])))));
+  // the Product model stays whole until its scroll-driven explode has finished (88% of the pin)
+  const pi = sections.findIndex((x) => x.id === 'product');
+  if (bp !== 'm' && pi > 0 && pi < sections.length - 1) holds[pi] = Math.min(0.8, (vh * 0.38 + 0.88 * Math.max(0, sections[pi].offsetHeight - vh)) / Math.max(1, anchors[pi + 1] - anchors[pi]));
   dyn = null;
   if (bp === 'm') {
     // mobile: the sculpture owns a measured band in each chapter
@@ -68,9 +71,12 @@ function measure() {
     dyn[3] = { x: 0.62, y: dyn[3].y + 0.3, s: 0.001 }; // mobile product: the burst steps aside
   }
 }
+// The mapping is linear: the stage damps it, a second ease here only hid the start of every move.
+// holdP is how far the scroll is through the current chapter's hold (0..1): it keeps the stage moving while a chapter rests.
+let holdP = 0;
 function chapterAt(y) {
-  for (let i = 0; i < anchors.length - 1; i++) if (y < anchors[i + 1]) { const t = (y - anchors[i]) / Math.max(1, anchors[i + 1] - anchors[i]); const h = holds[i]; const e = Math.min(1, Math.max(0, (t - h) / (0.94 - h))); return i + e * e * (3 - 2 * e); }
-  return anchors.length - 1;
+  for (let i = 0; i < anchors.length - 1; i++) if (y < anchors[i + 1]) { const t = (y - anchors[i]) / Math.max(1, anchors[i + 1] - anchors[i]); const h = holds[i]; const e = Math.min(1, Math.max(0, (t - h) / (0.94 - h))); holdP = Math.min(1, Math.max(0, t / Math.max(0.001, h))); return i + e; }
+  holdP = 1; return anchors.length - 1;
 }
 
 // ------------------------------------------------------------------ stage
@@ -91,7 +97,7 @@ syncTheme();
 
 // ------------------------------------------------------------------ scroll
 let lenis = null, scrollNow = 0, chapter = 0, override = null;
-if (!reduced) { lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9 }); lenis.on('scroll', (e) => { scrollNow = e.scroll; }); }
+if (!reduced) { lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 }); lenis.on('scroll', (e) => { scrollNow = e.scroll; }); }
 addEventListener('scroll', () => { if (!lenis) scrollNow = scrollY; }, { passive: true });
 document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
   const el = document.querySelector(a.getAttribute('href')); if (!el) return; e.preventDefault();
@@ -131,6 +137,9 @@ let hoverCat = null, focusCat = null; const listButtons = new Map(); const callo
 function setHover(c) { hoverCat = c; if (stage) stage.hover = c; stageEl.style.cursor = c ? 'pointer' : ''; }
 const partLive = document.getElementById('part-live');
 function setFocus(c) { focusCat = c; const P = PARTS.find((x) => x.id === c); if (partLive) partLive.textContent = P ? `${P.code} ${t(P.t)} ${t('selected')}` : ''; if (stage) stage.focus = c; for (const [id, b] of listButtons) b.setAttribute('aria-pressed', String(id === c)); }
+// while the System chapter rests, scrolling steps through the parts so the hold is never still
+let autoCat = null;
+function setAuto(c) { if (c === autoCat) return; autoCat = c; if (stage) stage.auto = c; for (const [id, b] of listButtons) b.classList.toggle('auto', id === c); }
 function buildParts() {
   PARTS.forEach((p) => {
     const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
@@ -170,12 +179,15 @@ function toggleExplode() {
 explodeBtn?.addEventListener('click', toggleExplode);
 const prodSec = document.getElementById('product');
 const sysCopy = document.querySelector('#system .copy');
+// build: starts as the Product copy enters and finishes a third of the way into the pin; explode owns the rest
+function productBuild(y) { if (bp === 'm') return 1; const top = prodSec.offsetTop, pin = Math.max(1, prodSec.offsetHeight - innerHeight), a = top - innerHeight * 0.7, b = top + pin * 0.35; return Math.max(0, Math.min(1, (y - a) / Math.max(1, b - a))); }
 function productProgress(y) { const top = prodSec.offsetTop, h = prodSec.offsetHeight - innerHeight; return Math.max(0, Math.min(1, (y - top) / Math.max(1, h))); }
 
 function callout(key, html) { let el = callouts.get(key); if (!el) { el = document.createElement('div'); el.className = 'callout'; el.innerHTML = html; annoLayer.appendChild(el); callouts.set(key, el); } return el; }
+let prodBuilt = 1;
 function drawBlueprint(c) {
   if (!stage || !stage.ready) return;
-  const visSys = Math.max(0, 1 - Math.abs(c - 2) / 0.4), visProd = c < 3 ? Math.max(0, (c - 2.88) / 0.12) : Math.max(0, 1 - (c - 3) / 0.4), wide = bp === 'd' || bp === 'l';
+  const visSys = Math.max(0, 1 - Math.abs(c - 2) / 0.4), visProd = (c < 3 ? Math.max(0, (c - 2.88) / 0.12) : Math.max(0, 1 - (c - 3) / 0.4)) * Math.max(0, Math.min(1, (prodBuilt - 0.8) / 0.2)), wide = bp === 'd' || bp === 'l';
   const light = root.dataset.theme === 'light'; const ink = light ? 'rgba(16,17,20,.6)' : 'rgba(243,241,235,.6)', acc = light ? '#c23a17' : '#ff5c35';
   let html = ''; const used = new Set();
   const place = (key, label, scr, vis, dir) => {
@@ -187,7 +199,7 @@ function drawBlueprint(c) {
     if (dir.x > 0 && scr.x + L + 8 + w > innerWidth - 12) { L = innerWidth - 12 - w - 8 - scr.x; if (L < 16) { dir = { ...dir, x: -1 }; L = 70; } }
     L = Math.max(16, L);
     const dx = dir.x * L, dy = dir.y * 42; const lx = scr.x + dx + (dir.x < 0 ? -8 : 8), ly = scr.y + dy; el.style.transform = `translate(${dir.x < 0 ? lx - w : lx}px, ${ly - 7}px)`; el.classList.toggle('on', vis > 0.35);
-    if (vis > 0.01) { const ph = prodHover || prodFocus; const hi = (!!(focusCat || hoverCat) && key.endsWith(focusCat || hoverCat)) || (!!ph && key === 'prod-' + ph); html += `<polyline points="${scr.x},${scr.y} ${scr.x + dx * 0.55},${scr.y + dy} ${scr.x + dx},${scr.y + dy}" fill="none" stroke="${hi ? acc : ink}" stroke-width="${hi ? 1.5 : 1}" opacity="${vis}"/><circle cx="${scr.x}" cy="${scr.y}" r="${hi ? 4 : 2.5}" fill="${acc}" opacity="${vis}"/>`; }
+    if (vis > 0.01) { const ph = prodHover || prodFocus; const hc = focusCat || hoverCat || autoCat; const hi = (!!hc && key.endsWith(hc)) || (!!ph && key === 'prod-' + ph); html += `<polyline points="${scr.x},${scr.y} ${scr.x + dx * 0.55},${scr.y + dy} ${scr.x + dx},${scr.y + dy}" fill="none" stroke="${hi ? acc : ink}" stroke-width="${hi ? 1.5 : 1}" opacity="${vis}"/><circle cx="${scr.x}" cy="${scr.y}" r="${hi ? 4 : 2.5}" fill="${acc}" opacity="${vis}"/>`; }
   };
   if (visSys > 0.01) {
     const { cx, cy, r } = stage.screenRadius();
@@ -238,7 +250,15 @@ function frame(force) {
   root.classList.toggle('rail-hidden', chapter > 4.6);
   root.style.setProperty('--gizmo-o', Math.max(0, 1 - chapter * 2).toFixed(2));
   if (sysCopy) { const f = Math.max(0, Math.min(1, (chapter - 2.45) / 0.35)); sysCopy.style.opacity = (1 - f).toFixed(3); sysCopy.style.visibility = f > 0.99 ? 'hidden' : ''; }
-  if (stage?.product) { const pr = productProgress(y), sc = bp === 'm' ? 0 : Math.max(0, Math.min(1, (pr - 0.42) / 0.4)); stage.product.setExplode(Math.max(explodeBias, sc * sc * (3 - 2 * sc))); }
+  if (stage?.product) {
+    const pr = productProgress(y), sc = bp === 'm' ? 0 : Math.max(0, Math.min(1, (pr - 0.35) / 0.5));
+    stage.product.setExplode(Math.max(explodeBias, sc * sc * (3 - 2 * sc)));
+    prodBuilt = productBuild(y); stage.prodBuild = prodBuilt; stage.prodTurn = bp === 'm' ? 0 : (pr - 0.5) * 0.5;
+  }
+  // scroll keeps turning the sculpture through a hold, and unwinds as the next move takes over
+  const ci = Math.floor(Math.min(4, chapter)), ce = chapter - ci, inSys = ci === 2 && override == null;
+  if (stage) stage.scrollTurn = override != null ? 0 : (ci === 2 ? 0.6 : ci === 1 || ci === 4 ? 0.3 : 0) * holdP * (1 - ce);
+  setAuto(inSys && ce < 0.05 && !focusCat && !hoverCat && holdP > 0.04 && holdP < 0.98 ? PARTS[Math.min(PARTS.length - 1, Math.floor(holdP * PARTS.length))].id : null);
   if (stage && stage.ready) { stage.setChapter(Math.min(5, chapter), bp, dyn); if (force === true) stage.snap(); stage.render(); drawBlueprint(chapter); veil(); }
 }
 function loop(t) { if (lenis) lenis.raf(t); frame(); requestAnimationFrame(loop); }

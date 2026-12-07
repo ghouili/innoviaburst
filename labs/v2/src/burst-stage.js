@@ -106,7 +106,8 @@ export class BurstStage {
     this.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: col(C.vermilion), blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, toneMapped: false }));
     this.glow.renderOrder = 10; this.scene.add(this.glow);
     this.product = null;
-    this.target = { fan: 0, explode: 0, core: 1, orbit: 1, channel: 0, prod: 0, bp: 0, x: 0, y: 0, s: 1, px: 0, py: 0, ps: 1 };
+    this.target = { fan: 0, explode: 0, core: 1, orbit: 1, channel: 0, prod: 0, bp: 0, x: 0, y: 0, s: 1, px: 0, py: 0, ps: 1, turn: 0, pturn: 0, build: 1 };
+    this.scrollTurn = 0; this.prodTurn = 0; this.prodBuild = 1; this.auto = null;
     this.cur = { ...this.target }; this.qTarget = Q.hero.clone(); this.qCur = Q.hero.clone();
     this.intro = reduced ? 1 : 0; this.userYaw = 0; this.yawVel = 0; this.userTilt = 0; this.pointer = new THREE.Vector2(); this.tilt = new THREE.Vector2();
     this.theme = 'dark'; this.toneCur = 0; this.hover = null; this.focus = null; this.lamellae = []; this.hub = {}; this.energy = {}; this.openBias = 0;
@@ -172,9 +173,10 @@ export class BurstStage {
     for (const k of ['fan', 'explode', 'core', 'orbit', 'channel', 'prod', 'bp']) this.target[k] = A[k] + (B[k] - A[k]) * f;
     const mob = bp === 'm', qa = mob && i === 2 ? Q_SYS_M : A.q, qb = mob && j === 2 ? Q_SYS_M : B.q;
     if (mob) this.target.explode = Math.min(this.target.explode, 1.0);
-    // travel windows: geometry changes first, the object moves later in the segment
-    const g = smooth(0.25, 1, f);
-    this.qTarget.copy(qa).slerp(qb, smooth(0.1, 0.9, f));
+    // geometry, placement and orientation all start with the first pixel of a move
+    const g = smooth(0, 1, f);
+    this.qTarget.copy(qa).slerp(qb, g);
+    this.target.turn = this.scrollTurn; this.target.pturn = this.prodTurn; this.target.build = this.prodBuild;
     const comp = (bp === 'm' && dyn) ? dyn : COMP[bp]; const ca = comp[i], cb = comp[j];
     this.target.x = ca.x + (cb.x - ca.x) * g; this.target.y = ca.y + (cb.y - ca.y) * g; this.target.s = ca.s + (cb.s - ca.s) * f;
     const pc = (bp === 'm' && dyn && dyn.product) ? dyn.product : PROD_COMP[bp];
@@ -194,9 +196,9 @@ export class BurstStage {
   }
 
   apply(dt, t) {
-    const c = this.cur, T = this.target, k = this.reduced ? 30 : 4.2;
-    for (const key in T) c[key] = damp(c[key], T[key], key === 'x' || key === 'y' ? 3.2 : k, dt);
-    this.qCur.slerp(this.qTarget, 1 - Math.exp(-(this.reduced ? 30 : 3.4) * dt));
+    const c = this.cur, T = this.target, k = this.reduced ? 30 : 9;
+    for (const key in T) c[key] = damp(c[key], T[key], key === 'x' || key === 'y' ? (this.reduced ? 30 : 8) : k, dt);
+    this.qCur.slerp(this.qTarget, 1 - Math.exp(-(this.reduced ? 30 : 8) * dt));
     // intro: spark ignites, torus unfolds into the hero burst
     const I = this.intro; const unfold = this.reduced ? 1 : smooth(0.28, 1, I);
     const fan = Math.min(1, Math.max(0, (this.chapter < 0.5 ? c.fan * unfold : c.fan) + this.openBias));
@@ -205,7 +207,7 @@ export class BurstStage {
     this.userYaw += this.yawVel * dt; this.yawVel *= Math.exp(-dt * 3.2); if (!this.dragging && !this.reduced) this.userYaw *= Math.exp(-dt * 0.35);
     this.tilt.x = damp(this.tilt.x, this.pointer.x, 3, dt); this.tilt.y = damp(this.tilt.y, this.pointer.y, 3, dt);
     const idle = this.reduced ? 0 : Math.sin(t * 0.3) * 0.05;
-    this.place.rotation.set(this.tilt.y * 0.16 + this.userTilt, this.userYaw + this.tilt.x * 0.28 + idle, 0, 'YXZ');
+    this.place.rotation.set(this.tilt.y * 0.16 + this.userTilt, this.userYaw + this.tilt.x * 0.28 + idle + c.turn, 0, 'YXZ');
     this.orient.quaternion.copy(this.qCur);
     this.shift.position.set(0, 0, 0.55 * ex - 0.1 * fan);
     const exC = Math.min(1, ex);
@@ -229,7 +231,7 @@ export class BurstStage {
     if (this.energy.channel) { const ch = this.energy.channel; ch.obj.visible = c.channel * ex > 0.02; ch.obj.material.opacity = Math.min(1, c.channel * ex * 1.4); }
     this.inner.forEach((l, i) => { l.position.set(0, 0, i ? -1.1 : -0.4); l.intensity = 14 * ex * pulse; });
     // highlight
-    const hiCat = this.focus || this.hover;
+    const hiCat = this.focus || this.hover || this.auto;
     for (const key of ['lamella', 'SplitBand', 'PerforatedBand', 'SlottedRing', 'Core', 'Glass']) {
       const m = this.mats[key]; if (!m || !m.emissive) continue; const cat = key === 'lamella' ? 'fan' : key;
       m.userData.hl = damp(m.userData.hl || 0, hiCat === cat ? 0.28 : 0, 10, dt); m.emissive.copy(col(C.vermilion)).multiplyScalar(m.userData.hl);
@@ -246,8 +248,8 @@ export class BurstStage {
       const lean = { interface: 0.22, dataflow: 0.05, workflow: -0.26 }[fi.id] || 0;
       const pg = this.product.group; const ps = c.ps * 0.3 * Math.min(this.view.w, this.view.h) / 2.0 * (1 + (0.14 - 0.08 * this.product.explodeAmount()) * push);
       this.product.setPointer(this.tilt.x * 2, this.tilt.y * 2);
-      pg.position.set(c.px * this.view.w, c.py * this.view.h, 0); pg.scale.setScalar(ps); pg.rotation.y = -0.62 + lean * push + this.tilt.x * 0.38 + this.userYaw * 0.5; pg.rotation.x = 0.36 + this.tilt.y * 0.14 + this.userTilt * 0.5;
-      this.product.update(smooth(0.45, 1, c.prod), t, dt, this.reduced); // wait until the System copy has left before building
+      pg.position.set(c.px * this.view.w, c.py * this.view.h, 0); pg.scale.setScalar(ps); pg.rotation.y = -0.62 + lean * push + this.tilt.x * 0.38 + this.userYaw * 0.5 + c.pturn; pg.rotation.x = 0.36 + this.tilt.y * 0.14 + this.userTilt * 0.5;
+      this.product.update(Math.min(c.build, smooth(0.45, 1, c.prod)), t, dt, this.reduced); // scroll builds it; the chapter value still dissolves it on the way out
     }
     // backdrop
     const u = this.bg.material.uniforms; u.uTime.value = t; this.toneCur = damp(this.toneCur, this.theme === 'light' ? 1 : 0, 8, dt);

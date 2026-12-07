@@ -180,7 +180,7 @@ export function buildProduct(THREE, { mats, theme }) {
     },
     update(p, time, dt = 0.016, reduced = false) {
       prog = p; group.visible = p > 0.01;
-      explode += (expT - explode) * (reduced ? 1 : 1 - Math.exp(-dt * 4));
+      explode += (expT - explode) * (reduced ? 1 : 1 - Math.exp(-dt * 8));
       for (const k in fcur) fcur[k] += ((focus === k ? 1 : 0) - fcur[k]) * (reduced ? 1 : 1 - Math.exp(-dt * 6));
       const speed = 0.35 + fcur.dataflow * 0.9;
       dashT.offset.x -= dt * speed * (reduced ? 0 : 1);
