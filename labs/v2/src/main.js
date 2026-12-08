@@ -60,6 +60,7 @@ const breakpoint = () => (innerWidth >= 1280 ? 'd' : innerWidth >= 1024 ? 'l' : 
 function measure() {
   bp = breakpoint(); const vh = innerHeight;
   anchors = sections.map((s, i) => (i === 0 ? 0 : Math.max(0, s.offsetTop - vh * 0.38)));
+  snapPts = sections.map((x, i) => [i === 0 ? 0 : x.offsetTop, x.classList.contains('tall') || !!x.querySelector('.pin')]); // a chapter's rest position is its own top edge
   holds = sections.map((s, i) => (i >= sections.length - 1 ? 0.1 : Math.min(0.7, Math.max(0.08, (s.offsetHeight - vh) / Math.max(1, anchors[i + 1] - anchors[i])))));
   // the Product model stays whole for the whole pin; the explode finishes at 80% of it
   const pi = sections.findIndex((x) => x.id === 'product');
@@ -122,6 +123,35 @@ syncTheme();
 
 // ------------------------------------------------------------------ scroll
 let lenis = null, scrollNow = 0, chapter = 0, override = null;
+// ---- sections: the story moves in steps. Scroll decides WHICH chapter is on stage; the move between two chapters
+// then plays as a short timed animation, so the page never rests halfway through a transformation.
+const step = { shown: 0, from: 0, to: 0, t0: 0, dur: 0, init: false };
+const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+function stepChapter(raw, now, snapNow) {
+  // which chapter the scroll position belongs to, with a little hysteresis so it cannot flicker at the threshold
+  const i = seg.i; let tgt = step.to === i + 1 ? (seg.e > 0.38 ? i + 1 : i) : (seg.e > 0.5 ? i + 1 : i);
+  tgt = Math.min(sections.length - 1, tgt);
+  if (!step.init || snapNow) { step.init = true; step.shown = step.from = step.to = tgt; step.dur = 0; return tgt; }
+  if (tgt !== step.to) { step.from = step.shown; step.to = tgt; step.t0 = now; step.dur = reduced ? 180 : Math.min(1500, 900 * Math.sqrt(Math.abs(tgt - step.shown))); }
+  const p = step.dur ? Math.min(1, (now - step.t0) / step.dur) : 1;
+  step.shown = step.from + (step.to - step.from) * easeIO(p);
+  return step.shown;
+}
+// ---- soft snap: when scrolling stops near the start of a chapter, the page settles on it. Content bands scroll freely.
+let snapPts = [], snapPrevY = -1, snapMoveT = 0, touching = false, snapBusyUntil = 0;
+addEventListener('touchstart', () => { touching = true; }, { passive: true });
+addEventListener('touchend', () => { touching = false; snapMoveT = performance.now(); }, { passive: true });
+addEventListener('touchcancel', () => { touching = false; }, { passive: true });
+function softSnap(y, vh, now) {
+  if (Math.abs(y - snapPrevY) > 0.5) { snapPrevY = y; snapMoveT = now; return; }
+  if (reduced || override != null || touching || now < snapBusyUntil || now - snapMoveT < 150 || !snapPts.length) return;
+  const reach = vh * (bp === 'm' ? 0.16 : 0.34), max = document.documentElement.scrollHeight - vh;
+  let best = null, bd = reach;
+  for (const [pt, tall] of snapPts) { const q = Math.min(pt, max), d = Math.abs(q - y); if (d < bd && (y <= q || d < vh * (tall ? 0.06 : bp === 'm' ? 0.16 : 0.3))) { bd = d; best = q; } } // pinned chapters only pull you in, never back out
+  if (best == null || bd < 2) return;
+  snapBusyUntil = now + 900;
+  if (lenis) lenis.scrollTo(best, { duration: 0.7, easing: (t) => 1 - Math.pow(1 - t, 3) }); else scrollTo({ top: best, behavior: 'smooth' });
+}
 if (!reduced) { lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 }); lenis.on('scroll', (e) => { scrollNow = e.scroll; }); }
 addEventListener('scroll', () => { if (!lenis) scrollNow = scrollY; }, { passive: true });
 document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
@@ -272,7 +302,9 @@ function startIntro() {
 // ------------------------------------------------------------------ frame
 function frame(force) {
   const y = lenis ? scrollNow : scrollY, vh = innerHeight; frameY = y;
-  chapter = override != null ? override : chapterAt(y);
+  const now = performance.now();
+  chapter = override != null ? (step.shown = step.to = override) : stepChapter(chapterAt(y), now, force === true);
+  softSnap(y, vh, now);
   // bands: is one under the fixed rail, and does one cover the whole screen (then the stage is not drawn)
   let covered = false, underRail = false;
   for (const r of bandRuns) { if (y >= r[0] && y + vh <= r[1]) covered = true; if (r[0] < y + vh - 8 && r[1] > y + vh - 64) underRail = true; }
@@ -327,7 +359,7 @@ window.__lab = {
   },
   release() { override = null; },
   to(y) { override = null; y = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight)); if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y); scrollNow = y; frame(true); return y; },
-  layout: () => ({ anchors, holds, bandRuns, bp, seg: { ...seg }, chapter }),
+  layout: () => ({ anchors, holds, bandRuns, bp, seg: { ...seg }, chapter, snapPts, step: { ...step } }),
   prodAt(pr, focus) { const y = prodSec.offsetTop + pr * pinLen(); if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y); scrollNow = y; override = 3; if (focus !== undefined) setProdFocus(focus); for (let i = 0; i < (window.__prodSteps ?? 24); i++) { if (stage) stage.render(); } frame(true); return y; },
   introAt(p) { if (window.__intro) window.__intro.pause().progress(p); override = 0; frame(true); },
   finishIntro() { if (window.__intro) window.__intro.progress(1); if (stage) stage.intro = 1; },
