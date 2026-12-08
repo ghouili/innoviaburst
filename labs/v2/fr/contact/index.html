@@ -3,8 +3,8 @@
 <html lang="fr" data-theme="dark">
 <head>
 <!--@head-->
-<title>Démarrer un projet · innoviaBURST (prototype V2)</title>
-<meta name="description" content="Dites à InnoviaBurst ce que vous voulez construire. Quatre étapes courtes." />
+<title>Démarrer un projet · InnoviaBurst (prototype V2)</title>
+<meta name="description" content="Dites à InnoviaBurst ce que vous voulez construire en quatre étapes courtes : objectif, idée, calendrier et contact. Réponse sous 48 heures." />
 <script type="module" src="/src/contact.js"></script>
 </head>
 <body class="page" data-page="contact">
@@ -49,7 +49,7 @@
         <div data-step="4" hidden>
           <p class="legend label" style="margin-bottom:var(--s-5)"><b>Récapitulatif</b> / Prêt à envoyer</p>
           <dl class="summary" id="summary"></dl>
-          <p class="note" id="send-note">Le bouton ouvre un e-mail à hello@innoviaburst.com avec vos réponses, pour que vous puissiez les vérifier avant l'envoi.</p>
+          <p class="note" id="send-note">Vos réponses sont envoyées dans notre boîte via notre prestataire de formulaire (EmailJS).</p>
         </div>
 
         <div data-step="5" hidden tabindex="-1" id="done">
@@ -64,7 +64,7 @@
           <button class="btn btn-ghost" type="button" id="back" hidden>← Retour</button>
           <button class="btn btn-primary" type="submit" id="next">Suivant <span aria-hidden="true">→</span></button>
           <button class="btn btn-primary" type="button" id="submit" hidden>Envoyer le brief <span aria-hidden="true">→</span></button>
-          <a class="btn btn-primary" id="send" href="#" hidden>Envoyer par e-mail <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-primary" id="send" href="mailto:hello@innoviaburst.com" hidden>Envoyer par e-mail <span aria-hidden="true">↗</span></a>
           <a class="btn btn-link" href="mailto:hello@innoviaburst.com">Vous préférez l'e-mail ? <span aria-hidden="true">→</span></a>
         </div>
       </form>

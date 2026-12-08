@@ -27,8 +27,8 @@ export default function CookiesPage() {
           {
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Cookie Policy",
-            description: "Details on cookie consent, analytics opt-in, and PECR compliance for InnoviaBurst.",
+            name: t("cookiesPage.title"),
+            description: t("seo.cookies.description"),
             url: localizedUrl("/cookies"),
           },
         ]}
@@ -98,9 +98,9 @@ export default function CookiesPage() {
               </section>
 
               <section className="border-t border-border pt-8">
-                <h2 className="display-3 mb-4">{t("cookiesPage.sections.pecr.title")}</h2>
+                <h2 className="display-3 mb-4">{t("cookiesPage.sections.consent.title")}</h2>
                 <p className="text-muted-foreground">
-                  {t("cookiesPage.sections.pecr.body")}
+                  {t("cookiesPage.sections.consent.body")}
                 </p>
               </section>
 

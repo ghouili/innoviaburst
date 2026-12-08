@@ -58,7 +58,7 @@ const LandingPage = () => {
         <main id="main-content">
           {/* Hero — Design 2 (Weave canvas) */}
           <HeroShell
-            visual={<WeaveVisual className="w-full" tagLabel={t("hero.stage.tag")} statLabels={statLabels} />}
+            visual={<WeaveVisual className="w-full" tagLabel={t("hero.stage.tag")} statLabels={statLabels} laneLabels={t("hero.stage.lanes", { returnObjects: true }) as { leads: string; support: string; payments: string; onboarding: string; helpdesk: string; docs: string }} />}
             onScopeClick={() => setIsRequestOpen(true)}
             onBookClick={() => setIsBookingOpen(true)}
           />

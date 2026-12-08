@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Menu, X, ChevronDown, Sun, ArrowUpRight } from "lucide-react";
+import { ChevronDown, ArrowUpRight } from "lucide-react";
 import { useLocation } from "react-router-dom";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { Button } from "@/components/ui/button";
@@ -78,6 +78,7 @@ export function Navbar(_props: NavbarProps = {}) {
   const location = useLocation();
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -101,11 +102,19 @@ export function Navbar(_props: NavbarProps = {}) {
 
       // Focus trap
       if (e.key === "Tab" && mobileMenuRef.current) {
-        const focusable = mobileMenuRef.current.querySelectorAll<HTMLElement>(
-          'a, button, [tabindex]:not([tabindex="-1"])'
-        );
+        // The loop covers the whole header (logo, language, theme, Close) and the
+        // sheet, so the Close control is reachable with Tab in both directions.
+        const scope = headerRef.current ?? mobileMenuRef.current;
+        const focusable = Array.from(
+          scope.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])')
+        ).filter((el) => el.getClientRects().length > 0);
         const first = focusable[0];
         const last = focusable[focusable.length - 1];
+        if (!focusable.includes(document.activeElement as HTMLElement)) {
+          e.preventDefault();
+          first?.focus();
+          return;
+        }
 
         if (e.shiftKey && document.activeElement === first) {
           e.preventDefault();
@@ -187,14 +196,14 @@ export function Navbar(_props: NavbarProps = {}) {
 
   return (
     <header
-      // V2 header: 60px on phones, 72px on desktop, transparent over the page until
-      // it scrolls, then the page colour at 96% with no border or blur.
-      className={`fixed top-0 left-0 right-0 z-[90] transition-colors duration-300 ${
-        isScrolled || isOpen ? "bg-background/[0.96]" : "bg-transparent"
-      } ${isOpen ? "!bg-background" : ""}`}
+      ref={headerRef}
+      // Same header as the studio pages (labs/v2 .site-header): 60px under 768,
+      // 72px from 768 up, the studio gutter instead of a centred container,
+      // transparent until the page scrolls.
+      className={`site-header fixed top-0 left-0 right-0 z-[90] ${isScrolled ? "is-scrolled" : ""} ${isOpen ? "is-open" : ""}`}
     >
-      <nav className="container mx-auto px-4 lg:px-6" aria-label={t("nav.primaryLabel", "Primary")}>
-        <div className="flex items-center gap-3 h-[60px] lg:h-[72px] lg:gap-8">
+      <nav className="site-gutter" aria-label={t("nav.primaryLabel", "Primary")}>
+        <div className="flex items-center gap-3 h-[60px] md:h-[72px] md:gap-8">
           {/* Logo */}
           <Link
             to="/"
@@ -272,19 +281,22 @@ export function Navbar(_props: NavbarProps = {}) {
             aria-label={t("nav.toggleTheme", "Switch light or dark theme")}
             className={squareButton}
           >
-            <Sun className="w-[18px] h-[18px]" strokeWidth={1.6} aria-hidden="true" />
+            <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="square">
+              <circle cx="12" cy="12" r="4.2" />
+              <path d="M12 2.5v2.6M12 18.9v2.6M2.5 12h2.6M18.9 12h2.6M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" />
+            </svg>
           </button>
 
           {/* Mobile Menu Button */}
           <button
             ref={menuButtonRef}
-            className={`lg:hidden ${squareButton}`}
+            className="menu-bars h-11 w-11 shrink-0 text-foreground focus:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? t("nav.closeMenu", "Close menu") : t("nav.openMenu", "Open menu")}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
           >
-            {isOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            <span aria-hidden="true" /><span aria-hidden="true" /><span aria-hidden="true" />
           </button>
         </div>
 
@@ -296,9 +308,9 @@ export function Navbar(_props: NavbarProps = {}) {
             role="dialog"
             aria-modal="true"
             aria-label={t("nav.menuLabel", "Navigation menu")}
-            className="lg:hidden fixed inset-x-0 top-[60px] bottom-0 z-50 overflow-y-auto bg-background animate-fade-in"
+            className="lg:hidden fixed inset-x-0 top-[60px] md:top-[72px] bottom-0 z-50 overflow-y-auto bg-background animate-fade-in"
           >
-            <div className="container mx-auto flex min-h-full flex-col px-4 pt-8 pb-10">
+            <div className="site-gutter flex min-h-full flex-col pt-6 pb-8 md:pt-12 md:pb-16">
               <div className="grid">
                 {primaryLinks.map((link, i) => {
                   const active = isActive(link.href);

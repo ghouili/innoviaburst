@@ -1,5 +1,5 @@
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { Cookie, Shield, BarChart3, Megaphone, Settings2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -28,7 +28,7 @@ const COOKIE_SETTINGS_EVENT = "open_cookie_settings";
 /**
  * Custom toggle (less rounded + bigger + better spacing) instead of shadcn Switch.
  * Reason: shadcn switch is rounded-full by default and doesn't let you style the thumb easily from usage.
- * This keeps the change scoped to this component. :contentReference[oaicite:1]{index=1}
+ * This keeps the change scoped to this component.
  */
 function PreferenceToggle({
   id,
@@ -93,10 +93,14 @@ function PreferenceToggle({
   );
 }
 
+type View = "hidden" | "banner" | "prefs";
+
 export function CookieConsent() {
   const { t } = useTranslation();
-  const [isVisible, setIsVisible] = useState(false);
-  const [showPreferences, setShowPreferences] = useState(false);
+  const [view, setView] = useState<View>("hidden");
+  // Where the preferences panel was opened from: the banner's own "Manage"
+  // button, or a control elsewhere on the page (footer "Cookie settings").
+  const [openedFromBanner, setOpenedFromBanner] = useState(false);
   const [preferences, setPreferences] = useState<CookiePreferences>({
     necessary: true,
     analytics: false,
@@ -104,38 +108,110 @@ export function CookieConsent() {
     functional: false,
   });
 
+  const rootRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+  const manageRef = useRef<HTMLButtonElement>(null);
+  const triggerRef = useRef<HTMLElement | null>(null);
+
+  // First visit: show the banner. Returning visit: apply the stored choice.
   useEffect(() => {
     const stored = localStorage.getItem(COOKIE_CONSENT_KEY);
     if (!stored) {
-      const timer = setTimeout(() => setIsVisible(true), 500);
+      const timer = setTimeout(() => setView((v) => (v === "hidden" ? "banner" : v)), 500);
       return () => clearTimeout(timer);
-    } else {
-      try {
-        const record: ConsentRecord = JSON.parse(stored);
-        setPreferences(record.preferences);
-        applyConsent(record.preferences);
-      } catch {
-        localStorage.removeItem(COOKIE_CONSENT_KEY);
-        setIsVisible(true);
-      }
     }
+    try {
+      const record: ConsentRecord = JSON.parse(stored);
+      setPreferences(record.preferences);
+      applyConsent(record.preferences);
+    } catch {
+      localStorage.removeItem(COOKIE_CONSENT_KEY);
+      setView("banner");
+    }
+  }, []);
 
-    // Listen for reopen event from footer "Cookie settings" button
+  // Reopen from the footer "Cookie settings" button. Registered on every mount,
+  // whether or not a choice is stored yet, so it also works in the same page view
+  // in which the banner was answered.
+  useEffect(() => {
     const handleReopenSettings = () => {
-      setShowPreferences(true);
-      setIsVisible(true);
+      const active = document.activeElement;
+      triggerRef.current = active instanceof HTMLElement && active !== document.body ? active : null;
+      try {
+        const stored = localStorage.getItem(COOKIE_CONSENT_KEY);
+        if (stored) setPreferences((JSON.parse(stored) as ConsentRecord).preferences);
+      } catch {
+        /* keep the in-memory choice */
+      }
+      setOpenedFromBanner(false);
+      setView("prefs");
     };
     window.addEventListener(COOKIE_SETTINGS_EVENT, handleReopenSettings);
-    return () =>
-      window.removeEventListener(COOKIE_SETTINGS_EVENT, handleReopenSettings);
+    return () => window.removeEventListener(COOKIE_SETTINGS_EVENT, handleReopenSettings);
   }, []);
+
+  const hasStoredChoice = () => {
+    try {
+      return !!localStorage.getItem(COOKIE_CONSENT_KEY);
+    } catch {
+      return false;
+    }
+  };
+
+  /** Leave the preferences panel without saving, and give focus back. */
+  const closePreferences = useCallback(() => {
+    if (openedFromBanner || !hasStoredChoice()) {
+      setView("banner");
+      // The Manage button only exists again after the banner re-renders.
+      requestAnimationFrame(() => manageRef.current?.focus());
+    } else {
+      setView("hidden");
+      const trigger = triggerRef.current;
+      requestAnimationFrame(() => trigger?.isConnected && trigger.focus());
+    }
+  }, [openedFromBanner]);
+
+  // Preferences open: move focus into the panel, close on Escape.
+  useEffect(() => {
+    if (view !== "prefs") return;
+    panelRef.current?.focus();
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.stopPropagation();
+        closePreferences();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [view, closePreferences]);
+
+  // Publish the banner height, so sticky bottom bars (.above-cookie-banner) sit
+  // on top of the banner instead of underneath it.
+  useEffect(() => {
+    const root = document.documentElement;
+    const el = rootRef.current;
+    if (view !== "banner" || !el) {
+      root.style.removeProperty("--cookie-banner-h");
+      return;
+    }
+    const publish = () => root.style.setProperty("--cookie-banner-h", `${Math.ceil(el.getBoundingClientRect().height)}px`);
+    publish();
+    const ro = typeof ResizeObserver !== "undefined" ? new ResizeObserver(publish) : null;
+    ro?.observe(el);
+    window.addEventListener("resize", publish);
+    return () => {
+      ro?.disconnect();
+      window.removeEventListener("resize", publish);
+      root.style.removeProperty("--cookie-banner-h");
+    };
+  }, [view]);
 
   const applyConsent = (prefs: CookiePreferences) => {
     // Deny-by-default: the Meta Pixel loads ONLY with marketing consent, and
     // never before this point (no connect.facebook.net / facebook.com/tr until
     // here). Idempotent across reloads/navigation.
     if (prefs.marketing) loadMetaPixel();
-    // No analytics vendor is wired yet — add its loader here behind prefs.analytics.
+    // No analytics vendor is wired yet. Add its loader here behind prefs.analytics.
     window.dispatchEvent(new CustomEvent("cookie_consent", { detail: prefs }));
   };
 
@@ -146,37 +222,33 @@ export function CookieConsent() {
       version: CONSENT_VERSION,
     };
     localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(record));
+    setPreferences(prefs);
     applyConsent(prefs);
-    setIsVisible(false);
-    setShowPreferences(false);
+    const wasPrefs = view === "prefs";
+    setView("hidden");
+    if (wasPrefs) {
+      const trigger = triggerRef.current;
+      requestAnimationFrame(() => trigger?.isConnected && trigger.focus());
+    }
   };
 
-  const handleAcceptAll = () => {
-    saveConsent({
-      necessary: true,
-      analytics: true,
-      marketing: true,
-      functional: true,
-    });
-  };
+  const handleAcceptAll = () => saveConsent({ necessary: true, analytics: true, marketing: true, functional: true });
+  const handleRejectNonEssential = () => saveConsent({ necessary: true, analytics: false, marketing: false, functional: false });
+  const handleConfirmChoices = () => saveConsent(preferences);
 
-  const handleRejectNonEssential = () => {
-    saveConsent({
-      necessary: true,
-      analytics: false,
-      marketing: false,
-      functional: false,
-    });
-  };
+  if (view === "hidden") return null;
+  const showPreferences = view === "prefs";
 
-  const handleConfirmChoices = () => {
-    saveConsent(preferences);
-  };
-
-  if (!isVisible) return null;
+  const groups = [
+    { key: "essential" as const, Icon: Shield, locked: true },
+    { key: "functional" as const, Icon: Settings2 },
+    { key: "analytics" as const, Icon: BarChart3 },
+    { key: "marketing" as const, Icon: Megaphone },
+  ];
 
   return (
     <div
+      ref={rootRef}
       data-cookie-banner
       className="fixed inset-x-0 bottom-0 z-[100] animate-fade-in"
       role="dialog"
@@ -184,227 +256,118 @@ export function CookieConsent() {
       aria-describedby="cookie-banner-desc"
     >
       {/* Full-width shell: hairline on top, page surface, no shadow (V2) */}
-      <div className="w-full border-t border-input bg-background">
-        {/* Side padding only (no max-width container) */}
-        <div className={`w-full px-4 sm:px-6 lg:px-8 ${showPreferences ? "max-h-[85vh] overflow-y-auto py-4" : "py-2 md:py-4"}`}>
-          <div className="w-full">
-            {/* Main Banner. Phones get one compact bar (about 90px): a single line
-                of copy and the three choices on one row. */}
-            <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-5">
-              <div className="flex items-start gap-4">
-                <div
-                  className="hidden p-3 border border-input shrink-0 md:block"
-                  aria-hidden="true"
-                >
-                  <Cookie className="w-6 h-6 text-foreground" />
-                </div>
-
-                <div className="flex-1 md:space-y-2">
-                  <h2
-                    id="cookie-banner-title"
-                    className={`text-lg font-bold text-foreground ${showPreferences ? "" : "sr-only md:not-sr-only"}`}
-                  >
-                    {t("cookies.bannerTitle")}
-                  </h2>
-                  <p
-                    id="cookie-banner-desc"
-                    className="text-xs leading-snug text-muted-foreground md:text-sm"
-                  >
-                    <span className={showPreferences ? "" : "md:hidden"}>{t("cookies.bannerShort")}</span>
-                    <span className={showPreferences ? "hidden" : "hidden md:inline"}>{t("cookies.bannerDesc")}</span>{" "}
-                    <Link
-                      to="/cookies"
-                      className="text-accent-strong hover:underline font-medium"
-                    >
-                      {t("cookies.readPolicy")}
-                    </Link>
-                  </p>
-                </div>
+      <div
+        ref={panelRef}
+        tabIndex={-1}
+        className={`w-full border-t border-input bg-background focus:outline-none ${
+          showPreferences ? "flex max-h-[min(85dvh,calc(100dvh-1rem))] flex-col" : ""
+        }`}
+      >
+        <div className={`w-full px-4 sm:px-6 lg:px-8 ${showPreferences ? "min-h-0 flex-1 overflow-y-auto py-4" : "py-2 md:py-4"}`}>
+          {/* Main banner. Phones get one compact bar: a single line of copy and
+              the three choices on one row. */}
+          <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-5">
+            <div className="flex items-start gap-4">
+              <div className="hidden shrink-0 border border-input p-3 md:block" aria-hidden="true">
+                <Cookie className="h-6 w-6 text-foreground" />
               </div>
 
-              {/* Three choices of equal weight */}
-              {!showPreferences && (
-                <div className="flex flex-row gap-2 w-full md:w-auto md:shrink-0 md:gap-3">
-                  <Button
-                    variant="hero"
-                    size="default"
-                    onClick={handleAcceptAll}
-                    className="flex-1 min-h-[44px] px-3 text-sm whitespace-nowrap md:px-4"
-                  >
-                    {t("cookies.actions.acceptAll")}
-                  </Button>
-                  <Button
-                    variant="outline"
-                    size="default"
-                    onClick={handleRejectNonEssential}
-                    className="flex-1 min-h-[44px] px-3 text-sm whitespace-nowrap md:px-4"
-                  >
-                    <span className="md:hidden">{t("cookies.actions.rejectShort")}</span>
-                    <span className="hidden md:inline">{t("cookies.actions.reject")}</span>
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="default"
-                    onClick={() => setShowPreferences(true)}
-                    aria-label={t("cookies.actions.manage")}
-                    className="min-h-[44px] min-w-[44px] gap-2 px-3 whitespace-nowrap md:flex-1 md:px-4"
-                  >
-                    <Settings2 className="w-4 h-4" aria-hidden="true" />
-                    <span className="hidden md:inline">{t("cookies.actions.manage")}</span>
-                  </Button>
-                </div>
-              )}
+              <div className="flex-1 md:space-y-2">
+                <h2
+                  id="cookie-banner-title"
+                  className={`text-lg font-bold text-foreground ${showPreferences ? "" : "sr-only md:not-sr-only"}`}
+                >
+                  {showPreferences ? t("cookies.preferencesTitle") : t("cookies.bannerTitle")}
+                </h2>
+                <p id="cookie-banner-desc" className="text-xs leading-snug text-muted-foreground md:text-sm">
+                  <span className={showPreferences ? "" : "md:hidden"}>{t("cookies.bannerShort")}</span>
+                  <span className={showPreferences ? "hidden" : "hidden md:inline"}>{t("cookies.bannerDesc")}</span>{" "}
+                  <Link to="/cookies" className="font-medium text-accent-strong hover:underline">
+                    {t("cookies.readPolicy")}
+                  </Link>
+                </p>
+              </div>
             </div>
 
-            {/* Preferences Panel */}
-            {showPreferences && (
-              <div className="mt-5 border-t border-border pt-5 space-y-6">
-                <h3 className="text-base font-semibold text-foreground">
-                  {t("cookies.preferencesTitle")}
-                </h3>
-
-                <div className="space-y-4">
-                  {/* Essential - Always On */}
-                  <div className="flex items-start justify-between gap-4 p-4 bg-muted/20 rounded-xl border border-border">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 rounded-lg bg-secondary/20 shrink-0">
-                        <Shield className="w-4 h-4 text-secondary" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-semibold text-foreground">
-                          {t("cookies.groups.essential.title")}
-                        </p>
-                        <p className="text-xs text-muted-foreground mt-1">
-                          {t("cookies.groups.essential.desc")}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="shrink-0">
-                      <PreferenceToggle
-                        checked={true}
-                        disabled
-                        ariaLabel={t("cookies.groups.essential.aria")}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Functional */}
-                  <div className="flex items-start justify-between gap-4 p-4 bg-muted/20 rounded-xl border border-border">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 rounded-lg bg-accent/20 shrink-0">
-                        <Settings2 className="w-4 h-4 text-accent" />
-                      </div>
-                      <div>
-                        <label
-                          htmlFor="functional-toggle"
-                          className="text-sm font-semibold text-foreground cursor-pointer"
-                        >
-                          {t("cookies.groups.functional.title")}
-                        </label>
-                        <p className="text-xs text-muted-foreground mt-1">
-                          {t("cookies.groups.functional.desc")}
-                        </p>
-                      </div>
-                    </div>
-                    <div className="shrink-0">
-                      <PreferenceToggle
-                        id="functional-toggle"
-                        checked={preferences.functional}
-                        onChange={(next) =>
-                          setPreferences((p) => ({ ...p, functional: next }))
-                        }
-                        ariaLabel={t("cookies.groups.functional.aria")}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Analytics */}
-                  <div className="flex items-start justify-between gap-4 p-4 bg-muted/20 rounded-xl border border-border">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 rounded-lg bg-accent/20 shrink-0">
-                        <BarChart3 className="w-4 h-4 text-accent" />
-                      </div>
-                      <div>
-                        <label
-                          htmlFor="analytics-toggle"
-                          className="text-sm font-semibold text-foreground cursor-pointer"
-                        >
-                          {t("cookies.groups.analytics.title")}
-                        </label>
-                        <p className="text-xs text-muted-foreground mt-1">
-                          {t("cookies.groups.analytics.desc")}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="shrink-0">
-                      <PreferenceToggle
-                        id="analytics-toggle"
-                        checked={preferences.analytics}
-                        onChange={(next) =>
-                          setPreferences((p) => ({ ...p, analytics: next }))
-                        }
-                        ariaLabel={t("cookies.groups.analytics.aria")}
-                      />
-                    </div>
-                  </div>
-
-                  {/* Marketing */}
-                  <div className="flex items-start justify-between gap-4 p-4 bg-muted/20 rounded-xl border border-border">
-                    <div className="flex items-start gap-3">
-                      <div className="p-2 rounded-lg bg-primary/20 shrink-0">
-                        <Megaphone className="w-4 h-4 text-primary" />
-                      </div>
-                      <div>
-                        <label
-                          htmlFor="marketing-toggle"
-                          className="text-sm font-semibold text-foreground cursor-pointer"
-                        >
-                          {t("cookies.groups.marketing.title")}
-                        </label>
-                        <p className="text-xs text-muted-foreground mt-1">
-                          {t("cookies.groups.marketing.desc")}
-                        </p>
-                      </div>
-                    </div>
-
-                    <div className="shrink-0">
-                      <PreferenceToggle
-                        id="marketing-toggle"
-                        checked={preferences.marketing}
-                        onChange={(next) =>
-                          setPreferences((p) => ({ ...p, marketing: next }))
-                        }
-                        ariaLabel={t("cookies.groups.marketing.aria")}
-                      />
-                    </div>
-                  </div>
-                </div>
-
-                {/* Confirm Choices */}
-                <div className="flex flex-col sm:flex-row gap-3 pt-2">
-                  <Button
-                    variant="hero"
-                    size="default"
-                    onClick={handleConfirmChoices}
-                    className="flex-1 min-h-[44px]"
-                  >
-                    {t("cookies.actions.confirm")}
-                  </Button>
-                  <Button
-                    variant="ghost"
-                    size="default"
-                    onClick={() => setShowPreferences(false)}
-                    className="min-h-[44px]"
-                  >
-                    {t("cookies.actions.back")}
-                  </Button>
-                </div>
+            {/* Three choices of equal weight */}
+            {!showPreferences && (
+              <div className="flex w-full flex-row gap-2 md:w-auto md:shrink-0 md:gap-3">
+                <Button variant="hero" size="default" onClick={handleAcceptAll} className="min-h-[44px] flex-1 whitespace-nowrap px-3 text-sm md:px-4">
+                  {t("cookies.actions.acceptAll")}
+                </Button>
+                <Button variant="outline" size="default" onClick={handleRejectNonEssential} className="min-h-[44px] flex-1 whitespace-nowrap px-3 text-sm md:px-4">
+                  <span className="md:hidden">{t("cookies.actions.rejectShort")}</span>
+                  <span className="hidden md:inline">{t("cookies.actions.reject")}</span>
+                </Button>
+                <Button
+                  ref={manageRef}
+                  variant="ghost"
+                  size="default"
+                  onClick={() => {
+                    triggerRef.current = manageRef.current;
+                    setOpenedFromBanner(true);
+                    setView("prefs");
+                  }}
+                  aria-label={t("cookies.actions.manage")}
+                  className="min-h-[44px] min-w-[44px] gap-2 whitespace-nowrap px-3 md:flex-1 md:px-4"
+                >
+                  <Settings2 className="h-4 w-4" aria-hidden="true" />
+                  <span className="hidden md:inline">{t("cookies.actions.manage")}</span>
+                </Button>
               </div>
             )}
           </div>
+
+          {/* Preferences list. Scrolls inside the panel, the actions below stay put. */}
+          {showPreferences && (
+            <div className="mt-4 space-y-3 border-t border-border pt-4">
+              {groups.map(({ key, Icon, locked }) => (
+                <div key={key} className="flex items-start justify-between gap-4 border border-border bg-muted/20 p-3 sm:p-4">
+                  <div className="flex items-start gap-3">
+                    <div className="shrink-0 border border-border p-2" aria-hidden="true">
+                      <Icon className="h-4 w-4 text-foreground" />
+                    </div>
+                    <div>
+                      {locked ? (
+                        <p className="text-sm font-semibold text-foreground">{t(`cookies.groups.${key}.title`)}</p>
+                      ) : (
+                        <label htmlFor={`${key}-toggle`} className="cursor-pointer text-sm font-semibold text-foreground">
+                          {t(`cookies.groups.${key}.title`)}
+                        </label>
+                      )}
+                      <p className="mt-1 text-xs text-muted-foreground">{t(`cookies.groups.${key}.desc`)}</p>
+                    </div>
+                  </div>
+                  <div className="shrink-0">
+                    {locked ? (
+                      <PreferenceToggle checked disabled ariaLabel={t(`cookies.groups.${key}.aria`)} />
+                    ) : (
+                      <PreferenceToggle
+                        id={`${key}-toggle`}
+                        checked={preferences[key]}
+                        onChange={(next) => setPreferences((p) => ({ ...p, [key]: next }))}
+                        ariaLabel={t(`cookies.groups.${key}.aria`)}
+                      />
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
+
+        {/* Action row: outside the scrolling area, so "Confirm my choices" and
+            "Back" are on screen at every phone height without scrolling. */}
+        {showPreferences && (
+          <div className="flex shrink-0 gap-3 border-t border-border bg-background px-4 py-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-6 lg:px-8">
+            <Button variant="hero" size="default" onClick={handleConfirmChoices} className="min-h-[44px] flex-1">
+              {t("cookies.actions.confirm")}
+            </Button>
+            <Button variant="ghost" size="default" onClick={closePreferences} className="min-h-[44px]">
+              {t("cookies.actions.back")}
+            </Button>
+          </div>
+        )}
       </div>
     </div>
   );

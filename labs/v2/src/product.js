@@ -149,9 +149,9 @@ export function buildProduct(THREE, { mats, theme }) {
   // ---------------------------------------------------------------- annotations follow the parts they name
   const anchor = (parent, local) => { const o = new THREE.Object3D(); o.position.copy(V(THREE, local)); parent.add(o); return o; };
   const anchorsLocal = [
-    { id: 'interface', code: 'A.01', t: 'Interface', obj: anchor(pProduct, [-0.95, 0.62, 0]) },
-    { id: 'dataflow', code: 'A.02', t: 'Data flow', obj: anchor(block, [-0.9, 0.1, 0.4]) },
-    { id: 'workflow', code: 'A.03', t: 'AI workflow', obj: anchor(pWorkflow, [0.75, 0.5, 0]) },
+    { id: 'interface', code: 'P.01', t: 'Interface', obj: anchor(pProduct, [-0.95, 0.62, 0]) },
+    { id: 'dataflow', code: 'P.02', t: 'Data flow', obj: anchor(block, [-0.9, 0.1, 0.4]) },
+    { id: 'workflow', code: 'P.03', t: 'AI workflow', obj: anchor(pWorkflow, [0.75, 0.5, 0]) },
     { id: 'product', code: '', t: 'Digital product (exploded)', obj: anchor(s1, [2.3, 0.1, 1.2]) },
   ];
 
@@ -225,6 +225,8 @@ export function buildProduct(THREE, { mats, theme }) {
       pipeMat.emissiveIntensity = 0.3 + 0.5 * fcur.dataflow + 0.1 * Math.sin(time * 2.4) * (reduced ? 0 : 1);
     },
     explodeAmount: () => explode,
+    moving: () => Math.abs(explode - expT) > 0.002 || Object.keys(fcur).some((k) => Math.abs(fcur[k] - (focus === k ? 1 : 0)) > 0.004),
+    setLowPower() { cursor.visible = false; for (const m of [stone, graphite, glass, pipeMat, ...perfMats]) { if (m.clearcoat) { m.clearcoat = 0; m.needsUpdate = true; } } },
     anchors() {
       if (prog < 0.6) return [];
       group.updateMatrixWorld(true);

@@ -28,7 +28,7 @@ import { FeatureRow } from "@/components/offer/FeatureRow";
 import { MvpHero } from "@/components/offer/MvpHero";
 import { breadcrumbJsonLd, faqJsonLd, howToJsonLd, orgJsonLd, serviceJsonLd, websiteJsonLd } from "@/seo/jsonld";
 // Phase 8: pricing comes from the single source of truth (EUR primary + GBP).
-import { OFFERS, priceEUR, priceGBP, priceInline, schemaOffers, SHOW_PRICING } from "@/data/offers";
+import { OFFERS, priceEUR, priceInline, schemaOffers, SHOW_PRICING } from "@/data/offers";
 
 /**
  * Publishing gate for the per-offer tech-stack claim in the proof strip.
@@ -40,6 +40,20 @@ import { OFFERS, priceEUR, priceGBP, priceInline, schemaOffers, SHOW_PRICING } f
  * needs to change.
  */
 const PROOF_STACK_CONFIRMED = false;
+
+/** Which request-modal title each offer page uses (request.titles.*). */
+const REQUEST_TITLE_KEYS: Record<string, string> = {
+  "ai-ops-sprint": "sprint",
+  "automation-build": "automation",
+  "mvp-launch": "mvp",
+};
+
+/** schema.org serviceType per offer: each page names only what that offer is. */
+const SERVICE_TYPES: Record<string, string[]> = {
+  "ai-ops-sprint": ["Workflow automation", "AI copilots"],
+  "automation-build": ["Workflow automation", "Systems integration"],
+  "mvp-launch": ["MVP development", "Software development"],
+};
 
 /** Optional rewritten copy: present for offers the copy pass has reached. */
 interface RichPair { title: string; body: string }
@@ -78,7 +92,8 @@ interface OfferContent {
 export default function OfferPage() {
   const { t } = useTranslation();
   const location = useLocation();
-  const slug = location.pathname.replace('/', '');
+  // Tolerate a trailing slash: /en/mvp-launch/ is the same page as /en/mvp-launch.
+  const slug = location.pathname.replace(/^\/+|\/+$/g, '');
   const [bookingOpen, setBookingOpen] = useState(false);
   const [requestOpen, setRequestOpen] = useState(false);
   const [openFaq, setOpenFaq] = useState<number | null>(null);
@@ -172,6 +187,7 @@ export default function OfferPage() {
         name: offer.title,
         description: offer.heroDescription,
         url: `${siteUrl}/${slug}`,
+        serviceType: SERVICE_TYPES[slug],
         offers: schemaOffers(slug),
       })
     : null;
@@ -250,8 +266,8 @@ export default function OfferPage() {
               {t("offerPage.ui.backToOffers")}
             </Link>
 
-            <div className="grid lg:grid-cols-2 gap-12 items-center">
-              <div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+              <div className="min-w-0">
                 {/* Eyebrow — renders only where the copy pass has supplied one, so
                     no offer gets an invented label in the meantime. */}
                 {offer.eyebrow && (
@@ -285,7 +301,6 @@ export default function OfferPage() {
                   {SHOW_PRICING && (
                     <div className="px-4 py-2 bg-accent/20 rounded-lg">
                       <span className="text-lg font-bold text-gradient-orange">{priceEUR(slug)}</span>
-                      <span className="ml-2 text-sm font-medium text-muted-foreground">{priceGBP(slug)}</span>
                     </div>
                   )}
                 </div>
@@ -349,7 +364,7 @@ export default function OfferPage() {
         {/* Sticky CTA for mobile — safe-area aware, carries the PRIMARY action.
             Pure CSS `fixed`; nothing measures the viewport, so it pre-renders
             identically at SSG time and needs no JS to appear. */}
-        <div className="lg:hidden fixed bottom-0 left-0 right-0 p-3 bg-card/95 backdrop-blur-sm border-t border-border z-[80] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
+        <div className="above-cookie-banner lg:hidden fixed left-0 right-0 p-3 bg-card/95 backdrop-blur-sm border-t border-border z-[80] pb-[max(0.75rem,env(safe-area-inset-bottom))]">
           <div className="flex gap-2">
             <Button variant="hero" className="flex-1 min-h-[48px]" onClick={() => setRequestOpen(true)}>
               {t("offerPage.ui.ctaPrimary")}
@@ -399,12 +414,15 @@ export default function OfferPage() {
             </ol>
 
             <div className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              <Link to="/automations" className="text-secondary hover:underline">
-                {t("offerPage.ui.links.automations")}
-              </Link>
+              {/* One honest line on every offer: what we HAVE delivered is on /works. */}
               <Link to="/works" className="text-secondary hover:underline">
                 {t("offerPage.ui.links.work")}
               </Link>
+              {slug !== "mvp-launch" && (
+                <Link to="/automations" className="text-secondary hover:underline">
+                  {t("offerPage.ui.links.automationsExamples")}
+                </Link>
+              )}
               <Link to="/trust" className="text-secondary hover:underline">
                 {t("offerPage.ui.links.trust")}
               </Link>
@@ -460,6 +478,7 @@ export default function OfferPage() {
               <section className="section-y-sm border-b border-border">
                 <SectionHeader index={nextIndex()} label={t("sectionLabels.timeline")} title={t("offerPage.ui.timeline")} size="md" />
                 <OfferTimelineRail steps={offer.weekByWeek} />
+                <p className="mt-6 text-sm font-medium text-foreground">{t("offerPage.ui.rhythm")}</p>
 
                 {/* Primary CTA repeated at peak desire — right after the reader
                     has seen the whole delivery arc end at "live" (spec CTA rules). */}
@@ -518,7 +537,11 @@ export default function OfferPage() {
                     </li>
                   ))}
                 </ul>
-                <p className="mt-6 text-sm text-muted-foreground">{t("offerPage.ui.successMetricsNote")}</p>
+                {/* "Measured before and after" is a promise we make for automation
+                    work, where there is a before. An MVP has none. */}
+                {slug !== "mvp-launch" && (
+                  <p className="mt-6 text-sm text-muted-foreground">{t("offerPage.ui.successMetricsNote")}</p>
+                )}
               </section>
 
               {/* Client Inputs */}
@@ -662,6 +685,7 @@ export default function OfferPage() {
         isOpen={requestOpen}
         onClose={() => setRequestOpen(false)}
         prefilledInterest={offer.title}
+        title={t(`request.titles.${REQUEST_TITLE_KEYS[slug] ?? "automation"}`)}
         onBookCall={() => setBookingOpen(true)}
       />
     </>

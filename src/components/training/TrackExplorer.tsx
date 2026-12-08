@@ -81,7 +81,8 @@ export function TrackExplorer({ tracks, icons }: { tracks: Track[]; icons: Lucid
                 <div className="mt-6 flex items-start gap-3 border-l-2 border-primary pl-4">
                   <Target className="mt-0.5 h-4 w-4 shrink-0 text-accent-strong" aria-hidden="true" />
                   <p className="text-sm leading-relaxed text-foreground">
-                    <span className="font-semibold">{t("trainingPage.tracks.outcomeLabel")}: </span>
+                    {/* One sentence: "You will leave able to" + "ship a copilot...". */}
+                    <span className="font-semibold">{t("trainingPage.tracks.outcomeLabel")}</span>{" "}
                     {track.outcome}
                   </p>
                 </div>

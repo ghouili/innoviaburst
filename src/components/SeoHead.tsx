@@ -42,7 +42,7 @@ const buildAlternates = (flatPath = "/"): AlternateLink[] =>
   }));
 
 const localeMap: Record<string, string> = {
-  en: "en_GB",
+  en: "en_US",
   fr: "fr_FR",
 };
 
@@ -73,7 +73,7 @@ export function SeoHead({
   const hreflangs = alternates ?? buildAlternates(canonicalPath);
 
   const ogImageUrl = ogImage?.startsWith("http") ? ogImage : buildUrl(ogImage || defaultOgImage);
-  const locale = localeMap[loc] || "en_GB";
+  const locale = localeMap[loc] || "en_US";
   const jsonLdArray = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
 
   return (

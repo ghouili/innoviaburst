@@ -64,7 +64,7 @@ export function MvpHeroVisual() {
                   <rect x="2.4" y="5.2" width="7.2" height="5.4" rx="1.3" fill="none" stroke="hsl(var(--foreground))" strokeWidth="1.2" />
                   <path d="M4.1 5.2 V3.9 a1.9 1.9 0 0 1 3.8 0 V5.2" fill="none" stroke="hsl(var(--foreground))" strokeWidth="1.2" />
                 </svg>
-                app.yourproduct.eu
+                {t("mvpHero.domain")}
               </span>
             </div>
             <span
@@ -280,7 +280,7 @@ export function MvpHeroVisual() {
       </div>
 
       {/* The figures in the frame are a drawing, not client data. Say so. */}
-      <p className="mt-4 text-right font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+      <p className="mt-4 border-l-2 border-primary pl-3 text-sm font-medium text-foreground">
         {t("common.illustration")}
       </p>
     </div>

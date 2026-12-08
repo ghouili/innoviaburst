@@ -51,7 +51,7 @@ export function MvpHero({
           {t("offerPage.ui.backToOffers")}
         </Link>
 
-        <div className="grid items-center gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:gap-14">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-[minmax(0,1.02fr)_minmax(0,1fr)] lg:gap-14">
           {/* ---- Copy column ---- */}
           <div className="flex min-w-0 flex-col items-start gap-5">
             <p className="eyebrow ib-pop" style={{ animationDelay: "0.05s" }}>

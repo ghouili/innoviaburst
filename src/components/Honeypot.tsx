@@ -11,11 +11,10 @@ import { HONEYPOT_NAME } from "@/lib/honeypot";
  */
 export const Honeypot = forwardRef<HTMLInputElement>(function Honeypot(_, ref) {
   return (
-    <div aria-hidden="true" className="pointer-events-none absolute -left-[9999px] top-auto h-px w-px overflow-hidden opacity-0">
-      <label>
-        Website
-        <input ref={ref} type="text" name={HONEYPOT_NAME} tabIndex={-1} autoComplete="off" defaultValue="" />
-      </label>
+    // No label text at all: a text node here would end up in the page's visible
+    // text (innerText, copy and paste, crawlers) even though it is off-screen.
+    <div aria-hidden="true" className="sr-only pointer-events-none">
+      <input ref={ref} type="text" name={HONEYPOT_NAME} tabIndex={-1} autoComplete="off" defaultValue="" aria-hidden="true" />
     </div>
   );
 });

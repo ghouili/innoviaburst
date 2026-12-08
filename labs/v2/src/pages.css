@@ -79,7 +79,6 @@
 .mock th { text-align: left; color: var(--ink-muted); font-weight: 400; padding: 6px 0; border-bottom: 1px solid var(--line); }
 .mock td { padding: 8px 0; border-bottom: 1px solid var(--line); }
 .mock td .ok { color: var(--c-graphite); background: #9fd7a8; padding: 2px 6px; }
-.mock td .due { color: color-mix(in srgb, var(--accent-text) 82%, var(--ink)); }
 /* Sabboura: the product's own deep green */
 .mock.learn { --g: #1f4b3a; background: var(--g); color: #f3f1eb; border-color: #2f6650; }
 .mock.learn .side { border-color: #2f6650; } .mock.learn .side span { color: #cfe0d6; } .mock.learn .side span.on { background: #f3f1eb; color: #1f4b3a; }
@@ -447,3 +446,37 @@ a.go::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; heig
 [data-page="404"] .foot-inner { display: none; } [data-page="404"] .foot-row { margin-top: 0; }
 .field input[aria-invalid="true"] { border-color: var(--accent); }
 .hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+/* ================================================================ fit pass */
+/* a long status line wraps instead of pushing the row past the edge */
+.status { white-space: normal; text-wrap: balance; line-height: 1.35; }
+.status::before { align-self: flex-start; margin-top: 0.3em; }
+.spec-s { min-width: 0; }
+/* capabilities hero: the labels keep their own column at the right edge, and the model never runs under them */
+@media (min-width: 1024px) {
+  .cap-visual img.render { max-width: min(78%, calc(100% - 196px)); }
+  .cap-visual .annot { left: calc(100% - 176px) !important; }
+}
+@media (max-width: 1023px) { .cap-visual .annot { display: none; } }
+/* automation demo and the case-study gallery stack before their parts run out of room */
+.sim > *, .cs-gallery > * { min-width: 0; }
+@media (max-width: 1023px) {
+  .sim { grid-template-columns: 1fr; justify-items: stretch; } .wire { width: 2px; height: 26px; justify-self: center; }
+  .wire::after { transform: scaleY(var(--w, 0)); transform-origin: top; }
+  .cs-gallery { grid-template-columns: 1fr; }
+}
+.annotated .mock { max-width: 100%; }
+/* short screens: the page hero fits the first screen, and the model is never cut by the fold */
+@media (min-width: 1024px) and (max-height: 760px) {
+  .page-hero { min-height: 100vh; min-height: 100svh; padding: 92px 0 72px; }
+  .page-hero .display.xl, :root[lang="fr"] .page-hero .display.xl { font-size: min(clamp(2.7rem, 0.9rem + 5.6vw, 6.8rem), 15vh); }
+  :root:not([lang="fr"]) .page-hero .display.xl { font-size: min(clamp(3.2rem, 1.2rem + 7vw, 8.6rem), 16vh); }
+  .page-hero .ph-visual img.render, .cap-visual img.render { max-height: calc(100vh - 92px - 96px); max-height: calc(100svh - 92px - 96px); }
+  .page-hero .crumb { margin-bottom: var(--s-5); }
+  .page-hero .cta-row { margin-top: var(--s-5); }
+  .about-figure .note { margin-top: 6px; }
+  [data-page="lab"] .lab-stage#kinetic { max-height: calc(100svh - 92px - 96px); }
+}
+@media (min-width: 1024px) { .page-hero .cap-visual img.render { max-width: min(78%, calc(100% - 150px)); margin-left: 0; } }
+/* the French case-study title is one long word: it stays inside its column */
+:root[lang="fr"] .cs-hero .display.xl { font-size: min(clamp(2.6rem, 0.9rem + 4.1vw, 5.4rem), 15vh); }

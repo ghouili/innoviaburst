@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback, useMemo } from "react";
+import { useState, useRef, useEffect, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
   FileText,
@@ -48,6 +48,9 @@ import { submitLead } from "@/lib/submit-lead";
 import { cn } from "@/lib/utils";
 import { Honeypot } from "@/components/Honeypot";
 import { isHoneypotFilled } from "@/lib/honeypot";
+import { useReturnFocus } from "@/hooks/useReturnFocus";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 interface RequestModalProps {
   isOpen: boolean;
@@ -60,6 +63,10 @@ interface RequestModalProps {
    */
   onBookCall?: () => void;
   source?: string;
+  /** Modal title for the page it opens on, e.g. "Request your MVP scope". */
+  title?: string;
+  /** Where focus goes on close when the opening control no longer exists. */
+  returnFocusTo?: () => HTMLElement | null;
 }
 
 interface FormData {
@@ -147,6 +154,8 @@ export function RequestModal({
   prefilledInterest,
   onBookCall,
   source,
+  title,
+  returnFocusTo,
 }: RequestModalProps) {
   const { t } = useTranslation();
   const { toast } = useToast();
@@ -161,21 +170,24 @@ export function RequestModal({
     timeline: "",
     notes: prefilledInterest || "",
   });
-  const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 
   const emailInputRef = useRef<HTMLInputElement>(null);
+  const returnFocus = useReturnFocus(isOpen, returnFocusTo);
   const honeypotRef = useRef<HTMLInputElement>(null);
 
-  // Focus first input when opened
+  // Step 2: land on the outcome choice. Opening the modal is handled by Radix
+  // (onOpenAutoFocus below).
+  const focusedStep = useRef<FormStep>(step);
   useEffect(() => {
-    if (isOpen && step === 1) {
-      const timer = setTimeout(() => {
-        emailInputRef.current?.focus();
-      }, 100);
-      return () => clearTimeout(timer);
+    if (!isOpen || focusedStep.current === step) {
+      focusedStep.current = step;
+      return;
     }
-  }, [isOpen, step]);
+    focusedStep.current = step;
+    if (step === 1) emailInputRef.current?.focus();
+    else if (step === 2) focusGoalGroup();
+  }, [step, isOpen]);
 
   // Reset on close
   useEffect(() => {
@@ -190,16 +202,14 @@ export function RequestModal({
         timeline: "",
         notes: prefilledInterest || "",
       });
-      setErrors({});
       setTouched({});
     }
   }, [isOpen, prefilledInterest]);
 
   // Update notes if prefilledInterest changes
   useEffect(() => {
-    if (prefilledInterest) {
-      setFormData((prev) => ({ ...prev, notes: prefilledInterest }));
-    }
+    // Follows the prop both ways: an empty value clears a previous prefill.
+    setFormData((prev) => ({ ...prev, notes: prefilledInterest || "" }));
   }, [prefilledInterest]);
 
   const goalOptions = useMemo(
@@ -241,35 +251,23 @@ export function RequestModal({
     [t]
   );
 
-  const validateStep1 = useCallback((): boolean => {
-    const newErrors: FormErrors = {};
+  // Derived on every render: a message disappears as soon as the value is valid
+  // (typing, paste or autofill). Shown only after a first submit attempt.
+  const errors = useMemo<FormErrors>(() => {
+    const next: FormErrors = {};
+    if (!formData.email.trim()) next.email = t("request.errors.emailRequired");
+    else if (!EMAIL_RE.test(formData.email.trim())) next.email = t("request.errors.emailInvalid");
+    if (!formData.primaryGoal) next.primaryGoal = t("request.errors.primaryGoalRequired");
+    return next;
+  }, [formData.email, formData.primaryGoal, t]);
 
-    if (!formData.email.trim()) {
-      newErrors.email = t("request.errors.emailRequired");
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = t("request.errors.emailInvalid");
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  }, [formData.email, t]);
-
-  const validateStep2 = useCallback((): boolean => {
-    const newErrors: FormErrors = {};
-
-    if (!formData.primaryGoal) {
-      newErrors.primaryGoal = t("request.errors.primaryGoalRequired");
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  }, [formData.primaryGoal, t]);
+  const focusGoalGroup = () =>
+    document.getElementById("request-primary-goal")?.querySelector<HTMLElement>('[role="radio"][tabindex="0"]')?.focus();
 
   const handleNext = () => {
     setTouched({ email: true });
-    if (validateStep1()) {
-      setStep(2);
-    }
+    if (errors.email) return emailInputRef.current?.focus();
+    setStep(2);
   };
 
   const handleBack = () => {
@@ -285,7 +283,7 @@ export function RequestModal({
     }
 
     setTouched((prev) => ({ ...prev, primaryGoal: true }));
-    if (!validateStep2()) return;
+    if (errors.primaryGoal) return focusGoalGroup();
 
     setIsSubmitting(true);
 
@@ -350,6 +348,7 @@ export function RequestModal({
     <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
       <DialogContent
         size="lg"
+        onCloseAutoFocus={returnFocus}
         onOpenAutoFocus={(event) => {
           // Land on the first field rather than the close button.
           if (step === 1 && emailInputRef.current) {
@@ -393,10 +392,20 @@ export function RequestModal({
           <>
             <ModalHeader
               icon={<FileText className="h-6 w-6 text-secondary" />}
-              title={t("request.title")}
+              title={title ?? t("request.title")}
               description={t("request.description")}
             />
 
+            <form
+              noValidate
+              className="contents"
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (isSubmitting) return;
+                if (step === 1) handleNext();
+                else if (step === 2) void handleSubmit();
+              }}
+            >
             <DialogBody className="relative space-y-6">
               <Stepper
                 currentStep={step as number}
@@ -420,26 +429,15 @@ export function RequestModal({
                       type="email"
                       required
                       value={formData.email}
-                      onChange={(e) => {
-                        const email = e.target.value;
-                        setFormData((prev) => ({ ...prev, email }));
-                        // Once a submit attempt has flagged the field, clear/update
-                        // the error as the user corrects it (matches BookingModal).
-                        if (touched.email) validateStep1();
-                      }}
-                      onBlur={() => {
-                        // Live feedback on blur only AFTER a submit attempt (which
-                        // sets `touched`). Otherwise a required-field error would
-                        // appear the moment you leave an empty field on a fresh form.
-                        if (touched.email) validateStep1();
-                      }}
+                      autoComplete="email"
+                      onChange={(e) => setFormData((prev) => ({ ...prev, email: e.target.value }))}
                       className={invalid(!!errors.email && !!touched.email)}
                       placeholder={t("request.fields.emailPlaceholder")}
                       aria-invalid={
                         errors.email && touched.email ? "true" : "false"
                       }
                       aria-describedby={
-                        errors.email ? "request-email-error" : undefined
+                        errors.email && touched.email ? "request-email-error" : undefined
                       }
                     />
                   </FormField>
@@ -501,12 +499,14 @@ export function RequestModal({
                     touched={touched.primaryGoal}
                   >
                     <RadioCardGroup
-                      name="primary-goal"
+                      id="request-primary-goal"
+                      label={t("request.fields.primaryGoalLabel")}
+                      required
+                      invalid={!!(errors.primaryGoal && touched.primaryGoal)}
                       options={goalOptions}
                       value={formData.primaryGoal}
                       onChange={(value) => {
                         setFormData((prev) => ({ ...prev, primaryGoal: value }));
-                        setTouched((prev) => ({ ...prev, primaryGoal: true }));
                       }}
                       // calmer density on mobile, still 2 cols on desktop
                       columns={1}
@@ -647,14 +647,12 @@ export function RequestModal({
             <DialogFooter>
               {step === 1 ? (
                 <NavigationButtons
-                  onNext={handleNext}
                   showBack={false}
                   nextLabel={t("request.cta.continue")}
                 />
               ) : (
                 <NavigationButtons
                   onBack={handleBack}
-                  onSubmit={handleSubmit}
                   loading={isSubmitting}
                   showBack={true}
                   isLastStep={true}
@@ -663,6 +661,7 @@ export function RequestModal({
                 />
               )}
             </DialogFooter>
+            </form>
           </>
         )}
       </DialogContent>

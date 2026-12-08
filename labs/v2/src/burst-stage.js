@@ -39,12 +39,12 @@ export const KEYS = [
 ];
 // placement per breakpoint: x,y as fraction of the frame from centre, s = size
 export const COMP = {
-  d: [{ x: 0.23, y: 0.03, s: 1.16 }, { x: 0.21, y: 0, s: 1.0 }, { x: -0.2, y: 0.0, s: 0.8 }, { x: 0.42, y: 0.3, s: 0.001 }, { x: 0.27, y: 0.02, s: 0.9 }, { x: 0.27, y: 0.07, s: 0.78 }],
-  l: [{ x: 0.22, y: 0.02, s: 1.0 }, { x: 0.23, y: 0, s: 0.9 }, { x: -0.18, y: 0, s: 0.82 }, { x: 0.42, y: 0.3, s: 0.001 }, { x: 0.28, y: 0.02, s: 0.8 }, { x: 0.28, y: 0.07, s: 0.7 }],
-  t: [{ x: 0.12, y: 0.2, s: 0.86 }, { x: 0.18, y: 0.24, s: 0.72 }, { x: -0.1, y: 0.26, s: 0.5 }, { x: 0.42, y: 0.36, s: 0.001 }, { x: 0.16, y: 0.24, s: 0.72 }, { x: 0.2, y: 0.24, s: 0.6 }],
+  d: [{ x: 0.23, y: 0.03, s: 1.16 }, { x: 0.21, y: 0, s: 1.0 }, { x: -0.2, y: 0.0, s: 0.8 }, { x: 0.22, y: -0.02, s: 0.001 }, { x: 0.27, y: 0.02, s: 0.9 }, { x: 0.27, y: 0.07, s: 0.78 }],
+  l: [{ x: 0.22, y: 0.02, s: 1.0 }, { x: 0.23, y: 0, s: 0.9 }, { x: -0.15, y: 0, s: 0.68 }, { x: 0.2, y: -0.02, s: 0.001 }, { x: 0.28, y: 0.02, s: 0.8 }, { x: 0.28, y: 0.07, s: 0.7 }],
+  t: [{ x: 0.12, y: 0.2, s: 0.86 }, { x: 0.18, y: 0.24, s: 0.72 }, { x: -0.1, y: 0.26, s: 0.5 }, { x: 0.14, y: 0.27, s: 0.001 }, { x: 0.16, y: 0.24, s: 0.72 }, { x: 0.2, y: 0.24, s: 0.6 }],
   m: null, // measured at runtime (mobile bands)
 };
-export const PROD_COMP = { d: { x: 0.22, y: -0.02, s: 0.74 }, l: { x: 0.23, y: -0.02, s: 0.68 }, t: { x: 0.14, y: 0.3, s: 0.52 }, m: { x: 0, y: 0.26, s: 0.62 } };
+export const PROD_COMP = { d: { x: 0.22, y: -0.02, s: 0.74 }, l: { x: 0.2, y: -0.02, s: 0.6 }, t: { x: 0.14, y: 0.27, s: 0.5 }, m: { x: 0, y: 0.26, s: 0.62 } };
 
 export { PARTS } from './parts.js';
 
@@ -74,7 +74,9 @@ function backdrop() {
       void main(){ vec2 p = vec2(gl_FragCoord.x, uRes.y - gl_FragCoord.y) / uDpr; vec2 vp = uRes / uDpr; vec3 c = uColor;
         float d = length(p - uFocus) / uFocusR; c += mix(vec3(0.012, 0.012, 0.014), vec3(0.02, 0.018, 0.014), uTone) * exp(-d * d * 1.2);
         vec2 q = p / vp - 0.5; c *= 1.0 - dot(q, q) * mix(0.5, 0.1, uTone);
+        #ifndef FLAT
         float n = fract(sin(dot(gl_FragCoord.xy + fract(uTime) * 97.0, vec2(12.9898, 78.233))) * 43758.5453); c += (n - 0.5) * 0.006;
+        #endif
         gl_FragColor = vec4(max(c, 0.0), 1.0);
         #include <colorspace_fragment>
       }`,
@@ -82,16 +84,37 @@ function backdrop() {
   const m = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), mat); m.frustumCulled = false; m.renderOrder = -1000; return m;
 }
 
+// CPU renderers (no GPU, or a blocked driver): Windows "Microsoft Basic Render Driver" (WARP), SwiftShader, Mesa llvmpipe
+export const SOFTWARE_GPU = /Basic Render Driver|SwiftShader|llvmpipe|Software|WARP/i;
+// the renderer name is read from a throwaway context, so the real one can be created without antialiasing on a CPU renderer
+export function probeGpu() {
+  try {
+    const c = document.createElement('canvas'), gl = c.getContext('webgl2') || c.getContext('webgl'); if (!gl) return '';
+    const d = gl.getExtension('WEBGL_debug_renderer_info'); const r = d ? gl.getParameter(d.UNMASKED_RENDERER_WEBGL) : '';
+    gl.getExtension('WEBGL_lose_context')?.loseContext(); return String(r || '');
+  } catch (e) { return ''; }
+}
+// tiers, best first. A session only ever moves down this list (the choice is kept in sessionStorage).
+//   high  full materials, glass transmission, device pixel ratio up to 1.75
+//   low   no transmission pass, pixel ratio 1
+//   soft  CPU rendering: 0.75 render scale, no antialiasing, no clearcoat or anisotropy, one light, nothing plays by itself
+const TIERS = ['high', 'low', 'soft'];
+const TIER_KEY = 'ib-tier';
+const savedTier = () => { try { const t = sessionStorage.getItem(TIER_KEY); return TIERS.includes(t) ? t : null; } catch (e) { return null; } };
+
 export class BurstStage {
   constructor(canvas, { variant = '1', reduced = false, quality = null } = {}) {
-    this.variant = /^[123]$/.test(variant) ? variant : '1'; this.reduced = reduced;
-    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: false, powerPreference: 'high-performance' });
+    this.variant = /^[123]$/.test(variant) ? variant : '1'; this.reduced = reduced; this.userReduced = reduced;
+    this.gpu = probeGpu() || 'unknown';
+    const software = SOFTWARE_GPU.test(this.gpu);
+    let tier = TIERS.includes(quality) ? quality : software ? 'soft' : 'high';
+    if (!TIERS.includes(quality)) { const s = savedTier(); if (s && TIERS.indexOf(s) > TIERS.indexOf(tier)) tier = s; } // a tier this session already stepped down to
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: tier !== 'soft', alpha: false, powerPreference: 'high-performance' });
     this.renderer.toneMapping = THREE.AgXToneMapping; this.renderer.toneMappingExposure = 1.2;
-    const gl = this.renderer.getContext(); const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-    this.gpu = dbg ? gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL) : 'unknown';
-    const software = /swiftshader|llvmpipe|software/i.test(this.gpu);
-    this.tier = quality === 'high' ? 'high' : quality === 'low' || software ? 'low' : 'high';
-    this.dpr = this.tier === 'low' ? 1 : Math.min(devicePixelRatio || 1, 1.75);
+    this.tier = tier; this.software = software; this.scaleSteps = 0;
+    this.dpr = tier === 'soft' ? 0.75 : tier === 'low' ? 1 : Math.min(devicePixelRatio || 1, 1.75);
+    if (tier === 'soft') this.reduced = true; // a CPU renderer cannot afford idle motion: the object moves only when the visitor does
+    this.active = true; this.renderCount = 0;
     this.scene = new THREE.Scene(); this.scene.environment = studio(this.renderer);
     this.camera = new THREE.PerspectiveCamera(20, 1, 0.1, 200); this.camera.filmGauge = 36; this.camera.setFocalLength(70);
     this.key = new THREE.DirectionalLight('#ffffff', 1.5); this.key.position.set(5, 6, 6); this.scene.add(this.key);
@@ -131,10 +154,7 @@ export class BurstStage {
       PerforatedBand: new THREE.MeshPhysicalMaterial({ color: col('#aab0b6'), metalness: 1, roughness: 0.3, map: mask('perforated.png'), alphaTest: 0.5, side: THREE.DoubleSide, emissive: 0x000000 }),
       SlottedRing: new THREE.MeshPhysicalMaterial({ color: col('#3d4046'), metalness: 1, roughness: 0.34, map: mask('slotted.png'), alphaTest: 0.5, side: THREE.DoubleSide, emissive: 0x000000 }),
       Core: new THREE.MeshPhysicalMaterial({ color: col('#2b2d32'), metalness: 1, roughness: 0.4, clearcoat: 0.4, emissive: 0x000000 }),
-      Glass: this.tier === 'high'
-        ? new THREE.MeshPhysicalMaterial({ color: col('#ffffff'), metalness: 0, roughness: 0.03, transmission: 1, thickness: 0.3, ior: 1.47, emissive: 0x000000 })
-        // low tier (no transmission pass): an opaque dark lens with a clearcoat reads as glass; a pale see-through disc did not
-        : new THREE.MeshPhysicalMaterial({ color: col('#15161a'), metalness: 0, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.5, emissive: 0x000000 }),
+      Glass: new THREE.MeshPhysicalMaterial({ color: col('#ffffff'), metalness: 0, roughness: 0.03, transmission: 1, thickness: 0.3, ior: 1.47, emissive: 0x000000 }),
       Vermilion: new THREE.MeshBasicMaterial({ color: col(C.vermilion).multiplyScalar(1.35), toneMapped: false, transparent: true }),
       CoreEnergy: new THREE.MeshBasicMaterial({ color: col('#ff5124').multiplyScalar(0.9), toneMapped: false, transparent: true }),
     };
@@ -169,7 +189,37 @@ export class BurstStage {
     this.pickables = [...this.lamellae, ...Object.values(this.hub).map((h) => h.obj), ...(this.coreMesh ? [this.coreMesh] : [])];
     this.product = buildProduct(THREE, { mats, theme: this.theme });
     this.scene.add(this.product.group);
+    this.applyTier();
     this.ready = true;
+  }
+
+  // Bring materials and lights in line with the current tier. Safe to call again after a step down.
+  applyTier() {
+    const m = this.mats; if (!m) return;
+    if (this.tier !== 'high' && m.Glass.transmission > 0) {
+      // no transmission pass: an opaque dark lens with a clearcoat reads as glass; a pale see-through disc did not
+      Object.assign(m.Glass, { transmission: 0, thickness: 0, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.5 }); m.Glass.color.set('#15161a'); m.Glass.needsUpdate = true;
+    }
+    if (this.tier === 'soft' && !this.softApplied) {
+      this.softApplied = true; this.reduced = true; this.intro = 1;
+      // cheaper shading everywhere: no clearcoat, no anisotropy, no extra lights
+      this.scene.traverse((o) => { for (const mat of (Array.isArray(o.material) ? o.material : o.material ? [o.material] : [])) {
+        if (!mat.isMeshPhysicalMaterial) continue;
+        if (mat.clearcoat || mat.anisotropy) { mat.clearcoat = 0; mat.anisotropy = 0; mat.needsUpdate = true; }
+      } });
+      for (const l of [...this.inner, this.bounce]) l.visible = false;
+      this.product?.setLowPower?.();
+      this.bg.material.defines = { ...(this.bg.material.defines || {}), FLAT: 1 }; this.bg.material.needsUpdate = true;
+    }
+  }
+  // One step down the quality ladder, then smaller render scales. Returns false when there is nothing left to drop.
+  stepDown() {
+    const i = TIERS.indexOf(this.tier);
+    if (i < TIERS.length - 1) { this.tier = TIERS[i + 1]; this.dpr = this.tier === 'soft' ? 0.75 : Math.min(this.dpr, 1); }
+    else if (this.dpr > 0.5) { this.dpr = Math.max(0.5, +(this.dpr - 0.125).toFixed(3)); this.scaleSteps++; }
+    else return false;
+    try { sessionStorage.setItem(TIER_KEY, this.tier); } catch (e) {}
+    this.lowPowerSteps++; this.applyTier(); if (this.w) this.resize(this.w, this.h); this.active = true; return true;
   }
 
   setTheme(theme) { this.theme = theme; if (this.product) this.product.setTheme(theme); }
@@ -184,7 +234,9 @@ export class BurstStage {
     this.qTarget.copy(qa).slerp(qb, g);
     this.target.turn = this.scrollTurn; this.target.pturn = this.prodTurn; this.target.build = this.prodBuild;
     const comp = (bp === 'm' && dyn) ? dyn : COMP[bp]; const ca = comp[i], cb = comp[j];
-    this.target.x = ca.x + (cb.x - ca.x) * g; this.target.y = ca.y + (cb.y - ca.y) * g; this.target.s = ca.s + (cb.s - ca.s) * f;
+    // hand-off with the product: the Burst has folded away before the model starts to build, and returns only after it has gone
+    const sf = j === 3 && i === 2 ? smooth(0, 0.4, f) : i === 3 ? smooth(0.6, 1, f) : f;
+    this.target.x = ca.x + (cb.x - ca.x) * g; this.target.y = ca.y + (cb.y - ca.y) * g; this.target.s = ca.s + (cb.s - ca.s) * sf;
     const pc = (bp === 'm' && dyn && dyn.product) ? dyn.product : PROD_COMP[bp];
     this.target.px = pc.x; this.target.py = pc.y; this.target.ps = pc.s;
     this.chapter = c;
@@ -218,7 +270,7 @@ export class BurstStage {
     this.shift.position.set(0, 0, 0.55 * ex - 0.1 * fan);
     const exC = Math.min(1, ex);
     const R0 = 2.4; const size = c.s * 0.3 * Math.min(this.view.w, this.view.h) / R0 * (this.reduced ? 1 : 0.6 + 0.4 * smooth(0, 0.5, I));
-    this.place.scale.setScalar(size); this.place.visible = c.s > 0.02; // the Burst steps aside in the Product chapter: stop drawing it
+    this.place.scale.setScalar(size); this.place.visible = c.s > 0.1 && !(T.prod > 0.5 && c.s < 0.42); // on the way to the product the Burst leaves while it is still large: no small copy lingers beside the model // the Burst steps aside in the Product chapter: stop drawing it
     this.place.position.set(c.x * this.view.w, c.y * this.view.h, 0);
     // parts
     for (const m of this.lamellae) { if (m.morphTargetInfluences) m.morphTargetInfluences[0] = fan; }
@@ -315,7 +367,18 @@ export class BurstStage {
   }
   render() {
     const t0 = performance.now(); this.timer.update(); const dt = Math.min(this.timer.getDelta(), 0.05), t = this.timer.getElapsed();
-    if (this.ready) this.apply(dt, t); this.renderer.render(this.scene, this.camera);
-    this.frameTimes.push(dt * 1000); if (this.frameTimes.length >= 90) { const s = [...this.frameTimes].sort((a, b) => a - b); this.frameTimes.length = 0; if (s[45] > 34 && this.dpr > 1) { this.dpr = Math.max(1, this.dpr - 0.25); this.lowPowerSteps++; this.resize(this.w, this.h); } }
+    if (this.ready) { this.apply(dt, t); this.active = this.moving(); } this.renderer.render(this.scene, this.camera); this.renderCount++;
+  }
+  // Is anything still on its way to its target? With idle motion on (no reduced motion, GPU tiers) the answer is always yes.
+  moving() {
+    if (!this.reduced) return true;
+    const c = this.cur, T = this.target; for (const k in T) if (Math.abs(c[k] - T[k]) > 0.0015) return true;
+    if (this.qCur.angleTo(this.qTarget) > 0.002 || Math.abs(this.yawVel) > 0.01 || this.dragging) return true;
+    if (Math.abs(this.tilt.x - this.pointer.x) > 0.004 || Math.abs(this.tilt.y - this.pointer.y) > 0.004) return true;
+    if (Math.abs(this.toneCur - (this.theme === 'light' ? 1 : 0)) > 0.004 || this.intro < 1) return true;
+    const hiCat = this.focus || this.hover || this.auto;
+    for (const key of ['lamella', 'SplitBand', 'PerforatedBand', 'SlottedRing', 'Core', 'Glass']) { const m = this.mats[key]; if (m && Math.abs((m.userData.hl || 0) - (hiCat === (key === 'lamella' ? 'fan' : key) ? 0.28 : 0)) > 0.004) return true; }
+    if (this.openBias !== this._ob) { this._ob = this.openBias; return true; }
+    return !!this.product?.moving?.();
   }
 }

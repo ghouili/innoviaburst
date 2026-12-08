@@ -67,7 +67,6 @@ export function AppShell() {
             <Route path="/work/:slug" element={<NotFound />} />
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/industries" element={<IndustriesPage />} />
-            <Route path="/coming-soon" element={<ComingSoonPage />} />
             <Route path="/lp/ai-automation" element={<LandingPage />} />
             <Route path="/lp/mvp" element={<LpMvpPage />} />
             <Route path="/trust" element={<TrustPage />} />

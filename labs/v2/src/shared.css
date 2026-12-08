@@ -1,0 +1,61 @@
+/* Shared by the home page and the inner pages (imported from chrome.js): cookie consent, footer additions, project tags. */
+
+/* ---------------------------------------------------------------- footer additions */
+.cookie-open { all: unset; box-sizing: border-box; cursor: pointer; display: inline-block; padding: 6px 0; font: inherit; color: var(--ink-muted); }
+.cookie-open:hover { color: var(--accent-text); }
+.cookie-open:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.foot .social a, .foot-row .social a { color: var(--ink); }
+
+/* ---------------------------------------------------------------- project tags: our own product, or a client project */
+.kind { display: inline-block; justify-self: start; width: fit-content; padding: 3px 7px; border: 1px solid var(--hair, var(--line-strong)); font: 500 10px/1.3 var(--font-mono); font-style: normal; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); white-space: nowrap; }
+.kind.own { border-color: var(--accent); color: var(--ink); }
+.wr-code .kind { display: table; margin-top: 10px; }
+.wf-meta .wr-code .kind { display: inline-block; margin: 0 0 0 10px; }
+
+/* the "due" state in the invoice illustration, readable on both themes (7.9:1 on graphite, 6.6:1 on ivory) */
+.mock td .due { color: #ff9f85; }
+:root[data-theme="light"] .mock td .due { color: #9a2c0c; }
+
+/* ---------------------------------------------------------------- cookie consent: a flat bar on a hairline, square controls */
+.consent { position: fixed; left: 0; right: 0; bottom: 0; z-index: 100; background: var(--bg); color: var(--ink); border-top: 1px solid var(--line-strong); pointer-events: auto; max-height: 86vh; max-height: 86svh; overflow-y: auto; }
+.consent-in { max-width: var(--maxw); margin: 0 auto; padding: var(--s-4) var(--gutter); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s-3) var(--s-6); }
+.consent-copy { flex: 1 1 420px; min-width: 0; }
+.consent-k { margin: 0 0 6px; font: 500 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+.consent-k b { font-weight: 500; color: var(--accent-text); }
+.consent h2 { margin: 0; font: 600 18px/1.2 var(--font-display); letter-spacing: -0.01em; outline: none; }
+.consent h2:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+.consent-copy p:last-child { margin: 4px 0 0; max-width: 78ch; font-size: 14px; line-height: 1.45; color: var(--ink-muted); }
+.consent-copy a { color: var(--ink); text-underline-offset: 3px; }
+.consent-copy a:hover { color: var(--accent-text); }
+.consent-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.consent .btn { min-height: 44px; padding: 0 16px; font-size: 14px; cursor: pointer; border: 1px solid transparent; }
+.consent .btn-primary { border-color: var(--c-vermilion); }
+.consent .btn-ghost { border: 1px solid var(--line-strong); background: none; color: var(--ink); }
+.consent .btn-ghost:hover { border-color: var(--accent); color: var(--accent-text); }
+.consent.detailed .consent-in { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); align-items: start; gap: var(--s-4) var(--s-7); padding-top: var(--s-5); padding-bottom: var(--s-5); }
+.consent.detailed .consent-actions { grid-column: 2; }
+.consent-groups { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line-strong); }
+.consent-groups li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-5); padding: 10px 0; border-bottom: 1px solid var(--line); }
+.consent-groups .g-t { margin: 0; font: 600 15px/1.25 var(--font-display); }
+.consent-groups .g-d { margin: 2px 0 0; font-size: 13px; line-height: 1.4; color: var(--ink-muted); }
+.consent-groups .g-on { font: 500 11px/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); white-space: nowrap; }
+.switch { all: unset; box-sizing: border-box; flex: none; position: relative; width: 52px; height: 28px; border: 1px solid var(--line-strong); cursor: pointer; }
+.switch i { position: absolute; left: 3px; top: 3px; width: 20px; height: 20px; background: var(--ink-muted); transition: transform var(--dur-1), background-color var(--dur-1); }
+.switch[aria-checked="true"] { border-color: var(--accent); background: color-mix(in srgb, var(--c-vermilion) 16%, transparent); }
+.switch[aria-checked="true"] i { transform: translateX(24px); background: var(--c-vermilion); }
+.switch:focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+@media (max-width: 899px) {
+  .consent.detailed .consent-in { display: block; }
+  .consent.detailed .consent-groups { margin-top: var(--s-4); }
+  .consent.detailed .consent-actions { margin-top: var(--s-4); }
+}
+@media (max-width: 767px) {
+  .consent-in { padding: var(--s-3) var(--gutter); gap: var(--s-3); }
+  .consent-k { display: none; }
+  .consent h2 { font-size: 16px; }
+  .consent-copy { flex-basis: 100%; }
+  .consent-copy p:last-child { font-size: 13px; }
+  .consent-actions { width: 100%; }
+  .consent-actions .btn { flex: 1 1 auto; justify-content: center; padding: 0 10px; font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) { .switch i { transition: none; } }

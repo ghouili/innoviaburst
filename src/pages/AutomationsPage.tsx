@@ -1,4 +1,4 @@
-import { useState, useMemo, useCallback, useEffect } from "react";
+import { useState, useMemo, useCallback, useEffect, useRef } from "react";
 import type React from "react";
 import { SiteLink as Link } from "@/components/SiteLink";
 import { useTranslation } from "react-i18next";
@@ -6,7 +6,7 @@ import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
 import { CookieConsent } from "@/components/CookieConsent";
 import { RequestModal } from "@/components/RequestModal";
-import { AutomationQuickView } from "@/components/AutomationQuickView";
+import { AutomationQuickView, toolLabel } from "@/components/AutomationQuickView";
 import { SkipLink } from "@/components/SkipLink";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
@@ -56,8 +56,8 @@ const automationKeys = [
     key: "leadToMeeting",
     category: "Sales",
     tools: ["HubSpot", "Slack", "Calendly", "Webhook"],
-    deliveryTime: "1–2 weeks",
-    deliveryWeeksMin: 1,
+    delivery: "sprint",
+    deliveryWeeksMin: 2,
     deliveryWeeksMax: 2,
     impactScore: 9,
     popularityScore: 10,
@@ -68,9 +68,9 @@ const automationKeys = [
     key: "aiSupportTriage",
     category: "Support",
     tools: ["Zendesk (or Gmail)", "Slack", "OpenAI", "Notion (KB)"],
-    deliveryTime: "2–4 weeks",
-    deliveryWeeksMin: 2,
-    deliveryWeeksMax: 4,
+    delivery: "build",
+    deliveryWeeksMin: 4,
+    deliveryWeeksMax: 6,
     impactScore: 9,
     popularityScore: 9,
     createdAt: "2025-01-06",
@@ -80,8 +80,8 @@ const automationKeys = [
     key: "stripeDunning",
     category: "Finance",
     tools: ["Stripe", "HubSpot", "Gmail", "Slack", "Google Sheets"],
-    deliveryTime: "1–2 weeks",
-    deliveryWeeksMin: 1,
+    delivery: "sprint",
+    deliveryWeeksMin: 2,
     deliveryWeeksMax: 2,
     impactScore: 9,
     popularityScore: 9,
@@ -92,8 +92,8 @@ const automationKeys = [
     key: "shopifyFulfillment",
     category: "Ops",
     tools: ["Shopify", "Slack", "Google Sheets (or Airtable)", "Gmail"],
-    deliveryTime: "1–2 weeks",
-    deliveryWeeksMin: 1,
+    delivery: "sprint",
+    deliveryWeeksMin: 2,
     deliveryWeeksMax: 2,
     impactScore: 8,
     popularityScore: 8,
@@ -104,8 +104,8 @@ const automationKeys = [
     key: "invoiceReminder",
     category: "Finance",
     tools: ["Stripe (or Xero)", "Gmail", "Slack", "Google Sheets"],
-    deliveryTime: "1–2 weeks",
-    deliveryWeeksMin: 1,
+    delivery: "sprint",
+    deliveryWeeksMin: 2,
     deliveryWeeksMax: 2,
     impactScore: 8,
     popularityScore: 8,
@@ -116,8 +116,8 @@ const automationKeys = [
     key: "recruitmentPipeline",
     category: "Ops",
     tools: ["Typeform (or Webform)", "Notion", "Calendly", "Google Calendar", "Slack", "Gmail"],
-    deliveryTime: "1–2 weeks",
-    deliveryWeeksMin: 1,
+    delivery: "sprint",
+    deliveryWeeksMin: 2,
     deliveryWeeksMax: 2,
     impactScore: 7,
     popularityScore: 7,
@@ -128,8 +128,8 @@ const automationKeys = [
     key: "salesHandoff",
     category: "Ops",
     tools: ["HubSpot", "Notion (or Asana)", "Slack", "Gmail", "Calendly"],
-    deliveryTime: "1–2 weeks",
-    deliveryWeeksMin: 1,
+    delivery: "sprint",
+    deliveryWeeksMin: 2,
     deliveryWeeksMax: 2,
     impactScore: 8,
     popularityScore: 8,
@@ -140,8 +140,8 @@ const automationKeys = [
     key: "demoQualification",
     category: "Sales",
     tools: ["HubSpot", "Slack", "Calendly", "Gmail", "Webhook"],
-    deliveryTime: "1–2 weeks",
-    deliveryWeeksMin: 1,
+    delivery: "sprint",
+    deliveryWeeksMin: 2,
     deliveryWeeksMax: 2,
     impactScore: 9,
     popularityScore: 9,
@@ -152,8 +152,8 @@ const automationKeys = [
     key: "execOpsDigest",
     category: "Ops",
     tools: ["Google Sheets", "Slack", "Gmail", "HubSpot (optional)", "Asana/Jira (optional)"],
-    deliveryTime: "1–2 weeks",
-    deliveryWeeksMin: 1,
+    delivery: "sprint",
+    deliveryWeeksMin: 2,
     deliveryWeeksMax: 2,
     impactScore: 7,
     popularityScore: 7,
@@ -164,9 +164,9 @@ const automationKeys = [
     key: "aiKnowledgeBase",
     category: "Knowledge",
     tools: ["Notion", "Zendesk (or Gmail)", "OpenAI", "Slack"],
-    deliveryTime: "2–4 weeks",
-    deliveryWeeksMin: 2,
-    deliveryWeeksMax: 4,
+    delivery: "build",
+    deliveryWeeksMin: 4,
+    deliveryWeeksMax: 6,
     impactScore: 8,
     popularityScore: 7,
     createdAt: "2025-01-14",
@@ -185,12 +185,15 @@ interface Automation {
   tools: string[];
   kpi: string;
   deliveryTime: string;
+  delivery: string;
   deliveryWeeksMin: number;
   deliveryWeeksMax: number;
   impactScore: number;
   popularityScore: number;
   createdAt: string;
   industry: string;
+  industryKey: string;
+  categoryLabel: string;
 }
 
 export default function AutomationsPage() {
@@ -206,6 +209,9 @@ export default function AutomationsPage() {
   const [quickViewAutomation, setQuickViewAutomation] = useState<Automation | null>(null);
   const [selectedDelivery, setSelectedDelivery] = useState<string>("");
   const [selectedIndustry, setSelectedIndustry] = useState("all");
+  // The card control that opened the quick view: focus returns there when the
+  // request form opened from inside the quick view is closed.
+  const quickViewTrigger = useRef<HTMLElement | null>(null);
 
   // Resolve automation translations
   const automations: Automation[] = useMemo(() => {
@@ -213,18 +219,23 @@ export default function AutomationsPage() {
       key: item.key,
       title: t(`automationsPage.items.${item.key}.title`),
       category: item.category,
+      categoryLabel: t(`automationsPage.categories.${item.category.toLowerCase()}`),
       outcome: t(`automationsPage.items.${item.key}.outcome`),
       problem: t(`automationsPage.items.${item.key}.problem`),
       steps: t(`automationsPage.items.${item.key}.steps`, { returnObjects: true }) as string[],
       tools: [...item.tools],
       kpi: t(`automationsPage.items.${item.key}.kpi`),
-      deliveryTime: item.deliveryTime,
+      // "10 business days" for workflows that fit an AI Ops Sprint, "4 to 6 weeks"
+      // for those that need an Automation Build. Same wording as the offer pages.
+      deliveryTime: t(`automationsPage.delivery.${item.delivery}`),
+      delivery: item.delivery,
       deliveryWeeksMin: item.deliveryWeeksMin,
       deliveryWeeksMax: item.deliveryWeeksMax,
       impactScore: item.impactScore,
       popularityScore: item.popularityScore,
       createdAt: item.createdAt,
-      industry: item.industry,
+      industry: t(`automationsPage.items.${item.key}.industry`, { defaultValue: item.industry }),
+      industryKey: item.industry,
     }));
   }, [t]);
 
@@ -265,23 +276,12 @@ export default function AutomationsPage() {
 
     // Delivery filter (by week range)
     if (selectedDelivery) {
-      const [min, max] = selectedDelivery.split("-").map((v) => Number(v));
-      results = results.filter((a) => {
-        if (!a.deliveryWeeksMin) return true;
-        if (Number.isNaN(min)) return true;
-        if (max === undefined || Number.isNaN(max)) {
-          return a.deliveryWeeksMin >= min;
-        }
-        return (
-          a.deliveryWeeksMin >= min &&
-          (a.deliveryWeeksMax ?? a.deliveryWeeksMin) <= max
-        );
-      });
+      results = results.filter((a) => a.delivery === selectedDelivery);
     }
 
     // Industry filter
     if (selectedIndustry !== "all") {
-      results = results.filter((a) => (a.industry ?? "").toLowerCase().includes(selectedIndustry));
+      results = results.filter((a) => (a.industryKey ?? "").toLowerCase().includes(selectedIndustry));
     }
 
     // Sort
@@ -322,6 +322,8 @@ export default function AutomationsPage() {
   };
 
   const handleQuickView = (automation: Automation) => {
+    const active = document.activeElement;
+    quickViewTrigger.current = active instanceof HTMLElement && active !== document.body ? active : null;
     setQuickViewAutomation(automation);
     window.dispatchEvent(
       new CustomEvent("analytics", {
@@ -386,7 +388,7 @@ export default function AutomationsPage() {
       breadcrumbJsonLd([
         { name: "Home", url: siteUrl },
         // Short breadcrumb label (the meta title is now a long keyword phrase).
-        { name: t("nav.automations"), url: `${siteUrl}/automations` },
+        { name: "Automations", url: `${siteUrl}/automations` },
       ]),
       ...(Array.isArray(faqItems) && faqItems.length
         ? [faqJsonLd(faqItems.map((f) => ({ question: f.q, answer: f.a })))]
@@ -407,11 +409,11 @@ export default function AutomationsPage() {
         jsonLd={[...baseJsonLd, automationListSchema]}
       />
 
-      <Navbar onBookingClick={() => setRequestOpen(true)} />
+      <Navbar onBookingClick={() => { setSelectedAutomation(""); setRequestOpen(true); }} />
 
       <main id="main-content" className="page-main min-h-screen">
         {/* Hero */}
-        <section className="section-y bg-gradient-hero">
+        <section className="section-y hero-tight bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6">
             <Link
               to="/"
@@ -420,25 +422,35 @@ export default function AutomationsPage() {
               <ArrowLeft className="w-4 h-4" />
               {t("automationsPage.backToHome")}
             </Link>
-            <h1 className="display-1 mb-4">
+            {/* Title on the left, the note and the links on the right from 1024px,
+                so the hero fills its width instead of leaving the right half empty. */}
+            <div className="grid gap-x-12 gap-y-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)] lg:items-end">
+            <h1 className="display-1">
               {t("automationsPage.title")} {t("automationsPage.titleHighlight")}<span className="display-stop">.</span>
             </h1>
+            <div className="min-w-0 lg:pb-2">
+            <p className="eyebrow eyebrow-accent mb-3">
+              <span className="h-[7px] w-[7px] shrink-0 self-center bg-primary" aria-hidden="true" />
+              <span>{t("automationsPage.exampleNote")}</span>
+            </p>
             <p className="text-lg text-muted-foreground max-w-2xl">
               {t("automationsPage.subtitle")}
             </p>
-            <div className="flex flex-wrap gap-3 text-sm text-muted-foreground mt-3">
+            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm text-muted-foreground mt-3">
               <Link to="/works" className="text-secondary hover:underline">
-                {t("common.seeOurWork")}
+                {t("automationsPage.worksLink")}
               </Link>
               <Link to="/trust" className="text-secondary hover:underline">
                 {t("trust.viewPage")}
               </Link>
             </div>
+            </div>
+            </div>
           </div>
         </section>
 
         {/* Search + Filters */}
-        <section className="py-4 border-b border-border bg-card sticky top-16 lg:top-20 z-40">
+        <section className="py-4 border-b border-border bg-card sticky top-[60px] md:top-[72px] z-40">
           <div className="container mx-auto px-4 lg:px-6 space-y-4">
             {/* Search + Sort row */}
             <div className="flex flex-col md:flex-row md:items-center md:gap-4">
@@ -548,11 +560,8 @@ export default function AutomationsPage() {
                         {t("automationsPage.filterDelivery")}
                       </p>
                       <div className="flex flex-wrap gap-2">
-                        {["1-2", "2-3", "3-4", "4-999"].map((range) => {
-                          const label =
-                            range === "4-999"
-                              ? t("automationsPage.weeksPlus")
-                              : `${range.replace("-", "–")} ${t("automationsPage.weeks")}`;
+                        {["sprint", "build"].map((range) => {
+                          const label = t(`automationsPage.delivery.${range}`);
                           return (
                             <button
                               key={range}
@@ -627,12 +636,8 @@ export default function AutomationsPage() {
                   selectedCategory !== "all" && `${t("automationsPage.categories." + selectedCategory)}`,
                   selectedIndustry !== "all" && `${t("automationsPage.industries." + selectedIndustry)}`,
                   selectedDelivery &&
-                    `${
-                      selectedDelivery === "4-999"
-                        ? t("automationsPage.weeksPlus")
-                        : selectedDelivery.replace("-", "–") + " " + t("automationsPage.weeks")
-                    }`,
-                  ...selectedTools.map((t) => t),
+                    t(`automationsPage.delivery.${selectedDelivery}`),
+                  ...selectedTools,
                   searchQuery && `"${searchQuery}"`,
                 ]
                   .filter(Boolean)
@@ -756,7 +761,11 @@ export default function AutomationsPage() {
             <Button
               variant="hero"
               size="lg"
-              onClick={() => setRequestOpen(true)}
+              onClick={() => {
+                // A custom build is not about the last card that was looked at.
+                setSelectedAutomation("");
+                setRequestOpen(true);
+              }}
               className="w-full sm:w-auto min-h-[48px]"
             >
               {t("automationsPage.cta.button")}
@@ -772,6 +781,8 @@ export default function AutomationsPage() {
         isOpen={requestOpen}
         onClose={() => setRequestOpen(false)}
         prefilledInterest={selectedAutomation}
+        title={t("request.titles.automation")}
+        returnFocusTo={() => quickViewTrigger.current}
         source="automations"
       />
       <AutomationQuickView
@@ -815,16 +826,10 @@ function AutomationCard({
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         "overflow-hidden",
       ].join(" ")}
+      // Mouse convenience only: the whole card opens the quick view on click. The
+      // card is NOT a button (it contains buttons). Keyboard and screen-reader
+      // users have the "Quick view" button inside it.
       onClick={handleCardClick}
-      role="button"
-      tabIndex={0}
-      aria-label={`Open quick view for ${automation.title}`}
-      onKeyDown={(e) => {
-        if (e.key === "Enter" || e.key === " ") {
-          e.preventDefault();
-          handleCardClick();
-        }
-      }}
     >
 
       <div className="relative space-y-4 flex-1">
@@ -832,7 +837,7 @@ function AutomationCard({
         <div className="flex items-start justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2">
             <span className="tag tag-accent">
-              {automation.category}
+              {automation.categoryLabel}
             </span>
 
             {automation.industry && (
@@ -850,9 +855,9 @@ function AutomationCard({
 
         {/* Title + Outcome */}
         <div className="space-y-1">
-          <h3 className="text-[17px] font-bold leading-snug text-foreground">
+          <h2 className="text-[17px] font-bold leading-snug text-foreground">
             <FlowText text={automation.title} />
-          </h3>
+          </h2>
           <p className="text-sm leading-relaxed text-muted-foreground">
             <FlowText text={automation.outcome} />
           </p>
@@ -865,7 +870,7 @@ function AutomationCard({
               key={tool}
               className="tag tag-muted"
             >
-              {tool}
+              {toolLabel(tool, t)}
             </span>
           ))}
         </div>
@@ -874,7 +879,12 @@ function AutomationCard({
         <div className="flex items-center justify-between gap-3 pt-1">
           <div className="flex items-center gap-2">
             <button
-              onClick={onQuickView}
+              type="button"
+              aria-label={`${t("automationsPage.card.quickView")}: ${automation.title.replace(/\s*→\s*/g, ", ")}`}
+              onClick={(e) => {
+                e.stopPropagation();
+                onQuickView();
+              }}
               onMouseDown={stop}
               className="inline-flex items-center gap-1.5 rounded-md px-1 py-1 text-xs text-secondary
                        hover:underline focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"

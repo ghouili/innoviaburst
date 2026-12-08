@@ -37,7 +37,7 @@ export function LpNavbar({ ctaLabel, onCtaClick }: LpNavbarProps) {
       }`}
     >
       <nav aria-label={t("lpMvp.a11y.primaryNav")} className="container mx-auto px-4 lg:px-6">
-        <div className="flex h-16 items-center justify-between lg:h-20">
+        <div className="flex h-16 items-center justify-between gap-3 lg:h-20">
           <Link
             to="/"
             aria-label={t("lpMvp.a11y.home")}
@@ -53,7 +53,7 @@ export function LpNavbar({ ctaLabel, onCtaClick }: LpNavbarProps) {
             variant="hero"
             size="default"
             onClick={onCtaClick}
-            className="min-h-[44px]"
+            className="min-h-[44px] min-w-0 shrink px-3 text-xs leading-tight !whitespace-normal xs:px-4 xs:text-sm"
           >
             {ctaLabel}
           </Button>

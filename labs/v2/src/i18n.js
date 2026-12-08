@@ -27,6 +27,14 @@ const FR = {
   'Goal': 'Objectif', 'Idea': 'Idée', 'Timing': 'Calendrier', 'Name': 'Nom', 'Email': 'E-mail', 'Company': 'Entreprise',
   'New project: ': 'Nouveau projet : ', 'Sending… ': 'Envoi… ', 'Send brief ': 'Envoyer le brief ',
   'That did not go through. You can send the same answers by email instead.': 'L’envoi n’a pas abouti. Vous pouvez envoyer les mêmes réponses par e-mail.',
-  'Sending goes straight to our inbox. Nothing is shared with anyone else.': 'L’envoi arrive directement dans notre boîte. Rien n’est partagé avec qui que ce soit.',
+  'The button opens an email with your answers in your own mail app.': 'Le bouton ouvre un e-mail avec vos réponses dans votre messagerie.',
+  'We use cookies': 'Nous utilisons des cookies', 'Cookie preferences': 'Préférences de cookies',
+  'Essential storage only by default. Marketing cookies (Meta Pixel) load only if you accept them.': 'Stockage essentiel uniquement par défaut. Les cookies marketing (Meta Pixel) ne se chargent que si vous les acceptez.',
+  'Read our cookie policy': 'Lire notre politique de cookies', 'Accept all': 'Tout accepter', 'Reject non-essential': 'Refuser les non essentiels', 'Manage preferences': 'Gérer les préférences',
+  'Confirm my choices': 'Confirmer mes choix', 'Back': 'Retour', 'Close': 'Fermer', 'Always on': 'Toujours actifs',
+  'Essential cookies': 'Cookies essentiels', 'Required for the website to function. These cannot be disabled.': 'Nécessaires au fonctionnement du site. Ils ne peuvent pas être désactivés.',
+  'Functional cookies': 'Cookies fonctionnels', 'Remember your preferences (such as language) to improve your experience.': 'Mémorisent vos préférences (comme la langue) pour améliorer votre expérience.',
+  'Analytics cookies': 'Cookies analytiques', 'No analytics tool is active on this site today. This choice applies if we add one.': "Aucun outil d'analyse n'est actif sur ce site aujourd'hui. Ce choix s'appliquera si nous en ajoutons un.",
+  'Marketing cookies': 'Cookies marketing', 'Meta Pixel, used to measure our advertising campaigns. Loaded only with your consent.': 'Meta Pixel, utilisé pour mesurer nos campagnes publicitaires. Chargé uniquement avec votre accord.',
 };
 export const t = (s) => (lang === 'fr' ? FR[s] ?? s : s);

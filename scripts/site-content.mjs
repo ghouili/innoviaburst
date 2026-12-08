@@ -17,9 +17,12 @@ export const offers = [
   { slug: "mvp-launch", title: "MVP Launch", source: "src/pages/OfferPage.tsx", changefreq: "monthly", priority: 0.75 },
 ];
 
-export const caseStudies = [
-  { slug: "professional-services-client-onboarding", title: "Professional Services — Client Onboarding", source: "src/pages/CaseStudyPage.tsx", changefreq: "monthly", priority: 0.7 },
-  { slug: "saas-support-ticket-triage", title: "B2B SaaS — Support Ticket Triage", source: "src/pages/CaseStudyPage.tsx", changefreq: "monthly", priority: 0.7 },
+// Two case-study URLs used to be pre-rendered as placeholders ("Page not found"
+// with HTTP 200, a soft 404). They are no longer built. Their legacy flat URLs
+// still answer, with a 301 to the work listing (see legacyRedirects below).
+export const retiredCaseStudies = [
+  "professional-services-client-onboarding",
+  "saas-support-ticket-triage",
 ];
 
 // Canonical flat (locale-less) routes that are pre-rendered for every locale.
@@ -45,9 +48,6 @@ export const flatRoutes = [
   { path: "/terms", source: "src/pages/TermsPage.tsx", changefreq: "yearly", priority: 0.4 },
   // Work listing (V2, indexable, in the sitemap). Legacy flat /works 301s to /en/works.
   { path: "/works", source: "labs/v2/work/index.html", changefreq: "monthly", priority: 0.8 },
-  // Emits noindex,nofollow (it's a placeholder state), so keep it OUT of the
-  // sitemap to match its robots meta — same rule as the case-study routes.
-  { path: "/coming-soon", source: "src/pages/ComingSoonPage.tsx", changefreq: "monthly", priority: 0.3, noindex: true },
   // Campaign landing page — pre-rendered + indexable-ready, but kept OUT of the
   // sitemap (noindex flag) until launch is confirmed. Reached via the /en/ URL.
   { path: "/lp/ai-automation", source: "src/pages/LandingPage.tsx", changefreq: "monthly", priority: 0.5, noindex: true, newRoute: true },
@@ -55,15 +55,6 @@ export const flatRoutes = [
   // no legacy 301 (newRoute). The robots meta is emitted by SeoHead in the page.
   { path: "/lp/mvp", source: "src/pages/LpMvpPage.tsx", changefreq: "monthly", priority: 0.5, noindex: true, newRoute: true },
   ...offers.map((o) => ({ path: `/${o.slug}`, source: o.source, changefreq: o.changefreq, priority: o.priority })),
-  // Individual case-study URLs currently render the coming-soon state (real
-  // CaseStudyPage is commented out in App.tsx until cases are written), so they
-  // are noindex and kept OUT of the sitemap to match their robots meta. Flip
-  // noindex off here and restore the App.tsx route when real content ships.
-  ...caseStudies.map((c) => ({ path: `/work/${c.slug}`, source: c.source, changefreq: c.changefreq, priority: c.priority, noindex: true })),
-  // (2026-12-08) The two case-study routes above are placeholders, but they are still
-  // pre-rendered Vike routes with legacy 301s, so they stay in this list. They were already
-  // out of the sitemap, llms.txt no longer advertises them. Remove them here only together
-  // with the route in src/ and the two nginx 301 lines.
   // Pre-rendered but noindex — served as the real 404 body (nginx error_page). When
   // labs/v2/404/index.html exists, scripts/integrate-v2.mjs replaces the body with the V2 one.
   { path: "/404", source: "src/pages/NotFound.tsx", changefreq: "yearly", priority: 0.0, noindex: true, newRoute: true },
@@ -106,6 +97,14 @@ export const legacyRedirects = () => {
     map[r.path] = localizedPath(DEFAULT_LOCALE, r.path);
   }
   map["/work"] = localizedPath(DEFAULT_LOCALE, "/works");
+  // Retired URLs. They are not pre-rendered any more, so the legacy flat URL goes
+  // to the nearest real page instead of a page that would answer 404:
+  // the two placeholder case studies to the work listing, /coming-soon to home.
+  // nginx.prod.conf must carry the same three targets (check-dist compares them).
+  for (const slug of retiredCaseStudies) {
+    map[`/work/${slug}`] = localizedPath(DEFAULT_LOCALE, "/works");
+  }
+  map["/coming-soon"] = localizedPath(DEFAULT_LOCALE, "/");
   return map;
 };
 

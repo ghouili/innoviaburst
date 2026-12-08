@@ -1,5 +1,7 @@
 import { Clock, Zap, ArrowRight } from "lucide-react";
+import { useRef } from "react";
 import { useTranslation } from "react-i18next";
+import { useReturnFocus } from "@/hooks/useReturnFocus";
 import { Button } from "@/components/ui/button";
 import { FlowText } from "@/components/ui/flow-text";
 import {
@@ -14,12 +16,21 @@ import {
 interface Automation {
   title: string;
   category: string;
+  categoryLabel?: string;
   outcome: string;
   problem: string;
   steps: string[];
   tools: string[];
   kpi: string;
   deliveryTime: string;
+}
+
+/** Tool names stay as they are. Only the bracketed notes are translated. */
+export function toolLabel(tool: string, t: (key: string) => string): string {
+  return tool
+    .replace("(or ", `(${t("automationsPage.toolNotes.or")} `)
+    .replace("(optional)", `(${t("automationsPage.toolNotes.optional")})`)
+    .replace("(KB)", `(${t("automationsPage.toolNotes.kb")})`);
 }
 
 interface AutomationQuickViewProps {
@@ -43,16 +54,23 @@ export function AutomationQuickView({
   onRequestBuild,
 }: AutomationQuickViewProps) {
   const { t } = useTranslation();
+  const returnFocus = useReturnFocus(isOpen);
+  // Keep the last card while the sheet closes. Returning null the moment the
+  // page clears its selection unmounted the dialog before it could hand focus
+  // back to the card that opened it.
+  const last = useRef<Automation | null>(automation);
+  if (automation) last.current = automation;
+  automation = automation ?? last.current;
 
   if (!automation) return null;
 
   return (
     <Sheet open={isOpen} onOpenChange={(open) => !open && onClose()}>
       {/* No description node: the body is long-form content, not a summary. */}
-      <SheetContent side="right" aria-describedby={undefined}>
+      <SheetContent side="right" aria-describedby={undefined} onCloseAutoFocus={returnFocus}>
         <SheetHeader>
           <span className="mb-1 inline-block w-fit rounded-md bg-secondary/20 px-2 py-1 text-xs font-semibold text-secondary">
-            {automation.category}
+            {automation.categoryLabel ?? automation.category}
           </span>
           <SheetTitle>
             <FlowText text={automation.title} />
@@ -123,7 +141,7 @@ export function AutomationQuickView({
                   key={tool}
                   className="rounded-lg bg-muted px-3 py-1.5 text-xs font-medium text-muted-foreground"
                 >
-                  {tool}
+                  {toolLabel(tool, t)}
                 </span>
               ))}
             </div>

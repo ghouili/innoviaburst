@@ -16,7 +16,7 @@ export async function submitLead({ name, email, rows }) {
   if (!leadConfigured) return { ok: false, reason: 'not_configured' };
   try {
     const { default: emailjs } = await import('@emailjs/browser');
-    const params = { subject: `New scope request — ${name || email}`, from_name: name || email, reply_to: email, lead_type: 'request', message: buildMessage(rows) };
+    const params = { subject: `New scope request: ${name || email}`, from_name: name || email, reply_to: email, lead_type: 'request', message: buildMessage(rows) };
     const res = await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY });
     return res.status === 200 ? { ok: true } : { ok: false, reason: 'server', status: res.status };
   } catch (e) {

@@ -26,7 +26,7 @@ export function ProofStrip() {
   return (
     <section 
       className="py-6 lg:py-8 bg-card border-y border-border"
-      aria-label={t("proofStrip.label", "Key benefits")}
+      aria-label={t("proofStrip.label")}
     >
       <div className="container mx-auto px-4 lg:px-6">
         <ul className="flex flex-wrap justify-center gap-2 sm:gap-3 lg:gap-4" role="list">

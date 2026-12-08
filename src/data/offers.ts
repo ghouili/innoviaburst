@@ -86,8 +86,8 @@ export const priceGBP = (slug: string): string => {
 export const priceInline = (slug: string): string => {
   const o = OFFERS[slug];
   if (!o) return "";
-  const gbpBare = formatMoney({ min: o.gbp.min, max: o.gbp.max }, "GBP");
-  return `${formatMoney(o.eur, "EUR")} (${gbpBare})`;
+  // EUR only: invoices are issued in EUR.
+  return formatMoney(o.eur, "EUR");
 };
 
 /**
@@ -100,6 +100,5 @@ export const schemaOffers = (slug: string): { priceCurrency: string; price: numb
   if (!o || !SHOW_PRICING) return [];
   return [
     { priceCurrency: "EUR", price: o.eur.min, priceRange: o.eur.max != null ? formatMoney(o.eur, "EUR") : undefined },
-    { priceCurrency: "GBP", price: o.gbp.min, priceRange: o.gbp.max != null ? formatMoney(o.gbp, "GBP") : undefined },
   ];
 };

@@ -149,7 +149,7 @@ export async function submitLead(payload: LeadPayload): Promise<LeadResult> {
    * inbox answer the person who filled the form.
    */
   const params = {
-    subject: `New ${TYPE_LABEL[payload.type]} — ${payload.name || payload.email}`,
+    subject: `New ${TYPE_LABEL[payload.type]}: ${payload.name || payload.email}`,
     from_name: payload.name || payload.email,
     reply_to: payload.email,
     lead_type: payload.type,

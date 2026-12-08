@@ -1,6 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { Clock } from "lucide-react";
+import { SiteLink as Link } from "@/components/SiteLink";
 
 interface Build {
   tag: string;
@@ -10,7 +11,7 @@ interface Build {
 }
 
 /**
- * Representative-build cards for offer pages.
+ * Example-build cards for offer pages.
  *
  * Deliberately NOT case studies: these describe the SHAPE and scope of the kind
  * of MVP we build, not specific client engagements. The disclaimer is rendered
@@ -59,8 +60,10 @@ export function RepresentativeBuilds({
         ))}
       </ul>
 
-      <p className="mt-4 text-xs text-muted-foreground">
-        {t("offerPage.ui.representativeBuildsCta", "Ask for a live walkthrough of recent builds on your scoping call.")}
+      <p className="mt-6 text-sm">
+        <Link to="/works" className="text-secondary hover:underline">
+          {t("offerPage.ui.links.work")}
+        </Link>
       </p>
     </div>
   );

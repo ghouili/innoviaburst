@@ -84,7 +84,7 @@ export default function TrainingPage() {
       serviceJsonLd({
         name: t("trainingPage.schema.serviceName"),
         description: t("trainingPage.schema.serviceDescription"),
-        url: "/training",
+        url: `${siteUrl}/training`,
         serviceType: [
           "AI training",
           "Software development training",
@@ -154,6 +154,9 @@ export default function TrainingPage() {
 
                 <p className="lede mt-6 max-w-xl">
                   {t("trainingPage.intro")}
+                </p>
+                <p className="mt-4 max-w-xl text-sm leading-relaxed text-foreground">
+                  {t("trainingPage.trainerLine")}
                 </p>
 
                 {/* One prominent CTA. The partner journey is a different

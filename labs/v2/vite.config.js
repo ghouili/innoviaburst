@@ -21,6 +21,7 @@ if (existsSync(resolve(dir, '404/index.html'))) {
 // the production .env supplies the EmailJS keys, pages are indexable and lose their prototype labels.
 const INTEGRATED = process.env.IB_INTEGRATED === '1';
 export default defineConfig({
+  define: { __IB_INTEGRATED__: JSON.stringify(INTEGRATED) },
   envDir: INTEGRATED ? resolve(dir, '../..') : dir,
   build: { assetsDir: INTEGRATED ? 'assets/v2' : 'assets', outDir: INTEGRATED ? 'dist-integrated' : 'dist', emptyOutDir: true, rollupOptions: { input: Object.fromEntries(Object.entries(pages).map(([k, v]) => [k, resolve(dir, v)])) } },
   plugins: [{
@@ -31,18 +32,19 @@ export default defineConfig({
       const fr = /<html lang="fr"/.test(html);
       const path = (ctx.path || '/').replace(/index\.html$/, '');
       const enPath = fr ? path.replace(/^\/fr\//, '/') : path, frPath = fr ? path : '/fr' + path;
+      const is404early = /(^|\/)404\/$/.test(path);
       // a 404 is served at any URL: it must stay noindex and has no canonical, hreflang or og:url
       const is404 = /(^|\/)404\/$/.test(path);
       const active = (html.match(/<body[^>]*data-page="([^"]+)"/) || [])[1];
       let header = part('header', fr);
       if (active) header = header.replace(`data-nav="${active}"`, `data-nav="${active}" aria-current="page"`);
-      const lang = fr ? `<a class="lang" href="${enPath}" hreflang="en" lang="en" >EN<span class="sr-only"> · English version</span></a>` : `<a class="lang" href="${frPath}" hreflang="fr" lang="fr" >FR<span class="sr-only"> · version française</span></a>`;
+      const lang = fr ? `<a class="lang" href="${is404early ? '/' : enPath}" hreflang="en" lang="en" >EN<span class="sr-only"> · English version</span></a>` : `<a class="lang" href="${is404early ? '/fr/' : frPath}" hreflang="fr" lang="fr" >FR<span class="sr-only"> · version française</span></a>`;
       header = header.replace('<!--@lang-->', lang);
       const SITE = process.env.SITE_URL || 'https://innoviaburst.com';
-      const title = ((html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'innoviaBURST').replace(INTEGRATED ? / \((?:V2 prototype|prototype V2)\)/g : /$^/, '');
+      const title = ((html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'InnoviaBurst').replace(INTEGRATED ? / \((?:V2 prototype|prototype V2)\)/g : /$^/, '');
       const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
       const alt = (is404 ? '' : `<link rel="canonical" href="${SITE}${path}" />\n<link rel="alternate" hreflang="en" href="${SITE}${enPath}" />\n<link rel="alternate" hreflang="fr" href="${SITE}${frPath}" />\n<link rel="alternate" hreflang="x-default" href="${SITE}${enPath}" />\n`)
-        + `<meta property="og:type" content="website" />\n<meta property="og:site_name" content="innoviaBURST" />\n<meta property="og:title" content="${title}" />\n<meta property="og:description" content="${desc}" />\n${is404 ? '' : `<meta property="og:url" content="${SITE}${path}" />\n`}<meta property="og:image" content="${SITE}/og/innoviaburst-${fr ? 'fr' : 'en'}.jpg" />\n<meta property="og:locale" content="${fr ? 'fr_FR' : 'en_GB'}" />\n<meta name="twitter:card" content="summary_large_image" />\n`;
+        + `<meta property="og:type" content="website" />\n<meta property="og:site_name" content="InnoviaBurst" />\n<meta property="og:title" content="${title}" />\n<meta property="og:description" content="${desc}" />\n${is404 ? '' : `<meta property="og:url" content="${SITE}${path}" />\n`}<meta property="og:image" content="${SITE}/og/innoviaburst-${fr ? 'fr' : 'en'}.jpg" />\n<meta property="og:locale" content="${fr ? 'fr_FR' : 'en_GB'}" />\n<meta name="twitter:card" content="summary_large_image" />\n<meta name="twitter:title" content="${title}" />\n<meta name="twitter:description" content="${desc}" />\n<meta name="twitter:image" content="${SITE}/og/innoviaburst-${fr ? 'fr' : 'en'}.jpg" />\n`;
       if (INTEGRATED) {
         html = html.replace('<!--@head-->', part('head', fr)).replace(/<meta name="robots" content="noindex, nofollow" \/>\n?/g, '')
           .replace(/ \((?:V2 prototype|prototype V2)\)/g, '');

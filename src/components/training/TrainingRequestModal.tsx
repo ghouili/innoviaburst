@@ -13,10 +13,10 @@ import {
   LoadingButton,
   SuccessState,
   CheckCardGroup,
-  TrustBadge,
 } from "@/components/ui/modal-primitives";
 import { useToast } from "@/hooks/use-toast";
 import { submitLead } from "@/lib/submit-lead";
+import { useReturnFocus } from "@/hooks/useReturnFocus";
 
 /**
  * Training enquiry modal, one component in two modes.
@@ -44,6 +44,10 @@ interface Props {
 }
 
 interface Errors {
+  teamSize?: string;
+  dateFirst?: string;
+  dateSecond?: string;
+  dateThird?: string;
   name?: string;
   email?: string;
   company?: string;
@@ -60,11 +64,12 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
   const uid = useId();
   const firstFieldRef = useRef<HTMLInputElement>(null);
   const wasOpen = useRef(false);
+  const returnFocus = useReturnFocus(isOpen);
 
   const [submitting, setSubmitting] = useState(false);
   const [done, setDone] = useState(false);
-  const [errors, setErrors] = useState<Errors>({});
-  const [touched, setTouched] = useState<Record<string, boolean>>({});
+  // True after the first submit attempt: from then on errors show, and clear live.
+  const [submitted, setSubmitted] = useState(false);
 
   const empty = useMemo(
     () => ({
@@ -103,8 +108,7 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
       return;
     }
     setForm(empty);
-    setErrors({});
-    setTouched({});
+    setSubmitted(false);
     setDone(false);
     // Opening is handled by Radix (onOpenAutoFocus). This only moves focus when
     // the caller switches mode while the modal is already open.
@@ -123,12 +127,8 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
   });
   const formatOptions = t("trainingPage.forms.formatOptions", { returnObjects: true }) as string[];
 
-  // Editing a field clears its error immediately rather than leaving a stale
-  // "this is required" under a field the user has just filled in. Validation
-  // itself still runs on submit, same as RequestModal.
   const set = <K extends keyof typeof empty>(key: K, value: (typeof empty)[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
-    setErrors((prev) => (key in prev ? { ...prev, [key]: undefined } : prev));
   };
 
   const toggleTrack = (track: string) => {
@@ -136,32 +136,66 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
       ...prev,
       tracks: prev.tracks.includes(track) ? prev.tracks.filter((x) => x !== track) : [...prev.tracks, track],
     }));
-    setErrors((prev) => ({ ...prev, tracks: undefined }));
   };
 
-  const validate = (): boolean => {
+  // Validation is derived from the current values, so a message disappears the
+  // moment its field becomes valid (typing, paste, autofill or a date picker).
+  const allErrors = useMemo<Errors>(() => {
     const next: Errors = {};
     if (!form.email.trim()) next.email = err.emailRequired;
-    else if (!EMAIL_RE.test(form.email)) next.email = err.emailInvalid;
+    else if (!EMAIL_RE.test(form.email.trim())) next.email = err.emailInvalid;
 
     if (mode === "booking") {
       if (!form.name.trim()) next.name = err.nameRequired;
       if (!form.company.trim()) next.company = err.companyRequired;
       if (form.tracks.length === 0) next.tracks = err.tracksRequired;
+      if (form.teamSize.trim() !== "") {
+        const n = Number(form.teamSize);
+        if (!Number.isInteger(n) || n < 1) next.teamSize = err.teamSizeInvalid;
+      }
+      for (const key of ["dateFirst", "dateSecond", "dateThird"] as const) {
+        // ISO dates compare correctly as strings.
+        if (form[key] && form[key] < today) next[key] = err.datePast;
+      }
     } else {
       if (!form.organization.trim()) next.organization = err.organizationRequired;
       if (!form.name.trim()) next.name = err.nameRequired;
       if (!form.delivers.trim()) next.delivers = err.deliversRequired;
     }
+    return next;
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [form, mode, today, t]);
+  const errors: Errors = submitted ? allErrors : {};
 
-    setErrors(next);
-    return Object.keys(next).length === 0;
+  /** DOM id of each validated field, in reading order, for focus on a failed submit. */
+  const fieldId: Record<keyof Errors, string> = {
+    name: mode === "booking" ? `${uid}-name` : `${uid}-contact`,
+    email: mode === "booking" ? `${uid}-email` : `${uid}-pemail`,
+    company: `${uid}-company`,
+    organization: `${uid}-org`,
+    tracks: `${uid}-tracks`,
+    teamSize: `${uid}-size`,
+    dateFirst: `${uid}-dateFirst`,
+    dateSecond: `${uid}-dateSecond`,
+    dateThird: `${uid}-dateThird`,
+    delivers: `${uid}-delivers`,
   };
+  const focusOrder: (keyof Errors)[] =
+    mode === "booking"
+      ? ["name", "email", "company", "tracks", "teamSize", "dateFirst", "dateSecond", "dateThird"]
+      : ["organization", "name", "email", "delivers"];
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setTouched({ name: true, email: true, company: true, organization: true, tracks: true, delivers: true });
-    if (!validate()) return;
+    if (submitting) return;
+    setSubmitted(true);
+    const firstInvalid = focusOrder.find((key) => allErrors[key]);
+    if (firstInvalid) {
+      const el = document.getElementById(fieldId[firstInvalid]);
+      const target = el?.matches("input, textarea, select") ? el : el?.querySelector<HTMLElement>('[role="checkbox"]');
+      (target as HTMLElement | null)?.focus();
+      return;
+    }
 
     setSubmitting(true);
     try {
@@ -214,9 +248,8 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
   };
 
   const fieldProps = (key: keyof Errors) => ({
-    "aria-invalid": errors[key] && touched[key] ? true : undefined,
-    "aria-describedby": errors[key] && touched[key] ? `${uid}-${key}-error` : undefined,
-    onBlur: () => setTouched((p) => ({ ...p, [key]: true })),
+    "aria-invalid": errors[key] ? true : undefined,
+    "aria-describedby": errors[key] ? `${fieldId[key]}-error` : undefined,
   });
 
   const Icon = mode === "booking" ? CalendarDays : Handshake;
@@ -236,6 +269,7 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
     <Dialog open={isOpen} onOpenChange={(open) => !open && onClose()}>
       <DialogContent
         size="lg"
+        onCloseAutoFocus={returnFocus}
         onOpenAutoFocus={(event) => {
           // Land on the first field rather than the close button.
           if (firstFieldRef.current) {
@@ -258,7 +292,6 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
                 description={copy.successBody as string}
                 details={copy.successDetails as string[]}
               />
-              <TrustBadge items={(copy.trustBadges as string[]) ?? []} />
             </DialogBody>
             <DialogFooter>
               <Button variant="hero-outline" onClick={onClose}>
@@ -275,7 +308,7 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
               <>
                 <GroupLabel>{t("trainingPage.forms.groups.about")}</GroupLabel>
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <FormField label={f.name} htmlFor={`${uid}-name`} required error={errors.name} touched={touched.name}>
+                  <FormField label={f.name} htmlFor={`${uid}-name`} required error={errors.name} touched={submitted}>
                     <Input
                       id={`${uid}-name`}
                       ref={firstFieldRef}
@@ -285,7 +318,7 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
                       {...fieldProps("name")}
                     />
                   </FormField>
-                  <FormField label={f.workEmail} htmlFor={`${uid}-email`} required error={errors.email} touched={touched.email}>
+                  <FormField label={f.workEmail} htmlFor={`${uid}-email`} required error={errors.email} touched={submitted}>
                     <Input
                       id={`${uid}-email`}
                       type="email"
@@ -297,7 +330,7 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
                   </FormField>
                 </div>
 
-                <FormField label={f.company} htmlFor={`${uid}-company`} required error={errors.company} touched={touched.company}>
+                <FormField label={f.company} htmlFor={`${uid}-company`} required error={errors.company} touched={submitted}>
                   <Input
                     id={`${uid}-company`}
                     value={form.company}
@@ -318,16 +351,17 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
                   </p>
                   <p className="mt-1 mb-3 text-xs text-muted-foreground">{f.tracksHint}</p>
                   <CheckCardGroup
+                    id={`${uid}-tracks`}
                     name={f.tracks}
                     options={trackCards}
                     values={form.tracks}
                     onToggle={toggleTrack}
                     columns={2}
-                    invalid={!!(errors.tracks && touched.tracks)}
-                    describedBy={errors.tracks && touched.tracks ? `${uid}-tracks-error` : undefined}
+                    invalid={!!(errors.tracks)}
+                    describedBy={errors.tracks ? `${uid}-tracks-error` : undefined}
                   />
-                  {errors.tracks && touched.tracks && (
-                    <p id={`${uid}-tracks-error`} className="mt-2 text-xs text-destructive-strong">
+                  {errors.tracks && (
+                    <p id={`${uid}-tracks-error`} role="alert" className="mt-2 text-sm text-destructive-strong">
                       {errors.tracks}
                     </p>
                   )}
@@ -349,14 +383,16 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
                       ))}
                     </select>
                   </FormField>
-                  <FormField label={f.teamSize} htmlFor={`${uid}-size`} hint={f.teamSizeHint}>
+                  <FormField label={f.teamSize} htmlFor={`${uid}-size`} hint={f.teamSizeHint} error={errors.teamSize} touched={submitted}>
                     <Input
                       id={`${uid}-size`}
                       type="number"
                       min={1}
+                      step={1}
                       inputMode="numeric"
                       value={form.teamSize}
                       onChange={(e) => set("teamSize", e.target.value)}
+                      {...fieldProps("teamSize")}
                     />
                   </FormField>
                 </div>
@@ -391,7 +427,13 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
                           min={today}
                           value={form[key]}
                           onChange={(e) => set(key, e.target.value)}
+                          {...fieldProps(key)}
                         />
+                        {errors[key] && (
+                          <p id={`${uid}-${key}-error`} role="alert" className="text-sm text-destructive-strong">
+                            {errors[key]}
+                          </p>
+                        )}
                       </div>
                     ))}
                   </div>
@@ -423,7 +465,7 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
                     htmlFor={`${uid}-org`}
                     required
                     error={errors.organization}
-                    touched={touched.organization}
+                    touched={submitted}
                   >
                     <Input
                       id={`${uid}-org`}
@@ -434,7 +476,7 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
                       {...fieldProps("organization")}
                     />
                   </FormField>
-                  <FormField label={f.contactName} htmlFor={`${uid}-contact`} required error={errors.name} touched={touched.name}>
+                  <FormField label={f.contactName} htmlFor={`${uid}-contact`} required error={errors.name} touched={submitted}>
                     <Input
                       id={`${uid}-contact`}
                       value={form.name}
@@ -445,7 +487,7 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
                   </FormField>
                 </div>
 
-                <FormField label={f.email} htmlFor={`${uid}-pemail`} required error={errors.email} touched={touched.email}>
+                <FormField label={f.email} htmlFor={`${uid}-pemail`} required error={errors.email} touched={submitted}>
                   <Input
                     id={`${uid}-pemail`}
                     type="email"
@@ -464,7 +506,7 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
                   required
                   hint={f.deliversHint}
                   error={errors.delivers}
-                  touched={touched.delivers}
+                  touched={submitted}
                 >
                   <Textarea
                     id={`${uid}-delivers`}

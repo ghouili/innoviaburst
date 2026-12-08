@@ -1,4 +1,4 @@
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import { submitLead } from "@/lib/submit-lead";
@@ -7,11 +7,13 @@ import { isHoneypotFilled } from "@/lib/honeypot";
 // Consent configuration - update version when consent text changes
 export const NEWSLETTER_CONSENT_VERSION = "1.0";
 
-export const NEWSLETTER_CONSENT_TEXT = 
-  "I agree to receive occasional marketing emails from InnoviaBurst about automation insights, new templates, and service updates. Unsubscribe anytime.";
+// There is no mailing-list tool behind these forms: a signup is one email to the
+// studio and the address is added by hand. The wording says so.
+export const NEWSLETTER_CONSENT_TEXT =
+  "I agree to receive occasional emails from InnoviaBurst about automation, new templates and our services. We add you by hand and you can ask us to stop at any time.";
 
-export const NEWSLETTER_CONSENT_TEXT_SHORT = 
-  "Send me automation tips and updates. Unsubscribe anytime.";
+export const NEWSLETTER_CONSENT_TEXT_SHORT =
+  "Send me automation notes and updates. We add you by hand and you can ask us to stop at any time.";
 
 export type NewsletterPlacement = "footer" | "inline" | "library" | "trust-sidebar";
 
@@ -42,6 +44,8 @@ export interface UseNewsletterSignupReturn {
   isSuccess: boolean;
   error: string | null;
   errorType: string | null;
+  /** Which control the current validation error belongs to, if any. */
+  errorField: "email" | "consent" | null;
   submit: (e?: React.FormEvent) => Promise<void>;
   reset: () => void;
 }
@@ -76,26 +80,39 @@ export function useNewsletterSignup({
   const [isSuccess, setIsSuccess] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [errorType, setErrorType] = useState<string | null>(null);
+  const [errorField, setErrorField] = useState<"email" | "consent" | null>(null);
 
   const reset = useCallback(() => {
     setFormData({ email: "", name: "", consent: false });
     setIsSuccess(false);
     setError(null);
     setErrorType(null);
+    setErrorField(null);
   }, []);
 
-  const validate = useCallback((): string | null => {
+  const validate = useCallback((): { message: string; field: "email" | "consent" } | null => {
     if (!formData.email.trim()) {
-      return t("newsletter.errors.emailRequired");
+      return { message: t("newsletter.errors.emailRequired"), field: "email" };
     }
-    if (!EMAIL_REGEX.test(formData.email)) {
-      return t("newsletter.errors.emailInvalid");
+    if (!EMAIL_REGEX.test(formData.email.trim())) {
+      return { message: t("newsletter.errors.emailInvalid"), field: "email" };
     }
     if (!formData.consent) {
-      return t("newsletter.errors.consentRequired");
+      return { message: t("newsletter.errors.consentRequired"), field: "consent" };
     }
     return null;
   }, [formData.email, formData.consent, t]);
+
+  // Once an error is showing, keep it in step with the values: it clears as soon
+  // as the form becomes valid, and moves from the email to the consent box (or
+  // back) when the first problem is fixed.
+  useEffect(() => {
+    if (errorType !== "validation") return;
+    const current = validate();
+    setError(current?.message ?? null);
+    setErrorField(current?.field ?? null);
+    if (!current) setErrorType(null);
+  }, [validate, errorType]);
 
   const submit = useCallback(async (e?: React.FormEvent) => {
     if (e) {
@@ -105,7 +122,8 @@ export function useNewsletterSignup({
     // Validate
     const validationError = validate();
     if (validationError) {
-      setError(validationError);
+      setError(validationError.message);
+      setErrorField(validationError.field);
       setErrorType("validation");
       fireAnalyticsEvent("newsletter_form_error", {
         placement,
@@ -125,6 +143,7 @@ export function useNewsletterSignup({
     setIsLoading(true);
     setError(null);
     setErrorType(null);
+    setErrorField(null);
 
     // Fire submit event
     fireAnalyticsEvent("newsletter_form_submit", {
@@ -149,7 +168,8 @@ export function useNewsletterSignup({
       consentVersion: submitData.consentVersion,
       consentText: submitData.consentText,
       source: submitData.placement,
-      extra: { leadMagnet: submitData.leadMagnet, sourcePath: submitData.sourcePath },
+      // No sourcePath here: submitLead adds the "Page" row itself, once.
+      extra: { leadMagnet: submitData.leadMagnet },
     });
 
     if (result.ok) {
@@ -179,6 +199,7 @@ export function useNewsletterSignup({
     isSuccess,
     error,
     errorType,
+    errorField,
     submit,
     reset,
   };

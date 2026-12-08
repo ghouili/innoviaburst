@@ -136,18 +136,21 @@ export default function LpMvpPage() {
           <section className="relative overflow-hidden bg-gradient-hero pt-24 lg:pt-28">
             <div className="pointer-events-none absolute inset-0 bg-gradient-glow" aria-hidden="true" />
             <div className="container mx-auto px-4 py-10 lg:px-6 lg:py-16">
-              <div className="grid items-start gap-10 lg:grid-cols-2 lg:gap-14">
-                {/* LEFT — copy + form */}
-                <div className="order-1 space-y-6 animate-fade-in-up">
-                  <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-strong">
-                    <span className="h-1.5 w-1.5 rounded-full bg-orange" aria-hidden="true" />
+              <div className="grid grid-cols-1 items-start gap-10 lg:grid-cols-2 lg:gap-14">
+                {/* LEFT: copy + form */}
+                <div className="order-1 min-w-0 space-y-6 animate-fade-in-up">
+                  <span className="flex items-start gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-accent-strong">
+                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-orange" aria-hidden="true" />
                     {hv("eyebrowKey")}
                   </span>
 
                   <h1 className="text-3xl font-bold leading-[1.05] tracking-tight text-foreground sm:text-4xl md:text-5xl">
                     {hv("headlinePreKey")}
                     <span className="text-gradient-brand">{hv("headlineAccentKey")}</span>
-                    <span className="whitespace-nowrap">{hv("headlinePostKey")}</span>
+                    {/* The leading space stays outside the no-wrap span, so the line can
+                        break before "in 6-10 weeks" instead of overflowing. */}
+                    {" "}
+                    <span className="whitespace-nowrap">{hv("headlinePostKey").trim()}</span>
                   </h1>
 
                   <p className="max-w-xl text-base leading-relaxed text-muted-foreground sm:text-lg">
@@ -183,7 +186,7 @@ export default function LpMvpPage() {
 
                 {/* RIGHT — on-message product preview (CSS/SVG, localized,
                     decorative). Reads as "your live MVP", not ops automation. */}
-                <div className="order-2 w-full lg:pt-6">
+                <div className="order-2 w-full min-w-0 lg:pt-6">
                   <MvpAppPreview />
                 </div>
               </div>
@@ -288,7 +291,7 @@ export default function LpMvpPage() {
               <Reveal className="relative">
                 {/* Connecting rail (blue → orange for a warm speed cue) */}
                 <div className="absolute left-0 right-0 top-6 hidden h-0.5 bg-gradient-to-r from-secondary/40 via-accent/40 to-orange/50 lg:block" aria-hidden="true" />
-                <ol className="flex snap-x gap-4 overflow-x-auto pb-2 scrollbar-hide lg:grid lg:grid-cols-5 lg:gap-3 lg:overflow-visible">
+                <ol tabIndex={0} aria-label={t("lpMvp.timeline.title")} className="flex snap-x gap-4 overflow-x-auto pb-2 scrollbar-hide lg:grid lg:grid-cols-5 lg:gap-3 lg:overflow-visible">
                   {timeline.map((step, i) => (
                     <li
                       key={step.week}
@@ -470,7 +473,7 @@ export default function LpMvpPage() {
         role="region"
         aria-label={t("lpMvp.sticky.message")}
         aria-hidden={!showSticky}
-        className={`fixed inset-x-0 bottom-0 z-[80] border-t border-border bg-card/95 backdrop-blur-md transition-transform duration-300 ${
+        className={`above-cookie-banner fixed inset-x-0 z-[80] border-t border-border bg-card/95 backdrop-blur-md transition-transform duration-300 ${
           showSticky ? "translate-y-0" : "pointer-events-none translate-y-full"
         }`}
         style={{ paddingBottom: "max(0px, env(safe-area-inset-bottom))" }}

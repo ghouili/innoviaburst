@@ -268,8 +268,11 @@ export function NavigationButtons({
           {backLabel ?? t("common.back")}
         </LoadingButton>
       )}
+      {/* Always a submit button: the modal wraps its steps in a <form>, so Enter
+          in any field does what this button does. Callers that still pass
+          onNext / onSubmit without a form keep working through onClick. */}
       <LoadingButton
-        type={isLastStep ? "submit" : "button"}
+        type="submit"
         variant="primary"
         onClick={isLastStep ? onSubmit : onNext}
         loading={loading}
@@ -294,35 +297,70 @@ interface RadioCardOption {
 }
 
 interface RadioCardGroupProps {
-  name: string;
+  /** Accessible name of the group: the visible question, in the page language. */
+  label: string;
+  /** Optional DOM id, so a form can move focus to the group. */
+  id?: string;
   options: RadioCardOption[];
   value?: string;
   onChange: (value: string) => void;
   columns?: 1 | 2 | 3;
   className?: string;
+  required?: boolean;
+  invalid?: boolean;
+  describedBy?: string;
 }
 
 export function RadioCardGroup({
-  name,
+  label,
+  id,
   options,
   value,
   onChange,
   columns = 1,
   className,
+  required,
+  invalid,
+  describedBy,
 }: RadioCardGroupProps) {
   const gridCols = {
     1: "grid-cols-1",
     2: "grid-cols-1 sm:grid-cols-2",
     3: "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3",
   };
+  const groupRef = React.useRef<HTMLDivElement>(null);
+  const selectedIndex = options.findIndex((o) => o.value === value);
+  // Roving tabindex, as a native radio group: one tab stop, arrows move and select.
+  const tabStop = selectedIndex >= 0 ? selectedIndex : 0;
+
+  const onKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
+    const current = options.findIndex((_, i) => groupRef.current?.querySelectorAll<HTMLElement>('[role="radio"]')[i] === document.activeElement);
+    if (current < 0) return;
+    let next = -1;
+    if (e.key === "ArrowDown" || e.key === "ArrowRight") next = (current + 1) % options.length;
+    else if (e.key === "ArrowUp" || e.key === "ArrowLeft") next = (current - 1 + options.length) % options.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = options.length - 1;
+    else if (e.key === " ") next = current;
+    if (next < 0) return;
+    e.preventDefault();
+    onChange(options[next].value);
+    groupRef.current?.querySelectorAll<HTMLElement>('[role="radio"]')[next]?.focus();
+  };
 
   return (
     <div
+      ref={groupRef}
+      id={id}
       role="radiogroup"
-      aria-label={name}
+      aria-label={label}
+      aria-required={required || undefined}
+      aria-invalid={invalid || undefined}
+      aria-describedby={describedBy}
+      onKeyDown={onKeyDown}
       className={cn("grid gap-3", gridCols[columns], className)}
     >
-      {options.map((option) => {
+      {options.map((option, index) => {
         const isSelected = value === option.value;
         return (
           <button
@@ -330,6 +368,7 @@ export function RadioCardGroup({
             type="button"
             role="radio"
             aria-checked={isSelected}
+            tabIndex={index === tabStop ? 0 : -1}
             onClick={() => onChange(option.value)}
             className={cn(
               "flex items-start gap-3 p-4 rounded-lg border text-left transition-all min-h-[52px]",
@@ -389,6 +428,8 @@ interface CheckCardOption {
 interface CheckCardGroupProps {
   /** Accessible name for the group. */
   name: string;
+  /** Optional DOM id, so a form can move focus to the group. */
+  id?: string;
   options: CheckCardOption[];
   values: string[];
   onToggle: (value: string) => void;
@@ -401,6 +442,7 @@ interface CheckCardGroupProps {
 
 export function CheckCardGroup({
   name,
+  id,
   options,
   values,
   onToggle,
@@ -417,6 +459,7 @@ export function CheckCardGroup({
 
   return (
     <div
+      id={id}
       role="group"
       aria-label={name}
       aria-describedby={describedBy}

@@ -9,7 +9,7 @@ import { BookingModal } from "@/components/BookingModal";
 import { SkipLink } from "@/components/SkipLink";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
-import { ArrowLeft, ArrowRight, Briefcase, Rocket, Building2, Stethoscope, ShoppingCart, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, Briefcase, Rocket, Check } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 import { breadcrumbJsonLd, orgJsonLd, websiteJsonLd } from "@/seo/jsonld";
 
@@ -30,9 +30,6 @@ interface Industry {
 const INDUSTRY_META: { id: string; icon: LucideIcon; primary: boolean }[] = [
   { id: "professional-services", icon: Briefcase, primary: true },
   { id: "b2b-saas", icon: Rocket, primary: true },
-  { id: "property-real-estate", icon: Building2, primary: false },
-  { id: "healthcare-clinics", icon: Stethoscope, primary: false },
-  { id: "ecommerce-dtc", icon: ShoppingCart, primary: false },
 ];
 
 export default function IndustriesPage() {
@@ -52,7 +49,6 @@ export default function IndustriesPage() {
   }));
 
   const primaryIndustries = industries.filter(i => i.primary);
-  const comingIndustries = industries.filter(i => !i.primary);
 
   const jsonLd = useMemo(
     () => [
@@ -81,7 +77,7 @@ export default function IndustriesPage() {
 
       <main id="main-content" className="page-main min-h-screen">
         {/* Hero */}
-        <section className="section-y bg-gradient-hero">
+        <section className="section-y hero-tight bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6">
             <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
               <ArrowLeft className="w-4 h-4" />
@@ -166,7 +162,7 @@ export default function IndustriesPage() {
 
                   <div className="mt-8">
                     <Button variant="outline" onClick={() => setBookingOpen(true)}>
-                      {t("industriesPage.discussPrefix")}{industry.title.split(' ')[0]}{t("industriesPage.discussSuffix")}
+                      {t("industriesPage.discussCta")}
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
                   </div>
@@ -176,36 +172,10 @@ export default function IndustriesPage() {
           </div>
         </section>
 
-        {/* Coming Industries */}
-        <section className="section-y border-t border-border">
+        {/* Other sectors: one honest sentence, no "coming soon" cards. */}
+        <section className="border-t border-border py-10">
           <div className="container mx-auto px-4 lg:px-6">
-            <SectionHeader
-              index="02"
-              label={t("sectionLabels.upcoming")}
-              title={t("industriesPage.comingHeading")}
-              aside={t("industriesPage.comingText")}
-            />
-            <div className="grid md:grid-cols-3 gap-x-8 gap-y-10">
-              {comingIndustries.map((industry, index) => (
-                <div key={index} className="row-top">
-                  <div className="flex items-center gap-3 mb-4">
-                    <div className="icon-tile icon-tile-outline h-11 w-11">
-                      <industry.icon className="w-5 h-5" aria-hidden="true" />
-                    </div>
-                    <h3 className="text-lg font-bold text-foreground">{industry.title}</h3>
-                  </div>
-                  <p className="text-sm text-muted-foreground mb-4">{industry.description}</p>
-                  <div className="flex flex-wrap gap-2 mb-4">
-                    {industry.typicalWorkflows.slice(0, 3).map((workflow, i) => (
-                      <span key={i} className="tag tag-muted">
-                        {workflow}
-                      </span>
-                    ))}
-                  </div>
-                  <p className="eyebrow">{t("industriesPage.comingSoon")}</p>
-                </div>
-              ))}
-            </div>
+            <p className="max-w-2xl text-lg text-foreground">{t("industriesPage.otherSectors")}</p>
           </div>
         </section>
 

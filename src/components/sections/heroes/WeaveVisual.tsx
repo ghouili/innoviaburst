@@ -27,6 +27,8 @@ interface WeaveVisualProps {
   className?: string;
   tagLabel?: string;
   statLabels?: [string, string, string];
+  /** Lane and tool names drawn on the canvas, in the page language. */
+  laneLabels?: { leads: string; support: string; payments: string; onboarding: string; helpdesk: string; docs: string };
 }
 
 /* ---------------------------------- types ---------------------------------- */
@@ -138,12 +140,12 @@ const STYLES = `
 export function WeaveVisual({
   className = "",
   tagLabel = "Operations, in order",
-  statLabels = [
-    "First delivery in ~10 days",
-    "Hours saved every week",
-    "EU GDPR-ready",
-  ],
+  statLabels = ["First delivery in 10 business days", "Hours saved every week", "Built with GDPR in mind"],
+  laneLabels = { leads: "Leads", support: "Support", payments: "Payments", onboarding: "Onboarding", helpdesk: "Helpdesk", docs: "Docs" },
 }: WeaveVisualProps) {
+  // The canvas reads its labels from a ref, so a language switch needs no re-init.
+  const laneLabelsRef = useRef(laneLabels);
+  laneLabelsRef.current = laneLabels;
   const stageRef = useRef<HTMLDivElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -175,10 +177,10 @@ export function WeaveVisual({
     };
 
     const LANES: Lane[] = [
-      { name: "Leads", tool: "CRM", accent: COL.accent, lead: true, checks: [0.5, 0.7, 0.88] },
-      { name: "Support", tool: "Helpdesk", accent: COL.cyan, lead: false, checks: [0.46, 0.66, 0.86] },
-      { name: "Payments", tool: "Stripe", accent: COL.orange, lead: false, checks: [0.52, 0.72, 0.9] },
-      { name: "Onboarding", tool: "Docs", accent: COL.ink, lead: false, checks: [0.48, 0.68, 0.84] },
+      { name: laneLabelsRef.current.leads, tool: "CRM", accent: COL.accent, lead: true, checks: [0.5, 0.7, 0.88] },
+      { name: laneLabelsRef.current.support, tool: laneLabelsRef.current.helpdesk, accent: COL.cyan, lead: false, checks: [0.46, 0.66, 0.86] },
+      { name: laneLabelsRef.current.payments, tool: "Stripe", accent: COL.orange, lead: false, checks: [0.52, 0.72, 0.9] },
+      { name: laneLabelsRef.current.onboarding, tool: laneLabelsRef.current.docs, accent: COL.ink, lead: false, checks: [0.48, 0.68, 0.84] },
     ];
 
     const STRANDS: number = 11;

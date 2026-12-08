@@ -1,10 +1,12 @@
 import { useEffect, useState } from "react";
 import { Toaster as Sonner, toast } from "sonner";
+import { useTranslation } from "react-i18next";
 
 type ToasterProps = React.ComponentProps<typeof Sonner>;
 
 const Toaster = ({ ...props }: ToasterProps) => {
   // follows the site theme (data-theme on <html>, shared with the V2 pages)
+  const { t } = useTranslation();
   const [theme, setTheme] = useState<"light" | "dark">("light");
   useEffect(() => {
     const read = () => setTheme(document.documentElement.dataset.theme === "dark" ? "dark" : "light");
@@ -18,6 +20,7 @@ const Toaster = ({ ...props }: ToasterProps) => {
     <Sonner
       theme={theme as ToasterProps["theme"]}
       className="toaster group"
+      containerAriaLabel={t("common.notifications")}
       toastOptions={{
         classNames: {
           toast:

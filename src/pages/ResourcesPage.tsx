@@ -45,14 +45,14 @@ import { submitLead } from "@/lib/submit-lead";
 
 type CategoryKey = "all" | "roi" | "ai" | "crm" | "ops" | "compliance";
 type ResourceKey = "roiCalculator" | "aiChecklist" | "hubspotHygiene" | "complianceRoadmap" | "apiPlaybook" | "ragGuide" | "workflowAudit" | "dpaReference" | "euAiAct" | "icoFairness" | "vendorSecurity" | "monitoringPlaybook" | "revopsScorecard" | "businessCase";
-type ResourceType = "Guide" | "Checklist" | "Template" | "Calculator" | "Playbook" | "Reference";
-type ResourceTypeKey = "guide" | "checklist" | "template" | "calculator" | "playbook" | "reference";
+type ResourceType = "Guide" | "Checklist" | "Template" | "Spreadsheet" | "Playbook" | "Reference";
+type ResourceTypeKey = "guide" | "checklist" | "template" | "spreadsheet" | "playbook" | "reference";
 
 const typeToKey: Record<ResourceType, ResourceTypeKey> = {
   Guide: "guide",
   Checklist: "checklist",
   Template: "template",
-  Calculator: "calculator",
+  Spreadsheet: "spreadsheet",
   Playbook: "playbook",
   Reference: "reference",
 };
@@ -70,8 +70,7 @@ type Resource = {
 
 /** Resources are sent by email on request: there is no download behind a card. */
 const RESOURCE_EMAIL = "hello@innoviaburst.com";
-const resourceMailto = (title: string) =>
-  `mailto:${RESOURCE_EMAIL}?subject=${encodeURIComponent(`Resource request: ${title}`)}`;
+const mailto = (subject: string) => `mailto:${RESOURCE_EMAIL}?subject=${encodeURIComponent(subject)}`;
 
 const categoryKeys: CategoryKey[] = ["all", "roi", "ai", "crm", "ops", "compliance"];
 
@@ -79,7 +78,7 @@ const resourcesData: Resource[] = [
   {
     icon: Calculator,
     key: "roiCalculator",
-    type: "Calculator",
+    type: "Spreadsheet",
     category: "roi",
     featured: true,
     tags: ["roi", "calculator", "savings", "assessment"],
@@ -233,7 +232,8 @@ export default function ResourcesPage() {
       title: t(`resourcesPage.resources.${resource.key}.title`),
       description: t(`resourcesPage.resources.${resource.key}.description`),
       ctaLabel: t("resourcesPage.resourceCard.requestByEmail"),
-      href: resourceMailto(t(`resourcesPage.resources.${resource.key}.title`)),
+      href: mailto(t("resourcesPage.mailSubject", { title: t(`resourcesPage.resources.${resource.key}.title`) })),
+      timeToComplete: resource.timeToComplete === "1 hour" ? t("resourcesPage.durationHour") : resource.timeToComplete,
       translatedType: t(`resourcesPage.types.${typeToKey[resource.type]}`)
     })),
     [t]
@@ -289,7 +289,7 @@ export default function ResourcesPage() {
     () => ({
       "@context": "https://schema.org",
       "@type": "ItemList",
-      name: "Automation and AI resources",
+      name: `${t("resourcesPage.hero.title")} ${t("resourcesPage.hero.titleHighlight")}`,
       url: localizedUrl("/resources"),
       itemListOrder: "Unordered",
       itemListElement: resources.map((item, index) => ({
@@ -309,7 +309,7 @@ export default function ResourcesPage() {
       websiteJsonLd(),
       breadcrumbJsonLd([
         { name: "Home", url: siteUrl },
-        { name: t("resourcesPage.seo.title"), url: `${siteUrl}/resources` },
+        { name: "Resources", url: `${siteUrl}/resources` },
       ]),
     ],
     [t]
@@ -426,7 +426,7 @@ export default function ResourcesPage() {
                           <div className="min-w-0 flex-1">
                             <div className="flex items-center gap-2 mb-1">
                               <span className="text-xs font-semibold text-accent-strong bg-primary/10 px-2 py-0.5">
-                                {featured.type}
+                                {featured.translatedType}
                               </span>
                               {featured.timeToComplete && (
                                 <span className="text-xs text-muted-foreground flex items-center gap-1">
@@ -435,9 +435,9 @@ export default function ResourcesPage() {
                                 </span>
                               )}
                             </div>
-                            <h3 className="text-base font-bold text-foreground group-hover:text-primary transition-colors mb-1">
+                            <h2 className="text-base font-bold text-foreground group-hover:text-primary transition-colors mb-1">
                               {featured.title}
-                            </h3>
+                            </h2>
                             <p className="text-sm text-muted-foreground line-clamp-2">
                               {featured.description}
                             </p>
@@ -528,6 +528,11 @@ export default function ResourcesPage() {
         {/* Resources Grid */}
         <section className="section-y">
           <div className="container mx-auto px-4 lg:px-6">
+            {/* Said once, above the list: nothing here is a download. */}
+            <p className="mb-8 flex items-start gap-2.5 text-sm font-medium text-foreground">
+              <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent-strong" aria-hidden="true" />
+              {t("resourcesPage.listNote")}
+            </p>
             {startHere.length > 0 && (
               <div className="mb-10">
                 <SectionHeader index="01" label={t("resourcesPage.startHere.title")} className="mb-8" />
@@ -545,9 +550,9 @@ export default function ResourcesPage() {
                           {t("resourcesPage.featured.badge")}
                         </span>
                       </div>
-                      <h3 className="font-display text-xl font-bold tracking-tight text-foreground mb-2">
+                      <h2 className="font-display text-xl font-bold tracking-tight text-foreground mb-2">
                         {resource.title}
-                      </h3>
+                      </h2>
                       <p className="text-sm text-muted-foreground mb-4">
                         {resource.description}
                       </p>
@@ -605,9 +610,9 @@ export default function ResourcesPage() {
                       </span>
                     </div>
                   </div>
-                  <h3 className="font-display text-xl font-bold tracking-tight text-foreground mb-2">
+                  <h2 className="font-display text-xl font-bold tracking-tight text-foreground mb-2">
                     {resource.title}
-                  </h3>
+                  </h2>
                   <p className="text-sm text-muted-foreground mb-4">
                     {resource.description}
                   </p>
@@ -651,14 +656,18 @@ export default function ResourcesPage() {
 
             {/* Request custom */}
             <div className="row-top text-center pt-10">
-              <h3 className="text-lg font-bold text-foreground mb-2">
+              <h2 className="text-lg font-bold text-foreground mb-2">
                 {t("resourcesPage.customRequest.title")}
-              </h3>
+              </h2>
               <p className="text-sm text-muted-foreground mb-4">
                 {t("resourcesPage.customRequest.subtitle")}
               </p>
-              <Button variant="hero" className="" onClick={() => setBookingOpen(true)}>
-                {t("resourcesPage.customRequest.cta")}
+              {/* A mailto, like every resource card: the button says "request", so it
+                  opens a request, not the call form. */}
+              <Button variant="hero" asChild>
+                <a href={mailto(t("resourcesPage.customRequest.mailSubject"))}>
+                  {t("resourcesPage.customRequest.cta")}
+                </a>
               </Button>
             </div>
           </div>
@@ -692,31 +701,34 @@ function ResourcesNewsletterCard() {
   const [consent, setConsent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [serverError, setServerError] = useState<string | null>(null);
   const [touched, setTouched] = useState(false);
 
   const validateEmail = (value: string) => {
     if (!value.trim()) return t("resourcesPage.newsletter.errorRequired");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return t("resourcesPage.newsletter.errorInvalid");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) return t("resourcesPage.newsletter.errorInvalid");
     return null;
   };
+  // Derived, so the message follows the values: it names the email first, then
+  // the consent box, and disappears once both are fine.
+  const emailError = touched ? validateEmail(email) : null;
+  const consentError = touched && !emailError && !consent ? t("resourcesPage.newsletter.errorConsent") : null;
+  const error = emailError ?? consentError ?? serverError;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setTouched(true);
-    
-    const emailError = validateEmail(email);
-    if (emailError) {
-      setError(emailError);
+    setServerError(null);
+
+    if (validateEmail(email)) {
+      document.getElementById(emailId)?.focus();
       return;
     }
-    
     if (!consent) {
-      setError(t("resourcesPage.newsletter.errorConsent"));
+      document.getElementById(consentId)?.focus();
       return;
     }
 
-    setError(null);
     setIsLoading(true);
 
     // Analytics
@@ -745,7 +757,7 @@ function ResourcesNewsletterCard() {
         })
       );
     } else {
-      setError(t("resourcesPage.newsletter.errorGeneric"));
+      setServerError(t("resourcesPage.newsletter.errorGeneric"));
     }
 
     setIsLoading(false);
@@ -755,7 +767,7 @@ function ResourcesNewsletterCard() {
     setEmail("");
     setConsent(false);
     setIsSuccess(false);
-    setError(null);
+    setServerError(null);
     setTouched(false);
   };
 
@@ -768,7 +780,7 @@ function ResourcesNewsletterCard() {
             <CheckCircle className="w-6 h-6 text-green-600" />
           </div>
           <div>
-            <h3 className="text-lg font-bold text-foreground mb-1">{t("resourcesPage.newsletter.successTitle")}</h3>
+            <h2 className="text-lg font-bold text-foreground mb-1">{t("resourcesPage.newsletter.successTitle")}</h2>
             <p className="text-sm text-muted-foreground">
               {t("resourcesPage.newsletter.successSubtitle")}
             </p>
@@ -792,7 +804,7 @@ function ResourcesNewsletterCard() {
       <div className="space-y-2">
         <div className="flex items-center gap-2">
           <Mail className="w-5 h-5 text-primary" />
-          <h3 className="text-lg font-bold text-foreground">{t("resourcesPage.newsletter.title")}</h3>
+          <h2 className="text-lg font-bold text-foreground">{t("resourcesPage.newsletter.title")}</h2>
         </div>
         <p className="text-sm text-muted-foreground">
           {t("resourcesPage.newsletter.subtitle")}
@@ -820,45 +832,40 @@ function ResourcesNewsletterCard() {
             id={emailId}
             type="email"
             value={email}
-            onChange={(e) => {
-              setEmail(e.target.value);
-              if (touched) setError(validateEmail(e.target.value));
-            }}
-            onBlur={() => setTouched(true)}
+            autoComplete="email"
+            onChange={(e) => setEmail(e.target.value)}
             placeholder={t("resourcesPage.newsletter.emailPlaceholder")}
             disabled={isLoading}
-            aria-invalid={!!error && touched}
-            aria-describedby={error ? errorId : undefined}
+            aria-invalid={emailError ? true : undefined}
+            aria-describedby={emailError ? errorId : undefined}
             className={`w-full px-4 py-3 rounded-xl border text-foreground placeholder:text-muted-foreground bg-muted focus:outline-none focus:ring-2 focus:ring-secondary focus:border-transparent disabled:opacity-50 min-h-[44px] ${
-              error && touched ? "border-destructive" : "border-border"
+              emailError ? "border-destructive" : "border-border"
             }`}
           />
         </div>
 
         {/* Consent checkbox with clickable label */}
-        <div className="flex flex-row items-start gap-3 border">
+        <div className="flex flex-row items-start gap-3">
           <input
             id={consentId}
             type="checkbox"
             checked={consent}
-            onChange={(e) => {
-              setConsent(e.target.checked);
-              if (error && e.target.checked) setError(null);
-            }}
+            onChange={(e) => setConsent(e.target.checked)}
+            aria-invalid={consentError ? true : undefined}
+            aria-describedby={consentError ? errorId : undefined}
             disabled={isLoading}
-            className="-mt-2.5 w-4 h-4 rounded-sm border-border bg-muted text-primary focus:ring-2 focus:ring-secondary focus:ring-offset-0 disabled:opacity-50"
+            className="mt-0.5 shrink-0 w-4 h-4 rounded-sm border-border bg-muted text-primary focus:ring-2 focus:ring-secondary focus:ring-offset-0 disabled:opacity-50"
           />
           <label htmlFor={consentId} className="text-xs text-muted-foreground leading-relaxed cursor-pointer">
             {t("resourcesPage.newsletter.consent")}{" "}
             <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">
-              {t("resourcesPage.newsletter.consentLink")}
-            </Link>{" "}
-            {t("resourcesPage.newsletter.consentEnd")}
+              {t("resourcesPage.newsletter.privacyLink")}
+            </Link>
           </label>
         </div>
 
         {/* Error message (text, not color-only) */}
-        {error && touched && (
+        {error && (
           <div
             id={errorId}
             role="alert"
@@ -893,10 +900,7 @@ function ResourcesNewsletterCard() {
 
       {/* Trust line */}
       <p className="text-xs text-muted-foreground text-center">
-        {t("resourcesPage.newsletter.trustLine")}{" "}
-        <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">
-          {t("resourcesPage.newsletter.privacyLink")}
-        </Link>
+        {t("resourcesPage.newsletter.trustLine")}
       </p>
     </div>
   );
@@ -920,28 +924,32 @@ function ResourcesNewsletterCardMobile() {
   const [consent, setConsent] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const [serverError, setServerError] = useState<string | null>(null);
+  const [touched, setTouched] = useState(false);
 
   const validateEmail = (value: string) => {
     if (!value.trim()) return t("resourcesPage.newsletter.errorRequiredShort");
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)) return t("resourcesPage.newsletter.errorInvalidShort");
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim())) return t("resourcesPage.newsletter.errorInvalidShort");
     return null;
   };
+  const emailError = touched ? validateEmail(email) : null;
+  const consentError = touched && !emailError && !consent ? t("resourcesPage.newsletter.errorConsent") : null;
+  const error = emailError ?? consentError ?? serverError;
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    const emailError = validateEmail(email);
-    if (emailError) {
-      setError(emailError);
+    setTouched(true);
+    setServerError(null);
+
+    if (validateEmail(email)) {
+      document.getElementById(emailId)?.focus();
       return;
     }
     if (!consent) {
-      setError(t("resourcesPage.newsletter.errorConsent"));
+      document.getElementById(consentId)?.focus();
       return;
     }
 
-    setError(null);
     setIsLoading(true);
 
     window.dispatchEvent(
@@ -960,7 +968,7 @@ function ResourcesNewsletterCardMobile() {
     if (result.ok) {
       setIsSuccess(true);
     } else {
-      setError(t("resourcesPage.newsletter.errorRetry"));
+      setServerError(t("resourcesPage.newsletter.errorRetry"));
     }
 
     setIsLoading(false);
@@ -995,16 +1003,14 @@ function ResourcesNewsletterCardMobile() {
               id={emailId}
               type="email"
               value={email}
-              onChange={(e) => {
-                setEmail(e.target.value);
-                if (error) setError(null);
-              }}
+              autoComplete="email"
+              onChange={(e) => setEmail(e.target.value)}
               placeholder={t("resourcesPage.newsletter.emailPlaceholder")}
               disabled={isLoading}
-              aria-invalid={error ? "true" : "false"}
-              aria-describedby={error ? errorId : undefined}
+              aria-invalid={emailError ? true : undefined}
+              aria-describedby={emailError ? errorId : undefined}
               className={`w-full px-3 py-2.5 rounded-lg border text-sm bg-muted placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-secondary min-h-[44px] ${
-                error ? "border-destructive" : "border-border"
+                emailError ? "border-destructive" : "border-border"
               }`}
             />
           </div>
@@ -1013,9 +1019,10 @@ function ResourcesNewsletterCardMobile() {
             variant="hero"
             size="default"
             disabled={isLoading}
+            aria-label={t("resourcesPage.newsletter.submit")}
             className="min-h-[44px] px-4 shrink-0"
           >
-            {isLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : <ArrowRight className="w-4 h-4" />}
+            {isLoading ? <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" /> : <ArrowRight className="w-4 h-4" aria-hidden="true" />}
           </Button>
         </div>
         
@@ -1027,19 +1034,17 @@ function ResourcesNewsletterCardMobile() {
             id={consentId}
             type="checkbox"
             checked={consent}
-            onChange={(e) => {
-              setConsent(e.target.checked);
-              if (error && e.target.checked) setError(null);
-            }}
+            onChange={(e) => setConsent(e.target.checked)}
+            aria-invalid={consentError ? true : undefined}
+            aria-describedby={consentError ? errorId : undefined}
             disabled={isLoading}
             className="mt-0.5 w-4 h-4 shrink-0 rounded-sm border-border bg-muted text-primary focus:ring-2 focus:ring-secondary focus:ring-offset-0 disabled:opacity-50"
           />
           <label htmlFor={consentId} className="text-xs text-muted-foreground leading-relaxed cursor-pointer">
             {t("resourcesPage.newsletter.consent")}{" "}
             <Link to="/privacy" className="underline underline-offset-2 hover:text-foreground">
-              {t("resourcesPage.newsletter.consentLink")}
-            </Link>{" "}
-            {t("resourcesPage.newsletter.consentEnd")}
+              {t("resourcesPage.newsletter.privacyLink")}
+            </Link>
           </label>
         </div>
 
@@ -1055,8 +1060,7 @@ function ResourcesNewsletterCardMobile() {
         )}
         
         <p className="text-xs text-muted-foreground">
-          {t("resourcesPage.newsletter.trustLine").split(".")[0]}.{" "}
-          <Link to="/privacy" className="underline underline-offset-2">{t("resourcesPage.newsletter.mobilePrivacy")}</Link>
+          {t("resourcesPage.newsletter.trustLine")}
         </p>
       </form>
     </div>

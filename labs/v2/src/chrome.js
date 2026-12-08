@@ -1,4 +1,6 @@
 import { t } from './i18n.js';
+import './shared.css';
+import { initConsent } from './consent.js';
 // Shared page chrome: theme toggle (circular view-transition reveal), mobile menu sheet, header state.
 // The home page passes its own theme handler so the 3D stage can follow the change.
 const root = document.documentElement;
@@ -25,6 +27,7 @@ export function setTheme(next, origin) {
 }
 
 export function initChrome({ themeHandler } = {}) {
+  initConsent();
   const btn = document.querySelector('.theme-toggle');
   syncThemeUI();
   if (btn) btn.addEventListener('click', () => {

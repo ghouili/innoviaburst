@@ -6,7 +6,7 @@
     "timeline": "Timeline",
     "objections": "Objections",
     "founder": "Founder note",
-    "builds": "Representative builds",
+    "builds": "Example builds",
     "outcomes": "Outcomes",
     "inputs": "Your inputs",
     "faq": "FAQ",
@@ -47,7 +47,7 @@
     "work": "Work",
     "trust": "Trust",
     "resources": "Resources",
-    "bookCall": "Book a 15-min call",
+    "bookCall": "Request a 15-min call",
     "seeAutomations": "See automations",
     "closeMenu": "Close menu",
     "openMenu": "Open menu",
@@ -55,7 +55,7 @@
     "about": "About",
     "startProject": "Start a project",
     "primaryLabel": "Primary",
-    "homeLabel": "innoviaBURST, home"
+    "homeLabel": "InnoviaBurst, home"
   },
   "common": {
     "learnMore": "Learn more",
@@ -72,7 +72,8 @@
     "sending": "Sending...",
     "loading": "Loading...",
     "seeOurWork": "See our work",
-    "illustration": "Illustration"
+    "illustration": "Illustration with sample data",
+    "notifications": "Notifications"
   },
   "cookies": {
     "title": "We value your privacy",
@@ -83,9 +84,9 @@
     "analyticsDesc": "No analytics tool is active on this site today. This choice applies if we add one.",
     "marketing": "Marketing",
     "marketingDesc": "Meta Pixel, used to measure our advertising campaigns. Loaded only with your consent.",
-    "acceptAll": "Accept All",
-    "acceptSelected": "Accept Selected",
-    "rejectAll": "Reject All",
+    "acceptAll": "Accept all",
+    "acceptSelected": "Accept selected",
+    "rejectAll": "Reject all",
     "bannerTitle": "We use cookies",
     "bannerDesc": "Essential storage only by default. Marketing cookies (Meta Pixel) load only if you accept them.",
     "bannerShort": "Essential only by default.",
@@ -125,22 +126,22 @@
   "stickyBar": {
     "label": "Next step",
     "primaryCta": "Get a fixed scope in 48h",
-    "secondaryCta": "Book a 15-min call"
+    "secondaryCta": "Request a 15-min call"
   },
   "hero": {
-    "eyebrow": "AI, automation & MVPs for SMEs across Europe & Africa",
-    "h1Pre": "AI automation your ",
-    "h1Accent": "DPO and your board",
-    "h1Post": " both sign off on.",
-    "lede": "Workflow automations, AI copilots and MVPs. Live in weeks, with the audit trail built in.",
+    "eyebrow": "AI, automation and MVPs for SMEs in Europe and Africa",
+    "h1Pre": "Automate the manual work, with ",
+    "h1Accent": "a human on the sensitive steps",
+    "h1Post": ".",
+    "lede": "Workflow automations, AI copilots and MVPs, live in weeks. Fixed scope, a written quote, and logging where it is needed.",
     "ctaScope": "Get a fixed scope in 48h",
-    "ctaBook": "Book a 15-min call",
+    "ctaBook": "Request a 15-min call",
     "ctaBrowse": "Browse the automation library",
     "chipsLabel": "Trust signals",
     "chips": {
-      "delivery": "First workflow live in ~10 days",
-      "compliance": "Built for GDPR & the EU AI Act",
-      "residency": "EU data residency available"
+      "delivery": "First workflow live in 10 business days",
+      "compliance": "Built with GDPR in mind",
+      "residency": "EU hosting available on request"
     },
     "lane": {
       "title": "Sample: automation queue",
@@ -215,40 +216,41 @@
     },
     "stage": {
       "tag": "Operations, in order",
-      "stat0": "First delivery in ~10 days",
+      "stat0": "First delivery in 10 business days",
       "stat1": "Hours saved every week",
-      "stat2": "EU GDPR-ready"
+      "stat2": "Built with GDPR in mind",
+      "lanes": {
+        "leads": "Leads",
+        "support": "Support",
+        "payments": "Payments",
+        "onboarding": "Onboarding",
+        "helpdesk": "Helpdesk",
+        "docs": "Docs"
+      }
     }
   },
   "proofStrip": {
     "roi": "Hours saved, measured before and after, in writing",
-    "tools": "Runs on your existing stack (HubSpot, Slack, Stripe)",
-    "oversight": "A human signs off every change"
+    "tools": "Built for the tools you already use (HubSpot, Slack, Stripe)",
+    "oversight": "Human review on high-impact or sensitive steps",
+    "label": "Key benefits"
   },
   "booking": {
-    "title": "Book your call",
-    "embed": {
-      "title": "Booking calendar",
-      "loading": "Loading calendar…",
-      "failedTitle": "The calendar didn't load",
-      "failedBody": "Your browser or an extension may be blocking it. You can still book directly or email us.",
-      "openDirect": "Open the booking page",
-      "emailInstead": "Email us instead"
-    },
-    "description": "15-minute call to map your automation opportunities.",
+    "title": "Request a call",
+    "description": "Leave your details and we will propose two time slots within 48 hours.",
     "fallbackTitle": "Request a call",
-    "fallbackDesc": "Leave your details and we'll arrange a convenient time.",
+    "fallbackDesc": "Leave your details and we will propose two time slots within 48 hours.",
     "fields": {
       "nameLabel": "Your name",
-      "namePlaceholder": "John Smith",
+      "namePlaceholder": "Jane Doe",
       "emailLabel": "Work email",
-      "emailPlaceholder": "john@company.com",
+      "emailPlaceholder": "jane@company.com",
       "companyLabel": "Company",
-      "companyPlaceholder": "Acme Ltd",
+      "companyPlaceholder": "Acme",
       "roleLabel": "Your role",
       "rolePlaceholder": "Head of Operations",
-      "goalLabel": "What's your main goal?",
-      "goalPlaceholder": "E.g., Automate lead follow-ups, reduce manual reporting...",
+      "goalLabel": "What is your main goal?",
+      "goalPlaceholder": "For example: automate lead follow-ups, reduce manual reporting",
       "interestedIn": "Interested in: {{topic}}"
     },
     "errors": {
@@ -261,41 +263,41 @@
       "step2": "Optional info"
     },
     "benefits": {
-      "duration": "15 min call",
+      "duration": "15-min call",
       "timezone": "Central European Time",
-      "privacy": "No spam, ever"
+      "privacy": "No spam"
     },
     "cta": {
       "continue": "Continue",
-      "submit": "Book my call",
+      "submit": "Send my request",
       "back": "Back to site",
       "pickTime": "Pick a time"
     },
     "success": {
       "title": "Request received",
       "description": "Thanks. We have your details. Pick a time now, or we reply within 48 hours.",
-      "descriptionEmail": "Thanks. We reply within 48 hours to agree a time.",
+      "descriptionEmail": "Thanks. We reply within 48 hours and propose two time slots.",
       "checklist": [
         "Pick a slot now, or wait for our email",
         "We confirm the time by email",
-        "Come with one workflow in mind"
+        "Come with one project in mind"
       ],
       "checklistEmail": [
         "We reply by email within 48 hours",
-        "We agree a time that suits you",
-        "Come with one workflow in mind"
+        "We propose two time slots",
+        "Come with one project in mind"
       ]
     },
     "toast": {
       "errorTitle": "Something went wrong",
-      "errorDesc": "Please try again or email us directly at hello@innoviaburst.com"
+      "errorDesc": "Please try again or email us at hello@innoviaburst.com"
     },
     "whatNext": {
       "title": "What happens next?",
       "steps": [
-        "15-min fit check",
-        "Scope in 48h",
-        "Start date + timeline"
+        "We propose two time slots",
+        "15-min call",
+        "Written scope and fixed quote"
       ]
     },
     "trustBadges": [
@@ -305,20 +307,20 @@
     ]
   },
   "request": {
-    "title": "Request an automation plan",
-    "description": "Tell us what you're looking to automate. We'll reply with a tailored plan.",
+    "title": "Request your scope",
+    "description": "We reply within 48 hours with a written scope and a fixed quote, or with questions if we need more detail.",
     "stepper": {
       "step1": "Your details",
       "step2": "Your goal"
     },
     "fields": {
       "emailLabel": "Work email",
-      "emailPlaceholder": "john@company.com",
+      "emailPlaceholder": "jane@company.com",
       "companyLabel": "Company",
-      "companyPlaceholder": "Acme Ltd",
+      "companyPlaceholder": "Acme",
       "roleLabel": "Your role",
       "rolePlaceholder": "Head of Operations",
-      "primaryGoalLabel": "What's your primary outcome?",
+      "primaryGoalLabel": "What is your primary outcome?",
       "toolsLabel": "Tools you use",
       "toolsHint": "Optional, select any",
       "timelineLabel": "Timeline",
@@ -326,7 +328,7 @@
       "timelinePlaceholder": "Select a timeline (optional)",
       "notesLabel": "Anything else?",
       "notesHint": "Optional, one sentence is enough",
-      "notesPlaceholder": "e.g. We want to automate support triage + draft replies using Zendesk + Slack.",
+      "notesPlaceholder": "For example: we want to automate support triage and draft replies using Zendesk and Slack.",
       "interestedIn": "Interested in: {{topic}}"
     },
     "errors": {
@@ -337,17 +339,17 @@
     "cta": {
       "continue": "Continue",
       "back": "Back",
-      "submit": "Request my plan",
-      "bookCall": "Book a call instead",
+      "submit": "Request my scope",
+      "bookCall": "Request a call instead",
       "backToSite": "Back to site"
     },
     "success": {
-      "title": "Request received!",
-      "description": "We'll review your requirements and get back to you with clarifying questions or a plan link.",
+      "title": "Request received",
+      "description": "We reply within 48 hours with a written scope and a fixed quote, or with questions if we need more detail.",
       "details": [
         "Reply within 48 hours",
-        "Tailored automation plan",
-        "Clear next steps"
+        "Written scope and fixed quote",
+        "Work starts only after you approve both"
       ]
     },
     "primaryGoals": {
@@ -357,18 +359,18 @@
       },
       "leadHandling": {
         "title": "Lead handling",
-        "description": "Qualify & route leads faster"
+        "description": "Qualify and route leads faster"
       },
       "reporting": {
-        "title": "Reporting & dashboards",
-        "description": "Auto-generate reports & insights"
+        "title": "Reporting and dashboards",
+        "description": "Generate reports and insights automatically"
       },
       "aiAssistant": {
-        "title": "AI assistant / copilot",
+        "title": "AI assistant or copilot",
         "description": "Build a custom AI helper"
       },
       "mvp": {
-        "title": "MVP / product build",
+        "title": "MVP or product build",
         "description": "Ship a working product fast"
       },
       "custom": {
@@ -415,19 +417,24 @@
     },
     "toast": {
       "errorTitle": "Something went wrong",
-      "errorDesc": "Please try again or email us directly at hello@innoviaburst.com"
+      "errorDesc": "Please try again or email us at hello@innoviaburst.com"
+    },
+    "titles": {
+      "mvp": "Request your MVP scope",
+      "sprint": "Request your sprint scope",
+      "automation": "Request your automation scope"
     }
   },
   "offers": {
     "title": "Productised",
-    "titleHighlight": "Offers",
-    "subtitle": "Fixed scope. Clear timelines. Predictable outcomes.",
+    "titleHighlight": "offers",
+    "subtitle": "Fixed scope. Clear timelines. A written quote before work starts.",
     "compareOffers": "Compare offers",
     "getScope": "Get a scope in 48h",
     "bestFor": "Best for",
     "deliverables": "Deliverables",
     "successMetrics": "Success metrics",
-    "disclaimer": "Custom quote per project. Tools & subscriptions billed separately.",
+    "disclaimer": "There is no off-the-shelf price list. You get a fixed quote for your scope. Tools and subscriptions are billed separately.",
     "swipeHint": "← Swipe to compare →",
     "table": {
       "feature": "Feature",
@@ -440,24 +447,24 @@
     "sprint": {
       "title": "AI Ops Sprint",
       "timeline": "10 business days",
-      "bestFor": "Ops teams drowning in manual tasks",
+      "bestFor": "Ops teams buried in manual tasks",
       "bestForShort": "Quick wins",
       "deliverables": [
-        "1 workflow automated OR 1 AI copilot deployed",
-        "Lightweight documentation + handover session"
+        "1 workflow automated or 1 AI copilot deployed",
+        "Lightweight documentation and a handover session"
       ],
-      "metrics": "Hours saved/week, faster response time",
+      "metrics": "Hours saved per week, faster response time",
       "multiSystem": "1 system",
       "documentation": "Lightweight"
     },
     "build": {
       "title": "Automation Build",
       "timeline": "4-6 weeks",
-      "bestFor": "Cross-tool automation with approvals & reporting",
+      "bestFor": "Cross-tool automation with approvals and reporting",
       "bestForShort": "Complex workflows",
       "deliverables": [
         "Multi-system workflow (CRM, helpdesk, invoicing)",
-        "Logging, alerts, and retry strategy included"
+        "Logging, alerts and a retry strategy included"
       ],
       "metrics": "Cycle-time reduction, fewer manual errors",
       "multiSystem": "Multiple",
@@ -466,35 +473,35 @@
     "mvp": {
       "title": "MVP Launch",
       "timeline": "6-10 weeks",
-      "bestFor": "Startups & SMEs launching a new product",
+      "bestFor": "Startups and SMEs launching a new product",
       "bestForShort": "New products",
       "deliverables": [
-        "MVP build, deploy, and analytics dashboard",
-        "Security, user roles, and compliance-ready setup"
+        "MVP build, deployment and analytics dashboard",
+        "Security baseline, user roles and data-handling notes"
       ],
       "metrics": "Time-to-market, user activation rate",
       "multiSystem": "Multiple",
       "documentation": "Full"
     },
-    "noPriceAnswer": "Every project is fixed-price and scoped in 48 hours, with no hourly surprises. We share the exact figure on a short scoping call."
+    "noPriceAnswer": "You get a written scope and a fixed quote within 48 hours of the scoping call. Work starts only after you approve both."
   },
   "mvpSection": {
     "title": "From idea to a",
     "titleHighlight": "live MVP",
     "titleAfter": " in weeks",
-    "subtitle": "Investor-ready AI/SaaS products, built lean. You own the code and IP, with compliance and analytics from day one.",
+    "subtitle": "AI and SaaS products, built lean and ready to demo to users and investors. You own the code and IP, with analytics from day one.",
     "points": [
-      "MVP build, deploy & analytics dashboard",
-      "You own the code & IP",
-      "GDPR & EU AI Act-ready"
+      "MVP build, deployment and analytics dashboard",
+      "You own the code and IP",
+      "Built with GDPR in mind"
     ],
     "cta": "See how MVP Launch works"
   },
   "trainingSection": {
-    "eyebrow": "Training · with our partners",
+    "eyebrow": "Training · led by a practitioner",
     "title": "Upskill your team on",
     "titleHighlight": "AI & automation",
-    "subtitle": "Hands-on training sessions, run with our training partners, that get your team building, governing and shipping AI safely. From half-day workshops to multi-week cohorts.",
+    "subtitle": "Hands-on sessions that get your team building, governing and shipping AI safely. From half-day workshops to multi-week cohorts.",
     "formats": [
       {
         "title": "Live workshops",
@@ -505,16 +512,13 @@
         "description": "Multi-week, build-alongside programmes."
       },
       {
-        "title": "Partner-delivered",
-        "description": "Content delivered with our training partners."
+        "title": "Led by a practitioner",
+        "description": "Sessions are led by Walid Ghouili, who also teaches computer science at university level, with guest trainers when a track needs one."
       }
     ],
     "cta": "Request a training session",
-    "secondaryCta": "Book a 15-min call",
+    "secondaryCta": "Request a 15-min call",
     "viewAll": "Explore AI, development and automation training",
-    "partnersLabel": "In partnership with",
-    "partnerPlaceholder": "Partner logo",
-    "partnersNote": "Partner logos are placeholders. Training partners will be named here once agreements are signed.",
     "requestInterest": "Training: AI & automation upskilling for my team"
   },
   "trainingPage": {
@@ -522,14 +526,14 @@
     "eyebrow": "Team training, four tracks",
     "headingPrefix": "AI, development and automation training ",
     "headingHighlight": "for your team",
-    "intro": "Practical, partner-delivered training across four tracks: AI and copilots, software development, automation and workflows, and AI governance. From half-day workshops to multi-week cohorts, built around your real work rather than slides.",
+    "intro": "Practical training across four tracks: AI and copilots, software development, automation and workflows, and AI governance. From half-day workshops to multi-week cohorts, built around your real work rather than slides.",
     "formatsHeading": "Ways to learn",
     "audience": {
       "heading": "Who it is for",
       "items": [
         {
           "title": "Ops and RevOps teams",
-          "description": "The people drowning in manual steps who want to automate them properly."
+          "description": "The people buried in manual steps who want to automate them properly."
         },
         {
           "title": "Product and engineering teams",
@@ -541,7 +545,7 @@
         },
         {
           "title": "Compliance and DPO stakeholders",
-          "description": "The people who have to sign off, brought in early rather than at the end."
+          "description": "The people who have to approve it, brought in early rather than at the end."
         }
       ]
     },
@@ -554,11 +558,11 @@
         },
         {
           "title": "We confirm a slot",
-          "description": "We check trainer availability and email you the slots we can confirm, within 48 hours."
+          "description": "We check availability and email you the slots we can confirm, within 48 hours."
         },
         {
-          "title": "Partner delivers",
-          "description": "A partner trainer runs the session on your agreed date, built around your real work and your tools."
+          "title": "We run the session",
+          "description": "Your trainer runs the session on the agreed date, built around your real work and your tools."
         }
       ]
     },
@@ -566,68 +570,44 @@
       "heading": "Training questions, answered",
       "items": [
         {
-          "question": "Do you train on-site or remotely?",
-          "answer": "Both. Workshops and cohorts run on-site at your office or fully remote, whichever suits your team."
+          "question": "Do you train on-site or remotely, and in which languages?",
+          "answer": "Both. Workshops and cohorts run on-site at your office or fully remote. Sessions, materials and questions are handled in English or French."
         },
         {
-          "question": "Which languages do you deliver in?",
-          "answer": "English and French. Sessions, materials and questions are handled in either language."
-        },
-        {
-          "question": "Is the content tailored to us?",
-          "answer": "Yes. Every session is scoped to your stack, your team's level and the outcomes you care about."
-        },
-        {
-          "question": "Do you certify attendees?",
-          "answer": "Not today. Sessions come with materials and a completion summary. If your team needs a formal certificate, tell us and we will say plainly whether a partner can provide one."
-        },
-        {
-          "question": "How many people can attend?",
-          "answer": "Workshops suit small groups. Cohorts run as multi-week programmes for a whole team. We right-size it on the scoping call."
-        },
-        {
-          "question": "How do we get started?",
-          "answer": "Request a training session or book a 15-minute call. We scope it with you and come back with a plan and a quote."
-        },
-        {
-          "question": "How do we book training?",
-          "answer": "Use Request training dates. Tell us which tracks you want, the format that suits your team, and two or three preferred dates. We reply with the slots we can confirm, within 48 hours."
-        },
-        {
-          "question": "Can we choose our own dates?",
-          "answer": "Yes. The request form takes two or three preferred dates plus an optional note on your wider timeframe. We hold the closest match we can staff and confirm it by email before anything is booked."
-        },
-        {
-          "question": "Which topics do you cover?",
-          "answer": "Four tracks: AI, software development, automation and workflows, and AI governance and compliance. Each track is shaped around your real work, so we drop or deepen individual topics to fit the team."
-        },
-        {
-          "question": "How do we become a training partner?",
-          "answer": "Use Become a training partner. Tell us what you deliver, your accreditations and which tracks you can co-deliver. We review every application and reply either way."
-        },
-        {
-          "question": "What is corporate AI training?",
-          "answer": "Corporate AI training is hands-on upskilling that teaches your team to use AI, automation and modern development safely inside your real workflows, covering practical tools alongside AI governance and compliance, rather than generic theory."
-        },
-        {
-          "question": "How long is a workshop or a cohort?",
-          "answer": "Workshops run as focused half-day or full-day sessions for a small group. Cohorts run as multi-week, build-alongside programmes for a whole team. We right-size the length to your team's level on the scoping call."
-        },
-        {
-          "question": "How much does corporate AI training cost?",
-          "answer": "Training is priced per programme, based on the tracks, format and group size, and agreed in writing before booking. Tell us your tracks and preferred dates and we come back with a fixed quote, within 48 hours."
+          "question": "Which topics do you cover, and is the content tailored to us?",
+          "answer": "Four tracks: AI, software development, automation and workflows, and AI governance. Every session is scoped to your tools, your team's level and the outcomes you care about, so we drop or deepen individual topics to fit."
         },
         {
           "question": "Workshop or cohort: which format suits my team?",
-          "answer": "Choose a workshop for a small group that needs one focused skill in a single session. Choose a cohort when a whole team needs durable capability built over several weeks alongside their real work."
+          "answer": "Choose a workshop for a small group that needs one focused skill in a half-day or full-day session. Choose a cohort when a whole team needs lasting capability, built over several weeks alongside their real work. We settle the length and the group size with you on the scoping call."
+        },
+        {
+          "question": "How do we book, and can we choose our own dates?",
+          "answer": "Use Request training dates. Tell us the tracks, the format and two or three preferred dates. We reply within 48 hours with the slots we can confirm, and nothing is booked until you confirm by email."
+        },
+        {
+          "question": "How much does training cost?",
+          "answer": "Training is priced per programme, based on the tracks, the format and the group size, and agreed in writing before booking. Tell us your tracks and preferred dates and we come back with a fixed quote within 48 hours."
+        },
+        {
+          "question": "Who leads the sessions?",
+          "answer": "Sessions are led by Walid Ghouili, who also teaches computer science at university level, with guest trainers when a track needs one. You meet your trainer on the scoping call, before anything is booked."
+        },
+        {
+          "question": "Do you certify attendees?",
+          "answer": "Not today. Sessions come with materials and a completion summary. We are not an accredited certification body, and we will say so plainly if your team needs a formal certificate."
+        },
+        {
+          "question": "How do we become a training partner?",
+          "answer": "No training partner is signed today. The invitation is open: use Become a training partner, tell us what you deliver and which tracks you could co-deliver. We read every application and reply either way."
         }
       ]
     },
-    "finalHeading": "Ready to upskill your team?",
+    "finalHeading": "Ready to train your team?",
     "finalText": "Tell us your tools, your team and what you want them to be able to do. We come back with a training plan and a quote, with no obligation.",
     "schema": {
       "serviceName": "AI, development and automation training for teams",
-      "serviceDescription": "Partner-delivered, hands-on training for European teams across four tracks: AI copilots and LLM applications, modern software development, cross-tool automation, and AI governance under the EU AI Act and GDPR. Available as workshops or multi-week cohorts, on-site or remote, in English and French."
+      "serviceDescription": "Hands-on training for teams in Europe and Africa across four tracks: AI copilots and LLM applications, software development, cross-tool automation, and AI governance under the EU AI Act and GDPR. Workshops or multi-week cohorts, on-site or remote, in English and French."
     },
     "ctaPrimary": "Request training dates",
     "ctaPartner": "Become a training partner",
@@ -639,12 +619,12 @@
           "title": "AI",
           "description": "Get your team building with LLMs properly, from first copilot to something you would put in front of a customer.",
           "topics": [
-            "Copilots your team will actually use",
+            "Copilots your team will really use",
             "LLM fundamentals for builders",
             "RAG assistants over your own documents",
             "Agents, tool use and evaluation"
           ],
-          "outcome": "Ship a copilot or assistant your team trusts, and judge whether its answers are good enough to use."
+          "outcome": "ship a copilot or assistant your team trusts, and judge whether its answers are good enough to use."
         },
         {
           "title": "Software development",
@@ -655,7 +635,7 @@
             "Testing that catches real bugs",
             "Shipping, releases and rollback"
           ],
-          "outcome": "Take a product idea to a tested, deployable build without accumulating a codebase nobody wants to touch."
+          "outcome": "take a product idea to a tested, deployable build without ending up with a codebase nobody wants to touch."
         },
         {
           "title": "Automation and workflows",
@@ -666,18 +646,18 @@
             "Monitoring, alerts and retries",
             "Choosing what to automate first"
           ],
-          "outcome": "Automate a real cross-tool workflow with approvals, alerts and a retry path when it fails."
+          "outcome": "automate a real cross-tool workflow with approvals, alerts and a retry path when it fails."
         },
         {
           "title": "AI governance and compliance",
-          "description": "Adopt AI in a way your DPO and your board can both sign off, with the paperwork that survives an audit.",
+          "description": "Adopt AI with the risks named and written down, so your DPO and your board know what they are approving.",
           "topics": [
             "The EU AI Act in practice",
             "GDPR-safe AI adoption",
             "Risk assessment and classification",
-            "Documentation an auditor accepts"
+            "Documentation for your compliance file"
           ],
-          "outcome": "Classify an AI use case, run the risk assessment and produce documentation your DPO will accept."
+          "outcome": "classify an AI use case, run the risk assessment and write it up for your DPO to review."
         }
       ],
       "tablistLabel": "Training tracks",
@@ -696,38 +676,28 @@
           "We reply within 48 hours",
           "Nothing is booked until you confirm",
           "No cost and no obligation"
-        ],
-        "trustBadges": [
-          "No obligation",
-          "Nothing booked until you confirm",
-          "No cost to request"
         ]
       },
       "partner": {
         "title": "Become a training partner",
-        "description": "Tell us what you deliver and which tracks you can co-deliver with us.",
+        "description": "An open invitation. Tell us what you deliver and which tracks you could co-deliver with us.",
         "submit": "Send application",
         "submitting": "Sending",
         "successTitle": "Application received",
-        "successBody": "We review every application and will reply either way.",
+        "successBody": "We read every application and reply either way.",
         "successDetails": [
-          "We review applications weekly",
+          "We read every application",
           "We reply whether or not there is a fit",
           "Your details are not shared with third parties"
-        ],
-        "trustBadges": [
-          "Reviewed weekly",
-          "We reply either way",
-          "Details not shared"
         ]
       },
       "fields": {
         "name": "Your name",
         "workEmail": "Work email",
         "company": "Company",
-        "tracks": "Which tracks are you interested in",
+        "tracks": "Which tracks are you interested in?",
         "tracksHint": "Select all that apply",
-        "coDeliverTracks": "Which tracks can you co-deliver",
+        "coDeliverTracks": "Which tracks could you co-deliver?",
         "format": "Preferred format",
         "teamSize": "Approximate team size",
         "teamSizeHint": "A rough number is fine",
@@ -740,7 +710,7 @@
         "timeframeHint": "Optional. For example, any week in March, or after our product launch.",
         "notes": "Anything else",
         "notesHint": "Optional. Tell us about the team, the tools or the outcome you want.",
-        "organization": "Organization",
+        "organization": "Organisation",
         "contactName": "Contact name",
         "email": "Email",
         "delivers": "What you deliver",
@@ -768,11 +738,13 @@
         "emailRequired": "Please enter your email",
         "emailInvalid": "Please enter a valid email address",
         "companyRequired": "Please tell us your company",
-        "organizationRequired": "Please tell us your organization",
+        "organizationRequired": "Please tell us your organisation",
         "tracksRequired": "Please select at least one track",
-        "deliversRequired": "Please tell us what you deliver"
+        "deliversRequired": "Please tell us what you deliver",
+        "teamSizeInvalid": "Team size must be a whole number, 1 or more",
+        "datePast": "Please choose today or a later date"
       },
-      "consent": "We use your details only to answer this enquiry. See our Privacy Policy.",
+      "consent": "We use your details only to answer this enquiry.",
       "close": "Close",
       "groups": {
         "about": "About you",
@@ -787,57 +759,35 @@
     "partnerLinkPrefix": "Are you a training provider?",
     "partnerLinkCta": "Become a partner",
     "partnerStrip": {
-      "heading": "Deliver training with InnoviaBurst",
-      "body": "We co-deliver with training centres and practitioner-led providers. Tell us what you deliver and we will review it."
+      "heading": "An open invitation to training providers",
+      "body": "No training partner is signed today. If you run practitioner-led training and would like to co-deliver a track, tell us what you deliver. We reply either way."
     },
-    "vetting": {
-      "heading": "How we vet partners",
-      "intro": "We have not published partner names yet. Here is the standard every partner has to meet before they appear on this page.",
-      "items": [
-        {
-          "title": "Practitioner-led",
-          "description": "Sessions are run by people who do the work, not career trainers reading a deck."
-        },
-        {
-          "title": "Vetted for delivery quality",
-          "description": "We sit in on a session and review materials before a partner delivers for a client."
-        },
-        {
-          "title": "Named once agreements are signed",
-          "description": "No logo appears here until the agreement is in place and the partner agrees to be named."
-        }
-      ],
-      "compliance": [
-        "Governance track built around the EU AI Act and GDPR",
-        "Board- and DPO-oriented materials"
-      ],
-      "reassurance": "You will meet your lead trainer on the scoping call, before anything is booked."
-    }
+    "trainerLine": "Sessions are led by Walid Ghouili, who also teaches computer science at university level, with guest trainers when a track needs one."
   },
   "trust": {
-    "title": "Trust &",
-    "titleHighlight": "Compliance",
-    "subtitle": "Security and compliance aren't afterthoughts. They're built in, not bolted on.",
+    "title": "Trust and",
+    "titleHighlight": "compliance",
+    "subtitle": "What we do with your data, stated plainly.",
     "requestPack": "Request the Trust Pack",
-    "viewPage": "View full Trust & Compliance page",
-    "viewPolicy": "View full policy",
+    "viewPage": "View the Trust and compliance page",
+    "viewPolicy": "View the full policy",
     "disclaimer": "Not legal advice. For compliance questions, consult a qualified legal professional.",
     "items": {
       "access": {
         "title": "Least-privilege access",
-        "description": "Role-based access by default. We only request the permissions essential to your scoped delivery."
+        "description": "Role-based access by default. We only request the permissions your scoped delivery needs."
       },
       "subprocessors": {
         "title": "Sub-processor transparency",
-        "description": "Full visibility into tools and services involved. Material changes notified with reasonable notice."
+        "description": "The website's sub-processors are public. Your project's list is in your DPA."
       },
       "retention": {
-        "title": "Retention & deletion",
-        "description": "Project data retained only for delivery + 30 days. Returned or deleted on request."
+        "title": "Retention and deletion",
+        "description": "Project data is deleted or returned at the end of the project unless we agree otherwise."
       },
       "incident": {
         "title": "Incident readiness",
-        "description": "Documented incident response process. Client notification for any events affecting your data."
+        "description": "An incident process, and we notify you of any event that affects your data."
       },
       "dpa": {
         "title": "DPA on request",
@@ -845,24 +795,24 @@
       },
       "ai": {
         "title": "AI transparency",
-        "description": "Clear disclosure where AI is used. Human review checkpoints for sensitive or high-impact outputs."
+        "description": "Clear disclosure where AI is used. Human review on high-impact or sensitive steps."
       }
     }
   },
   "contact": {
     "title": "Ready to automate",
     "titleHighlight": "this month",
-    "subtitle": "Tell us about your workflow challenge. We'll respond with a clear scope within 48 hours.",
+    "subtitle": "Tell us about your workflow. You get a written scope and a fixed quote within 48 hours of the scoping call. Work starts only after you approve both.",
     "responseTime": "We reply within 48 hours",
     "primaryCta": "Get a fixed scope in 48h",
     "emailCta": "Email us directly",
-    "bookCall": "Book a call",
+    "bookCall": "Request a call",
     "emailUs": "Email us",
     "formTitle": "Or tell us about your project"
   },
   "footer": {
     "booking": {
-      "cta": "Book a 15-min call"
+      "cta": "Request a 15-min call"
     },
     "closing": {
       "kicker": "Next",
@@ -885,13 +835,13 @@
       "automations": "Automations",
       "mvp": "MVP development",
       "training": "Team training",
-      "trust": "Trust & Compliance",
+      "trust": "Trust and compliance",
       "subprocessors": "Sub-processors",
       "resources": "Resources",
       "contact": "Contact",
-      "privacy": "Privacy Policy",
-      "cookies": "Cookie Policy",
-      "terms": "Terms of Service",
+      "privacy": "Privacy policy",
+      "cookies": "Cookie policy",
+      "terms": "Terms of service",
       "accessibility": "Accessibility",
       "about": "About"
     },
@@ -909,12 +859,12 @@
   },
   "solutions": {
     "title": "Top",
-    "titleHighlight": "Workflows",
-    "subtitle": "Common automation patterns we build.",
+    "titleHighlight": "workflows",
+    "subtitle": "Common automation patterns we build. Example workflows, not client case studies.",
     "whatItFixes": "What it fixes",
     "typicalTools": "Typical tools",
     "exampleKpi": "Example KPI",
-    "cta": "See full Automations Library",
+    "cta": "See the full automation library",
     "categoriesLabel": "Workflow categories",
     "categories": {
       "revenue": {
@@ -926,43 +876,43 @@
         "hint": "Answer faster, and stop re-answering the same questions."
       },
       "ops": {
-        "label": "Ops & finance",
+        "label": "Ops and finance",
         "hint": "Close the loop on everything that follows the signature."
       }
     },
     "items": {
       "leadToMeeting": {
-        "title": "Lead-to-Meeting Routing",
+        "title": "Lead-to-meeting routing",
         "fixes": "Hot leads sit unassigned, follow-ups are delayed, and prospects go cold.",
         "tools": "HubSpot, Slack, Calendly, Webhook",
         "kpi": "Faster response to new leads"
       },
       "demoQualification": {
-        "title": "Demo Request Qualification & Routing",
+        "title": "Demo request qualification and routing",
         "fixes": "Low-context requests waste sales time. Good-fit leads wait too long.",
         "tools": "HubSpot, Slack, Calendly, Gmail",
         "kpi": "More qualified calls, fewer no-shows"
       },
       "supportTriage": {
-        "title": "AI Support Triage + Draft Reply",
+        "title": "AI support triage and draft reply",
         "fixes": "Repetitive tickets and manual routing slow teams and break SLAs.",
         "tools": "Zendesk, Slack, OpenAI, Notion",
         "kpi": "Faster first response"
       },
       "dunning": {
-        "title": "Smart Dunning + CRM Sync",
+        "title": "Smart dunning and CRM sync",
         "fixes": "Failed payments cause churn and revenue leakage. Follow-up is manual.",
         "tools": "Stripe, HubSpot, Gmail, Slack",
         "kpi": "Higher recovery rate, fewer manual chases"
       },
       "onboarding": {
-        "title": "Sales-to-Onboarding Handoff",
-        "fixes": "Post-sale steps get missed, delaying time-to-value and increasing churn.",
+        "title": "Sales-to-onboarding handoff",
+        "fixes": "Post-sale steps get missed, which delays the first results and increases churn.",
         "tools": "HubSpot, Notion, Slack, Gmail",
         "kpi": "Fewer onboarding misses, faster activation"
       },
       "knowledgeBase": {
-        "title": "AI Knowledge Base Builder",
+        "title": "AI knowledge base builder",
         "fixes": "Knowledge is scattered, answers repeat, and onboarding is painfully slow.",
         "tools": "Notion, Zendesk, OpenAI, Slack",
         "kpi": "Fewer repetitive tickets"
@@ -998,9 +948,9 @@
       "namePlaceholder": "Name (optional)"
     },
     "consent": {
-      "full": "I agree to receive occasional updates on automation insights, templates, and InnoviaBurst services. Unsubscribe anytime.",
-      "short": "Send me automation tips and updates. Unsubscribe anytime.",
-      "linkLabel": "Privacy Policy"
+      "full": "I agree to receive occasional emails from InnoviaBurst about automation, new templates and our services. We add you by hand and you can ask us to stop at any time.",
+      "short": "Send me automation notes and updates. We add you by hand and you can ask us to stop at any time.",
+      "linkLabel": "Privacy policy"
     },
     "cta": {
       "subscribe": "Subscribe",
@@ -1016,15 +966,15 @@
       "emailInvalid": "Please enter a valid email address.",
       "consentRequired": "Please agree to receive emails to continue.",
       "generic": "Something went wrong. Please try again.",
-      "alreadySubscribed": "You're already on the list!"
+      "alreadySubscribed": "You are already on the list."
     }
   },
   "automationsPage": {
     "title": "Automation",
-    "titleHighlight": "Library",
-    "subtitle": "Example workflows we build. Each shows delivery time, tools and the kind of impact to expect.",
-    "metaTitle": "AI Workflow Automation Library | InnoviaBurst",
-    "metaDescription": "Browse 10 example automations for Sales, Ops, Support, Finance and Knowledge teams. See workflows, tools and delivery times.",
+    "titleHighlight": "library",
+    "subtitle": "Each example shows the tools involved, a typical delivery time and what the workflow is meant to improve.",
+    "metaTitle": "AI workflow automation library | InnoviaBurst",
+    "metaDescription": "Browse 10 example automations for sales, ops, support, finance and knowledge teams. See the workflow steps, the tools involved and delivery times.",
     "backToHome": "Back to home",
     "searchPlaceholder": "Search automations...",
     "sort": "Sort",
@@ -1038,8 +988,6 @@
     "filterTools": "Tools",
     "filterDelivery": "Delivery time",
     "filterIndustry": "Industry",
-    "weeks": "weeks",
-    "weeksPlus": "4+ weeks",
     "close": "Close",
     "clearFilters": "Clear filters",
     "clearAll": "Clear all",
@@ -1065,20 +1013,20 @@
     "card": {
       "quickView": "Quick view",
       "requestBuild": "Request this build",
-      "exampleImpact": "EXAMPLE IMPACT"
+      "exampleImpact": "Example impact"
     },
     "quickView": {
       "close": "Close",
       "outcome": "Outcome",
-      "problem": "The Problem",
-      "workflowSteps": "Workflow Steps",
-      "toolsInvolved": "Tools Involved",
-      "typicalInputs": "Typical Inputs",
+      "problem": "The problem",
+      "workflowSteps": "Workflow steps",
+      "toolsInvolved": "Tools involved",
+      "typicalInputs": "Typical inputs",
       "outputs": "Outputs",
       "inputs": [
-        "Trigger event/form",
+        "Trigger event or form",
         "Source data",
-        "Rules/criteria"
+        "Rules and criteria"
       ],
       "outputsList": [
         "Automated actions",
@@ -1087,13 +1035,13 @@
       ]
     },
     "cta": {
-      "title": "Don't see your workflow?",
-      "subtitle": "We build custom automations tailored to your exact tools and processes.",
+      "title": "Can't see your workflow?",
+      "subtitle": "We build custom automations around your tools and your processes.",
       "button": "Request a custom build"
     },
     "faq": {
       "heading": "AI automation, answered",
-      "intro": "Workflow automation connects the tools your team already uses so repetitive steps run without manual handling, with a full audit trail. Here is how we approach it.",
+      "intro": "Workflow automation connects the tools your team already uses so repetitive steps run without manual handling, with each step logged. Here is how we approach it.",
       "items": [
         {
           "q": "What is workflow automation for SMEs?",
@@ -1101,26 +1049,26 @@
         },
         {
           "q": "How long does it take to automate a workflow?",
-          "a": "A single workflow ships in about 10 business days through the AI Ops Sprint. Production-grade automation across three to five tools takes four to six weeks through the Automation Build. Both are fixed-scope and agreed before any work starts."
+          "a": "A single workflow ships in 10 business days through the AI Ops Sprint. Automation across three to five tools takes 4 to 6 weeks through the Automation Build. In both cases the scope is agreed before work starts."
         },
         {
           "q": "Which tools can you connect?",
-          "a": "We work with the tools most small and mid-sized teams already run, including HubSpot, Salesforce, Slack, Google Workspace, Microsoft 365, Notion, Zendesk, Xero and Zapier or Make. If your stack is not listed, we scope the integration on a short call."
+          "a": "We can integrate the tools most small and mid-sized teams already run, including HubSpot, Salesforce, Slack, Google Workspace, Microsoft 365, Notion, Zendesk, Xero and Zapier or Make. If your stack is not listed, we check the integration on a short call."
         },
         {
-          "q": "Is AI automation GDPR and EU AI Act ready?",
-          "a": "Every build is GDPR-by-design with least-privilege access, clear data-retention notes, and a complete audit trail. Work is scoped to stay clear of prohibited EU AI Act use cases."
+          "q": "How do you handle GDPR and the EU AI Act?",
+          "a": "We build with GDPR in mind and we say what we do: a DPA on request, EU Standard Contractual Clauses where required, least-privilege access, logging where needed, and human review on high-impact or sensitive steps. Project data is deleted or returned at the end of the project unless we agree otherwise. We hold no certification, and we do not take on use cases the EU AI Act prohibits."
         },
         {
           "q": "AI Ops Sprint vs Automation Build: which do I need?",
-          "a": "Choose the AI Ops Sprint to automate one workflow or ship one AI copilot in about 10 business days, ideal for a quick proof of value. Choose the Automation Build for production-grade automation across three to five connected tools, with approvals, monitoring and error handling, over four to six weeks."
+          "a": "Choose the AI Ops Sprint to automate one workflow or ship one AI copilot in 10 business days, a quick way to prove the value. Choose the Automation Build for automation across three to five connected tools, with approvals, monitoring and error handling, over 4 to 6 weeks."
         }
       ]
     },
     "items": {
       "leadToMeeting": {
-        "title": "Lead-to-Meeting Routing",
-        "outcome": "Route leads instantly + book meetings faster",
+        "title": "Lead-to-meeting routing",
+        "outcome": "Route leads instantly and book meetings faster",
         "problem": "Leads sit unassigned, follow-ups are slow, and hot prospects drop before a rep responds.",
         "steps": [
           "Lead captured (website form / Typeform)",
@@ -1131,11 +1079,12 @@
           "Send booking link + smart follow-up email",
           "Start SLA timer + create follow-up task"
         ],
-        "kpi": "EXAMPLE: faster response to new leads"
+        "kpi": "Example: faster response to new leads",
+        "industry": "B2B / SaaS"
       },
       "aiSupportTriage": {
-        "title": "AI Support Triage + Draft Reply",
-        "outcome": "Auto-prioritise tickets + draft responses with AI",
+        "title": "AI support triage and draft reply",
+        "outcome": "Prioritise tickets automatically and draft replies with AI",
         "problem": "Support teams waste time reading, routing, and replying to repetitive tickets while SLAs slip.",
         "steps": [
           "New ticket/email received",
@@ -1145,10 +1094,11 @@
           "Post summary in Slack + request approval for high-risk cases",
           "Start SLA tracking + escalate if overdue"
         ],
-        "kpi": "EXAMPLE: faster first response on routine tickets"
+        "kpi": "Example: faster first response on routine tickets",
+        "industry": "SaaS / Services"
       },
       "stripeDunning": {
-        "title": "Stripe Payment Failed → Smart Dunning + CRM Update",
+        "title": "Stripe payment failed → smart dunning and CRM update",
         "outcome": "Recover revenue automatically when payments fail",
         "problem": "Failed payments cause churn and revenue leakage. Teams follow up manually and inconsistently.",
         "steps": [
@@ -1160,12 +1110,13 @@
           "Retry logic + stop sequence on success",
           "Weekly recovery report generated"
         ],
-        "kpi": "EXAMPLE: reduce failed-payment churn and save hours of manual chasing"
+        "kpi": "Example: reduce failed-payment churn and save hours of manual chasing",
+        "industry": "SaaS / E-commerce"
       },
       "shopifyFulfillment": {
-        "title": "Shopify Order → Fulfillment + Ops Dashboard",
-        "outcome": "Automate fulfillment steps and keep ops visible",
-        "problem": "Orders require manual coordination across fulfillment, notifications, and internal tracking.",
+        "title": "Shopify order → fulfilment and ops dashboard",
+        "outcome": "Automate fulfilment steps and keep ops visible",
+        "problem": "Orders need manual coordination across fulfilment, notifications and internal tracking.",
         "steps": [
           "New order created in Shopify",
           "Validate address + flags (fraud/high value/backorder)",
@@ -1175,11 +1126,12 @@
           "Update dashboard + exceptions list",
           "Escalate if fulfillment SLA breached"
         ],
-        "kpi": "EXAMPLE: fewer fulfillment mistakes + faster internal coordination"
+        "kpi": "Example: fewer fulfilment mistakes and faster internal coordination",
+        "industry": "Retail / E-commerce"
       },
       "invoiceReminder": {
-        "title": "Invoice & Reminder Automation + Weekly Finance Report",
-        "outcome": "Automate reminders + give founders weekly cash visibility",
+        "title": "Invoice reminders and weekly finance report",
+        "outcome": "Automate reminders and give founders a weekly view of cash",
         "problem": "Invoices go unpaid because reminders and status tracking are manual and inconsistent.",
         "steps": [
           "Daily scan of unpaid invoices",
@@ -1189,10 +1141,11 @@
           "Update CRM status + next action date",
           "Generate weekly finance summary report"
         ],
-        "kpi": "EXAMPLE: fewer overdue invoices and less manual chasing"
+        "kpi": "Example: fewer overdue invoices and less manual chasing",
+        "industry": "Services / B2B"
       },
       "recruitmentPipeline": {
-        "title": "Recruitment Pipeline Automation",
+        "title": "Recruitment pipeline automation",
         "outcome": "From candidate form → scheduling → team updates",
         "problem": "Hiring coordination is slow: CVs scattered, scheduling takes forever, and updates get missed.",
         "steps": [
@@ -1204,11 +1157,12 @@
           "Generate interview kit + scoring template",
           "Track status changes + reminders"
         ],
-        "kpi": "EXAMPLE: cut scheduling time and keep pipeline consistent"
+        "kpi": "Example: cut scheduling time and keep pipeline consistent",
+        "industry": "Startups / SMEs"
       },
       "salesHandoff": {
-        "title": "Sales Handoff → Onboarding Checklist Automation",
-        "outcome": "Prevent churn by making handoffs deterministic",
+        "title": "Sales handoff → onboarding checklist",
+        "outcome": "Prevent churn by making handoffs predictable",
         "problem": "After a deal closes, onboarding steps are missed, causing delays and early churn risk.",
         "steps": [
           "Deal marked Closed Won in CRM",
@@ -1219,10 +1173,11 @@
           "Start onboarding SLA + escalate blockers",
           "Weekly onboarding status digest"
         ],
-        "kpi": "EXAMPLE: fewer onboarding misses + faster time-to-value"
+        "kpi": "Example: fewer onboarding misses and faster first results",
+        "industry": "B2B / SaaS"
       },
       "demoQualification": {
-        "title": "Website Demo Requests → Qualification → Routing",
+        "title": "Website demo requests → qualification → routing",
         "outcome": "Qualify requests instantly and route to the right person",
         "problem": "Demo requests arrive with low context. Teams waste time on unqualified calls or slow response.",
         "steps": [
@@ -1234,10 +1189,11 @@
           "Notify Slack with score + suggested agenda",
           "No-show follow-up automation"
         ],
-        "kpi": "EXAMPLE: increase qualified calls and reduce no-shows"
+        "kpi": "Example: increase qualified calls and reduce no-shows",
+        "industry": "B2B / Agencies"
       },
       "execOpsDigest": {
-        "title": "Weekly Exec Ops Digest (KPIs + Blockers) to Slack/Email",
+        "title": "Weekly exec ops digest (KPIs and blockers) to Slack or email",
         "outcome": "Leadership visibility without manual reporting",
         "problem": "Managers spend hours compiling updates. Leadership lacks a single weekly view of ops health.",
         "steps": [
@@ -1248,10 +1204,11 @@
           "Create follow-up tasks for top blockers",
           "Archive report for audit trail"
         ],
-        "kpi": "EXAMPLE: weekly reporting compiled without manual work"
+        "kpi": "Example: weekly reporting compiled without manual work",
+        "industry": "Startups / SMEs"
       },
       "aiKnowledgeBase": {
-        "title": "AI Knowledge Base Builder (Tickets/Docs → FAQ Suggestions)",
+        "title": "AI knowledge base builder (tickets and docs → FAQ suggestions)",
         "outcome": "Keep docs fresh and reduce repetitive support load",
         "problem": "Knowledge is scattered and outdated. Support answers repeat, and onboarding is slow.",
         "steps": [
@@ -1262,13 +1219,25 @@
           "Publish after approval",
           "Notify team + track usage/feedback"
         ],
-        "kpi": "EXAMPLE: reduce repetitive tickets and speed onboarding"
+        "kpi": "Example: reduce repetitive tickets and speed onboarding",
+        "industry": "SaaS / Services"
       }
+    },
+    "exampleNote": "Example workflows, not client case studies.",
+    "worksLink": "See the products and client projects we have delivered",
+    "delivery": {
+      "sprint": "10 business days",
+      "build": "4–6 weeks"
+    },
+    "toolNotes": {
+      "or": "or",
+      "optional": "optional",
+      "kb": "KB"
     }
   },
   "comingSoon": {
     "seo": {
-      "title": "Coming Soon | InnoviaBurst",
+      "title": "Coming soon | InnoviaBurst",
       "description": "This page is not ready yet."
     },
     "skipLink": "Skip to main content",
@@ -1277,23 +1246,23 @@
       "title": "This page is not ready yet",
       "description": "We are still putting it together. In the meantime, browse what is already live.",
       "backCta": "Back to home",
-      "bookCta": "Book a 15-min call"
+      "bookCta": "Request a 15-min call"
     }
   },
   "trustPage": {
     "seo": {
-      "title": "Trust & Compliance | InnoviaBurst",
-      "description": "How InnoviaBurst protects your data: Trust Pack, DPA and sub-processor list on request, Standard Contractual Clauses, retention, incident response and AI oversight."
+      "title": "Trust and compliance | InnoviaBurst",
+      "description": "How InnoviaBurst handles your data: DPA and Trust Pack on request, Standard Contractual Clauses where required, retention, incidents and AI oversight."
     },
     "backToHome": "Back to home",
     "badge": "Europe and Africa",
-    "title": "Trust &",
-    "titleHighlight": "Compliance",
-    "subtitle": "How we protect your data and deliver with confidence. Plain English, no legal jargon.",
-    "trustPackAvailable": "We can share a Trust Pack (PDF), DPA, and sub-processor list on request.",
-    "primaryCta": "Book a call",
+    "title": "Trust and",
+    "titleHighlight": "compliance",
+    "subtitle": "How we protect your data and deliver with confidence.",
+    "trustPackAvailable": "The Trust Pack (PDF), the DPA, your project's sub-processor list and our security questionnaire answers are prepared and sent on request.",
+    "primaryCta": "Request a call",
     "requestTrustPack": "Request the Trust Pack",
-    "requestDpa": "Request DPA / Security questionnaire",
+    "requestDpa": "Request the DPA or security questionnaire",
     "heroTags": [
       "DPA on request",
       "Sub-processors",
@@ -1303,13 +1272,13 @@
       "AI oversight"
     ],
     "trustPackHighlights": {
-      "title": "Trust pack highlights",
+      "title": "Trust Pack highlights",
       "items": [
         "DPA on request for processor engagements",
-        "Sub-processor list on request, with change notifications",
+        "Website sub-processors are public, your project's list is in your DPA",
         "EU Standard Contractual Clauses where required",
-        "Retention and deletion on completion unless agreed otherwise",
-        "AI transparency with human oversight"
+        "Project data deleted or returned at the end of the project",
+        "Human review on high-impact or sensitive steps"
       ]
     },
     "toc": {
@@ -1317,11 +1286,12 @@
       "trustPack": "Trust Pack at a glance",
       "security": "Security posture",
       "subprocessors": "Sub-processors",
-      "contracts": "Contracts & DPA",
+      "contracts": "Contracts and DPA",
       "transfers": "International transfers",
       "ai": "AI oversight",
       "dpia": "DPIA support",
-      "contact": "Contact"
+      "contact": "Contact",
+      "tocLabel": "Trust and compliance table of contents"
     },
     "trustPack": {
       "title": "Trust Pack at a glance",
@@ -1334,8 +1304,8 @@
         },
         "subprocessors": {
           "title": "Sub-processor transparency",
-          "subtitle": "We disclose tools that may process data and notify material changes.",
-          "detail": "Sub-processor list available on request."
+          "subtitle": "We name the tools that may process data and tell you about material changes.",
+          "detail": "The website's sub-processors are public. Your project's list is in your DPA."
         },
         "transfers": {
           "title": "International transfers safeguarded",
@@ -1343,19 +1313,19 @@
           "detail": "Agreed with you in the DPA."
         },
         "retention": {
-          "title": "Retention & deletion",
-          "subtitle": "We delete or return project data on completion unless agreed otherwise.",
-          "detail": "Clear retention expectations."
+          "title": "Retention and deletion",
+          "subtitle": "Project data is deleted or returned at the end of the project unless we agree otherwise.",
+          "detail": "Stated in your DPA."
         },
         "incident": {
           "title": "Incident response",
-          "subtitle": "Documented incident handling and client notification approach.",
+          "subtitle": "Documented incident handling, and we notify you when an incident affects your data.",
           "detail": "Process shared on request."
         },
         "ai": {
           "title": "AI transparency",
-          "subtitle": "Human oversight for sensitive decisions and clear disclosure when AI is used.",
-          "detail": "Logging and review where needed."
+          "subtitle": "Human review on high-impact or sensitive steps.",
+          "detail": "Clear disclosure when AI is used. Logging where needed."
         }
       }
     },
@@ -1367,7 +1337,7 @@
           "title": "Least-privilege access",
           "bullets": [
             "Access limited to people working on your project",
-            "Credentials rotated / revoked when work ends"
+            "Credentials rotated or revoked when work ends"
           ]
         },
         "accessControl": {
@@ -1378,79 +1348,78 @@
           ]
         },
         "auditLogging": {
-          "title": "Audit & logging",
+          "title": "Audit and logging",
           "bullets": [
             "Operational logs to support troubleshooting and accountability",
-            "We can share logging approach in the Trust Pack"
+            "Our logging approach is described in the Trust Pack"
           ]
         },
         "secureEnvs": {
           "title": "Secure environments",
           "bullets": [
-            "Separated environments for dev/test/prod where relevant",
-            "Secrets handled via environment variables / secret storage patterns"
+            "Separate development, test and production environments where relevant",
+            "Secrets kept in environment variables or secret storage"
           ]
         },
         "retention": {
-          "title": "Retention & deletion",
+          "title": "Retention and deletion",
           "bullets": [
-            "Delete or return client data after completion (unless agreed otherwise)",
-            "Full deletion available on request"
+            "Project data is deleted or returned at the end of the project unless we agree otherwise.",
+            "Earlier deletion on request"
           ]
         },
         "incident": {
           "title": "Incident response",
           "bullets": [
             "Documented incident response process",
-            "Client notification for security incidents affecting your data"
+            "Client notification for security incidents that affect your data"
           ]
         }
       }
     },
     "subprocessors": {
       "title": "Sub-processors",
-      "subtitle": "We're transparent about tools and services that may process data:",
+      "subtitle": "We are open about the tools and services that may process data:",
       "bullets": [
-        "Sub-processor list available on request",
+        "The website's sub-processors are public. Your project's list is in your DPA.",
         "We notify clients of material changes with reasonable notice"
       ],
       "card": {
-        "title": "Sub-processor transparency",
-        "subtitle": "View the current list and stay notified of updates.",
-        "link": "View full list"
+        "title": "Website sub-processors",
+        "subtitle": "The public list for this website.",
+        "link": "View the list"
       }
     },
     "contracts": {
-      "title": "Contracts & DPA",
-      "subtitle": "We sign a Data Processing Agreement (DPA) when acting as a processor for your data.",
+      "title": "Contracts and DPA",
+      "subtitle": "We sign a data processing agreement (DPA) when we act as a processor for your data.",
       "items": [
         "Confidentiality commitments for those handling data",
         "Security measures appropriate to the processing",
         "Support for data subject requests where relevant",
         "Breach notification terms and cooperation",
         "Sub-processor controls and transparency",
-        "Deletion or return of data on completion"
+        "Deletion or return of data at the end of the project"
       ]
     },
     "transfers": {
       "title": "International transfers",
-      "subtitle": "For cross-border transfers, we can use modern standard safeguards when applicable:",
+      "subtitle": "For cross-border transfers, we use standard safeguards where they apply:",
       "sccs": "EU Standard Contractual Clauses (Decision (EU) 2021/914)",
-      "ukAddendum": "UK Addendum, where UK data protection law applies to you",
-      "note": "We'll align transfer safeguards with your contractual and regulatory context."
+      "note": "We align transfer safeguards with your contractual and regulatory context."
     },
     "ai": {
-      "title": "AI transparency & human oversight",
-      "subtitle": "We design AI features with appropriate oversight and clear disclosure:",
+      "title": "AI transparency and human oversight",
+      "subtitle": "We design AI features with oversight and clear disclosure:",
       "items": [
         "Clear disclosure when AI is involved in processing or decision support",
-        "Human review for high-impact or sensitive use cases",
-        "Logging/audit trails for review where appropriate"
+        "Human review on high-impact or sensitive steps",
+        "Logging for later review where needed"
       ]
     },
     "dpia": {
       "title": "DPIA support",
-      "subtitle": "If your project requires a DPIA, we can provide the technical details you need:",
+      "subtitle": "If your project requires a data protection impact assessment (DPIA), we provide the technical details you need:",
       "items": [
         "System architecture overview",
         "Data flows and processing purposes",
@@ -1460,31 +1429,31 @@
     },
     "requests": {
       "title": "What you can request",
-      "subtitle": "You can request these documents during onboarding to speed up your review:",
+      "subtitle": "These documents are prepared and sent on request. Ask during onboarding to speed up your review:",
       "items": [
         "DPA for processor work",
-        "Current sub-processor list",
-        "Security questionnaire responses",
+        "Sub-processor list for your project",
+        "Security questionnaire answers",
         "DPIA support details"
       ]
     },
     "contact": {
       "title": "Need more details?",
-      "subtitle": "We're happy to support your security or compliance review."
+      "subtitle": "We are happy to support your security or compliance review."
     },
     "disclaimer": "This page provides general information and is not legal advice. For specific legal requirements, consult your legal counsel."
   },
   "resourcesPage": {
     "seo": {
-      "title": "Resources: Playbooks, Templates & Checklists | InnoviaBurst",
-      "description": "Practical guides, templates and checklists for teams automating operations and deploying AI responsibly. Sent by email on request."
+      "title": "Resources: playbooks, templates, checklists | InnoviaBurst",
+      "description": "Practical guides, templates and checklists for teams automating operations and deploying AI responsibly. Each resource is sent by email on request."
     },
     "hero": {
       "backToHome": "Back to home",
       "title": "Resources for",
       "titleHighlight": "your team",
-      "subtitle": "Practical playbooks, templates, and checklists for operations, AI, and compliance. Built for teams that need to ship, not study.",
-      "onRequest": "Templates and checklists are sent on request."
+      "subtitle": "Practical playbooks, templates and checklists for operations, AI and compliance. Built for teams that need to ship, not study.",
+      "onRequest": "Sent by email on request"
     },
     "whatYouFind": {
       "title": "What you'll find",
@@ -1498,7 +1467,7 @@
       },
       "checklists": {
         "title": "Checklists",
-        "description": "Ops & compliance"
+        "description": "Ops and compliance"
       },
       "examples": {
         "title": "Examples",
@@ -1512,18 +1481,19 @@
     "categories": {
       "all": "All",
       "roi": "Automation ROI",
-      "ai": "AI Copilots",
-      "crm": "HubSpot/CRM",
+      "ai": "AI copilots",
+      "crm": "HubSpot and CRM",
       "ops": "Operations",
       "compliance": "Compliance"
     },
     "filters": {
       "searchLabel": "Search resources",
-      "searchPlaceholder": "Search by title, topic, or tag...",
-      "resultsCount": "{{count}} resources found",
+      "searchPlaceholder": "Search by title, topic or tag",
       "sortLabel": "Sort",
       "sortFeatured": "Featured",
-      "sortUseful": "Most useful"
+      "sortUseful": "Most useful",
+      "resultsCount_one": "{{count}} resource",
+      "resultsCount_other": "{{count}} resources"
     },
     "startHere": {
       "title": "Start here (recommended)"
@@ -1539,7 +1509,8 @@
     "customRequest": {
       "title": "Need something specific?",
       "subtitle": "We can prepare a guide or an assessment for your team on request.",
-      "cta": "Request a custom resource"
+      "cta": "Request a custom resource",
+      "mailSubject": "Custom resource request"
     },
     "newsletter": {
       "title": "Get new templates and playbooks",
@@ -1547,27 +1518,24 @@
       "benefits": [
         "New playbooks and templates",
         "Automation ideas for operations teams",
-        "Security & privacy notes (plain English)"
+        "Security and privacy notes in plain language"
       ],
       "emailLabel": "Work email",
       "emailPlaceholder": "you@company.com",
-      "consent": "Yes, send me new playbooks & templates. I can",
-      "consentLink": "unsubscribe",
-      "consentEnd": "anytime.",
+      "consent": "Yes, send me new playbooks and templates. We add you by hand and you can ask us to stop at any time.",
       "submit": "Send me playbooks",
-      "submitting": "Subscribing...",
-      "successTitle": "You're subscribed!",
-      "successSubtitle": "We'll send you new playbooks and templates as they're published.",
+      "submitting": "Sending...",
+      "successTitle": "You are on the list",
+      "successSubtitle": "We email you when we publish new playbooks and templates.",
       "successReset": "Subscribe another email",
-      "trustLine": "No spam. Unsubscribe anytime.",
-      "privacyLink": "Privacy Policy",
+      "trustLine": "No spam. One email when we publish something new.",
+      "privacyLink": "Privacy policy",
       "mobileTitle": "Get new templates",
-      "mobileSuccessTitle": "You're subscribed!",
+      "mobileSuccessTitle": "You are on the list",
       "mobileSuccessSubtitle": "New resources → your inbox.",
-      "mobilePrivacy": "Privacy",
       "errorRequired": "Email is required",
       "errorInvalid": "Please enter a valid email",
-      "errorConsent": "Please confirm you'd like to receive updates",
+      "errorConsent": "Please tick the box to confirm you want these emails",
       "errorGeneric": "Something went wrong. Please try again.",
       "errorRequiredShort": "Email required",
       "errorInvalidShort": "Invalid email",
@@ -1575,84 +1543,87 @@
     },
     "resources": {
       "roiCalculator": {
-        "title": "Automation ROI Assessment Tool",
-        "description": "Quantify savings from automations using time, volume, and error inputs."
+        "title": "Automation ROI assessment tool",
+        "description": "A spreadsheet to estimate the savings from an automation, from time, volume and error inputs."
       },
       "aiChecklist": {
-        "title": "AI Copilot Deployment Checklist",
+        "title": "AI copilot deployment checklist",
         "description": "A practical rollout checklist from pilot to monitoring: data prep, testing, governance, and launch."
       },
       "hubspotHygiene": {
-        "title": "HubSpot Data Quality Checklist",
-        "description": "Monthly CRM hygiene tasks (dedupe, standardise, validate) so automations + AI inputs stay reliable."
+        "title": "HubSpot data quality checklist",
+        "description": "Monthly CRM hygiene tasks (dedupe, standardise, validate) so automations and AI inputs stay reliable."
       },
       "complianceRoadmap": {
-        "title": "GDPR and EU AI Act Compliance Roadmap",
-        "description": "Plain-English roadmap for GDPR + AI compliance decisions. What to check before shipping AI features."
+        "title": "GDPR and EU AI Act compliance roadmap",
+        "description": "A plain-language roadmap for GDPR and AI compliance decisions. What to check before shipping AI features."
       },
       "apiPlaybook": {
-        "title": "API Integration Reliability Playbook",
-        "description": "Patterns for Zapier/Make/API integrations with monitoring, retries, and practical failure handling."
+        "title": "API integration reliability playbook",
+        "description": "Patterns for Zapier, Make and API integrations with monitoring, retries and practical failure handling."
       },
       "ragGuide": {
-        "title": "RAG KB Implementation Guide",
-        "description": "How to build a knowledge base assistant that's actually useful: data prep, structure, governance, deployment."
+        "title": "RAG knowledge base implementation guide",
+        "description": "How to build a knowledge base assistant people use: data preparation, structure, governance and deployment."
       },
       "workflowAudit": {
-        "title": "Workflow Efficiency Audit Template",
+        "title": "Workflow efficiency audit template",
         "description": "Score your workflows to find the highest-impact automation opportunities. Includes a prioritisation matrix."
       },
       "dpaReference": {
-        "title": "DPA + AI Data Processing Reference",
-        "description": "A quick-scan reference for DPAs + AI data processing expectations (sub-processors, retention, incidents, transparency)."
+        "title": "DPA and AI data processing reference",
+        "description": "A quick reference for DPAs and AI data processing: sub-processors, retention, incidents and transparency."
       },
       "euAiAct": {
-        "title": "EU AI Act Readiness Checklist",
-        "description": "Fast checklist to sanity-check AI features against EU AI Act obligations before rollout."
+        "title": "EU AI Act readiness checklist",
+        "description": "A short checklist to check AI features against EU AI Act obligations before rollout."
       },
       "icoFairness": {
-        "title": "AI Fairness Audit Template",
+        "title": "AI fairness audit template",
         "description": "A structured template to assess fairness and bias risks in AI-supported decisions (GDPR-aligned)."
       },
       "vendorSecurity": {
-        "title": "Vendor Security Review Questionnaire",
-        "description": "A lightweight DDQ-style checklist to review AI/automation vendors: sub-processors, retention, incidents, access controls."
+        "title": "Vendor security review questionnaire",
+        "description": "A light due-diligence checklist to review AI and automation vendors: sub-processors, retention, incidents, access controls."
       },
       "monitoringPlaybook": {
-        "title": "Automation Monitoring & Retry Playbook (Zapier/Make)",
-        "description": "A practical playbook for reliability: logging, retry strategy, webhook resiliency, and failure alerts."
+        "title": "Automation monitoring and retry playbook (Zapier, Make)",
+        "description": "A practical playbook for reliability: logging, retry strategy, webhook resilience and failure alerts."
       },
       "revopsScorecard": {
-        "title": "RevOps CRM Hygiene Scorecard (HubSpot)",
-        "description": "Score your CRM data quality in minutes and get a clear improvement plan to make automations + reporting trustworthy."
+        "title": "RevOps CRM hygiene scorecard (HubSpot)",
+        "description": "Score your CRM data quality in minutes and get a clear improvement plan, so automations and reporting can be trusted."
       },
       "businessCase": {
-        "title": "AI Business Case Builder Template",
-        "description": "Simple template to build an internal ROI case: time saved, errors reduced, payback, and rollout assumptions."
+        "title": "AI business case builder template",
+        "description": "A simple template to build an internal ROI case: time saved, errors reduced, payback and rollout assumptions."
       }
     },
     "types": {
       "guide": "Guide",
       "checklist": "Checklist",
       "template": "Template",
-      "calculator": "Calculator",
       "playbook": "Playbook",
-      "reference": "Reference"
-    }
+      "reference": "Reference",
+      "spreadsheet": "Spreadsheet"
+    },
+    "listNote": "Each resource is sent by email on request.",
+    "mailSubject": "Resource request: {{title}}",
+    "durationHour": "1 hour"
   },
   "lpMvp": {
     "hero": {
-      "eyebrow": "MVP Launch for startups & SME teams",
+      "eyebrow": "MVP Launch for startups and SME teams",
       "headlinePre": "From idea to a live, ",
-      "headlineAccent": "investor-ready MVP",
+      "headlineAccent": "demo-ready MVP",
       "headlinePost": " in 6-10 weeks",
-      "subhead": "We design, build and ship your MVP, with authentication, security and analytics included. You own the code and IP, and it's GDPR & EU AI Act-ready from day one.",
+      "subhead": "We design, build and ship your MVP, with authentication, security and analytics included. You own the code and IP, and the product is ready to demo to users and investors.",
       "primaryCta": "Get my free 48-hour scope",
       "variants": {
         "investor": {
-          "eyebrow": "MVP Launch, raise-ready in weeks",
-          "headlinePre": "Ship an ",
-          "headlineAccent": "investor-ready MVP",
+          "eyebrow": "MVP Launch, ready to demo in weeks",
+          "headlinePre": "Ship a ",
+          "headlineAccent": "working MVP",
           "headlinePost": " before your next raise",
           "subhead": "A real, working product to put in front of users and investors. Built lean in 6-10 weeks, analytics included. You own 100% of the code and IP.",
           "primaryCta": "Get my free 48-hour scope"
@@ -1662,19 +1633,19 @@
           "headlinePre": "Go from idea to a ",
           "headlineAccent": "shipped product",
           "headlinePost": " in 6-10 weeks",
-          "subhead": "A fixed-scope MVP, live in weeks, with authentication, security and analytics included. You own the code and IP, and it's GDPR & EU AI Act-ready from day one.",
+          "subhead": "A fixed-scope MVP, live in weeks, with authentication, security and analytics included. You own the code and IP. Built with GDPR in mind.",
           "primaryCta": "Get my free 48-hour scope"
         }
       }
     },
     "chips": [
-      "GDPR & EU AI Act-ready",
-      "You own the code & IP",
+      "Built with GDPR in mind",
+      "You own the code and IP",
       "Live in 6-10 weeks"
     ],
     "form": {
       "title": "Get your free 48-hour scope",
-      "subtitle": "Tell us what you're building. We'll send back a fixed scope within 48 hours. No obligation.",
+      "subtitle": "Tell us what you are building. We reply within 48 hours with a written scope and a fixed quote, or with questions if we need more detail. No obligation.",
       "name": "Your name",
       "namePlaceholder": "Jane Doe",
       "email": "Work email",
@@ -1682,9 +1653,9 @@
       "building": "What are you building?",
       "buildingPlaceholder": "A booking app for clinics, a client portal, an internal ops tool",
       "submitting": "Sending...",
-      "secondary": "Or book a 15-min call",
-      "consent": "No spam. We'll only email you about your scope.",
-      "privacyLink": "Privacy Policy",
+      "secondary": "Or request a 15-min call",
+      "consent": "No spam. We only email you about your scope.",
+      "privacyLink": "Privacy policy",
       "errors": {
         "name": "Please add your name",
         "email": "Enter a valid work email",
@@ -1692,9 +1663,9 @@
         "submit": "Something went wrong. Please try again or email us."
       },
       "success": {
-        "title": "Scope on its way",
-        "body": "Thanks. We'll email your fixed scope within 48 hours. Want to talk it through sooner?",
-        "cta": "Book a 15-min call"
+        "title": "Request received",
+        "body": "Thanks. We reply within 48 hours with a written scope and a fixed quote, or with questions if we need more detail. Want to talk it through sooner?",
+        "cta": "Request a 15-min call"
       }
     },
     "proof": {
@@ -1710,7 +1681,7 @@
         },
         {
           "value": "Weekly",
-          "label": "releases you can review"
+          "label": "demos you can review"
         }
       ]
     },
@@ -1723,7 +1694,7 @@
           "body": "A fully functional product deployed to production and ready for real users."
         },
         {
-          "title": "Auth & roles",
+          "title": "Authentication and roles",
           "body": "User authentication and role-based access built in from the start."
         },
         {
@@ -1750,15 +1721,15 @@
       "steps": [
         {
           "title": "Free 48-hour scope",
-          "body": "Tell us what you're building. We send back a fixed scope and plan within 48 hours. No obligation."
+          "body": "Tell us what you are building. You get a written scope and a fixed quote within 48 hours of the scoping call. Work starts only after you approve both."
         },
         {
-          "title": "Design & build",
-          "body": "We design, build and iterate in weekly releases, with you reviewing progress every step."
+          "title": "Design and build",
+          "body": "We design, build and iterate, with a weekly demo so you can review progress at every step."
         },
         {
-          "title": "Launch & own it",
-          "body": "We deploy to production and hand over 100% of the code and IP. It's yours."
+          "title": "Launch and own it",
+          "body": "We deploy to production and hand over 100% of the code and IP. It is yours."
         }
       ]
     },
@@ -1768,23 +1739,23 @@
       "steps": [
         {
           "week": "Weeks 1-2",
-          "label": "Discovery & design"
+          "label": "Discovery and design"
         },
         {
           "week": "Weeks 3-4",
-          "label": "Core build & auth"
+          "label": "Core build and authentication"
         },
         {
           "week": "Weeks 5-6",
-          "label": "Features & UI"
+          "label": "Features and UI"
         },
         {
           "week": "Weeks 7-8",
-          "label": "Testing & security"
+          "label": "Testing and security"
         },
         {
           "week": "Weeks 9-10",
-          "label": "UAT & launch"
+          "label": "UAT and launch"
         }
       ]
     },
@@ -1794,14 +1765,14 @@
       "items": [
         {
           "title": "Free 48-hour scope",
-          "body": "See exactly what we'd build and what it costs, before you commit a penny."
+          "body": "See exactly what we would build and what it costs before you commit to anything."
         },
         {
           "title": "Fixed scope, fixed price",
           "body": "Agreed up front in writing. No hourly rates, no surprise invoices."
         },
         {
-          "title": "You own the code & IP",
+          "title": "You own the code and IP",
           "body": "Full ownership handed over on completion. No lock-in, ever."
         }
       ]
@@ -1812,7 +1783,7 @@
       "items": [
         {
           "q": "How much does it cost?",
-          "a": "Every MVP is fixed-scope and fixed-price, agreed in your free 48-hour scope before any work begins. No hourly rates and no surprises. You'll know the exact price before you commit."
+          "a": "Every MVP is fixed-scope and fixed-price. You get a written scope and a fixed quote within 48 hours of the scoping call. Work starts only after you approve both."
         },
         {
           "q": "How long does it take?",
@@ -1820,7 +1791,7 @@
         },
         {
           "q": "Do I own the code and IP?",
-          "a": "Yes, 100%. You get full ownership of and access to the codebase on completion. There's no lock-in and no licence to keep paying."
+          "a": "Yes, 100%. You get full ownership of and access to the codebase on completion. There is no lock-in and no licence to keep paying."
         },
         {
           "q": "What if the scope changes?",
@@ -1829,8 +1800,8 @@
       ]
     },
     "details": {
-      "title": "The fine print: what's out of scope & what we need from you",
-      "notIncludedTitle": "What's not included",
+      "title": "The fine print: what is out of scope and what we need from you",
+      "notIncludedTitle": "What is not included",
       "notIncluded": [
         "Native mobile apps are scoped separately",
         "Advanced security certifications",
@@ -1848,12 +1819,12 @@
     "finalCta": {
       "eyebrow": "Ready when you are",
       "title": "Still deciding? Start with the scope.",
-      "subtitle": "It's free, it's fixed, and there's zero obligation. You'll have your 48-hour scope by email."
+      "subtitle": "It is free, the scope is fixed, and there is no obligation. We reply within 48 hours with a written scope and a fixed quote, or with questions if we need more detail."
     },
     "sticky": {
       "message": "From idea to a live MVP in 6-10 weeks.",
       "primary": "Get my free scope",
-      "secondary": "Book a call"
+      "secondary": "Request a call"
     },
     "footer": {
       "tagline": "MVP development for startups and SMEs. Built in Tunis for teams in Europe and Africa."
@@ -1879,19 +1850,18 @@
         }
       ],
       "ctaLabel": "Get started",
-      "badgeShipped": "Shipped · Week 8",
-      "badgeGdpr": "GDPR-ready"
+      "badgeShipped": "Shipped · Week 8"
     },
     "a11y": {
       "trustSignals": "Trust signals",
-      "home": "InnoviaBurst Home",
+      "home": "InnoviaBurst, home",
       "primaryNav": "Primary"
     }
   },
   "seo": {
     "training": {
-      "title": "AI, Development & Automation Training for Teams | InnoviaBurst",
-      "description": "Hands-on training for teams in Europe and Africa across four tracks: AI and copilots, software development, automation and workflows, and AI governance under the EU AI Act. Workshops and cohorts, on-site or remote, English or French."
+      "title": "AI and automation training for teams | InnoviaBurst",
+      "description": "Hands-on AI, software development and automation training for teams in Europe and Africa. Workshops and cohorts, on-site or remote, in English or French."
     },
     "home": {
       "title": "InnoviaBurst | AI, product and engineering studio in Tunis",
@@ -1900,64 +1870,67 @@
     "services": {
       "automation": {
         "name": "AI automation and workflow automation",
-        "description": "We connect the tools your team already uses and automate the manual, repetitive steps, with logging, approvals and error handling. Fixed scope, GDPR-by-design, delivered in weeks."
+        "description": "We connect the tools your team already uses and automate the manual, repetitive steps, with logging, approvals and error handling. Fixed scope, built with GDPR in mind, delivered in weeks."
       },
       "mvp": {
         "name": "MVP development",
-        "description": "Fixed-scope MVP development that takes a product idea to a deployed, production-ready MVP in 6 to 10 weeks. You own the code and IP, and it is built with GDPR and EU AI Act requirements in mind."
+        "description": "Fixed-scope MVP development that takes a product idea to a deployed MVP in 6 to 10 weeks. You own the code and IP, and it is built with GDPR in mind."
       },
       "training": {
         "name": "Team training",
-        "description": "Hands-on AI, development and automation training, delivered with training partners, from half-day workshops to multi-week cohorts, including AI governance and compliance."
+        "description": "Hands-on AI, development and automation training, from half-day workshops to multi-week cohorts, including AI governance."
       }
     },
     "industries": {
-      "title": "Industries We Serve | InnoviaBurst",
-      "description": "Automation for professional services, B2B SaaS and more. Built in Tunis for teams in Europe and Africa."
+      "title": "Industries we serve | InnoviaBurst",
+      "description": "Automation and software for professional services firms and B2B SaaS teams. Built in Tunis for teams in Europe and Africa, at a fixed scope."
     },
     "lp": {
-      "title": "AI Automation for European SMEs, GDPR-by-design | InnoviaBurst",
-      "description": "Fixed-scope AI automations, copilots and MVPs for European SMEs. Live in weeks, GDPR & EU AI Act-ready, with EU data residency."
+      "title": "AI automation for SMEs, at a fixed scope | InnoviaBurst",
+      "description": "Fixed-scope AI automations, copilots and MVPs for SMEs in Europe and Africa. Live in weeks, built with GDPR in mind, EU hosting available on request."
     },
     "lpMvp": {
-      "title": "Build Your MVP in 6-10 Weeks: Fixed Scope, You Own the IP | InnoviaBurst",
-      "description": "MVP development for startups and SMEs in Europe and Africa. Go from idea to a live MVP in 6-10 weeks. Free 48-hour scope, fixed price, you own the code & IP."
+      "title": "Build your MVP in 6 to 10 weeks | InnoviaBurst",
+      "description": "MVP development for startups and SMEs in Europe and Africa. From idea to a live MVP in 6 to 10 weeks. Fixed scope and quote. You own the code and IP."
     },
     "cookies": {
-      "title": "Cookie Policy | InnoviaBurst",
-      "description": "InnoviaBurst Cookie Policy: how we use cookies and similar technologies."
+      "title": "Cookie policy | InnoviaBurst",
+      "description": "How InnoviaBurst uses cookies and similar storage on this website: what is essential, what needs your consent, and how to change your choice."
     },
     "privacy": {
-      "title": "Privacy Policy | InnoviaBurst",
-      "description": "InnoviaBurst Privacy Policy: how we collect, use, and protect your personal data."
+      "title": "Privacy policy | InnoviaBurst",
+      "description": "How InnoviaBurst collects, uses, stores and protects your personal data, the rights you have, and how to contact us to exercise them."
     },
     "terms": {
-      "title": "Terms of Service | InnoviaBurst",
-      "description": "InnoviaBurst Terms of Service: terms and conditions for using our website and services."
+      "title": "Terms of service | InnoviaBurst",
+      "description": "The terms that apply when you use the InnoviaBurst website: acceptable use, intellectual property, liability, governing law and contact."
     },
     "subprocessors": {
-      "title": "Sub-Processors | InnoviaBurst",
-      "description": "Third-party providers that may process personal data when you use the InnoviaBurst website. Project-specific sub-processors are listed in each project's DPA."
+      "title": "Sub-processors | InnoviaBurst",
+      "description": "Third-party providers that may process personal data when you use the InnoviaBurst website. Project sub-processors are listed in each project's DPA."
+    },
+    "org": {
+      "description": "InnoviaBurst is a founder-led software and AI studio in Tunis. We build web platforms, mobile apps, workflow automation and AI products for teams in Europe and Africa."
     }
   },
   "offerDetails": {
     "ai-ops-sprint": {
-      "seoTitle": "Workflow Automation Sprint: Automate One Workflow in 10 Days | InnoviaBurst",
-      "seoDescription": "Fixed-scope workflow automation and AI copilots for operations teams. One automation live inside your existing tools in 10 business days, built with GDPR and EU AI Act requirements in mind.",
-      "noPriceAnswer": "Pricing is fixed and agreed before any work begins, with no hourly rates or surprises. Scope is locked at kickoff and the Sprint runs over 10 business days. You get the exact figure on a short scoping call, and invoices are issued in EUR or GBP, with a deposit to start, then milestone payments.",
+      "seoTitle": "AI Ops Sprint, live in 10 business days | InnoviaBurst",
+      "seoDescription": "Fixed-scope workflow automation and AI copilots for operations teams. One automation live inside your existing tools in 10 business days.",
+      "noPriceAnswer": "You get a written scope and a fixed quote within 48 hours of the scoping call. Work starts only after you approve both. There are no hourly rates. Invoices are issued in EUR, with a deposit to start and milestone payments after that.",
       "title": "AI Ops Sprint",
-      "subheading": "Workflow automation & AI copilots for operations teams",
+      "subheading": "Workflow automation and AI copilots for operations teams",
       "timeline": "10 business days",
-      "bestFor": "Ops teams drowning in manual steps who need quick wins",
+      "bestFor": "Ops teams buried in manual steps who need a quick win",
       "heroDescription": "Get one workflow automated or one AI copilot shipped in 10 business days. A good way to prove the value before a larger investment.",
       "summaryFacts": [
         "One workflow live inside your existing tools",
-        "GDPR by design"
+        "Built with GDPR in mind"
       ],
       "deliverables": [
-        "1 workflow automated OR 1 AI copilot shipped (scoped to complexity)",
+        "1 workflow automated or 1 AI copilot shipped (scoped to complexity)",
         "Working integration deployed to your tools",
-        "Lightweight documentation + handover session",
+        "Lightweight documentation and a handover session",
         "30-day support for bug fixes"
       ],
       "exclusions": [
@@ -1998,7 +1971,7 @@
         {
           "week": "Days 7-8",
           "activities": [
-            "UAT with your team",
+            "Testing with your team",
             "Refinements",
             "Edge case handling"
           ]
@@ -2014,30 +1987,30 @@
         }
       ],
       "clientInputs": [
-        "Access to relevant tools (CRM, helpdesk, etc.)",
-        "1-2 hours of SME time for requirements",
+        "Access to the relevant tools (CRM, helpdesk and so on)",
+        "1-2 hours with the person who knows the workflow",
         "Test data or scenarios",
         "Approvals for integrations"
       ],
       "faq": [
         {
-          "q": "What counts as 'one workflow'?",
-          "a": "A single automation trigger with up to 8 steps. Complex multi-branch workflows may require the Automation Build package."
+          "q": "What counts as \"one workflow\"?",
+          "a": "A single automation trigger with up to 8 steps. Complex multi-branch workflows may need the Automation Build."
         },
         {
           "q": "Can I choose both automation and copilot?",
-          "a": "The sprint includes one OR the other. For both, we'd scope a combined project."
+          "a": "The sprint includes one or the other. For both, we scope a combined project."
         },
         {
           "q": "What if we need changes after delivery?",
-          "a": "30 days of bug fixes included. Additional changes can be scoped as a follow-on sprint."
+          "a": "30 days of bug fixes are included. Further changes can be scoped as a follow-on sprint."
         },
         {
           "q": "Do you work with our existing tools?",
-          "a": "Yes, we integrate with most common business tools. We'll confirm compatibility in the scoping call."
+          "a": "Yes. We can integrate most common business tools, and we confirm compatibility on the scoping call."
         },
         {
-          "q": "What's the typical ROI?",
+          "q": "What is the typical ROI?",
           "a": "It depends on the workflow. On the scoping call we estimate the hours the automation should save, then we measure before and after delivery so you can check."
         },
         {
@@ -2048,34 +2021,34 @@
       "aeo": [
         {
           "q": "What is the AI Ops Sprint?",
-          "a": "The AI Ops Sprint is a fixed, 10-business-day engagement that automates one workflow or ships one AI copilot inside your existing tools. It's built for ops teams buried in manual steps who need a quick, provable win. You get a working integration, lightweight documentation and a handover session before committing to anything larger."
+          "a": "The AI Ops Sprint is a fixed engagement of 10 business days that automates one workflow or ships one AI copilot inside your existing tools. It is built for ops teams buried in manual steps who need a quick win they can measure. You get a working integration, lightweight documentation and a handover session before committing to anything larger."
         },
         {
           "q": "How long does the AI Ops Sprint take?",
-          "a": "Ten business days, start to finish: kickoff and requirements, then the build, then testing with your team, then deployment and handover. The day-by-day breakdown is set out in the timeline on this page."
+          "a": "10 business days, start to finish: kickoff and requirements, then the build, then testing with your team, then deployment and handover, with a demo each week. The day-by-day breakdown is in the timeline on this page."
         },
         {
-          "q": "What's included in the AI Ops Sprint?",
+          "q": "What is included in the AI Ops Sprint?",
           "a": "You get one workflow automated or one AI copilot shipped, scoped to complexity, deployed to your tools and ready to use. It includes lightweight documentation, a handover session and 30 days of bug-fix support. Multiple workflows, custom UI development and data migration sit outside the sprint and are scoped separately."
         },
         {
           "q": "How much does the AI Ops Sprint cost?",
-          "a": "Pricing is fixed and agreed before any work begins: {{price}}. There are no hourly rates or surprises. Scope is locked at kickoff. Invoices are issued in EUR or GBP: a deposit to start, then milestone payments."
+          "a": "You get a written scope and a fixed quote within 48 hours of the scoping call: {{price}}. Work starts only after you approve both. Invoices are issued in EUR, with a deposit to start and milestone payments after that."
         }
       ]
     },
     "automation-build": {
-      "seoTitle": "Automation Build: Production Workflow Automation | InnoviaBurst",
-      "seoDescription": "Production-grade workflow automation connecting 3 to 5 of your tools, with approvals, monitoring, and error handling. Fixed scope, delivered in 4 to 6 weeks, built with GDPR and EU AI Act requirements in mind.",
-      "noPriceAnswer": "Pricing is fixed and agreed before any work begins, set by the number of systems and complexity, with no hourly rates. Scope is locked after the discovery workshop and the build runs over 4 to 6 weeks. You get the exact figure before committing, and invoices are issued in EUR or GBP, with a deposit to start, then milestone payments.",
+      "seoTitle": "Automation Build: workflow automation | InnoviaBurst",
+      "seoDescription": "Workflow automation connecting 3 to 5 of your tools, with approvals, monitoring and error handling. Fixed scope, delivered in 4 to 6 weeks.",
+      "noPriceAnswer": "You get a written scope and a fixed quote within 48 hours of the scoping call. Work starts only after you approve both. The quote depends on the number of systems and the complexity. The scope is agreed before work starts. Week 1 confirms the details with your team. Invoices are issued in EUR, with a deposit to start and milestone payments after that.",
       "title": "Automation Build",
       "subheading": "Production-grade workflow automation for growing teams",
       "timeline": "4-6 weeks",
-      "bestFor": "Cross-tool automation with approvals, reporting, and error handling",
-      "heroDescription": "Build production-grade automation that connects multiple systems with proper logging, alerts, and retry strategies.",
+      "bestFor": "Cross-tool automation with approvals, reporting and error handling",
+      "heroDescription": "Automation that connects several of your systems and is built to run every day, with logging, alerts and a retry strategy.",
       "summaryFacts": [
         "Connects 3-5 of your existing tools",
-        "GDPR by design"
+        "Built with GDPR in mind"
       ],
       "deliverables": [
         "Multi-system workflow connecting 3-5 tools",
@@ -2107,7 +2080,7 @@
         {
           "week": "Week 1",
           "activities": [
-            "Discovery workshop",
+            "Kickoff workshop",
             "Process mapping",
             "Technical architecture",
             "Tool access setup"
@@ -2124,7 +2097,7 @@
         {
           "week": "Week 4",
           "activities": [
-            "Logging & monitoring",
+            "Logging and monitoring",
             "Admin interface",
             "Testing"
           ]
@@ -2132,7 +2105,7 @@
         {
           "week": "Weeks 5-6",
           "activities": [
-            "UAT",
+            "Testing with your team",
             "Refinements",
             "Documentation",
             "Training",
@@ -2141,22 +2114,22 @@
         }
       ],
       "clientInputs": [
-        "2-4 hours/week of stakeholder time",
+        "2-4 hours a week of stakeholder time",
         "Admin access to all integrated tools",
-        "Test environment if available",
-        "Sign-off on requirements doc"
+        "A test environment if available",
+        "Sign-off on the requirements document"
       ],
       "faq": [
         {
-          "q": "What's the difference from the Sprint?",
+          "q": "What is the difference from the Sprint?",
           "a": "The Build includes multiple connected systems, proper error handling, monitoring, and an admin interface."
         },
         {
           "q": "Can you work with our internal APIs?",
-          "a": "Yes, we regularly integrate with custom APIs. We'll need documentation and test access."
+          "a": "Yes, we can integrate custom APIs. We need documentation and test access."
         },
         {
-          "q": "How do you handle approvals workflows?",
+          "q": "How do you handle approval workflows?",
           "a": "We build approval steps with configurable rules, escalation paths, and audit trails."
         },
         {
@@ -2168,42 +2141,42 @@
           "a": "Yes, a 2-hour training session is included, plus documentation for ongoing reference."
         },
         {
-          "q": "What's your change management process?",
-          "a": "We work in 2-week sprints with demos, allowing for course corrections throughout."
+          "q": "How do you handle changes during the build?",
+          "a": "Weekly demos, so you can correct course throughout. A change that goes beyond the agreed scope is quoted separately."
         }
       ],
       "aeo": [
         {
           "q": "What is the Automation Build?",
-          "a": "The Automation Build is a production-grade automation that connects three to five of your tools with proper logging, alerting and retry handling. Built over four to six weeks, it includes an admin interface for configuration and suits teams that need reliable cross-tool workflows with approvals, reporting and error handling, not just a quick script."
+          "a": "The Automation Build connects three to five of your tools in one automation, with logging, alerting and retry handling. Built over 4 to 6 weeks, it includes an admin interface for configuration and suits teams that need reliable cross-tool workflows with approvals, reporting and error handling."
         },
         {
           "q": "How long does the Automation Build take?",
-          "a": "Typically four to six weeks: a discovery workshop, then the core build and integrations, then monitoring, testing and go-live. The week-by-week breakdown is set out in the timeline on this page."
+          "a": "4 to 6 weeks: a kickoff workshop that confirms the details, then the core build and integrations, then monitoring, testing and go-live, with weekly demos. The week-by-week breakdown is in the timeline on this page."
         },
         {
-          "q": "What's included in the Automation Build?",
-          "a": "A multi-system workflow connecting three to five tools, a logging and monitoring dashboard, a failure-alert system, a retry and error-handling strategy, an admin interface for configuration, full documentation and training, plus 60 days of bug-fix support. Mobile apps, legacy rewrites, BI/data-warehousing and 24/7 on-call support are out of scope."
+          "q": "What is included in the Automation Build?",
+          "a": "A multi-system workflow connecting three to five tools, a logging and monitoring dashboard, a failure-alert system, a retry and error-handling strategy, an admin interface for configuration, full documentation and training, plus 60 days of bug-fix support. Mobile apps, legacy rewrites, data warehousing and 24/7 on-call support are out of scope."
         },
         {
           "q": "How much does the Automation Build cost?",
-          "a": "Pricing is fixed and agreed before any work begins: {{price}}, depending on the number of systems and complexity. There are no hourly rates. Scope is locked after the discovery workshop. Invoices are issued in EUR or GBP: a deposit to start, then milestone payments."
+          "a": "You get a written scope and a fixed quote within 48 hours of the scoping call: {{price}}, depending on the number of systems and the complexity. Work starts only after you approve both. The scope is agreed before work starts. Week 1 confirms the details with your team. Invoices are issued in EUR, with a deposit to start and milestone payments after that."
         }
       ]
     },
     "mvp-launch": {
       "title": "MVP Launch",
-      "seoTitle": "MVP Development: A Live MVP in 6 to 10 Weeks | InnoviaBurst",
-      "seoDescription": "Fixed-scope MVP development for startups and SMEs. A live product in 6 to 10 weeks. You own the code and IP, and it is built with GDPR and EU AI Act requirements in mind.",
-      "noPriceAnswer": "Pricing is fixed and agreed before any work begins, set by the scope confirmed in the discovery, with no hourly rates or surprises. You get the exact figure before committing, invoices are issued in EUR or GBP with a deposit to start, then milestone payments, and you own the code and IP on completion.",
-      "eyebrow": "MVP Launch: fixed-scope MVP development for European startups & SMEs",
-      "subheading": "MVP development for European startups & SMEs",
+      "seoTitle": "MVP development: a live MVP in 6 to 10 weeks | InnoviaBurst",
+      "seoDescription": "Fixed-scope MVP development for startups and SMEs. A live product in 6 to 10 weeks, ready to demo to users and investors. You own the code and IP.",
+      "noPriceAnswer": "You get a written scope and a fixed quote within 48 hours of the scoping call. Work starts only after you approve both. There are no hourly rates. Invoices are issued in EUR with a deposit to start, then milestone payments, and you own the code and IP on completion.",
+      "eyebrow": "MVP Launch: fixed-scope MVP development for startups and SMEs",
+      "subheading": "MVP development for startups and SMEs in Europe and Africa",
       "timeline": "6-10 weeks",
-      "bestFor": "Startups & SMEs launching a new product or internal tool",
-      "heroDescription": "We take one validated idea and build it into a live product, with authentication, security and analytics included. You own the code and the IP outright, and it is built with GDPR and EU AI Act requirements in mind. Fixed scope agreed before we write a line of code.",
+      "bestFor": "Startups and SMEs launching a new product or internal tool",
+      "heroDescription": "We take one validated idea and build it into a live product, with authentication, security and analytics included. You own the code and the IP outright. The scope is fixed and agreed before we write a line of code.",
       "summaryFacts": [
-        "You own the code & IP",
-        "GDPR by design"
+        "You own the code and IP",
+        "Built with GDPR in mind"
       ],
       "deliverables": [
         "Fully functional MVP deployed to production",
@@ -2235,10 +2208,10 @@
         {
           "week": "Weeks 1-2",
           "activities": [
-            "Discovery & design",
+            "Discovery and design",
             "User stories",
             "Technical architecture",
-            "Wireframes approval"
+            "Wireframe approval"
           ]
         },
         {
@@ -2268,7 +2241,7 @@
         {
           "week": "Weeks 9-10",
           "activities": [
-            "UAT",
+            "Testing with your users",
             "Bug fixes",
             "Deployment",
             "Launch"
@@ -2276,8 +2249,8 @@
         }
       ],
       "clientInputs": [
-        "Clear product vision and priorities",
-        "4-6 hours/week of product owner time",
+        "A clear product vision and priorities",
+        "4-6 hours a week of product owner time",
         "Branding assets",
         "Test users for feedback"
       ],
@@ -2288,11 +2261,11 @@
         },
         {
           "q": "Can we own the code?",
-          "a": "Absolutely. You get full ownership and access to the codebase on completion."
+          "a": "Yes. You get full ownership of and access to the codebase on completion."
         },
         {
           "q": "How do you scope an MVP?",
-          "a": "We run a discovery workshop to identify the core features needed to validate your hypothesis."
+          "a": "On the scoping call we identify the core features needed to test your hypothesis. You get a written scope and a fixed quote within 48 hours of the scoping call. Work starts only after you approve both."
         },
         {
           "q": "What about ongoing development?",
@@ -2300,29 +2273,29 @@
         },
         {
           "q": "Do you help with launch?",
-          "a": "Yes, we handle deployment and can advise on go-to-market, though marketing execution is typically client-led."
+          "a": "Yes. We handle deployment and can advise on go-to-market. Marketing itself is usually led by you."
         },
         {
-          "q": "What if scope changes?",
+          "q": "What if the scope changes?",
           "a": "Scope is fixed. New ideas during the build are logged and quoted as a follow-on, so you stay in control of cost and timeline."
         }
       ],
       "aeo": [
         {
           "q": "What is MVP Launch?",
-          "a": "MVP Launch is a fixed-scope MVP development service for European startups and SMEs. We build one validated idea into a live product in 6 to 10 weeks, with authentication, security and analytics included. You own the code and IP, and it is built with GDPR and EU AI Act requirements in mind."
+          "a": "MVP Launch is a fixed-scope MVP development service for startups and SMEs in Europe and Africa. We build one validated idea into a live product in 6 to 10 weeks, with authentication, security and analytics included. You own the code and IP, and it is built with GDPR in mind."
         },
         {
           "q": "How long does it take to build an MVP?",
-          "a": "Most MVP Launch builds go from agreed scope to a live product in 6 to 10 weeks. The exact timeline depends on the number of screens and features, which we fix before starting. You'll have a firm scope and delivery date within 48 hours of your first call."
+          "a": "Most MVP Launch builds go from agreed scope to a live product in 6 to 10 weeks. The exact timeline depends on the number of screens and features, which we fix before starting. You get a written scope and a fixed quote within 48 hours of the scoping call."
         },
         {
-          "q": "What's included in an MVP build?",
-          "a": "Every build includes a fully functional product deployed to production, secure authentication with role-based access, your 5-8 core screens, sensible built-in security, analytics integration and a mobile-responsive interface. You receive full source code, IP ownership and compliance documentation covering data retention and processing."
+          "q": "What is included in an MVP build?",
+          "a": "Every build includes a fully functional product deployed to production, secure authentication with role-based access, your 5-8 core screens, sensible built-in security, analytics integration and a mobile-responsive interface. You receive the full source code, IP ownership and written notes on data retention and processing."
         },
         {
           "q": "How much does the MVP Launch cost?",
-          "a": "Pricing is fixed and agreed before any work begins: {{price}}, set by the scope confirmed in the discovery workshop. There are no hourly rates or surprises. Invoices are issued in EUR or GBP with a deposit to start, then milestone payments, and you receive full ownership of the codebase on completion."
+          "a": "You get a written scope and a fixed quote within 48 hours of the scoping call: {{price}}. Work starts only after you approve both. Invoices are issued in EUR with a deposit to start, then milestone payments, and you receive full ownership of the codebase on completion."
         },
         {
           "q": "What is an MVP?",
@@ -2335,19 +2308,19 @@
       ],
       "howWeBuild": {
         "title": "How we build your MVP",
-        "intro": "Three stages, one fixed scope. No open-ended timelines, no surprise invoices.",
+        "intro": "Three stages, one fixed scope. Weekly demos, no open-ended timelines, no surprise invoices.",
         "stages": [
           {
             "title": "Define the product",
-            "body": "We map the smallest version of your product that proves the idea and stands up to investor questions: core user journeys, the 5-8 screens that matter, and the success metrics you'll report on. You approve a fixed scope and timeline before build begins."
+            "body": "We map the smallest version of your product that proves the idea: the core user journeys, the 5-8 screens that matter, and the success metrics you will report on. You approve a fixed scope and timeline before the build begins."
           },
           {
             "title": "Build, test and check",
-            "body": "We build in short cycles you can see, connecting real authentication, data storage and analytics, not mockups. Data handling, retention and access controls are reviewed at set compliance checkpoints as we go, so nothing needs retrofitting later."
+            "body": "We build with weekly demos, connecting real authentication, data storage and analytics, not mockups. Data handling, retention and access controls are reviewed as we go, so nothing needs retrofitting later."
           },
           {
             "title": "Deploy and hand over",
-            "body": "We deploy to production and hand you everything: the running product, the source code and IP, technical documentation, and data-retention and processing notes your DPO can act on. You leave with a product you can demo, ship and raise on."
+            "body": "We deploy to production and hand you everything: the running product, the source code and IP, technical documentation, and notes on data retention and processing that your DPO can use. You leave with a product that is ready to demo to users and investors."
           }
         ]
       },
@@ -2371,7 +2344,7 @@
             "body": "Encryption in transit, secure authentication and safe data handling as standard, not add-ons."
           },
           {
-            "title": "You can see what users actually do.",
+            "title": "You can see what users really do.",
             "body": "Analytics wired in so you can report activation and engagement to your board and investors."
           },
           {
@@ -2380,7 +2353,7 @@
           },
           {
             "title": "You own all of it.",
-            "body": "Full source code and IP transferred to you. No lock-in, no licence to us."
+            "body": "Full source code and IP transferred to you. No lock-in, no licence back to us."
           },
           {
             "title": "90 days of bug-fix support, included.",
@@ -2389,7 +2362,7 @@
         ]
       },
       "outOfScope": {
-        "intro": "A tight scope is what lets us ship in 6 to 10 weeks. These sit outside MVP Launch. We'll flag early if your project needs them.",
+        "intro": "A tight scope is what lets us ship in 6 to 10 weeks. These sit outside MVP Launch. We flag early if your project needs them.",
         "items": [
           {
             "title": "Native mobile apps.",
@@ -2397,7 +2370,7 @@
           },
           {
             "title": "Formal security certifications.",
-            "body": "SOC 2 / ISO 27001 are post-MVP. We build to sensible security standards so you're well placed to pursue them."
+            "body": "We hold no SOC 2 or ISO 27001 certification, and an MVP does not come with one. We build to sensible security standards, which helps if you pursue certification later."
           },
           {
             "title": "Unlimited scope.",
@@ -2411,8 +2384,8 @@
       },
       "objections": [
         {
-          "q": "Will it actually ship?",
-          "a": "Yes. The fixed scope is what makes that possible. We agree exactly what we're building and the timeline before any code is written, then build in short cycles you can watch progress against. Fixed scope means a fixed finish line, not a project that drifts."
+          "q": "Will it really ship?",
+          "a": "Yes. The fixed scope is what makes that possible. We agree exactly what we are building and the timeline before any code is written, then build with weekly demos so you can watch the progress. Fixed scope means a fixed finish line, not a project that drifts."
         },
         {
           "q": "Do I really own it?",
@@ -2420,25 +2393,25 @@
         },
         {
           "q": "What happens after launch?",
-          "a": "You leave fully equipped: running product, full code, documentation, and data-retention/processing notes. Take it to your own team, another agency, or come back to us. No ongoing contract you're locked into."
+          "a": "You leave fully equipped: the running product, the full code, the documentation, and the notes on data retention and processing. Take it to your own team, to another agency, or come back to us. There is no ongoing contract you are locked into."
         },
         {
-          "q": "Is it genuinely investor-ready?",
-          "a": "It means three things and we build for all: a working product you can demo live, analytics that show real user activation, and clean, documented foundations built with GDPR and EU AI Act requirements in mind, ready for a technical review."
+          "q": "Is it ready to demo to users and investors?",
+          "a": "Yes. That means three things, and we build for all three: a working product you can demo live, analytics that show real user activation, and clean, documented foundations that are ready for a technical review."
         }
       ],
       "stickyCard": {
         "label": "MVP Launch",
         "line1": "A live MVP in 6 to 10 weeks",
-        "line2": "Fixed scope · You own the code & IP · GDPR by design",
-        "priceLine": "Custom quote per project · EUR / GBP · deposit + milestones",
-        "note": "No fixed-price template. You get a scoped quote for your product, not ours. No obligation."
+        "line2": "Fixed scope · You own the code and IP · Built with GDPR in mind",
+        "priceLine": "Fixed quote per project · EUR · deposit and milestones",
+        "note": "There is no off-the-shelf price list. You get a fixed quote for your scope. No obligation."
       },
       "credibilityNote": "We are a product studio in Tunis. We treat data handling, ownership and documentation as part of the build from day one, not something added before a raise.",
       "finalCta": {
         "title": "Ready to see your MVP scoped?",
-        "body": "Tell us the idea. Within 48 hours you'll have a fixed scope, a timeline and a clear quote, with no obligation and no open-ended estimates. If it's not the right fit, we'll say so and point you somewhere better.",
-        "trustLine": "You own the code and IP · GDPR by design · Fixed scope before we build"
+        "body": "Tell us the idea. You get a written scope and a fixed quote within 48 hours of the scoping call. Work starts only after you approve both. If it is not the right fit, we will say so.",
+        "trustLine": "You own the code and IP · Built with GDPR in mind · Fixed scope before we build"
       },
       "proofStack": {
         "headline": "The stack we build on",
@@ -2449,22 +2422,22 @@
           "Flutter or React Native"
         ]
       },
-      "h1Pre": "Ship your MVP in 6 to 10 weeks, with ",
-      "h1Accent": "data protection built in",
+      "h1Pre": "Ship your MVP in 6 to 10 weeks, ",
+      "h1Accent": "ready to demo",
       "h1Post": ".",
       "representativeBuilds": {
-        "heading": "Representative builds",
-        "disclaimer": "Illustrative — representative of the scope and shape of MVPs we build, not named client engagements. Ask for a live walkthrough on your scoping call.",
+        "heading": "Example builds",
+        "disclaimer": "Examples of the scope and shape of MVPs we build. They are not client projects.",
         "items": [
           {
             "tag": "B2B SaaS · Operations dashboard",
-            "desc": "A team-facing analytics and workflow dashboard: secure login with role-based access, live data import, and reporting a board can actually read.",
+            "desc": "A team-facing analytics and workflow dashboard: secure login with role-based access, live data import, and reporting a board can read.",
             "scope": "6-8 core screens · auth · analytics",
-            "timeline": "~8 weeks"
+            "timeline": "8 weeks"
           },
           {
             "tag": "Marketplace · Two-sided MVP",
-            "desc": "A lean two-sided marketplace: listings, matching, Stripe payments and in-app messaging: enough to prove demand with real users.",
+            "desc": "A lean two-sided marketplace with listings, matching, Stripe payments and in-app messaging. Enough to prove demand with real users.",
             "scope": "7-9 screens · payments · auth",
             "timeline": "8-10 weeks"
           },
@@ -2480,33 +2453,28 @@
   },
   "industriesPage": {
     "backToHome": "Back to home",
-    "headingPrefix": "Industries We ",
-    "headingHighlight": "Serve",
-    "intro": "Automation built around the workflows, tools and compliance needs of your sector. Built in Tunis for teams in Europe and Africa.",
-    "primaryHeading": "Primary Focus",
-    "workflowsHeading": "Typical Workflows",
-    "toolsHeading": "Common Tools",
-    "triggersHeading": "When to Automate",
+    "headingPrefix": "Industries we ",
+    "headingHighlight": "serve",
+    "intro": "Automation built around the workflows and the tools of your sector. Built in Tunis for teams in Europe and Africa.",
+    "primaryHeading": "Primary focus",
+    "workflowsHeading": "Typical workflows",
+    "toolsHeading": "Common tools",
+    "triggersHeading": "When to automate",
     "kpisHeading": "What we measure",
     "kpisNote": "Measured before and after delivery, in writing.",
-    "discussPrefix": "Discuss ",
-    "discussSuffix": " automation",
-    "comingHeading": "Expanding to More Industries",
-    "comingText": "We are extending our work to these sectors. Get in touch if you're in one of them.",
-    "comingSoon": "Coming soon",
-    "ctaHeading": "Don't see your industry?",
-    "ctaText": "Our automation patterns often transfer across industries. Let's discuss your specific workflows.",
-    "ctaButton": "Book a 15-min call",
+    "ctaHeading": "Can't see your industry?",
+    "ctaText": "Automation patterns often carry over from one industry to another. Tell us about your workflows.",
+    "ctaButton": "Request a 15-min call",
     "items": {
       "professional-services": {
-        "title": "Professional Services SMEs",
-        "description": "Legal, accounting, and consulting firms with complex client workflows and compliance requirements.",
+        "title": "Professional services SMEs",
+        "description": "Legal, accounting and consulting firms with complex client workflows and compliance requirements.",
         "typicalWorkflows": [
-          "Client onboarding & intake forms",
-          "Document generation & routing",
+          "Client onboarding and intake forms",
+          "Document generation and routing",
           "Time tracking integrations",
-          "Compliance reporting & audits",
-          "Invoice generation & follow-up"
+          "Compliance reporting",
+          "Invoice generation and follow-up"
         ],
         "toolStacks": [
           "HubSpot",
@@ -2516,10 +2484,10 @@
           "DocuSign"
         ],
         "buyingTriggers": [
-          "Growing client base but can't hire fast enough",
-          "Too much time on admin vs. billable work",
-          "Compliance pressure increasing",
-          "Client onboarding taking too long"
+          "A growing client base, and hiring cannot keep up",
+          "Too much time on admin, not enough on billable work",
+          "Compliance pressure is increasing",
+          "Client onboarding takes too long"
         ],
         "exampleKPIs": [
           "Client onboarding time",
@@ -2528,14 +2496,14 @@
         ]
       },
       "b2b-saas": {
-        "title": "B2B SaaS & Funded Startups",
-        "description": "Fast-growing companies that need to scale operations without scaling headcount proportionally.",
+        "title": "B2B SaaS and funded startups",
+        "description": "Fast-growing companies that need to scale operations without scaling headcount at the same rate.",
         "typicalWorkflows": [
           "Customer success automation",
           "Product-led growth workflows",
           "Revenue operations (RevOps)",
-          "Support ticket triage & routing",
-          "Internal tools & dashboards"
+          "Support ticket triage and routing",
+          "Internal tools and dashboards"
         ],
         "toolStacks": [
           "HubSpot/Salesforce",
@@ -2545,112 +2513,34 @@
           "Stripe"
         ],
         "buyingTriggers": [
-          "Series A/B pressure to improve unit economics",
-          "Support team overwhelmed",
-          "Lead routing chaos",
-          "Manual reporting taking too long"
+          "Pressure after a funding round to improve unit economics",
+          "A support team that is overwhelmed",
+          "Leads routed by hand, with no clear rule",
+          "Manual reporting takes too long"
         ],
         "exampleKPIs": [
           "First response time",
           "Lead handoff time",
           "Churn rate"
         ]
-      },
-      "property-real-estate": {
-        "title": "Property & Real Estate",
-        "description": "Estate agents, property managers, and developers with high-volume client communication.",
-        "typicalWorkflows": [
-          "Lead capture & qualification",
-          "Viewing scheduling automation",
-          "Tenant communication",
-          "Maintenance request routing",
-          "Document management"
-        ],
-        "toolStacks": [
-          "Property CRMs",
-          "Microsoft 365",
-          "WhatsApp Business",
-          "Calendly"
-        ],
-        "buyingTriggers": [
-          "High lead volume, low conversion",
-          "Agents spending too much time on admin",
-          "Tenant communication gaps"
-        ],
-        "exampleKPIs": [
-          "Lead response time",
-          "Viewings scheduled",
-          "Missed follow-ups"
-        ]
-      },
-      "healthcare-clinics": {
-        "title": "Healthcare & Clinics",
-        "description": "Private clinics and healthcare providers with patient communication and scheduling needs.",
-        "typicalWorkflows": [
-          "Appointment booking & reminders",
-          "Patient intake forms",
-          "Prescription reminders",
-          "Feedback collection",
-          "Referral management"
-        ],
-        "toolStacks": [
-          "Practice management systems",
-          "Clinical system integrations",
-          "SMS platforms"
-        ],
-        "buyingTriggers": [
-          "High no-show rates",
-          "Staff overwhelmed with phone calls",
-          "Patient communication gaps"
-        ],
-        "exampleKPIs": [
-          "No-show rate",
-          "Inbound phone calls",
-          "Patient intake time"
-        ]
-      },
-      "ecommerce-dtc": {
-        "title": "E-commerce & DTC Brands",
-        "description": "Online retailers with customer service, inventory, and marketing automation needs.",
-        "typicalWorkflows": [
-          "Order status automation",
-          "Customer service triage",
-          "Inventory alerts",
-          "Review collection",
-          "Return processing"
-        ],
-        "toolStacks": [
-          "Shopify/WooCommerce",
-          "Gorgias/Zendesk",
-          "Klaviyo",
-          "Google Sheets"
-        ],
-        "buyingTriggers": [
-          "Customer service backlog",
-          "Manual order tracking",
-          "High return rates"
-        ],
-        "exampleKPIs": [
-          "Customer response time",
-          "Returns queries",
-          "Order update coverage"
-        ]
       }
-    }
+    },
+    "discussCta": "Discuss your project",
+    "otherSectors": "We also take projects in retail, education and logistics. Ask us."
   },
   "cookiesPage": {
-    "title": "Cookie Policy",
+    "title": "Cookie policy",
     "lastUpdated": "Last updated: December 2026",
     "sections": {
       "whatAreCookies": {
-        "title": "What Are Cookies?",
+        "title": "What are cookies?",
         "body": "Cookies are small text files stored on your device when you visit a website. They help websites function properly and provide information to site owners."
       },
       "howWeUse": {
-        "title": "How We Use Cookies",
+        "title": "How we use cookies",
         "intro": "We use cookies and similar technologies for the following purposes:",
         "necessary": {
-          "title": "Necessary Cookies",
+          "title": "Necessary cookies",
           "body": "These are essential for the website to work, such as remembering your cookie choice. The website cannot function properly without them.",
           "consentLabel": "Cookie consent:",
           "consentDesc": "Stores your cookie preferences",
@@ -2658,54 +2548,54 @@
           "sessionDesc": "Remember the language and the light or dark theme you chose"
         },
         "marketing": {
-          "title": "Marketing Cookies",
+          "title": "Marketing cookies",
           "body": "We use the Meta Pixel to measure our advertising campaigns. It is loaded only after you accept marketing cookies, never before."
         }
       },
       "managing": {
-        "title": "Managing Cookies",
+        "title": "Managing cookies",
         "intro": "You can manage your cookie preferences at any time:",
         "bullets": [
           "Use our cookie consent banner when you first visit",
           "Click \"Cookie settings\" in the footer to change your preferences",
           "Adjust your browser settings to block or delete cookies"
         ],
-        "note": "Note: Blocking necessary cookies may affect website functionality."
-      },
-      "pecr": {
-        "title": "Consent",
-        "body": "We only set non-essential cookies after obtaining your consent, and we explain what each category does. You can withdraw your consent at any time through Cookie settings in the footer."
+        "note": "Note: blocking necessary cookies may affect how the website works."
       },
       "changes": {
-        "title": "Changes to This Policy",
+        "title": "Changes to this policy",
         "body": "We may update this policy from time to time. Material changes will be communicated through the website."
       },
       "contact": {
         "title": "Contact",
-        "body": "Questions about our cookie policy? Contact us at hello@innoviaburst.com"
+        "body": "Questions about our cookie policy? Write to us at hello@innoviaburst.com"
+      },
+      "consent": {
+        "title": "Consent",
+        "body": "We only set non-essential cookies after obtaining your consent, and we explain what each category does. You can withdraw your consent at any time through Cookie settings in the footer."
       }
     }
   },
   "privacyPage": {
-    "title": "Privacy Policy",
+    "title": "Privacy policy",
     "lastUpdated": "Last updated: December 2026",
     "sections": {
       "whoWeAre": {
-        "title": "1. Who We Are",
+        "title": "1. Who we are",
         "body": "InnoviaBurst SUARL (\"we\", \"us\", \"our\") is a company registered in Tunisia (Tax ID 1985775/A/M/000), with its registered office at Rue Habib Thameur, Résidence Haj Dahman, Étage 1, Jendouba Sud 8100, Tunisia. We are the data controller for personal data collected through this website and our services.",
         "contact": "Contact: hello@innoviaburst.com"
       },
       "whatWeCollect": {
-        "title": "2. What Data We Collect",
+        "title": "2. What data we collect",
         "intro": "We may collect:",
         "items": [
           {
             "label": "Contact information:",
-            "text": "Name, email address, company name when you contact us or use our services"
+            "text": "Name, email address and company name when you contact us or use our services"
           },
           {
             "label": "Technical data:",
-            "text": "IP address, browser type, device information when you visit our website"
+            "text": "IP address, browser type and device information when you visit our website"
           },
           {
             "label": "Advertising data:",
@@ -2718,7 +2608,7 @@
         ]
       },
       "howWeUse": {
-        "title": "3. How We Use Your Data",
+        "title": "3. How we use your data",
         "items": [
           "To respond to your enquiries and provide our services",
           "To improve our website and services",
@@ -2727,12 +2617,12 @@
         ]
       },
       "legalBasis": {
-        "title": "4. Legal Basis",
+        "title": "4. Legal basis",
         "intro": "We process your data based on:",
         "items": [
           {
             "label": "Contract:",
-            "text": "To deliver services you've requested"
+            "text": "To deliver services you have requested"
           },
           {
             "label": "Legitimate interests:",
@@ -2745,18 +2635,18 @@
         ]
       },
       "dataSharing": {
-        "title": "5. Data Sharing",
+        "title": "5. Data sharing",
         "body": "We may share data with sub-processors who help us deliver our services. See our",
-        "linkText": "sub-processors list",
+        "linkText": "sub-processors page",
         "noSell": "We do not sell your personal data."
       },
       "retention": {
-        "title": "6. Data Retention",
-        "body": "We retain personal data only as long as necessary for the purposes described. Project data is typically deleted within 30 days of project completion unless otherwise agreed."
+        "title": "6. Data retention",
+        "body": "We keep the contact details you send us through this website only as long as we need them to answer you and follow up on your request. Project data is deleted or returned at the end of the project unless we agree otherwise."
       },
       "yourRights": {
-        "title": "7. Your Rights",
-        "intro": "Under the GDPR and the UK GDPR, where they apply to you, you have the right to:",
+        "title": "7. Your rights",
+        "intro": "Under the GDPR, where it applies to you, you have the right to:",
         "items": [
           "Access your personal data",
           "Correct inaccurate data",
@@ -2766,40 +2656,40 @@
           "Object to processing",
           "Withdraw consent"
         ],
-        "exercise": "Contact us at hello@innoviaburst.com to exercise these rights."
+        "exercise": "Write to us at hello@innoviaburst.com to exercise these rights."
       },
       "transfers": {
-        "title": "8. International Transfers",
-        "body": "InnoviaBurst is based in Tunisia. Your data is processed in Tunisia and in the European Union. Where a transfer requires it, we use appropriate safeguards such as Standard Contractual Clauses."
+        "title": "8. International transfers",
+        "body": "InnoviaBurst is based in Tunisia. Your data is processed in Tunisia, the European Union and, for the tools listed on our sub-processors page, the United States, under Standard Contractual Clauses where required."
       },
       "complaints": {
         "title": "9. Complaints",
-        "body": "If you have concerns about how we handle your data, please contact us first. You also have the right to lodge a complaint with a supervisory authority: in Tunisia, the Instance Nationale de Protection des Données à Caractère Personnel (INPDP); in the European Union, the data protection authority in your country; and in the United Kingdom, the Information Commissioner's Office (ICO)."
+        "body": "If you have concerns about how we handle your data, please contact us first. You also have the right to lodge a complaint with a supervisory authority. In Tunisia, this is the Instance Nationale de Protection des Données à Caractère Personnel (INPDP). In the European Union, it is the data protection authority of your country."
       },
       "changes": {
-        "title": "10. Changes to This Policy",
+        "title": "10. Changes to this policy",
         "body": "We may update this policy from time to time. Material changes will be communicated appropriately."
       }
     }
   },
   "termsPage": {
-    "title": "Terms of Service",
+    "title": "Terms of service",
     "lastUpdated": "Last updated: December 2026",
     "sections": {
       "agreement": {
         "title": "1. Agreement",
-        "body": "By accessing this website, you agree to these terms and conditions. If you don't agree, please don't use the website."
+        "body": "By accessing this website, you agree to these terms and conditions. If you do not agree, please do not use the website."
       },
       "aboutUs": {
-        "title": "2. About Us",
+        "title": "2. About us",
         "body": "InnoviaBurst SUARL is a company registered in Tunisia (Tax ID 1985775/A/M/000). Registered office: Rue Habib Thameur, Résidence Haj Dahman, Étage 1, Jendouba Sud 8100, Tunisia."
       },
       "services": {
         "title": "3. Services",
-        "body": "We provide AI, automation, and software development services. Specific project terms are set out in separate agreements (Statements of Work)."
+        "body": "We provide AI, automation and software development services. Specific project terms are set out in separate agreements (statements of work)."
       },
       "websiteUse": {
-        "title": "4. Website Use",
+        "title": "4. Website use",
         "intro": "You agree to:",
         "items": [
           "Use the website lawfully and not for any unlawful purpose",
@@ -2809,40 +2699,40 @@
         ]
       },
       "ip": {
-        "title": "5. Intellectual Property",
+        "title": "5. Intellectual property",
         "body": "All content on this website (text, graphics, logos, images) is owned by or licensed to InnoviaBurst. You may not reproduce, distribute, or modify this content without permission."
       },
       "liability": {
-        "title": "6. Limitation of Liability",
-        "body": "While we take reasonable care, we don't guarantee the website will be error-free or uninterrupted. We exclude liability for any indirect or consequential losses to the fullest extent permitted by law."
+        "title": "6. Limitation of liability",
+        "body": "While we take reasonable care, we do not guarantee that the website will be error-free or uninterrupted. We exclude liability for any indirect or consequential losses to the fullest extent permitted by law."
       },
       "privacy": {
         "title": "7. Privacy",
         "body": "Your use of the website is also governed by our",
-        "linkText": "Privacy Policy"
+        "linkText": "Privacy policy"
       },
       "changes": {
         "title": "8. Changes",
         "body": "We may update these terms at any time. Continued use of the website after changes constitutes acceptance of the new terms."
       },
       "governingLaw": {
-        "title": "9. Governing Law",
-        "body": "These terms are governed by the laws of the Republic of Tunisia, where InnoviaBurst is established. This does not remove any mandatory protection you have under the laws of your own country, including European Union or United Kingdom data protection law, or the applicable data protection law of your country in Africa, where these apply to you. Disputes are subject to the courts of Tunisia, without prejudice to any non-waivable right you may have to bring proceedings in your country of residence."
+        "title": "9. Governing law",
+        "body": "These terms are governed by the laws of the Republic of Tunisia, where InnoviaBurst is established. This does not remove any mandatory protection you have under the laws of your own country, including European Union data protection law, or the applicable data protection law of your country in Africa, where these apply to you. Disputes are subject to the courts of Tunisia, without prejudice to any non-waivable right you may have to bring proceedings in your country of residence."
       },
       "contact": {
         "title": "10. Contact",
-        "body": "Questions? Contact us at hello@innoviaburst.com"
+        "body": "Questions? Write to us at hello@innoviaburst.com"
       }
     }
   },
   "subprocessorsPage": {
-    "back": "Back to Trust & Compliance",
-    "title": "Sub-Processors",
+    "back": "Back to Trust and compliance",
+    "title": "Sub-processors",
     "intro": "These third-party providers may process personal data when you use this website. We choose providers with appropriate security and data protection commitments.",
     "table": {
       "vendor": "Vendor",
       "purpose": "Purpose",
-      "dataCategories": "Data Categories",
+      "dataCategories": "Data categories",
       "location": "Location",
       "notes": "Notes"
     },
@@ -2858,29 +2748,37 @@
         "dataCategories": "Page views, browser and device identifiers",
         "location": "European Union and United States",
         "notes": "Loaded only if you accept marketing cookies"
+      },
+      "hosting": {
+        "name": "Website hosting provider (named in your DPA)",
+        "purpose": "Hosts this website and serves its pages",
+        "dataCategories": "IP address, browser and device information in server logs",
+        "location": "Confirmed on request",
+        "notes": "Receives every request to this website"
       }
     },
     "projectNote": "Project-specific sub-processors are listed in each project's DPA.",
     "updates": {
-      "title": "Updates & Notifications",
+      "title": "Updates and notifications",
       "body": "We will notify clients of any material changes to this list with reasonable advance notice. Last updated: December 2026."
     },
     "fullList": {
       "title": "Project list on request",
-      "body": "For the sub-processor list of your project, or for a due diligence questionnaire, please get in touch.",
-      "cta": "Request the list"
+      "body": "For the sub-processor list of your project, or for a due diligence questionnaire, write to us. Both are prepared and sent on request.",
+      "cta": "Request the list",
+      "mailSubject": "Request: sub-processor list for my project"
     }
   },
   "offerPage": {
     "ui": {
-      "backToOffers": "Back to Offers",
+      "backToOffers": "Back to offers",
       "comparison": {
         "included": "Included",
         "excluded": "Out of scope, on purpose"
       },
       "proof": {
-        "label": "Tech stack and compliance",
-        "headline": "Built on the tools you already run",
+        "label": "Tools and working practices",
+        "headline": "Built for the tools you already run",
         "tools": [
           "HubSpot",
           "Slack",
@@ -2893,60 +2791,61 @@
       "summary": {
         "label": "Offer summary",
         "title": "At a glance",
-        "note": "No obligation. Scope and price are agreed in writing before any work starts."
+        "note": "No obligation. You get a written scope and a fixed quote within 48 hours of the scoping call. Work starts only after you approve both."
       },
       "howItWorks": {
-        "title": "How it works (3 quick steps)",
+        "title": "How it works",
         "stepLabel": "Step {{n}}",
         "steps": [
-          "Scope the workflow, AI copilot, or MVP you need with measurable outcomes.",
-          "Build and test with your live tools, approvals, and compliance checkpoints.",
-          "Deploy with documentation, data retention notes, and a trust-ready handover."
+          "We scope the workflow or the AI copilot with you, with outcomes we can measure.",
+          "We build and test with your live tools, with approval steps and human review on high-impact or sensitive steps.",
+          "We deploy with documentation, data-retention notes and a handover session."
         ]
       },
       "bestForLabel": "Best for:",
-      "bookCall": "Book a 15-min call",
+      "bookCall": "Request a 15-min call",
       "links": {
-        "automations": "Browse automation examples",
-        "work": "See our work",
-        "trust": "Review trust, DPA, and retention details"
+        "work": "See the products and client projects we have delivered",
+        "trust": "Read how we handle data, the DPA and retention",
+        "automationsExamples": "Browse the example workflows"
       },
       "aeoEyebrow": "Answers, up front",
       "successMetrics": "What we measure",
       "successMetricsNote": "Measured before and after delivery, in writing.",
       "timeline": "Timeline",
-      "clientInputs": "What We Need From You",
-      "faq": "Frequently Asked Questions",
+      "clientInputs": "What we need from you",
+      "faq": "Frequently asked questions",
       "billing": {
-        "title": "Billing & Payment",
-        "body": "Invoices in EUR or GBP. Payment by bank transfer or Wise. A deposit to start, then milestone payments.",
-        "bodyNoPrice": "Fixed-price engagements, invoiced in EUR or GBP. A deposit to start, then milestone payments."
+        "title": "Billing and payment",
+        "body": "Invoices in EUR. Payment by bank transfer or Wise. A deposit to start, then milestone payments.",
+        "bodyNoPrice": "There is no off-the-shelf price list. You get a fixed quote for your scope. Invoiced in EUR, with a deposit to start, then milestone payments."
       },
       "finalCta": {
         "title": "Ready to get started?",
-        "body": "Book a quick call to discuss your requirements. We'll scope your project and get back to you within 48 hours."
+        "body": "Tell us what you need. You get a written scope and a fixed quote within 48 hours of the scoping call. Work starts only after you approve both."
       },
       "ctaPrimary": "Get a fixed scope in 48 hours",
-      "ctaSecondary": "Book a 15-min scoping call",
-      "ctaMicrocopy": "48-hour turnaround · No obligation · You keep the scope doc",
-      "objectionsTitle": "The questions founders actually ask",
+      "ctaSecondary": "Request a 15-min call",
+      "ctaMicrocopy": "Reply within 48 hours · No obligation · You keep the written scope",
+      "objectionsTitle": "The questions founders ask",
       "founderNoteLabel": "A note from the founder",
       "trustRow": {
-        "gdpr": "GDPR by design",
-        "aiAct": "EU AI Act in mind",
-        "ip": "Own your IP"
+        "gdpr": "Built with GDPR in mind",
+        "aiAct": "DPA on request",
+        "ip": "You own your IP"
       },
       "founderName": "Walid Ghouili",
-      "founderRole": "Founder & CTO, InnoviaBurst"
+      "founderRole": "Founder & CTO, InnoviaBurst",
+      "rhythm": "Weekly demos: you see the work as it is built."
     }
   },
   "notFound": {
     "seo": {
-      "title": "Page Not Found | InnoviaBurst",
-      "description": "The page you're looking for doesn't exist or may have moved."
+      "title": "Page not found | InnoviaBurst",
+      "description": "The page you are looking for does not exist or may have moved."
     },
     "title": "Page not found",
-    "description": "The page you're looking for doesn't exist or may have moved. Let's get you back on track.",
+    "description": "The page you are looking for does not exist or may have moved. Here are a few places to start again.",
     "popularPages": "Popular pages",
     "home": "Home"
   },
@@ -2962,11 +2861,11 @@
     "hero": {
       "eyebrow": "About us",
       "title": "A studio in Tunis for teams in Europe and Africa",
-      "lede": "InnoviaBurst is an independent technology studio in Tunis. We design and build web platforms, mobile apps, automation and AI products. Fixed scope, delivered in weeks, with a full audit trail."
+      "lede": "InnoviaBurst is an independent technology studio in Tunis. We design and build web platforms, mobile apps, automation and AI products. Fixed scope, delivered in weeks."
     },
     "mission": {
       "title": "Our mission",
-      "body": "Enterprise-grade automation has been out of reach for most SMEs: too expensive, too slow, and too risky to govern. We exist to change that: to give smaller teams the same leverage from AI and automation that large companies enjoy, without the enterprise overhead or the compliance headaches."
+      "body": "Good automation has been out of reach for most SMEs: too expensive, too slow, and too hard to govern. We exist to change that, and to give smaller teams the same leverage from AI and automation that large companies have."
     },
     "what": {
       "title": "What we do",
@@ -2986,7 +2885,7 @@
         },
         {
           "title": "Team training",
-          "body": "We run hands-on training, together with our training partners, that gets your team using AI, automation and modern development safely inside their real workflows, from half-day workshops to multi-week cohorts."
+          "body": "We run hands-on training that gets your team using AI, automation and modern development safely inside their real workflows, from half-day workshops to multi-week cohorts."
         }
       ]
     },
@@ -2995,15 +2894,15 @@
       "items": [
         {
           "title": "Fixed scope, custom quote",
-          "body": "Every engagement is scoped up front and quoted per project. No hourly billing, no surprises. You know exactly what's included before we start."
+          "body": "Every engagement is scoped up front and quoted per project. No hourly billing. You know exactly what is included before we start."
         },
         {
-          "title": "GDPR-by-design",
-          "body": "Data protection is built in from day one: least-privilege access, optional DPAs, agreed retention and a clear audit trail, not bolted on afterwards."
+          "title": "Built with GDPR in mind",
+          "body": "What we do is checkable: least-privilege access, a DPA on request, agreed retention and logging where it is needed."
         },
         {
           "title": "Transparent by default",
-          "body": "We publish the sub-processors we use, notify you of material changes, and keep our trust and compliance details open for review."
+          "body": "We publish the website's sub-processors, tell you about material changes, and keep our trust and compliance details open for review."
         },
         {
           "title": "Delivered in weeks",
@@ -3017,9 +2916,9 @@
       "connectLabel": "Connect"
     },
     "cta": {
-      "title": "Ready to see what we'd automate first?",
-      "body": "Book a short call and we'll map the highest-impact workflow, copilot or MVP for your team, and give you a fixed scope within 48 hours.",
-      "button": "Book a 15-min call",
+      "title": "Ready to see what we would automate first?",
+      "body": "Request a short call and we map the highest-impact workflow, copilot or MVP for your team. You get a written scope and a fixed quote within 48 hours of the scoping call. Work starts only after you approve both.",
+      "button": "Request a 15-min call",
       "secondary": "See our work"
     }
   },
@@ -3031,6 +2930,25 @@
       "build": "Build",
       "test": "Test",
       "live": "Live"
-    }
+    },
+    "caption": "Illustration with sample data",
+    "domain": "app.yourproduct.eu"
+  },
+  "breadcrumbs": {
+    "home": "Home",
+    "offers": "Offers",
+    "trust": "Trust",
+    "subprocessors": "Sub-processors",
+    "terms": "Terms",
+    "cookies": "Cookies",
+    "privacy": "Privacy",
+    "industries": "Industries",
+    "training": "Training",
+    "resources": "Resources",
+    "automations": "Automations",
+    "about": "About",
+    "lpAutomation": "AI automation",
+    "lpMvp": "MVP",
+    "comingSoon": "Coming soon"
   }
 }

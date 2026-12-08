@@ -27,8 +27,8 @@ export default function PrivacyPage() {
           {
             "@context": "https://schema.org",
             "@type": "WebPage",
-            name: "Privacy Policy",
-            description: "How InnoviaBurst collects, uses, and protects personal data with GDPR/UK GDPR readiness.",
+            name: t("privacyPage.title"),
+            description: t("seo.privacy.description"),
             url: localizedUrl("/privacy"),
           },
         ]}

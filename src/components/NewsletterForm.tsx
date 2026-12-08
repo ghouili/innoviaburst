@@ -75,7 +75,7 @@ export function NewsletterForm({
     ? t("newsletter.consent.short") || NEWSLETTER_CONSENT_TEXT_SHORT
     : t("newsletter.consent.full") || NEWSLETTER_CONSENT_TEXT;
 
-  const { formData, setFormData, isLoading, isSuccess, error, submit, reset } =
+  const { formData, setFormData, isLoading, isSuccess, error, errorField, submit, reset } =
     useNewsletterSignup({
       placement,
       leadMagnet,
@@ -211,8 +211,8 @@ export function NewsletterForm({
                 }
                 onFocus={handleEmailFocus}
                 placeholder={t("newsletter.fields.emailPlaceholder")}
-                aria-describedby={error ? errorId : undefined}
-                aria-invalid={!!error}
+                aria-describedby={errorField === "email" ? errorId : undefined}
+                aria-invalid={errorField === "email" ? true : undefined}
                 disabled={isLoading}
                 className="w-full min-h-[44px] px-3 py-2 bg-transparent border border-input text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
               />
@@ -253,6 +253,8 @@ export function NewsletterForm({
                   id={consentId}
                   type="checkbox"
                   checked={formData.consent}
+                  aria-describedby={errorField === "consent" ? errorId : undefined}
+                  aria-invalid={errorField === "consent" ? true : undefined}
                   onChange={(e) =>
                     setFormData((prev) => ({
                       ...prev,
@@ -369,8 +371,8 @@ export function NewsletterForm({
               }
               onFocus={handleEmailFocus}
               placeholder={t("newsletter.fields.emailPlaceholder")}
-              aria-describedby={error ? errorId : undefined}
-              aria-invalid={!!error}
+              aria-describedby={errorField === "email" ? errorId : undefined}
+              aria-invalid={errorField === "email" ? true : undefined}
               disabled={isLoading}
               className="w-full px-4 py-3 rounded-lg bg-muted border border-border text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-accent focus:border-transparent disabled:opacity-50"
             />

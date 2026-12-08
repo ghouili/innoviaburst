@@ -43,7 +43,9 @@ export function FlowText({ text, decorative = false }: FlowTextProps) {
         if (part === "→") {
           return (
             <Fragment key={i}>
-              {!decorative && <span className="sr-only">to</span>}
+              {/* The arrow itself as text, so the string reads "A → B" in every
+                  language (copy, search, screen readers). No English word. */}
+              {!decorative && <span className="sr-only">→</span>}
               <ArrowRight aria-hidden="true" className={ICON_CLASS} />
             </Fragment>
           );

@@ -48,7 +48,8 @@ export function LanguageSwitcher({ className = "" }: { className?: string }) {
       hrefLang={other}
       lang={other}
       onClick={remember}
-      aria-label={t("languageSwitcher.switchTo", { lang: LABELS[other].full })}
+      // The accessible name starts with the visible label ("FR"), then says what it does.
+      aria-label={`${LABELS[other].label}, ${t("languageSwitcher.switchTo", { lang: LABELS[other].full })}`}
       className={`grid h-11 w-11 shrink-0 place-items-center border border-input font-mono text-xs font-medium tracking-[0.06em] text-foreground no-underline transition-colors hover:border-primary hover:text-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:h-10 lg:w-10 ${className}`}
     >
       {LABELS[other].label}

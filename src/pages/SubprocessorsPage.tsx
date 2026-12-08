@@ -22,6 +22,9 @@ import { breadcrumbJsonLd, orgJsonLd, websiteJsonLd } from "@/seo/jsonld";
 const subprocessors = [
   { name: "EmailJS", key: "emailjs" },
   { name: "Meta Platforms (Meta Pixel)", key: "metaPixel" },
+  // The host is not named anywhere in this repository, so the row does not
+  // name it either. Its label comes from the translations.
+  { name: null, key: "hosting" },
 ];
 
 export default function SubprocessorsPage() {
@@ -69,7 +72,7 @@ export default function SubprocessorsPage() {
             </p>
 
             {/* Sub-processors Table */}
-            <div className="overflow-x-auto mb-6">
+            <div className="overflow-x-auto mb-6" tabIndex={0} role="region" aria-label={t("subprocessorsPage.title")}>
               <table className="w-full text-sm border-t border-input">
                 <thead>
                   <tr>
@@ -83,7 +86,7 @@ export default function SubprocessorsPage() {
                 <tbody>
                   {subprocessors.map((sp, i) => (
                     <tr key={i} className="border-t border-border hover:bg-muted/30 transition-colors">
-                      <td className="py-4 px-4 font-medium text-foreground">{sp.name}</td>
+                      <td className="py-4 px-4 font-medium text-foreground">{sp.name ?? t(`subprocessorsPage.vendors.${sp.key}.name`)}</td>
                       <td className="py-4 px-4 text-muted-foreground">{t(`subprocessorsPage.vendors.${sp.key}.purpose`)}</td>
                       <td className="py-4 px-4 text-muted-foreground">{t(`subprocessorsPage.vendors.${sp.key}.dataCategories`)}</td>
                       <td className="py-4 px-4 text-muted-foreground">{t(`subprocessorsPage.vendors.${sp.key}.location`)}</td>
@@ -101,20 +104,23 @@ export default function SubprocessorsPage() {
             {/* Notes */}
             <div className="space-y-4">
               <div className="row-top pb-4">
-                <h3 className="display-3 mb-3">{t("subprocessorsPage.updates.title")}</h3>
+                <h2 className="display-3 mb-3">{t("subprocessorsPage.updates.title")}</h2>
                 <p className="text-sm text-muted-foreground">
                   {t("subprocessorsPage.updates.body")}
                 </p>
               </div>
 
               <div className="row-top pb-4">
-                <h3 className="display-3 mb-3">{t("subprocessorsPage.fullList.title")}</h3>
+                <h2 className="display-3 mb-3">{t("subprocessorsPage.fullList.title")}</h2>
                 <p className="text-sm text-muted-foreground mb-4">
                   {t("subprocessorsPage.fullList.body")}
                 </p>
-                <Button variant="outline" size="sm" onClick={() => setBookingOpen(true)}>
-                  {t("subprocessorsPage.fullList.cta")}
-                  <ArrowRight className="w-4 h-4 ml-2" />
+                {/* An email request, like the Trust Pack buttons. Not the call form. */}
+                <Button variant="outline" size="sm" asChild>
+                  <a href={`mailto:hello@innoviaburst.com?subject=${encodeURIComponent(t("subprocessorsPage.fullList.mailSubject"))}`}>
+                    {t("subprocessorsPage.fullList.cta")}
+                    <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
+                  </a>
                 </Button>
               </div>
             </div>

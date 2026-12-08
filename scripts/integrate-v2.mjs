@@ -153,8 +153,8 @@ for (const loc of ["en", "fr"]) {
     if (ld[loc + p]?.length) html = html.replace("</head>", ld[loc + p].join("\n") + "\n</head>");
     const m = meta[loc + p];
     if (m) {
-      html = html.replace(/<title>[^<]*<\/title>/, `<title>${m.t}</title>`).replace(/(<meta property="og:title" content=")[^"]*"/, `$1${m.t}"`);
-      if (m.d) html = html.replace(/(<meta name="description" content=")[^"]*"/, `$1${m.d}"`).replace(/(<meta property="og:description" content=")[^"]*"/, `$1${m.d}"`);
+      html = html.replace(/<title>[^<]*<\/title>/, `<title>${m.t}</title>`).replace(/(<meta property="og:title" content=")[^"]*"/, `$1${m.t}"`).replace(/(<meta name="twitter:title" content=")[^"]*"/, `$1${m.t}"`);
+      if (m.d) html = html.replace(/(<meta name="description" content=")[^"]*"/, `$1${m.d}"`).replace(/(<meta property="og:description" content=")[^"]*"/, `$1${m.d}"`).replace(/(<meta name="twitter:description" content=")[^"]*"/, `$1${m.d}"`);
     }
     assertShippable(html, `/${loc}/${PAGES[p]}`);
     out.push([to, html]);

@@ -139,7 +139,7 @@ function stepChapter(raw, now, snapNow) {
   if (tgt !== step.to) {
     const fwd = tgt > step.to; step.from = step.shown; step.to = tgt; step.t0 = now; step.dur = reduced ? 180 : Math.min(1500, 900 * Math.sqrt(Math.abs(tgt - step.shown)));
     // scrolling forward into a chapter: carry the page the rest of the way on the same beat as the 3D move
-    const top = sections[tgt].offsetTop; if (fwd && top - y > 2 && top - y < vh * 0.5 && now - lastWheelT > 90) snapTo(top, now); // while the wheel is still turning, the idle snap below finishes the job
+    const top = sections[tgt].offsetTop; if (!reduced && fwd && top - y > 2 && top - y < vh * 0.5 && now - lastWheelT > 90) snapTo(top, now); // while the wheel is still turning, the idle snap below finishes the job (reduced motion always waits for the stop)
   }
   const p = step.dur ? Math.min(1, (now - step.t0) / step.dur) : 1;
   step.shown = step.from + (step.to - step.from) * easeIO(p);
@@ -153,15 +153,18 @@ addEventListener('touchcancel', () => { touching = false; }, { passive: true });
 // keyboard scrolling is left alone: arrows, Page and Space keys pause the snap
 addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End', 'Tab'].includes(e.key)) snapBusyUntil = performance.now() + 1500; });
 function snapTo(pt, now) {
-  if (reduced || override != null || touching || now < snapBusyUntil) return;
+  if (nav.busy || override != null || touching || now < snapBusyUntil || root.classList.contains('menu-open')) return;
   snapBusyUntil = now + 900; pt = Math.min(pt, document.documentElement.scrollHeight - innerHeight);
+  // reduced motion: the page settles at once, with no animated scroll
+  if (reduced) { scrollTo({ top: pt, behavior: 'instant' }); scrollNow = pt; return; }
   if (lenis) lenis.scrollTo(pt, { duration: 0.8, easing: (t) => 1 - Math.pow(1 - t, 3) }); else scrollTo({ top: pt, behavior: 'smooth' });
 }
 let snapOrigin = 0, lastWheelT = 0;
 addEventListener('wheel', () => { lastWheelT = performance.now(); }, { passive: true });
 function softSnap(y, vh, now) {
+  if (nav.busy) { snapPrevY = snapOrigin = y; snapMoveT = now; return; } // a chapter link is being followed: nothing to finish
   if (Math.abs(y - snapPrevY) > 0.5) { snapPrevY = y; snapMoveT = now; return; }
-  if (now - snapMoveT < 150 || !snapPts.length || y === snapOrigin) return;
+  if (now - snapMoveT < (reduced ? 240 : 150) || (reduced && now - lastWheelT < 240) || !snapPts.length || y === snapOrigin) return; // reduced motion: the jump waits until the wheel has really stopped
   // direction of the whole gesture (from the last resting place), not of its last pixel
   const travel = y - snapOrigin, dir = Math.sign(travel); snapOrigin = y;
   if (Math.abs(travel) < 30) return;
@@ -170,17 +173,56 @@ function softSnap(y, vh, now) {
   const reach = vh * (bp === 'm' ? 0.2 : 0.46), max = document.documentElement.scrollHeight - vh;
   let best = null, bd = reach;
   for (const [pt] of snapPts) { const q = Math.min(pt, max), d = (q - y) * dir; if (d > 2 && d < bd) { bd = d; best = q; } }
+  // after a band: forward goes on to the next chapter, backward returns to the last full screen of the band
+  if (best == null && bp !== 'm') for (const r of bandRuns) { const end = r[1] - vh, nxt = snapPts.find(([pt]) => Math.abs(pt - r[1]) < 2); if (nxt && y > end + 2 && y < r[1] - 2) best = dir > 0 ? Math.min(r[1], max) : end; }
   // a real flick that ran a little past a chapter start is eased back onto it
-  if (best == null && Math.abs(travel) > vh * 0.3) for (const [pt] of snapPts) { const q = Math.min(pt, max), over = (y - q) * dir; if (over > 2 && over < vh * 0.18) best = q; }
+  if (best == null && !reduced && Math.abs(travel) > vh * 0.3) for (const [pt] of snapPts) { const q = Math.min(pt, max), over = (y - q) * dir; if (over > 2 && over < vh * 0.18) best = q; }
   if (best != null) snapTo(best, now);
 }
 if (!reduced) { lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 }); lenis.on('scroll', (e) => { scrollNow = e.scroll; }); }
 addEventListener('scroll', () => { if (!lenis) scrollNow = scrollY; }, { passive: true });
+// ---- chapter links (the story rail, #contact, Back and Forward). The page travels to the exact start of the chapter:
+// snapping is suspended on the way, the address gets the chapter hash, and Back returns to the chapter before.
+const nav = { busy: false, id: 0, timer: 0 };
+const chapterTop = (el) => { const i = sections.indexOf(el); return Math.max(0, Math.min(i <= 0 ? 0 : el.offsetTop, document.documentElement.scrollHeight - innerHeight)); };
+function navDone(id, el, focus) {
+  if (id !== nav.id) return; clearTimeout(nav.timer);
+  // land exactly, whatever the animation or a late layout change left over
+  const y = chapterTop(el); if (Math.abs((lenis ? scrollNow : scrollY) - y) > 1) { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); scrollNow = y; }
+  nav.busy = false; snapPrevY = snapOrigin = y; snapMoveT = performance.now(); snapBusyUntil = performance.now() + 400;
+  if (focus) { const h = el.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } }
+}
+function navTo(el, { instant = false, focus = true } = {}) {
+  const id = ++nav.id, y = chapterTop(el); clearTimeout(nav.timer); nav.busy = true;
+  if (reduced || instant || !lenis) { if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo({ top: y, behavior: 'instant' }); scrollNow = y; requestAnimationFrame(() => navDone(id, el, focus)); return; }
+  const far = Math.abs(y - scrollNow) / innerHeight, dur = Math.min(2.2, Math.max(0.9, 0.7 + far * 0.35));
+  lenis.scrollTo(y, { duration: dur, easing: (t) => 1 - Math.pow(1 - t, 4), force: true, onComplete: () => navDone(id, el, focus) });
+  nav.timer = setTimeout(() => navDone(id, el, focus), dur * 1000 + 400); // the visitor can take over, or the tab can sleep: never stay busy
+}
+// the visitor scrolls during a programmatic move: they take over, and the move is dropped
+const navCancel = () => { if (!nav.busy || reduced) return; nav.id++; clearTimeout(nav.timer); nav.busy = false; snapBusyUntil = performance.now() + 600; };
+addEventListener('wheel', navCancel, { passive: true }); addEventListener('touchstart', navCancel, { passive: true });
+addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End'].includes(e.key)) navCancel(); });
+const hashTarget = () => { const id = decodeURIComponent(location.hash.slice(1)); const el = id && document.getElementById(id); return el && sections.includes(el) ? el : null; };
 document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
-  const el = document.querySelector(a.getAttribute('href')); if (!el) return; e.preventDefault();
-  if (lenis) lenis.scrollTo(el, { duration: 1.6, easing: (t) => 1 - Math.pow(1 - t, 4) }); else el.scrollIntoView();
-  const h = el.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); setTimeout(() => h.focus({ preventScroll: true }), lenis ? 1200 : 0); }
+  const hash = a.getAttribute('href'), el = document.querySelector(hash); if (!el) return; e.preventDefault();
+  if (!sections.includes(el)) { el.scrollIntoView(); const h = el.querySelector('h1, h2'); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); } return; } // skip link
+  if (location.hash !== hash) { try { history.pushState({ ib: 'chapter' }, '', hash); } catch (err) {} }
+  navTo(el);
 }));
+addEventListener('popstate', () => { if (location.pathname !== startPath) return; navTo(hashTarget() || sections[0], { focus: false }); });
+addEventListener('hashchange', () => { const el = hashTarget(); if (el && !nav.busy && Math.abs(scrollY - chapterTop(el)) > 2) navTo(el, { focus: false }); });
+const startPath = location.pathname; let landed = false;
+addEventListener('wheel', () => { landed = true; }, { passive: true, once: true }); addEventListener('touchstart', () => { landed = true; }, { passive: true, once: true }); addEventListener('keydown', () => { landed = true; }, { once: true });
+// a page opened on a chapter address starts on that chapter, exactly at its top
+// (a reload or a return from another page keeps the position the browser restores)
+const freshVisit = (() => { try { return (performance.getEntriesByType('navigation')[0]?.type || 'navigate') === 'navigate'; } catch (e) { return true; } })();
+function landOnHash() { const el = freshVisit && hashTarget(); if (el) navTo(el, { instant: true, focus: false }); }
+
+// ---- the mobile menu sheet covers the page: the page behind it does not scroll (Lenis listens to the wheel itself)
+new MutationObserver(() => { const open = root.classList.contains('menu-open'); if (lenis) { if (open) lenis.stop(); else lenis.start(); } }).observe(root, { attributes: true, attributeFilter: ['class'] });
+addEventListener('wheel', (e) => { if (root.classList.contains('menu-open') && !e.target.closest?.('.menu-sheet')) e.preventDefault(); }, { passive: false });
+addEventListener('touchmove', (e) => { if (root.classList.contains('menu-open') && !e.target.closest?.('.menu-sheet')) e.preventDefault(); }, { passive: false });
 
 // ------------------------------------------------------------------ first-visit hint (hidden after the first interaction or 7 s)
 const hint = document.getElementById('stage-hint');
@@ -201,8 +243,16 @@ const endDrag = (e) => { if (!dragging) return; dragging = false; stageEl.classL
   if (Math.abs(e.clientX - downX) < 4 && stage && Math.abs(chapter - 3) < 0.5) { const c = stage.pickProduct(e.clientX, e.clientY); setProdFocus(c && c === prodFocus ? null : c); } };
 stageEl.addEventListener('pointerup', endDrag); stageEl.addEventListener('pointercancel', endDrag);
 stageEl.addEventListener('pointerleave', () => { if (stage) { stage.setPointer(0, 0); setHover(null); setProdHover(null); } });
+// keyboard focus only: after a click on the stage, arrows and Space keep scrolling the page
+let lastInputKeyboard = false, stageKeys = false;
+addEventListener('keydown', (e) => { if (e.key === 'Tab') lastInputKeyboard = true; }, true);
+addEventListener('pointerdown', () => { lastInputKeyboard = false; }, true);
+stageEl.addEventListener('mousedown', (e) => e.preventDefault()); // a click does not move focus to the stage
+stageEl.addEventListener('pointerdown', () => { stageKeys = false; if (document.activeElement === stageEl) stageEl.blur(); });
+stageEl.addEventListener('focus', () => { stageKeys = lastInputKeyboard; });
+stageEl.addEventListener('blur', () => { stageKeys = false; });
 stageEl.addEventListener('keydown', (e) => {
-  if (!stage) return;
+  if (!stage || !stageKeys) return;
   if (e.key === 'ArrowLeft') { stage.nudgeYaw(-2.4); e.preventDefault(); } else if (e.key === 'ArrowRight') { stage.nudgeYaw(2.4); e.preventDefault(); }
   else if (e.key === 'ArrowUp') { stage.userTilt = Math.max(-0.6, stage.userTilt - 0.12); e.preventDefault(); } else if (e.key === 'ArrowDown') { stage.userTilt = Math.min(0.6, stage.userTilt + 0.12); e.preventDefault(); }
   else if ((e.key === ' ' || e.key === 'Enter') && Math.abs(chapter - 3) < 0.5) { toggleExplode(); e.preventDefault(); }
@@ -236,7 +286,7 @@ const PROD_DETAIL = {
   dataflow: 'Integrations that move data reliably between your tools, with logging, alerts and retries.',
   workflow: 'AI steps inside your processes: sorting, extraction and copilots, with a person approving what matters.',
 };
-const PROD_NAMES = { interface: ['A.01', 'Interface'], dataflow: ['A.02', 'Data flow'], workflow: ['A.03', 'AI workflow'] };
+const PROD_NAMES = { interface: ['P.01', 'Interface'], dataflow: ['P.02', 'Data flow'], workflow: ['P.03', 'AI workflow'] };
 function prodSync() {
   const hot = prodHover || prodFocus; if (stage?.product) stage.product.setFocus(hot);
   const det = document.getElementById('prod-detail'); if (det) { const txt = hot ? t(PROD_DETAIL[hot]) : ''; if (det.textContent !== txt) det.textContent = txt; det.classList.toggle('on', !!hot); }
@@ -265,10 +315,10 @@ function productBuild(y) { if (bp === 'm') return 1; const top = prodSec.offsetT
 function productProgress(y) { const top = prodSec.offsetTop; return Math.max(0, Math.min(1, (y - top) / pinLen())); }
 
 function callout(key, html) { let el = callouts.get(key); if (!el) { el = document.createElement('div'); el.className = 'callout'; el.innerHTML = html; annoLayer.appendChild(el); callouts.set(key, el); } return el; }
-let prodBuilt = 1, frameY = 0, wasCovered = false, sheetN = 1, stageO = 1;
+let prodBuilt = 1, frameY = 0, wasCovered = false, sheetN = 1, stageO = 1; const copyIn = [];
 function drawBlueprint(c) {
   if (!stage || !stage.ready) return;
-  const visSys = Math.max(0, 1 - Math.abs(c - 2) / 0.25), visProd = (c < 3 ? Math.max(0, (c - 2.88) / 0.12) : Math.max(0, 1 - (c - 3) / 0.4)) * Math.max(0, Math.min(1, (prodBuilt - 0.8) / 0.2)), wide = bp === 'd' || bp === 'l';
+  const visSys = Math.max(0, 1 - Math.abs(c - 2) / 0.25) * Math.max(0, Math.min(1, ((prodSec.offsetTop - frameY) / innerHeight - 0.5) / 0.1)), visProd = (c < 3 ? Math.max(0, (c - 2.88) / 0.12) : Math.max(0, 1 - (c - 3) / 0.4)) * Math.max(0, Math.min(1, (prodBuilt - 0.8) / 0.2)), wide = bp === 'd' || bp === 'l';
   const light = root.dataset.theme === 'light'; const ink = light ? 'rgba(16,17,20,.6)' : 'rgba(243,241,235,.6)', acc = light ? '#c23a17' : '#ff5c35';
   let html = ''; const used = new Set();
   const place = (key, label, scr, vis, dir) => {
@@ -349,7 +399,9 @@ function frame(force) {
   railLinks.forEach((a) => { const n = +a.dataset.ch; a.style.setProperty('--p', Math.max(0, Math.min(1, chapter - n + 1)).toFixed(3)); n === cur && cur > 0 ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
   root.classList.toggle('rail-hidden', chapter > 4.6);
   root.style.setProperty('--gizmo-o', Math.max(0, 1 - chapter * 2).toFixed(2));
-  if (sysCopy) { const f = Math.max(0, Math.min(1, (chapter - 2.45) / 0.35)); sysCopy.style.opacity = (1 - f).toFixed(3); sysCopy.style.visibility = f > 0.99 ? 'hidden' : ''; }
+  // (phones scroll freely, so everything is simply there)
+  for (let i = 1; i < sections.length; i++) { const d = (sections[i].offsetTop - y) / vh, o = bp === 'm' ? 1 : Math.max(0, Math.min(1, (0.5 - d) / 0.12)); if (o !== copyIn[i]) { copyIn[i] = o; sections[i].style.setProperty('--in', o.toFixed(3)); } }
+  if (sysCopy) { const f = Math.max(0, Math.min(1, (chapter - 2.45) / 0.35)); sysCopy.style.opacity = ((1 - f) * (copyIn[2] ?? 1)).toFixed(3); sysCopy.style.visibility = f > 0.99 ? 'hidden' : ''; }
   if (stage?.product) {
     const pr = productProgress(y), sc = bp === 'm' ? 0 : Math.max(0, Math.min(1, (pr - 0.35) / 0.45));
     stage.product.setExplode(Math.max(explodeBias, sc * sc * (3 - 2 * sc)));
@@ -362,12 +414,32 @@ function frame(force) {
   setAuto(inSys && autoParts.length && !focusCat && !hoverCat && hp > 0.04 && hp < 0.98 ? autoParts[Math.min(autoParts.length - 1, Math.floor(hp * autoParts.length))].id : null);
   if (stage && stage.ready) {
     stage.setChapter(Math.min(5, chapter), bp, dyn); if (force === true) stage.snap();
+    if (root.classList.contains('menu-open')) covered = true; // the menu sheet covers the stage
     if (covered && force !== true) { if (!wasCovered) { wasCovered = true; svg.innerHTML = ''; for (const el of callouts.values()) el.classList.remove('on'); } } // a band hides the whole stage: skip the draw
-    else { if (wasCovered) { wasCovered = false; stage.snap(); } stage.render(); drawBlueprint(chapter); veil(); }
+    else {
+      if (wasCovered) { wasCovered = false; stage.snap(); lastSig = ''; }
+      // render on demand: draw only when the scroll, the pointer, a selection or a running move changed something.
+      // With idle motion on, stage.active stays true and every frame is drawn as before.
+      const sig = `${y.toFixed(1)}|${chapter.toFixed(4)}|${stage.hover}|${stage.focus}|${stage.auto}|${prodHover || prodFocus}|${explodeBias}|${root.dataset.theme}|${stage.w}x${stage.h}|${stage.dpr}|${prodBuilt.toFixed(3)}|${stage.userYaw.toFixed(4)}|${stage.userTilt}|${stage.pointer.x.toFixed(3)},${stage.pointer.y.toFixed(3)}|${stage.scrollTurn.toFixed(4)}|${stage.prodTurn.toFixed(4)}|${stage.openBias}|${stage.intro}`;
+      if (force === true || stage.active || sig !== lastSig) { lastSig = sig; stage.render(); drawBlueprint(chapter); veil(); }
+    }
+  }
+}
+let lastSig = '';
+// frame-time guard: when drawn frames average more than 40 ms over about 1.5 s, the stage drops one quality step.
+// It never climbs back during the session (burst-stage.js keeps the tier in sessionStorage).
+const guard = { prev: 0, sum: 0, n: 0, was: false, skipUntil: 0 };
+function watchFrames(t, rendered) {
+  if (!rendered || document.hidden || !root.classList.contains('stage-live') || t < guard.skipUntil) { guard.sum = guard.n = 0; guard.was = false; guard.prev = t; return; }
+  if (guard.was) { const d = t - guard.prev; if (d < 1500) { guard.sum += d; guard.n++; } }
+  guard.was = true; guard.prev = t;
+  if (guard.sum >= 1500 && guard.n >= 3) {
+    const avg = guard.sum / guard.n; guard.sum = guard.n = 0;
+    if (avg > 40 && stage.stepDown()) { guard.skipUntil = t + 800; guard.was = false; lastSig = ''; } // the step itself recompiles shaders: do not count that hitch
   }
 }
 let loopErrs = 0;
-function loop(t) { requestAnimationFrame(loop); try { if (lenis) lenis.raf(t); frame(); } catch (e) { if (loopErrs++ < 3) console.error(e); } } // one bad frame must not stop the page
+function loop(t) { requestAnimationFrame(loop); try { if (lenis) lenis.raf(t); const n = stage ? stage.renderCount : 0; frame(); if (stage && stage.ready) watchFrames(t, stage.renderCount !== n); } catch (e) { if (loopErrs++ < 3) console.error(e); } } // one bad frame must not stop the page
 measure(); addEventListener('resize', measure);
 if ('ResizeObserver' in window) new ResizeObserver(measure).observe(document.getElementById('main')); // band heights change with fonts and wrapping
 let stageFit = null;
@@ -387,7 +459,8 @@ if (!reduced && 'IntersectionObserver' in window) {
   }), { rootMargin: '0px 0px -12% 0px' });
   document.querySelectorAll('.offer .tl b').forEach((el) => io.observe(el));
 }
-requestAnimationFrame(loop); document.fonts?.ready.then(measure);
+requestAnimationFrame(loop); landOnHash(); document.fonts?.ready.then(() => { measure(); if (!landed) landOnHash(); });
+addEventListener('load', () => { if (!landed) { landOnHash(); setTimeout(() => { if (!landed) landOnHash(); }, 300); } }); // after the browser's own jump to the anchor
 // a deploy can remove the chunk an open tab is about to load: reload once to pick up the new build
 addEventListener('vite:preloadError', () => { try { if (sessionStorage.getItem('ib-reloaded')) return; sessionStorage.setItem('ib-reloaded', '1'); } catch (e) { return; } location.reload(); });
 
@@ -410,6 +483,6 @@ const lab = {
   introAt(p) { if (introTl) introTl.pause().progress(p); override = 0; frame(true); },
   finishIntro() { if (introTl) introTl.progress(1); if (stage) stage.intro = 1; },
   setTheme(t) { root.dataset.theme = t; syncTheme(); if (stage) stage.toneCur = t === 'light' ? 1 : 0; frame(true); },
-  stats() { const r = stage?.renderer.info.render; return { calls: r?.calls, triangles: r?.triangles, dpr: stage?.dpr, lowPowerSteps: stage?.lowPowerSteps, tier: stage?.tier, gpu: stage?.gpu }; },
+  stats() { const r = stage?.renderer.info.render; return { calls: r?.calls, triangles: r?.triangles, dpr: stage?.dpr, lowPowerSteps: stage?.lowPowerSteps, tier: stage?.tier, gpu: stage?.gpu, renders: stage?.renderCount, active: stage?.active }; },
 };
 if (DEBUG) window.__lab = lab;

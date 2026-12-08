@@ -141,51 +141,22 @@ export default function TrustPage() {
   }, [sectionIds]);
 
 
-  const getScrollableParent = (node: HTMLElement | null) => {
-  let el: HTMLElement | null = node;
-  while (el) {
-    const style = window.getComputedStyle(el);
-    const overflowY = style.overflowY;
-    const isScrollableY =
-      (overflowY === "auto" || overflowY === "scroll") && el.scrollHeight > el.clientHeight;
+  const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
+    event.preventDefault();
+    const target = document.getElementById(id);
+    if (!target) return;
 
-    if (isScrollableY) return el;
-    el = el.parentElement;
-  }
-  return null;
-};
+    // The page itself scrolls (no inner scroll box). scroll-mt on each section
+    // keeps the heading clear of the fixed header.
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    target.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    window.history.replaceState(null, "", `#${id}`);
+    setActiveSection(id);
 
-const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
-  event.preventDefault();
-
-  const target = document.getElementById(id);
-  if (!target) return;
-
-  // Find the scroll container (e.g., your right column scroll area)
-  const scrollParent = getScrollableParent(target);
-
-  // If we found a scrollable container, scroll *it* (not the full page)
-  if (scrollParent) {
-    const headerOffset = 12; // adjust if you have sticky header inside the panel
-    const parentRect = scrollParent.getBoundingClientRect();
-    const targetRect = target.getBoundingClientRect();
-
-    const nextTop =
-      scrollParent.scrollTop + (targetRect.top - parentRect.top) - headerOffset;
-
-    scrollParent.scrollTo({ top: nextTop, behavior: "smooth" });
-  } else {
-    // Fallback: scroll the window if no scroll container exists
-    target.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-
-  setActiveSection(id);
-
-  if (window.innerWidth < 1024) {
-    setMobileTocOpen(false);
-  }
-};
-
+    if (window.innerWidth < 1024) {
+      setMobileTocOpen(false);
+    }
+  };
 
   return (
     <>
@@ -213,9 +184,9 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
               {t("trustPage.backToHome")}
             </Link>
 
-            <div className="grid lg:grid-cols-[1.1fr,0.9fr] gap-10 items-center">
+            <div className="grid grid-cols-1 lg:grid-cols-[1.1fr,0.9fr] gap-10 items-center">
               <div className="space-y-6">
-                <div className="space-y-4">
+                <div className="min-w-0 space-y-4">
                   <p className="eyebrow">{t("trustPage.badge")}</p>
                   <h1 className="display-1">
                     {t("trustPage.title")} {t("trustPage.titleHighlight")}<span className="display-stop">.</span>
@@ -238,7 +209,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
                       {t("trustPage.requestTrustPack")}
                     </a>
                   </Button>
-                  <Button variant="ghost" size="lg" asChild className="w-full sm:w-auto min-h-[44px] text-foreground">
+                  <Button variant="ghost" size="lg" asChild className="w-full sm:w-auto min-h-[44px] h-auto whitespace-normal text-center text-foreground">
                     <a href="mailto:hello@innoviaburst.com?subject=DPA%20%2F%20security%20questionnaire%20request">{t("trustPage.requestDpa")}</a>
                   </Button>
                 </div>
@@ -248,7 +219,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
                     (item) => (
                       <div
                         key={item}
-                        className="tag tag-muted justify-center text-center min-h-[36px]"
+                        className="tag tag-muted justify-center text-center min-h-[36px] min-w-0 !whitespace-normal break-words"
                       >
                         {item}
                       </div>
@@ -292,12 +263,12 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
         </section>
 
         <div className="container mx-auto px-4 lg:px-6 pt-14 pb-6 lg:pt-20 lg:pb-10">
-          <div className="lg:grid lg:grid-cols-[280px_minmax(0,1fr)] gap-6 lg:gap-10 lg:items-start">
+          <div className="grid grid-cols-1 gap-6 lg:grid-cols-[240px_minmax(0,1fr)] lg:items-start lg:gap-8 xl:grid-cols-[280px_minmax(0,1fr)] xl:gap-10">
             {/* Sticky Table of Contents - Desktop */}
             <aside className="hidden lg:block">
-              <nav className="lg:sticky lg:top-[88px] max-h-[calc(100vh-104px)] overflow-y-auto rounded-lg border border-border bg-card px-6 py-8 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
+              <nav className="lg:sticky lg:top-[88px] max-h-[calc(100vh-104px)] overflow-y-auto border border-border bg-card px-4 py-6 xl:px-6 xl:py-8 scrollbar-thin scrollbar-thumb-border scrollbar-track-transparent">
                 <p className="eyebrow mb-3">{t("trustPage.toc.title")}</p>
-                <div className="space-y-1" aria-label="Trust and Compliance table of contents">
+                <div className="space-y-1" aria-label={t("trustPage.toc.tocLabel")}>
                   {tocItems.map((item) => {
                     const isActive = activeSection === item.id;
                     return (
@@ -327,7 +298,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
               </nav>
             </aside>
 
-            <div className="flex flex-col gap-16 pt-0 min-w-0 w-fit -mt-[15px] h-[calc(100vh-200px)] overflow-y-auto scrollbar-hide" id="trust-content-scroll">
+            <div className="flex min-w-0 max-w-full flex-col gap-16" id="trust-content-scroll">
               {/* Mobile ToC */}
               <div className="lg:hidden mb-2">
                 <button
@@ -376,7 +347,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
               </div>
 
               {/* Trust Pack at a glance */}
-              <section id="trust-pack" className="scroll-mt-24 space-y-6">
+              <section id="trust-pack" className="scroll-mt-28 space-y-6">
                 <SectionHeader
                   index="01"
                   label={t("sectionLabels.overview")}
@@ -401,7 +372,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
               </section>
 
               {/* Security posture */}
-              <section id="security" className="scroll-mt-24 space-y-6">
+              <section id="security" className="scroll-mt-28 space-y-6">
                 <SectionHeader
                   index="02"
                   label={t("sectionLabels.security")}
@@ -432,7 +403,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
               </section>
 
               {/* Sub-processors */}
-              <section id="subprocessors" className="scroll-mt-24 space-y-4">
+              <section id="subprocessors" className="scroll-mt-28 space-y-4">
                 <SectionHeader
                   index="03"
                   label={t("sectionLabels.vendors")}
@@ -469,7 +440,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
               </section>
 
               {/* Contracts & DPA */}
-              <section id="contracts" className="scroll-mt-24 space-y-6">
+              <section id="contracts" className="scroll-mt-28 space-y-6">
                 <SectionHeader
                   index="04"
                   label={t("sectionLabels.contracts")}
@@ -492,7 +463,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
               </section>
 
               {/* International transfers */}
-              <section id="transfers" className="scroll-mt-24 space-y-4">
+              <section id="transfers" className="scroll-mt-28 space-y-4">
                 <SectionHeader
                   index="05"
                   label={t("sectionLabels.transfers")}
@@ -506,10 +477,6 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
                     <FileCheck className="w-4 h-4 text-secondary mt-1" />
                     <p className="text-sm text-foreground font-semibold">{t("trustPage.transfers.sccs")}</p>
                   </div>
-                  <div className="flex items-start gap-3">
-                    <FileCheck className="w-4 h-4 text-secondary mt-1" />
-                    <p className="text-sm text-foreground font-semibold">{t("trustPage.transfers.ukAddendum")}</p>
-                  </div>
                   <p className="text-sm text-muted-foreground">
                     {t("trustPage.transfers.note")}
                   </p>
@@ -517,7 +484,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
               </section>
 
               {/* AI oversight */}
-              <section id="ai" className="scroll-mt-24 space-y-6">
+              <section id="ai" className="scroll-mt-28 space-y-6">
                 <SectionHeader
                   index="06"
                   label={t("sectionLabels.aiOversight")}
@@ -542,7 +509,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
               </section>
 
               {/* DPIA support */}
-              <section id="dpia" className="scroll-mt-24 space-y-6">
+              <section id="dpia" className="scroll-mt-28 space-y-6">
                 <SectionHeader
                   index="07"
                   label={t("sectionLabels.dpia")}
@@ -565,7 +532,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
               </section>
 
               {/* What you can request */}
-              <section id="requests" className="scroll-mt-24 space-y-4">
+              <section id="requests" className="scroll-mt-28 space-y-4">
                 <SectionHeader
                   index="08"
                   label={t("sectionLabels.documents")}
@@ -585,7 +552,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
               </section>
 
               {/* Contact */}
-              <section id="contact" className="scroll-mt-24 space-y-6">
+              <section id="contact" className="scroll-mt-28 space-y-6">
                 <div className="row-top pt-10 pb-4 text-center">
                   <h2 className="display-2 mb-3">{t("trustPage.contact.title")}</h2>
                   <p className="text-muted-foreground mb-6 max-w-2xl mx-auto">
@@ -601,7 +568,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
                         {t("trustPage.requestTrustPack")}
                       </a>
                     </Button>
-                    <Button variant="ghost" size="lg" asChild className="w-full sm:w-auto min-h-[44px] text-foreground">
+                    <Button variant="ghost" size="lg" asChild className="w-full sm:w-auto min-h-[44px] h-auto whitespace-normal text-center text-foreground">
                       <a href="mailto:hello@innoviaburst.com?subject=DPA%20%2F%20security%20questionnaire%20request">{t("trustPage.requestDpa")}</a>
                     </Button>
                   </div>

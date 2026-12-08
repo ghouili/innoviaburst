@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback, useMemo } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Calendar,
@@ -32,6 +32,9 @@ import { trackLpConversion } from "@/lib/lp-tracking";
 import { cn } from "@/lib/utils";
 import { Honeypot } from "@/components/Honeypot";
 import { isHoneypotFilled } from "@/lib/honeypot";
+import { useReturnFocus } from "@/hooks/useReturnFocus";
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /**
  * Scheduling link, offered on the success screen AFTER the enquiry is sent.
@@ -82,10 +85,11 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
     goal: prefilledAutomation || "",
     notes: "",
   });
-  const [errors, setErrors] = useState<FormErrors>({});
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 
   const nameInputRef = useRef<HTMLInputElement>(null);
+  const emailInputRef = useRef<HTMLInputElement>(null);
+  const returnFocus = useReturnFocus(isOpen);
   const firstStep2InputRef = useRef<HTMLInputElement>(null);
   const honeypotRef = useRef<HTMLInputElement>(null);
 
@@ -117,7 +121,6 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
         goal: prefilledAutomation || "",
         notes: "",
       });
-      setErrors({});
       setTouched({});
     }
   }, [isOpen, prefilledAutomation]);
@@ -129,28 +132,22 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
     }
   }, [prefilledAutomation]);
 
-  const validateStep1 = useCallback((): boolean => {
-    const newErrors: FormErrors = {};
-
-    if (!formData.name.trim()) {
-      newErrors.name = t("booking.errors.nameRequired");
-    }
-
-    if (!formData.email.trim()) {
-      newErrors.email = t("booking.errors.emailRequired");
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
-      newErrors.email = t("booking.errors.emailInvalid");
-    }
-
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+  // Errors are derived from the current values on every render, so a message
+  // goes away the moment the value becomes valid, however it got there (typing,
+  // paste, browser autofill). They are only SHOWN after a first submit attempt.
+  const errors = useMemo<FormErrors>(() => {
+    const next: FormErrors = {};
+    if (!formData.name.trim()) next.name = t("booking.errors.nameRequired");
+    if (!formData.email.trim()) next.email = t("booking.errors.emailRequired");
+    else if (!EMAIL_RE.test(formData.email.trim())) next.email = t("booking.errors.emailInvalid");
+    return next;
   }, [formData.name, formData.email, t]);
 
   const handleNext = () => {
     setTouched({ name: true, email: true });
-    if (validateStep1()) {
-      setStep(2);
-    }
+    if (errors.name) return nameInputRef.current?.focus();
+    if (errors.email) return emailInputRef.current?.focus();
+    setStep(2);
   };
 
   const handleBack = () => {
@@ -213,17 +210,13 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
 
   const handleInputChange = (field: keyof FormData, value: string) => {
     setFormData(prev => ({ ...prev, [field]: value }));
-    if (touched[field]) {
-      validateStep1();
-    }
   };
 
-  const handleBlur = (field: string) => {
-    // Only give live feedback on blur AFTER the user has already tried to submit
-    // once. Validating on every blur made required-field errors appear the moment
-    // you left an empty field on a freshly opened form, which reads as broken.
-    if (!touched[field]) return;
-    validateStep1();
+  const handleFormSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (isSubmitting) return;
+    if (step === 1) handleNext();
+    else if (step === 2) void handleSubmit();
   };
 
   const handleClose = () => {
@@ -255,14 +248,14 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
             ref={nameInputRef}
             id="booking-name"
             type="text"
+            autoComplete="name"
             required
             value={formData.name}
             onChange={(e) => handleInputChange("name", e.target.value)}
-            onBlur={() => handleBlur("name")}
             className={invalid(!!errors.name && !!touched.name)}
             placeholder={t("booking.fields.namePlaceholder")}
             aria-invalid={errors.name && touched.name ? "true" : "false"}
-            aria-describedby={errors.name ? "booking-name-error" : undefined}
+            aria-describedby={errors.name && touched.name ? "booking-name-error" : undefined}
           />
         </FormField>
 
@@ -274,16 +267,17 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
           touched={touched.email}
         >
           <Input
+            ref={emailInputRef}
             id="booking-email"
+            autoComplete="email"
             type="email"
             required
             value={formData.email}
             onChange={(e) => handleInputChange("email", e.target.value)}
-            onBlur={() => handleBlur("email")}
             className={invalid(!!errors.email && !!touched.email)}
             placeholder={t("booking.fields.emailPlaceholder")}
             aria-invalid={errors.email && touched.email ? "true" : "false"}
-            aria-describedby={errors.email ? "booking-email-error" : undefined}
+            aria-describedby={errors.email && touched.email ? "booking-email-error" : undefined}
           />
         </FormField>
 
@@ -335,6 +329,7 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
     <Dialog open={isOpen} onOpenChange={(open) => !open && handleClose()}>
       <DialogContent
         size="lg"
+        onCloseAutoFocus={returnFocus}
         onOpenAutoFocus={(event) => {
           // Land on the first field rather than the close button.
           if (step === 1 && nameInputRef.current) {
@@ -388,6 +383,7 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
               description={t("booking.description")}
             />
 
+            <form onSubmit={handleFormSubmit} noValidate className="contents">
             <DialogBody className="relative space-y-6">
               <Stepper
                 currentStep={step as number}
@@ -442,14 +438,12 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
             <DialogFooter>
               {step === 1 ? (
                 <NavigationButtons
-                  onNext={handleNext}
                   showBack={false}
                   nextLabel={t("booking.cta.continue")}
                 />
               ) : (
                 <NavigationButtons
                   onBack={handleBack}
-                  onSubmit={handleSubmit}
                   loading={isSubmitting}
                   showBack={true}
                   isLastStep={true}
@@ -457,6 +451,7 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
                 />
               )}
             </DialogFooter>
+            </form>
           </>
         )}
       </DialogContent>

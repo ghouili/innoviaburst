@@ -1,12 +1,18 @@
-# innoviaBURST
+# InnoviaBurst
 
-> innoviaBURST (InnoviaBurst SUARL) is an independent technology studio in Tunis, Tunisia. We design and build AI, automation and software products. Built in Tunis for teams in Europe and Africa. The site is available in English (/en/) and French (/fr/).
+> InnoviaBurst (InnoviaBurst SUARL) is a founder-led software and AI studio in Tunis, Tunisia. We design and build web platforms, mobile apps, workflow automation and AI products. Built in Tunis for teams in Europe and Africa. The site is available in English (/en/) and French (/fr/).
 
 ## Services
-- AI Ops Sprint: one workflow automated in 10 business days.
-- Automation Build: a production automation system in 4–6 weeks.
-- MVP Launch: a working product from idea to launch in 6–10 weeks.
-- Training: hands-on AI and automation sessions for teams.
+- AI Ops Sprint: one workflow automated, or one AI copilot shipped, in 10 business days.
+- Automation Build: one automation connecting 3 to 5 tools, with approvals, monitoring and error handling, in 4 to 6 weeks.
+- MVP Launch: a working product from idea to launch in 6 to 10 weeks. The client owns the code and IP.
+- Training: hands-on AI, software development and automation sessions for teams, led by Walid Ghouili, with guest trainers when a track needs one.
+
+## How we work
+- Scope and price: you get a written scope and a fixed quote within 48 hours of the scoping call. Work starts only after you approve both. There is no off-the-shelf price list. Invoices are issued in EUR.
+- Rhythm: weekly demos on every offer.
+- Data: built with GDPR in mind. A DPA on request, EU Standard Contractual Clauses where required, least-privilege access, logging where needed, and human review on high-impact or sensitive steps. Project data is deleted or returned at the end of the project unless we agree otherwise. EU hosting is available on request. InnoviaBurst holds no security or compliance certification.
+- The automation library and the example builds on the offer pages are examples, not client case studies. Delivered products and client projects are on the Work page.
 
 ## Proof: live products we built and run
 - Facturra, Factur-X e-invoicing for freelancers and small firms: https://facturra.com
@@ -24,9 +30,12 @@
 - AI Ops Sprint: https://innoviaburst.com/en/ai-ops-sprint
 - Automation Build: https://innoviaburst.com/en/automation-build
 - MVP Launch: https://innoviaburst.com/en/mvp-launch
-- Automations: https://innoviaburst.com/en/automations
+- Automations (example workflows): https://innoviaburst.com/en/automations
 - Training: https://innoviaburst.com/en/training
-- Trust: https://innoviaburst.com/en/trust
+- Industries: https://innoviaburst.com/en/industries
+- Resources (sent by email on request): https://innoviaburst.com/en/resources
+- Trust and compliance: https://innoviaburst.com/en/trust
+- Sub-processors: https://innoviaburst.com/en/subprocessors
 
 French versions live at the same paths under https://innoviaburst.com/fr/
 

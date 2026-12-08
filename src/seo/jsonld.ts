@@ -24,8 +24,12 @@ export const localizedUrl = (flatPath = "/") => `${base}${localizedPath(currentL
  * breadcrumb/Service schema URLs consistent with the page's /en|/fr canonical.
  */
 const localizeAbs = (url: unknown): unknown => {
-  if (typeof url !== "string" || !url.startsWith(base)) return url;
-  const rest = url.slice(base.length);
+  if (typeof url !== "string") return url;
+  // A root-relative path ("/training") is made absolute, so no schema URL is
+  // ever emitted without the origin.
+  if (url.startsWith("/") && !url.startsWith("//")) url = `${base}${url}`;
+  if (!(url as string).startsWith(base)) return url;
+  const rest = (url as string).slice(base.length);
   if (/^\/(en|fr)(\/|#|$)/.test(rest)) return url; // already localized
   return `${base}${localizedPath(currentLocale(), rest || "/")}`;
 };
@@ -54,8 +58,8 @@ export const orgJsonLd = () => ({
     url: `${base}/logo.png`,
   },
   image: `${base}/og.jpg`,
-  description:
-    "GDPR-by-design AI automation, AI copilots, MVPs and hands-on team training for SMEs across the UK, Europe and Africa — fixed scope, delivered in weeks, with the audit trail built in.",
+  // Localized: the French pages describe the organisation in French.
+  description: i18n.t("seo.org.description"),
   email: "hello@innoviaburst.com",
   ...(ORG_FACTS.foundingDate ? { foundingDate: ORG_FACTS.foundingDate } : {}),
   ...(hasFounder() ? { founder: { "@id": FOUNDER_ID } } : {}),
@@ -88,7 +92,6 @@ export const orgJsonLd = () => ({
       }
     : {}),
   areaServed: [
-    { "@type": "Country", name: "United Kingdom" },
     { "@type": "Place", name: "European Union" },
     { "@type": "Country", name: "Tunisia" },
     { "@type": "Place", name: "Africa" },
@@ -112,7 +115,7 @@ export const orgJsonLd = () => ({
     "@type": "ContactPoint",
     email: "hello@innoviaburst.com",
     contactType: "sales",
-    areaServed: ["GB", "EU", "TN"],
+    areaServed: ["EU", "TN", "Africa"],
     availableLanguage: ["en", "fr"],
   },
 });
@@ -144,10 +147,38 @@ export const websiteJsonLd = () => ({
   url: siteUrl,
   name: "InnoviaBurst",
   publisher: { "@id": ORG_ID },
-  inLanguage: "en",
+  inLanguage: currentLocale(),
   // No SearchAction/potentialAction: there is no /search endpoint and the
   // Sitelinks Searchbox is deprecated.
 });
+
+/**
+ * Breadcrumb names are short page names, in the page language. Pages pass the
+ * English short name. It is looked up under `breadcrumbs.*` so /fr/ pages get
+ * "Accueil", "Offres" and so on. A name with no entry is used as given.
+ */
+const BREADCRUMB_KEYS: Record<string, string> = {
+  Home: "home",
+  Offers: "offers",
+  Trust: "trust",
+  "Trust & Compliance": "trust",
+  "Sub-processors": "subprocessors",
+  Terms: "terms",
+  "Cookie Policy": "cookies",
+  "Privacy Policy": "privacy",
+  Industries: "industries",
+  Training: "training",
+  Resources: "resources",
+  Automations: "automations",
+  About: "about",
+  "AI automation": "lpAutomation",
+  "Build your MVP": "lpMvp",
+  "Coming Soon": "comingSoon",
+};
+const breadcrumbName = (name: string): string => {
+  const key = BREADCRUMB_KEYS[name];
+  return key && i18n.exists(`breadcrumbs.${key}`) ? i18n.t(`breadcrumbs.${key}`) : name;
+};
 
 export const breadcrumbJsonLd = (items: { name: string; url: string }[]) => ({
   "@context": "https://schema.org",
@@ -155,7 +186,7 @@ export const breadcrumbJsonLd = (items: { name: string; url: string }[]) => ({
   itemListElement: items.map((item, index) => ({
     "@type": "ListItem",
     position: index + 1,
-    name: item.name,
+    name: breadcrumbName(item.name),
     item: localizeAbs(item.url),
   })),
 });
@@ -167,8 +198,7 @@ export const serviceJsonLd = (params: {
   areaServed?: string[];
   serviceType?: string[];
   /**
-   * Price points, EUR primary then GBP (from src/data/offers.ts). Emitted as a
-   * single Offer when one currency, or an array of Offers (EUR + GBP) when both.
+   * Price points in EUR (from src/data/offers.ts).
    */
   offers?: { priceCurrency: string; price: number; priceRange?: string; priceValidUntil?: string }[];
 }) => {
@@ -186,7 +216,7 @@ export const serviceJsonLd = (params: {
     "@type": "Service",
     name: params.name,
     description: params.description,
-    areaServed: params.areaServed ?? ["GB", "EU"],
+    areaServed: params.areaServed ?? ["EU", "TN", "Africa"],
     serviceType: params.serviceType ?? ["Workflow automation", "AI copilots", "MVP development"],
     // Reference the sitewide org entity (emitted on the same page) instead of a
     // duplicate inline Organization.

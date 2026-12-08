@@ -121,22 +121,22 @@ export function Footer({ onBookingClick }: FooterProps = {}) {
       {/* pb-24 on phones leaves room for the sticky CTA bars */}
       <div className="container mx-auto px-4 lg:px-6">
         {/* Closing block */}
-        <div className="flex flex-col gap-6 py-10 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:py-12">
-          <div>
+        <div className="flex flex-col gap-6 py-10 xl:flex-row xl:flex-wrap xl:items-end xl:justify-between xl:gap-x-12 lg:py-12">
+          <div className="min-w-0">
             <p className="eyebrow mb-4">
               <b>{t("footer.closing.kicker")}</b>
               <span>{t("footer.closing.label")}</span>
             </p>
             <h2
               id="footer-title"
-              className="font-display text-[clamp(2.6rem,1rem+5.4vw,5.5rem)] font-bold leading-[0.9] tracking-[-0.05em] text-foreground xl:whitespace-nowrap"
+              className="font-display text-[clamp(2.6rem,1rem+5.4vw,5.5rem)] font-bold leading-[0.9] tracking-[-0.05em] text-foreground text-balance"
             >
               {t("footer.closing.title")}
               <span className="text-primary">{t("footer.closing.mark")}</span>
             </h2>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:shrink-0 lg:justify-end lg:pb-2">
+          <div className="flex min-w-0 max-w-full flex-wrap items-center gap-x-6 gap-y-3 xl:justify-end xl:pb-2">
             <Button variant="hero" size="lg" asChild className="min-h-[48px]">
               <Link to="/contact">
                 {t("footer.closing.cta")}
@@ -146,7 +146,7 @@ export function Footer({ onBookingClick }: FooterProps = {}) {
             <button type="button" onClick={handleBookClick} className="link-rule inline-flex min-h-[44px] items-center text-sm font-semibold">
               {t("footer.booking.cta")}
             </button>
-            <a href={`mailto:${EMAIL}`} className="link-rule inline-flex min-h-[44px] items-center text-sm font-semibold">
+            <a href={`mailto:${EMAIL}`} className="link-rule inline-flex min-h-[44px] max-w-full items-center break-all text-sm font-semibold">
               {EMAIL}
             </a>
           </div>
@@ -181,10 +181,10 @@ export function Footer({ onBookingClick }: FooterProps = {}) {
           <span className="text-foreground">{t("footer.positioning")}</span>
           <span>{t("footer.location")}</span>
           <span className="flex gap-5 lg:ml-auto">
-            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-foreground hover:text-accent-strong lg:min-h-0">
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center text-foreground hover:text-accent-strong lg:min-h-0">
               {t("footer.social.linkedin")} <span aria-hidden="true">&nbsp;↗</span>
             </a>
-            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-foreground hover:text-accent-strong lg:min-h-0">
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener" className="inline-flex min-h-[44px] items-center text-foreground hover:text-accent-strong lg:min-h-0">
               {t("footer.social.instagram")} <span aria-hidden="true">&nbsp;↗</span>
             </a>
           </span>
