@@ -144,7 +144,7 @@ export class BurstStage {
     const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
     const gltf = await loader.loadAsync(`${base}/models/burst-${this.variant}.web.glb`);
     const brushed = brushedTexture(); const tl = new THREE.TextureLoader();
-    const mask = (f) => { const t = tl.load(`${base}/tex/${f}`); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
+    const mask = (f) => { const t = tl.load(`${base}/tex/${f}`, () => { this.active = true; this.awakeUntil = performance.now() + 600; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
     const mats = {
       lamella: new THREE.MeshPhysicalMaterial({ color: col('#aeb3b9'), metalness: 1, roughness: 0.27, envMapIntensity: 1.25, emissive: 0x000000 }),
       lamellaDark: new THREE.MeshPhysicalMaterial({ color: col('#34363c'), metalness: 1, roughness: 0.34, clearcoat: 0.3, emissive: 0x000000 }),
@@ -190,7 +190,7 @@ export class BurstStage {
     this.product = buildProduct(THREE, { mats, theme: this.theme });
     this.scene.add(this.product.group);
     this.applyTier();
-    this.ready = true;
+    this.ready = true; this.awakeUntil = performance.now() + 3000;
   }
 
   // Bring materials and lights in line with the current tier. Safe to call again after a step down.
@@ -207,7 +207,7 @@ export class BurstStage {
         if (!mat.isMeshPhysicalMaterial) continue;
         if (mat.clearcoat || mat.anisotropy) { mat.clearcoat = 0; mat.anisotropy = 0; mat.needsUpdate = true; }
       } });
-      for (const l of [...this.inner, this.bounce]) l.visible = false;
+      this.bounce.visible = false; // the warm inner lights stay: without them the object loses its colour
       this.product?.setLowPower?.();
       this.bg.material.defines = { ...(this.bg.material.defines || {}), FLAT: 1 }; this.bg.material.needsUpdate = true;
     }
@@ -367,7 +367,7 @@ export class BurstStage {
   }
   render() {
     const t0 = performance.now(); this.timer.update(); const dt = Math.min(this.timer.getDelta(), 0.05), t = this.timer.getElapsed();
-    if (this.ready) { this.apply(dt, t); this.active = this.moving(); } this.renderer.render(this.scene, this.camera); this.renderCount++;
+    if (this.ready) { this.apply(dt, t); this.active = this.moving() || t0 < (this.awakeUntil || 0); } this.renderer.render(this.scene, this.camera); this.renderCount++;
   }
   // Is anything still on its way to its target? With idle motion on (no reduced motion, GPU tiers) the answer is always yes.
   moving() {

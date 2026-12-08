@@ -59,3 +59,14 @@
   .consent-actions .btn { flex: 1 1 auto; justify-content: center; padding: 0 10px; font-size: 13px; }
 }
 @media (prefers-reduced-motion: reduce) { .switch i { transition: none; } }
+
+/* On wide screens the first-visit notice is a compact card in the corner, so it never covers the hero stats or the chapter rail. */
+@media (min-width: 900px) {
+  .consent:not(.detailed) { left: auto; right: 24px; bottom: 64px; width: 400px; border: 1px solid var(--line-strong); box-shadow: 0 12px 40px rgba(0, 0, 0, 0.28); }
+  .consent:not(.detailed) .consent-in { padding: var(--s-4); display: block; }
+  .consent:not(.detailed) .consent-k { display: none; }
+  .consent:not(.detailed) h2 { font-size: 16px; }
+  .consent:not(.detailed) .consent-copy p:last-child { font-size: 13px; }
+  .consent:not(.detailed) .consent-actions { margin-top: var(--s-3); }
+  .consent:not(.detailed) .btn { min-height: 40px; padding: 0 12px; font-size: 13px; }
+}
