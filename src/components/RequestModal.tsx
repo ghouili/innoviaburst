@@ -46,6 +46,8 @@ import {
 import { useToast } from "@/hooks/use-toast";
 import { submitLead } from "@/lib/submit-lead";
 import { cn } from "@/lib/utils";
+import { Honeypot } from "@/components/Honeypot";
+import { isHoneypotFilled } from "@/lib/honeypot";
 
 interface RequestModalProps {
   isOpen: boolean;
@@ -163,6 +165,7 @@ export function RequestModal({
   const [touched, setTouched] = useState<Record<string, boolean>>({});
 
   const emailInputRef = useRef<HTMLInputElement>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
 
   // Focus first input when opened
   useEffect(() => {
@@ -274,6 +277,13 @@ export function RequestModal({
   };
 
   const handleSubmit = async () => {
+    // Honeypot: a filled decoy field means a script. Show the usual confirmation
+    // and send nothing.
+    if (isHoneypotFilled(honeypotRef.current)) {
+      setStep("success");
+      return;
+    }
+
     setTouched((prev) => ({ ...prev, primaryGoal: true }));
     if (!validateStep2()) return;
 
@@ -387,7 +397,7 @@ export function RequestModal({
               description={t("request.description")}
             />
 
-            <DialogBody className="space-y-6">
+            <DialogBody className="relative space-y-6">
               <Stepper
                 currentStep={step as number}
                 totalSteps={2}
@@ -630,6 +640,8 @@ export function RequestModal({
                   </div>
                 </div>
               </div>
+              {/* Last child, so it never shifts the spacing of the real fields */}
+              <Honeypot ref={honeypotRef} />
             </DialogBody>
 
             <DialogFooter>

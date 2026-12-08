@@ -3,7 +3,7 @@ import { useTranslation } from "react-i18next";
 import { Zap, Settings, Rocket, Check, ChevronDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FlowText } from "@/components/ui/flow-text";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import {
   Collapsible,
   CollapsibleContent,
@@ -145,12 +145,6 @@ export function OffersSection({ onBookingClick }: OffersSectionProps) {
                   : "bg-card border-border shadow-card hover:shadow-card-hover"
               }`}
             >
-              {offer.featured && (
-                <div className="absolute -top-3 left-1/2 -translate-x-1/2 px-4 py-1 bg-accent text-foreground text-xs font-semibold rounded-full">
-                  {t("offers.mostPopular")}
-                </div>
-              )}
-
               <div className="flex flex-col justify-between h-full gap-6">
                 <div className="space-y-6">
                   {/* Icon & Title */}

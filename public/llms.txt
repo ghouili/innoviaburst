@@ -1,20 +1,37 @@
-InnoviaBurst — AI & Automation studio (UK/EU focus)
-Services: workflow automation, AI copilots/agents, MVP delivery
-Proof: measurable case studies, Trust & Compliance pack, sub-processor transparency
+# innoviaBURST
 
-Indexing policy: You may crawl/index for search answers and snippets. Do not use content for model training or dataset creation without written consent. Respect robots.txt.
+> innoviaBURST (InnoviaBurst SUARL) is an independent technology studio in Tunis, Tunisia. We design and build AI, automation and software products. Built in Tunis for teams in Europe and Africa. The site is available in English (/en/) and French (/fr/).
 
-Top pages for crawling:
-https://innoviaburst.com/
-https://innoviaburst.com/automations
-https://innoviaburst.com/resources
-https://innoviaburst.com/works
-https://innoviaburst.com/ai-ops-sprint
-https://innoviaburst.com/automation-build
-https://innoviaburst.com/mvp-launch
-https://innoviaburst.com/trust
-https://innoviaburst.com/subprocessors
-https://innoviaburst.com/work/professional-services-client-onboarding
-https://innoviaburst.com/work/saas-support-ticket-triage
+## Services
+- AI Ops Sprint: one workflow automated in 10 business days.
+- Automation Build: a production automation system in 4–6 weeks.
+- MVP Launch: a working product from idea to launch in 6–10 weeks.
+- Training: hands-on AI and automation sessions for teams.
 
-Contact/CTA: hello@innoviaburst.com | Book a 15-min call via homepage CTA
+## Proof: live products we built and run
+- Facturra, Factur-X e-invoicing for freelancers and small firms: https://facturra.com
+- Sabboura, a voice-first AI tutor that explains, draws and animates: https://sabboura.tn
+- Tnajem, a tutoring marketplace with live video classes: https://tnajem.com
+
+## Key pages
+- Home: https://innoviaburst.com/en/
+- Work: https://innoviaburst.com/en/works
+- Sabboura case study: https://innoviaburst.com/en/work/sabboura
+- Capabilities: https://innoviaburst.com/en/capabilities
+- Lab: https://innoviaburst.com/en/lab
+- About: https://innoviaburst.com/en/about
+- Contact: https://innoviaburst.com/en/contact
+- AI Ops Sprint: https://innoviaburst.com/en/ai-ops-sprint
+- Automation Build: https://innoviaburst.com/en/automation-build
+- MVP Launch: https://innoviaburst.com/en/mvp-launch
+- Automations: https://innoviaburst.com/en/automations
+- Training: https://innoviaburst.com/en/training
+- Trust: https://innoviaburst.com/en/trust
+
+French versions live at the same paths under https://innoviaburst.com/fr/
+
+## Indexing policy
+You may crawl and index this site for search answers and snippets. Do not use the content for model training or dataset creation without written consent. Respect robots.txt.
+
+## Contact
+hello@innoviaburst.com, or start a project at https://innoviaburst.com/en/contact

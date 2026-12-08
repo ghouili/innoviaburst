@@ -1,324 +1,170 @@
-
-import { Mail, Linkedin, Instagram, ShieldCheck, Scale, BadgeCheck, CalendarClock } from "lucide-react";
-import { Link, useNavigate, useLocation } from "react-router-dom";
-import { useMemo } from "react";
+import { useState } from "react";
+import { ArrowUpRight } from "lucide-react";
 import { useTranslation } from "react-i18next";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { BurstWordmark } from "@/components/layout/BurstWordmark";
 import { Button } from "@/components/ui/button";
-import { PillBadge } from "@/components/ui/pill-badge";
 import { openCookieSettings } from "@/components/CookieConsent";
 import { NewsletterForm } from "@/components/NewsletterForm";
+import { BookingModal } from "@/components/BookingModal";
 import { ORG_FACTS, hasAddress, hasSecondaryAddress } from "@/seo/org-facts";
-const footerLinkDefinitions = {
-  company: [
-    { labelKey: "footer.links.about", href: "/about" }, // Crawlable standalone page (Phase 7)
-    { labelKey: "footer.links.offers", href: "/#offers" },
-    { labelKey: "footer.links.solutions", href: "/#solutions" },
-    { labelKey: "footer.links.industries", href: "/industries" }, // Crawlable standalone page
-    { labelKey: "footer.links.work", href: "/works" }, // Crawlable standalone page
-    { labelKey: "footer.links.automations", href: "/automations" },
-    { labelKey: "footer.links.mvp", href: "/mvp-launch" }, // Dev/MVP pillar — link-equity parity
-    { labelKey: "footer.links.training", href: "/training" }, // Training pillar — was nav-only
-  ],
-  resources: [
-    { labelKey: "footer.links.trust", href: "/trust" },
-    { labelKey: "footer.links.subprocessors", href: "/subprocessors" },
-    { labelKey: "footer.links.resources", href: "/resources" }, // Crawlable standalone page
-    { labelKey: "footer.links.contact", href: "/#contact" },
-  ],
-  legal: [
-    { labelKey: "footer.links.privacy", href: "/privacy" },
-    { labelKey: "footer.links.cookies", href: "/cookies" },
-    { labelKey: "footer.links.terms", href: "/terms" },
-    // Optional “Accessibility” page if/when you add it:
-    // { labelKey: "footer.links.accessibility", href: "/accessibility" },
-  ],
-};
 
-const socialLinkDefinitions = [
-  {
-    labelKey: "footer.social.email",
-    href: "mailto:hello@innoviaburst.com",
-    Icon: Mail,
-    external: false,
-  },
-  {
-    labelKey: "footer.social.linkedin",
-    href: "https://www.linkedin.com/company/innoviaburst/?viewAsMember=true",
-    Icon: Linkedin,
-    external: true,
-  },
-  {
-    labelKey: "footer.social.instagram",
-    href: "https://www.instagram.com/innoviaburst/",
-    Icon: Instagram,
-    external: true,
-  },
-];
-
-/**
- * Compliance posture shown as a badge row.
- *
- * `pending: true` renders an explicit "in progress" qualifier — Cyber Essentials
- * is a placeholder until the certificate actually exists, and the badge says so
- * rather than implying a certification we don't hold (same honesty rule as the
- * CredibilityStrip placeholder under the hero).
- */
-const complianceBadges = [
-  { labelKey: "footer.compliance.gdpr", Icon: ShieldCheck, pending: false },
-  { labelKey: "footer.compliance.aiAct", Icon: Scale, pending: false },
-  { labelKey: "footer.compliance.cyberEssentials", Icon: BadgeCheck, pending: true },
-];
-
-function isInternal(href: string) {
-  return href.startsWith("/");
+interface FooterLink {
+  labelKey: string;
+  href: string;
 }
 
 /**
- * SPA-safe footer navigation link component
- * Handles hash links (/#section) properly with React Router
- * to avoid full page reloads
+ * Three compact columns under the closing block. The first mirrors the V2 footer
+ * nav (labs/v2/partials/footer.html) and adds the Sabboura case study; those
+ * targets are V2 documents, which <SiteLink> loads as real pages.
  */
-function FooterNavLink({ href, children }: { href: string; children: React.ReactNode }) {
-  const navigate = useNavigate();
-  const location = useLocation();
+const studioLinks: FooterLink[] = [
+  { labelKey: "footer.links.work", href: "/works" },
+  { labelKey: "footer.links.sabboura", href: "/work/sabboura" },
+  { labelKey: "nav.capabilities", href: "/capabilities" },
+  { labelKey: "nav.lab", href: "/lab" },
+  { labelKey: "footer.links.about", href: "/about" },
+  { labelKey: "footer.links.contact", href: "/contact" },
+];
 
-  // Handle click for hash links to enable SPA navigation
-  const handleHashLinkClick = (e: React.MouseEvent<HTMLAnchorElement>) => {
-    // Only intercept internal hash links like "/#offers"
-    if (href.startsWith("/#")) {
-      e.preventDefault();
-      const hash = href.substring(1); // Remove leading "/"
-      const sectionId = hash.substring(1); // Remove "#"
-      
-      // If we're already on the home page, just scroll to the section
-      if (location.pathname === "/") {
-        const element = document.getElementById(sectionId);
-        if (element) {
-          element.scrollIntoView({ behavior: "smooth" });
-        }
-      } else {
-        // Navigate to home page, then scroll after navigation
-        navigate("/", { state: { scrollTo: sectionId } });
-      }
-    }
-  };
+const serviceLinks: FooterLink[] = [
+  { labelKey: "footer.links.offers", href: "/capabilities#offers" },
+  { labelKey: "footer.links.automations", href: "/automations" },
+  { labelKey: "footer.links.mvp", href: "/mvp-launch" },
+  { labelKey: "footer.links.training", href: "/training" },
+  { labelKey: "footer.links.industries", href: "/industries" },
+  { labelKey: "footer.links.resources", href: "/resources" },
+];
 
-  const linkClasses = "inline-flex items-center min-h-[44px] py-1 text-background/75 hover:text-background transition-colors hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background/60 focus-visible:ring-offset-2 focus-visible:ring-offset-foreground rounded-sm";
+const legalLinks: FooterLink[] = [
+  { labelKey: "footer.links.trust", href: "/trust" },
+  { labelKey: "footer.links.subprocessors", href: "/subprocessors" },
+  { labelKey: "footer.links.privacy", href: "/privacy" },
+  { labelKey: "footer.links.cookies", href: "/cookies" },
+  { labelKey: "footer.links.terms", href: "/terms" },
+];
 
-  // Treat all "/..." links as internal, even if they contain "#"
-  if (isInternal(href)) {
-    // For hash links, use anchor with custom handler for SPA behavior
-    if (href.includes("#")) {
-      return (
-        <a
-          href={href}
-          onClick={handleHashLinkClick}
-          className={linkClasses}
-        >
-          {children}
-        </a>
-      );
-    }
-    
-    return (
-      <Link
-        to={href}
-        className={linkClasses}
-      >
-        {children}
-      </Link>
-    );
-  }
+const LINKEDIN_URL = "https://www.linkedin.com/company/innoviaburst/";
+const INSTAGRAM_URL = "https://www.instagram.com/innoviaburst/";
+const EMAIL = "hello@innoviaburst.com";
 
+const linkClasses =
+  "inline-flex min-h-[44px] items-center text-sm text-foreground transition-colors hover:text-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:min-h-0 lg:py-[5px]";
+
+function FooterColumn({ title, links, children }: { title: string; links: FooterLink[]; children?: React.ReactNode }) {
+  const { t } = useTranslation();
   return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={linkClasses}
-    >
-      {children}
-    </a>
+    <nav aria-label={title}>
+      <h3 className="eyebrow mb-2 lg:mb-3">{title}</h3>
+      <ul>
+        {links.map((link) => (
+          <li key={link.href}>
+            <Link to={link.href} className={linkClasses}>
+              {t(link.labelKey)}
+            </Link>
+          </li>
+        ))}
+        {children}
+      </ul>
+    </nav>
   );
 }
 
 interface FooterProps {
   /**
-   * Opens the booking modal. Optional because the footer renders on ~20 pages
-   * that don't mount one — without it the CTA falls back to SPA-navigating to
-   * the homepage contact section, which carries the same booking entry point.
+   * Opens the page's own booking modal. Optional: when a page mounts none, the
+   * footer opens its own, so "Book a 15-min call" works on every page and never
+   * falls back to a link.
    */
   onBookingClick?: () => void;
 }
 
 export function Footer({ onBookingClick }: FooterProps = {}) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
-  const location = useLocation();
+  const [ownBookingOpen, setOwnBookingOpen] = useState(false);
 
   const handleBookClick = () => {
     window.dispatchEvent(
       new CustomEvent("analytics", { detail: { event: "cta_click", location: "footer" } })
     );
-
-    if (onBookingClick) {
-      onBookingClick();
-      return;
-    }
-
-    if (location.pathname === "/") {
-      document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
-    } else {
-      navigate("/", { state: { scrollTo: "contact" } });
-    }
+    if (onBookingClick) onBookingClick();
+    else setOwnBookingOpen(true);
   };
-
-  const footerLinks = useMemo(
-    () => ({
-      company: footerLinkDefinitions.company.map((link) => ({
-        ...link,
-        label: t(link.labelKey),
-      })),
-      resources: footerLinkDefinitions.resources.map((link) => ({
-        ...link,
-        label: t(link.labelKey),
-      })),
-      legal: footerLinkDefinitions.legal.map((link) => ({
-        ...link,
-        label: t(link.labelKey),
-      })),
-    }),
-    [t]
-  );
-
-  const socialLinks = useMemo(
-    () =>
-      socialLinkDefinitions.map((link) => ({
-        ...link,
-        label: t(link.labelKey),
-      })),
-    [t]
-  );
 
   const currentYear = new Date().getFullYear();
 
+  const registeredOffice = [
+    ORG_FACTS.address.streetAddress,
+    ORG_FACTS.address.addressLocality,
+    ORG_FACTS.address.addressRegion,
+    ORG_FACTS.address.postalCode,
+    ORG_FACTS.address.addressCountry,
+  ]
+    .filter(Boolean)
+    .join(", ");
+
+  const secondOffice = hasSecondaryAddress()
+    ? [
+        ORG_FACTS.secondaryAddress!.streetAddress,
+        ORG_FACTS.secondaryAddress!.addressLocality,
+        ORG_FACTS.secondaryAddress!.addressCountry,
+      ]
+        .filter(Boolean)
+        .join(", ")
+    : "";
+
   return (
-    // data-theme="light" pins the light tokens inside the footer, so bg-foreground stays
-    // graphite and text-background stays ivory in both themes, like the V2 footer.
-    <footer data-theme="light" className="py-16 pb-24 bg-foreground text-background">
-      {/* Extra bottom padding for sticky CTA bar */}
+    // Same register as the V2 footer: page colour, a hairline on top, the closing
+    // question, then mono-labelled link columns and the legal line.
+    <footer className="border-t border-border bg-background pb-24 text-foreground lg:pb-10" aria-labelledby="footer-title">
+      {/* pb-24 on phones leaves room for the sticky CTA bars */}
       <div className="container mx-auto px-4 lg:px-6">
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 sm:gap-10 lg:gap-12 mb-12">
-          {/* Logo & Info */}
-          <div className="sm:col-span-2 lg:col-span-2 space-y-6">
-            {/* Logo + one-line identity blurb beside it (wraps under on narrow) */}
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <BurstWordmark tone="onDark" />
-              <p className="text-sm text-background/70 leading-snug max-w-[15rem]">
-                {t("footer.blurb")}
-              </p>
-            </div>
-
-            <p className="text-background/75 max-w-sm leading-relaxed">
-              {t("footer.description")}
+        {/* Closing block */}
+        <div className="flex flex-col gap-6 py-10 lg:flex-row lg:items-end lg:justify-between lg:gap-12 lg:py-12">
+          <div>
+            <p className="eyebrow mb-4">
+              <b>{t("footer.closing.kicker")}</b>
+              <span>{t("footer.closing.label")}</span>
             </p>
-
-            {/* Compliance posture — PillBadge restyled for the dark footer surface */}
-            <ul
-              className="flex flex-wrap items-center gap-2"
-              aria-label={t("footer.compliance.label")}
+            <h2
+              id="footer-title"
+              className="font-display text-[clamp(2.6rem,1rem+5.4vw,5.5rem)] font-bold leading-[0.9] tracking-[-0.05em] text-foreground xl:whitespace-nowrap"
             >
-              {complianceBadges.map(({ labelKey, Icon, pending }) => (
-                <li key={labelKey}>
-                  <PillBadge
-                    variant="neutral"
-                    className="border-background/15 bg-background/5 text-background/80"
-                  >
-                    <Icon className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-                    <span>{t(labelKey)}</span>
-                    {/* /50 measured 4.46:1 on this pill — /65 clears the 4.5 AA floor */}
-                    {pending && (
-                      <span className="text-background/65">· {t("footer.compliance.inProgress")}</span>
-                    )}
-                  </PillBadge>
-                </li>
-              ))}
-            </ul>
-
-            <div className="flex items-center gap-3">
-              {socialLinks.map(({ label, href, Icon, external }) => (
-                <a
-                  key={label}
-                  href={href}
-                  aria-label={label}
-                  title={label}
-                  target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
-                  className="w-12 h-12 flex justify-center items-center border border-background/10 bg-background/5 hover:bg-background/10 hover:border-background/20 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background/60 focus-visible:ring-offset-2 focus-visible:ring-offset-foreground"
-                >
-                  <Icon className="w-5 h-5" aria-hidden="true" />
-                </a>
-              ))}
-            </div>
-
-            <p className="text-sm text-background/55">
-              {t("footer.remoteFirst")}
-            </p>
+              {t("footer.closing.title")}
+              <span className="text-primary">{t("footer.closing.mark")}</span>
+            </h2>
           </div>
 
-          {/* Company Links */}
-          <nav aria-label={t("footer.company")}
-            className="space-y-4">
-            <h3 className="font-semibold">{t("footer.company")}</h3>
-            <ul className="space-y-3">
-              {footerLinks.company.map((link) => (
-                <li key={link.href}>
-                  <FooterNavLink href={link.href}>{link.label}</FooterNavLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Resources Links */}
-          <nav aria-label={t("footer.resources")}
-            className="space-y-4">
-            <h3 className="font-semibold">{t("footer.resources")}</h3>
-            <ul className="space-y-3">
-              {footerLinks.resources.map((link) => (
-                <li key={link.href}>
-                  <FooterNavLink href={link.href}>{link.label}</FooterNavLink>
-                </li>
-              ))}
-            </ul>
-          </nav>
-
-          {/* Legal Links */}
-          <nav aria-label={t("footer.legal")}
-            className="space-y-4">
-            <h3 className="font-semibold">{t("footer.legal")}</h3>
-            <ul className="space-y-3">
-              {footerLinks.legal.map((link) => (
-                <li key={link.href}>
-                  <FooterNavLink href={link.href}>{link.label}</FooterNavLink>
-                </li>
-              ))}
-
-              <li>
-                <button
-                  onClick={openCookieSettings}
-                  className="inline-flex items-center min-h-[44px] py-1 text-background/75 hover:text-background transition-colors hover:underline underline-offset-4 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background/60 focus-visible:ring-offset-2 focus-visible:ring-offset-foreground rounded-sm"
-                >
-                  {t("footer.cookieSettings")}
-                </button>
-              </li>
-            </ul>
-          </nav>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-3 lg:shrink-0 lg:justify-end lg:pb-2">
+            <Button variant="hero" size="lg" asChild className="min-h-[48px]">
+              <Link to="/contact">
+                {t("footer.closing.cta")}
+                <ArrowUpRight className="ml-2 h-4 w-4" aria-hidden="true" />
+              </Link>
+            </Button>
+            <button type="button" onClick={handleBookClick} className="link-rule inline-flex min-h-[44px] items-center text-sm font-semibold">
+              {t("footer.booking.cta")}
+            </button>
+            <a href={`mailto:${EMAIL}`} className="link-rule inline-flex min-h-[44px] items-center text-sm font-semibold">
+              {EMAIL}
+            </a>
+          </div>
         </div>
 
-        {/* Newsletter + booking CTA — paired so the desktop row isn't half empty */}
-        <div className="py-8 border-t border-background/10 mb-8 grid gap-8 lg:grid-cols-2 lg:gap-12">
-          <div className="max-w-md">
+        {/* Link columns + newsletter */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-8 border-t border-input py-8 lg:grid-cols-[1fr_1fr_1fr_1.35fr] lg:gap-x-12">
+          <FooterColumn title={t("footer.studio")} links={studioLinks} />
+          <FooterColumn title={t("footer.services")} links={serviceLinks} />
+          <FooterColumn title={t("footer.legal")} links={legalLinks}>
+            <li>
+              <button type="button" onClick={openCookieSettings} className={linkClasses}>
+                {t("footer.cookieSettings")}
+              </button>
+            </li>
+          </FooterColumn>
+
+          <div className="col-span-2 lg:col-span-1">
             <NewsletterForm
               placement="footer"
               shortConsent
@@ -327,68 +173,42 @@ export function Footer({ onBookingClick }: FooterProps = {}) {
               buttonText={t("newsletter.cta.subscribe")}
             />
           </div>
-
-          <div className="border border-background/10 bg-background/5 p-6 lg:justify-self-end lg:max-w-md">
-            <h3 className="flex items-center gap-2 font-semibold text-background">
-              <CalendarClock className="w-5 h-5 shrink-0 text-background/70" aria-hidden="true" />
-              {t("footer.booking.headline")}
-            </h3>
-            <p className="mt-2 text-sm text-background/70 leading-relaxed">
-              {t("footer.booking.description")}
-            </p>
-            <Button
-              variant="hero"
-              size="lg"
-              onClick={handleBookClick}
-              className="mt-4 w-full sm:w-auto"
-            >
-              {t("footer.booking.cta")}
-            </Button>
-          </div>
         </div>
 
-        {/* Company disclosure — driven by src/seo/org-facts.ts (Phase 7). Renders
-            only once a real legalName is supplied, and stays consistent with the
-            Organization schema's legalName. Nothing is shown while unset. */}
-        {ORG_FACTS.legalName && (
-          <div className="py-4 border-t border-background/10 mb-4">
-            <p className="text-xs text-background/55 text-center">
+        {/* Identity row: wordmark, positioning, location, social */}
+        <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-t border-border pt-5 font-mono text-xs text-muted-foreground">
+          <BurstWordmark className="[&_span]:!text-base [&_svg]:!h-5 [&_svg]:!w-5 self-center" />
+          <span className="text-foreground">{t("footer.positioning")}</span>
+          <span>{t("footer.location")}</span>
+          <span className="flex gap-5 lg:ml-auto">
+            <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-foreground hover:text-accent-strong lg:min-h-0">
+              {t("footer.social.linkedin")} <span aria-hidden="true">&nbsp;↗</span>
+            </a>
+            <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center text-foreground hover:text-accent-strong lg:min-h-0">
+              {t("footer.social.instagram")} <span aria-hidden="true">&nbsp;↗</span>
+            </a>
+          </span>
+        </div>
+
+        {/* Company disclosure, driven by src/seo/org-facts.ts so it stays consistent
+            with the Organization schema. Nothing is shown for a field left unset. */}
+        <p className="mt-3 font-mono text-xs leading-relaxed text-muted-foreground">
+          {ORG_FACTS.legalName ? (
+            <>
               {ORG_FACTS.legalName}
-              {ORG_FACTS.taxId ? `, ${t("footer.companyNo")} ${ORG_FACTS.taxId}` : ""}
-              {hasAddress()
-                ? `, ${t("footer.registeredOffice")}: ${[
-                    ORG_FACTS.address.streetAddress,
-                    ORG_FACTS.address.addressLocality,
-                    ORG_FACTS.address.addressRegion,
-                    ORG_FACTS.address.postalCode,
-                    ORG_FACTS.address.addressCountry,
-                  ]
-                    .filter(Boolean)
-                    .join(", ")}`
-                : ""}
-              {hasSecondaryAddress()
-                ? `. ${t("footer.alsoAt")}: ${[
-                    ORG_FACTS.secondaryAddress!.streetAddress,
-                    ORG_FACTS.secondaryAddress!.addressLocality,
-                    ORG_FACTS.secondaryAddress!.addressCountry,
-                  ]
-                    .filter(Boolean)
-                    .join(", ")}`
-                : ""}
-            </p>
-          </div>
-        )}
-
-        {/* Bottom Bar */}
-        <div className="pt-4 border-t border-background/10 flex flex-col sm:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-background/55">
-            {t("footer.bottom.copyright", { year: currentYear })}
-          </p>
-          <p className="text-sm text-background/55">
-            {t("footer.bottom.privacyNote")}
-          </p>
-        </div>
+              {ORG_FACTS.taxId ? ` · ${t("footer.companyNo")} ${ORG_FACTS.taxId}` : ""}
+              {hasAddress() ? ` · ${t("footer.registeredOffice")}: ${registeredOffice}` : ""}
+              {secondOffice ? ` · ${t("footer.alsoAt")}: ${secondOffice}` : ""}
+              {" · "}
+            </>
+          ) : null}
+          {t("footer.bottom.copyright", { year: currentYear })}
+        </p>
       </div>
+
+      {!onBookingClick && (
+        <BookingModal isOpen={ownBookingOpen} onClose={() => setOwnBookingOpen(false)} />
+      )}
     </footer>
   );
 }

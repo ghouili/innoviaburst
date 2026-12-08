@@ -4,7 +4,7 @@
  *
  * Runs after the Vike pre-render (postbuild). It builds labs/v2 in integrated mode, then
  * moves its pages onto the production URL scheme and overwrites the React pages they
- * replace. Every other production route (offers, legal, training, landing pages, 404)
+ * replace. Every other production route (offers, legal, training, landing pages)
  * stays exactly as Vike rendered it.
  *
  *   V2 source page        ->  /en/...                     /fr/...
@@ -15,11 +15,15 @@
  *   /lab/                 ->  /en/lab/                    /fr/lab/
  *   /about/               ->  /en/about/                  /fr/about/
  *   /contact/             ->  /en/contact/                /fr/contact/
+ *   /404/ (if it exists)  ->  /en/404/ and /404.html      /fr/404/        (noindex, no canonical)
  *
  * Links inside the pages are rewritten with the same map. Any other internal link
  * (/privacy/, /ai-ops-sprint/ ...) is prefixed with the page's locale so it lands on the
  * production React page. V2's own robots.txt and sitemap.xml are never copied: the
  * production ones (scripts/generate-sitemap.mjs) stay authoritative.
+ *
+ * Guards: the build fails if an integrated page still carries a prototype label or a
+ * "coming soon" title (see assertShippable below), so a half-finished page cannot ship.
  *
  * Skip with IB_SKIP_V2=1 (rollback switch: rebuild without it and the old pages return).
  */
@@ -46,7 +50,8 @@ if (!((maj === 20 && min >= 19) || (maj === 22 && min >= 12) || maj > 22)) {
 // 1. build V2 (its own dependencies live in labs/v2)
 if (!fs.existsSync(path.join(LAB, "node_modules/vite"))) {
   log("installing labs/v2 dependencies");
-  execSync("npm install --no-audit --no-fund", { cwd: LAB, stdio: "inherit" });
+  // npm ci installs exactly what the lock file pins (reproducible on the server)
+  execSync(fs.existsSync(path.join(LAB, "package-lock.json")) ? "npm ci --no-audit --no-fund" : "npm install --no-audit --no-fund", { cwd: LAB, stdio: "inherit" });
 }
 log("building labs/v2 (integrated)");
 execSync("npx vite build", { cwd: LAB, stdio: "inherit", env: { ...process.env, IB_INTEGRATED: "1", SITE_URL: SITE } });
@@ -65,7 +70,7 @@ function mapPath(p, loc) {
   const [clean, query = ""] = pathOnly.split("?");
   const key = clean === "" ? "" : clean.endsWith("/") ? clean : clean + "/";
   // static assets are served from the root unchanged
-  if (/^(assets|renders|posters|models|brand|tex|og|fonts)\//.test(clean) || /\.[a-z0-9]{2,5}$/i.test(clean)) return p;
+  if (/^(assets|renders|posters|models|brand|tex|og|fonts)\//.test(clean) || /\.[a-z0-9]{2,12}$/i.test(clean)) return p;
   const target = key in PAGES ? PAGES[key] : key;
   // production style: no trailing slash except the locale home (/en/), same as the sitemap
   const tgt = target.replace(/\/$/, "");
@@ -110,7 +115,7 @@ for (const loc of ["en", "fr"]) {
       const d = (old.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i) || [])[1];
       if (t && !/not found|404|coming soon|bient[oô]t/i.test(t)) meta[loc + p] = { t, d };
     }
-    if (keep && ["", "works/", "about/"].includes(PAGES[p])) { ld[loc + p] = prev; continue; }
+    if (keep && ["", "works/", "about/"].includes(PAGES[p]) && !/coming[- ]soon|bient[oô]t/i.test(prev.join(" "))) { ld[loc + p] = prev; continue; }
     const crumbs = [{ name: NAMES[loc][""], url: `${SITE}/${loc}/` }];
     if (PAGES[p] === "work/sabboura/") crumbs.push({ name: NAMES[loc]["works/"], url: `${SITE}/${loc}/works` });
     if (PAGES[p]) crumbs.push({ name: NAMES[loc][PAGES[p]], url: `${SITE}/${loc}/${PAGES[p].replace(/\/$/, "")}` });
@@ -119,14 +124,31 @@ for (const loc of ["en", "fr"]) {
   }
 }
 
-// 4. pages
+// 3b. shippability guard. Nothing marked as a prototype and no "coming soon" title may reach
+// production. The word itself is refused, case-insensitive, with one narrow exception: the
+// process step that is literally named "Prototype" (a heading on the home and about pages).
+// Add to ALLOWED_PROTOTYPE only for real copy, never for a label.
+const ALLOWED_PROTOTYPE = [/<h[2-6][^>]*>\s*Prototype\s*<\/h[2-6]>/g];
+const problems = [];
+function assertShippable(html, label) {
+  let body = html;
+  for (const re of ALLOWED_PROTOTYPE) body = body.replace(re, "");
+  const hit = body.match(/.{0,40}prototype.{0,40}/i);
+  if (hit) problems.push(`${label}: contains "prototype" near: ${hit[0].replace(/\s+/g, " ").trim()}`);
+  const title = (html.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1] || "";
+  if (!title.trim()) problems.push(`${label}: empty or missing <title>`);
+  if (/coming soon|bient[oô]t/i.test(title)) problems.push(`${label}: title says "${title}"`);
+}
+
+// 4. pages. Everything is prepared in memory first and written only when every page passed
+// the guard, so a failed check never leaves dist/client half replaced.
+const out = [];
 let n = 0;
 for (const loc of ["en", "fr"]) {
   for (const p of v2Paths) {
     const from = path.join(SRC, loc === "fr" ? "fr" : "", p, "index.html");
     if (!fs.existsSync(from)) throw new Error(`missing V2 page ${from}`);
     const to = path.join(WEB, loc, PAGES[p], "index.html");
-    fs.mkdirSync(path.dirname(to), { recursive: true });
     let html = rewrite(fs.readFileSync(from, "utf8"), loc);
     if (ld[loc + p]?.length) html = html.replace("</head>", ld[loc + p].join("\n") + "\n</head>");
     const m = meta[loc + p];
@@ -134,13 +156,54 @@ for (const loc of ["en", "fr"]) {
       html = html.replace(/<title>[^<]*<\/title>/, `<title>${m.t}</title>`).replace(/(<meta property="og:title" content=")[^"]*"/, `$1${m.t}"`);
       if (m.d) html = html.replace(/(<meta name="description" content=")[^"]*"/, `$1${m.d}"`).replace(/(<meta property="og:description" content=")[^"]*"/, `$1${m.d}"`);
     }
-    fs.writeFileSync(to, html);
+    assertShippable(html, `/${loc}/${PAGES[p]}`);
+    out.push([to, html]);
     n++;
   }
 }
 
+// 4b. V2 404 page (optional: only when labs/v2/404/index.html exists and was built).
+// It replaces the React-rendered 404 body at /en/404/ and /fr/404/ (what nginx serves with a
+// real 404 status) and dist/client/404.html (English, the generic static-host fallback).
+// A 404 must never be indexed and has no canonical URL of its own, so those tags are
+// stripped whatever the V2 build emitted, and a noindex robots meta is guaranteed.
+function as404(html) {
+  html = html
+    .replace(/<link rel="canonical"[^>]*>\n?/gi, "")
+    .replace(/<link rel="alternate" hreflang="[^"]*"[^>]*>\n?/gi, "")
+    .replace(/<meta property="og:url"[^>]*>\n?/gi, "")
+    .replace(/<meta name="robots"[^>]*>\n?/gi, "");
+  return html.replace(/<head>|<head [^>]*>/i, (m) => `${m}\n<meta name="robots" content="noindex" />`);
+}
+let n404 = 0;
+const has404Source = fs.existsSync(path.join(LAB, "404/index.html"));
+for (const loc of ["en", "fr"]) {
+  const from = path.join(SRC, loc === "fr" ? "fr" : "", "404", "index.html");
+  if (!fs.existsSync(from)) {
+    // a source page that did not make it into the build is a wiring mistake, not an optional case
+    if (has404Source) throw new Error(`labs/v2/404/index.html exists but the build has no ${path.relative(ROOT, from)} (check the Vite inputs and i18n/build_fr.py)`);
+    continue;
+  }
+  const html = as404(rewrite(fs.readFileSync(from, "utf8"), loc));
+  if (/<link rel="canonical"/i.test(html) || !/<meta name="robots" content="noindex/i.test(html)) problems.push(`/${loc}/404: must be noindex with no canonical`);
+  assertShippable(html, `/${loc}/404`);
+  out.push([path.join(WEB, loc, "404", "index.html"), html]);
+  if (loc === "en") out.push([path.join(WEB, "404.html"), html]);
+  n404++;
+}
+if (!n404) log("no V2 404 page (labs/v2/404/index.html), keeping the React 404.");
+
+if (problems.length) {
+  console.error("[integrate-v2] refusing to integrate, nothing was written:\n  - " + problems.join("\n  - "));
+  process.exit(1);
+}
+for (const [to, html] of out) {
+  fs.mkdirSync(path.dirname(to), { recursive: true });
+  fs.writeFileSync(to, html);
+}
+
 // 5. assets and media (never robots.txt / sitemap.xml / page HTML)
-const SKIP = new Set(["robots.txt", "sitemap.xml", "index.html", "fr", ...v2Paths.filter(Boolean).map((p) => p.split("/")[0])]);
+const SKIP = new Set(["robots.txt", "sitemap.xml", "index.html", "fr", "404", ...v2Paths.filter(Boolean).map((p) => p.split("/")[0])]);
 function copyDir(a, b) {
   fs.mkdirSync(b, { recursive: true });
   for (const e of fs.readdirSync(a, { withFileTypes: true })) {
@@ -153,4 +216,4 @@ for (const e of fs.readdirSync(SRC, { withFileTypes: true })) {
   const s = path.join(SRC, e.name), d = path.join(WEB, e.name);
   if (e.isDirectory()) copyDir(s, d); else fs.copyFileSync(s, d);
 }
-log(`${n} pages placed under ${path.relative(ROOT, WEB)}/{en,fr}, assets copied.`);
+log(`${n} pages${n404 ? ` and the 404 page (${n404} locales + 404.html)` : ""} placed under ${path.relative(ROOT, WEB)}/{en,fr}, assets copied.`);

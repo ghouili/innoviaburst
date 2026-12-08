@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { useTranslation } from "react-i18next";
 import logo from "@/assets/innoviaburst-logo.webp";
 import { openCookieSettings } from "@/components/CookieConsent";

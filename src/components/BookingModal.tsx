@@ -30,6 +30,8 @@ import { useToast } from "@/hooks/use-toast";
 import { submitLead } from "@/lib/submit-lead";
 import { trackLpConversion } from "@/lib/lp-tracking";
 import { cn } from "@/lib/utils";
+import { Honeypot } from "@/components/Honeypot";
+import { isHoneypotFilled } from "@/lib/honeypot";
 
 /**
  * Scheduling link, offered on the success screen AFTER the enquiry is sent.
@@ -85,6 +87,7 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
 
   const nameInputRef = useRef<HTMLInputElement>(null);
   const firstStep2InputRef = useRef<HTMLInputElement>(null);
+  const honeypotRef = useRef<HTMLInputElement>(null);
 
   // Move focus to the first field of a NEW step. Opening the modal is handled by
   // Radix (onOpenAutoFocus below), so no timer races the dialog's own focus.
@@ -155,6 +158,13 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
   };
 
   const handleSubmit = async () => {
+    // Honeypot: a filled decoy field means a script. Show the usual confirmation
+    // and send nothing.
+    if (isHoneypotFilled(honeypotRef.current)) {
+      setStep("success");
+      return;
+    }
+
     setIsSubmitting(true);
 
     try {
@@ -341,8 +351,14 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
             <DialogBody>
               <SuccessState
                 title={t("booking.success.title")}
-                description={t("booking.success.description")}
-                details={t("booking.success.checklist", { returnObjects: true }) as string[]}
+                // No scheduling link configured: this is an email request, so the
+                // copy must not promise a calendar slot or an invite.
+                description={t(SCHEDULING_URL ? "booking.success.description" : "booking.success.descriptionEmail")}
+                details={
+                  t(SCHEDULING_URL ? "booking.success.checklist" : "booking.success.checklistEmail", {
+                    returnObjects: true,
+                  }) as string[]
+                }
               />
             </DialogBody>
             <DialogFooter>
@@ -372,7 +388,7 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
               description={t("booking.description")}
             />
 
-            <DialogBody className="space-y-6">
+            <DialogBody className="relative space-y-6">
               <Stepper
                 currentStep={step as number}
                 totalSteps={2}
@@ -419,6 +435,8 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
                   <TrustBadge items={t("booking.trustBadges", { returnObjects: true }) as string[]} />
                 </div>
               )}
+              {/* Last child, so it never shifts the spacing of the real fields */}
+              <Honeypot ref={honeypotRef} />
             </DialogBody>
 
             <DialogFooter>

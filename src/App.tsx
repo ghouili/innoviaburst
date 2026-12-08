@@ -15,14 +15,12 @@ import "./index.css";
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import AutomationsPage from "./pages/AutomationsPage";
-import CaseStudyPage from "./pages/CaseStudyPage";
 import OfferPage from "./pages/OfferPage";
 import TrustPage from "./pages/TrustPage";
 import SubprocessorsPage from "./pages/SubprocessorsPage";
 import PrivacyPage from "./pages/PrivacyPage";
 import CookiesPage from "./pages/CookiesPage";
 import TermsPage from "./pages/TermsPage";
-import WorkPage from "./pages/WorkPage";
 import ResourcesPage from "./pages/ResourcesPage";
 import IndustriesPage from "./pages/IndustriesPage";
 import ComingSoonPage from "./pages/ComingSoonPage";
@@ -64,7 +62,9 @@ export function AppShell() {
             <Route path="/capabilities" element={<V2Gate><NotFound /></V2Gate>} />
             <Route path="/lab" element={<V2Gate><NotFound /></V2Gate>} />
             <Route path="/contact" element={<V2Gate><NotFound /></V2Gate>} />
-            <Route path="/work/:slug" element={<ComingSoonPage />} />
+            {/* Only /work/sabboura exists (V2 document, above). Any other slug is a 404,
+                not a "coming soon" page. */}
+            <Route path="/work/:slug" element={<NotFound />} />
             <Route path="/resources" element={<ResourcesPage />} />
             <Route path="/industries" element={<IndustriesPage />} />
             <Route path="/coming-soon" element={<ComingSoonPage />} />

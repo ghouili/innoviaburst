@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
-import { Shield, Users, Clock, Eye, Download, ArrowRight, FileText, Siren } from "lucide-react";
+import { Shield, Users, Clock, Eye, Mail, ArrowRight, FileText, Siren } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 
 // Trust item keys for i18n lookup
 const trustItemKeys = [
@@ -18,7 +18,7 @@ export function TrustSection() {
 
   const handleDownloadClick = () => {
     window.dispatchEvent(
-      new CustomEvent("analytics", { detail: { event: "trust_pack_download" } })
+      new CustomEvent("analytics", { detail: { event: "trust_pack_request" } })
     );
   };
 
@@ -71,9 +71,9 @@ export function TrustSection() {
             </Button>
 
             <Button variant="outline" size="lg" onClick={handleDownloadClick} asChild className="w-full sm:w-auto min-h-[48px]">
-              <a href="/trust-pack.pdf" download>
-                <Download className="w-4 h-4 mr-2" />
-                {t("trust.downloadPack", "Download Trust Pack (PDF)")}
+              <a href="mailto:hello@innoviaburst.com?subject=Trust%20Pack%20request">
+                <Mail className="w-4 h-4 mr-2" />
+                {t("trust.requestPack", "Request the Trust Pack")}
               </a>
             </Button>
           </div>

@@ -22,6 +22,7 @@
 </script>
 </head>
 <body data-page="home">
+<!--@header-->
 
 <!-- static poster: first paint, and the fallback when WebGL is unavailable -->
 <div class="poster" aria-hidden="true"><img id="poster-img" alt="" width="1600" height="1056" fetchpriority="high" /></div>
@@ -31,14 +32,13 @@
      aria-label="The Burst, InnoviaBurst signature sculpture" aria-describedby="stage-help"></div>
 <p id="part-live" class="sr-only" aria-live="polite"></p>
 <p id="stage-help" class="sr-only">Drag, or use the left and right arrow keys, to turn the sculpture. Press Space to open or close it.</p>
-<p class="stage-hint" id="stage-hint" aria-hidden="true">Drag to turn · Space to open</p>
+<p class="stage-hint" id="stage-hint" aria-hidden="true"><span class="h-desk">Drag to turn · Space to open</span><span class="h-touch">Drag to turn</span></p>
 <svg id="blueprint" aria-hidden="true"></svg>
 <div id="annotations" aria-hidden="true"></div>
 <div class="bp-layer" aria-hidden="true"><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i><div class="ruler"><i id="ruler-mark"></i></div></div>
 <p class="sheet-tag" id="sheet-tag" data-n="01" aria-hidden="true"></p>
 <div class="gizmo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 48 L16 12 M16 48 L54 48 M16 48 L38 36" /><text x="11" y="9">Z</text><text x="56" y="52">X</text><text x="40" y="33">Y</text></svg></div>
 
-<!--@header-->
 
 <main id="main">
   <section id="hero" class="chapter hero" data-ch="0" aria-labelledby="hero-title">
@@ -58,7 +58,7 @@
       <dl class="facts">
         <div class="reveal f-min"><dt>Studio</dt><dd>Tunis, TN</dd></div>
         <div class="reveal"><dt>Since</dt><dd>2023</dd></div>
-        <div class="reveal"><dt>Shipped</dt><dd>20+ products</dd></div>
+        <div class="reveal"><dt>Shipped</dt><dd>10+ products</dd></div>
         <div class="reveal"><dt>Shortest engagement</dt><dd>10 business days</dd></div>
         <div class="reveal f-min"><dt>Languages</dt><dd>FR · EN · AR</dd></div>
         <div class="reveal"><dt>Reply</dt><dd>within 48 hours</dd></div>
@@ -152,7 +152,7 @@
       <div class="copy fit">
         <p data-reveal="1" class="kicker"><b>04</b> Impact <span>/ In use</span></p>
         <h2 data-reveal="2" id="impact-title" class="display xl">Built to move<br />you forward<i>.</i></h2>
-        <p data-reveal="3" class="lede">An independent technology studio in Tunis, working with teams worldwide.</p>
+        <p data-reveal="3" class="lede">Built in Tunis for teams in Europe and Africa.</p>
       </div>
     </div>
     <div class="band band-work">
@@ -162,19 +162,36 @@
           <a class="btn btn-link" data-reveal="3" href="/work/">All work →</a>
         </div>
         <ol class="work-list">
-          <li class="work-row" data-reveal>
-            <p class="wr-code"><b>W.01</b> <span>FinTech / E-invoicing, France</span></p>
-            <div class="wr-main"><h4>Facturra</h4><p>Factur-X e-invoicing for freelancers and small firms, built for France's 2026 mandate.</p></div>
-            <ul class="tags"><li>Next.js</li><li>Node.js</li><li>MongoDB</li><li>Factur-X</li></ul>
-            <p class="wr-status"><i aria-hidden="true"></i>Live</p>
-            <a class="go" href="https://facturra.com" rel="noopener">Visit facturra.com ↗</a>
+          <li class="work-row work-feature" data-reveal>
+            <div class="wf-meta">
+              <p class="wr-code"><b>W.01</b> <span>FinTech / E-invoicing, France</span></p>
+              <div class="wr-main"><h4>Facturra</h4><p>Factur-X e-invoicing for freelancers and small firms, built for France's 2026 mandate.</p></div>
+              <ul class="tags"><li>Next.js</li><li>Node.js</li><li>MongoDB</li><li>Factur-X</li></ul>
+              <div class="wf-foot"><p class="wr-status"><i aria-hidden="true"></i>Live</p><a class="go" href="https://facturra.com" rel="noopener">Visit facturra.com ↗</a></div>
+            </div>
+            <figure class="wf-shot"><div class="mock" role="img" aria-label="Facturra invoices screen with a list of invoices and their status">
+              <div class="side"><span class="logo">Facturra</span><span class="on">Invoices</span><span>Clients</span><span>Products</span></div>
+              <div class="body">
+                <div class="bar">Invoices <span class="pill">New invoice</span></div>
+                <table><thead><tr><th>Invoice</th><th>Client</th><th>Status</th></tr></thead>
+                <tbody><tr><td>INV-1042</td><td>Atlas Trading</td><td><span class="ok">Paid</span></td></tr><tr><td>INV-1041</td><td>Medina Studio</td><td><span class="due">Due in 5 days</span></td></tr><tr><td>INV-1040</td><td>Nord Logistics</td><td><span class="ok">Paid</span></td></tr></tbody></table>
+              </div>
+            </div><figcaption class="note">Design illustration, not a screenshot.</figcaption></figure>
           </li>
-          <li class="work-row" data-reveal>
-            <p class="wr-code"><b>W.02</b> <span>EdTech / AI, Tunisia</span></p>
-            <div class="wr-main"><h4>Sabboura</h4><p>A voice-first AI tutor for bac maths and physics that explains, draws and animates as it teaches.</p></div>
-            <ul class="tags"><li>Next.js</li><li>Flutter</li><li>Node.js</li><li>MongoDB</li></ul>
-            <p class="wr-status"><i aria-hidden="true"></i>In production</p>
-            <a class="go" href="/work/sabboura/">Read the case study →</a>
+          <li class="work-row work-feature" data-reveal>
+            <div class="wf-meta">
+              <p class="wr-code"><b>W.02</b> <span>EdTech / AI, Tunisia</span></p>
+              <div class="wr-main"><h4>Sabboura</h4><p>A voice-first AI tutor for bac maths and physics that explains, draws and animates as it teaches.</p></div>
+              <ul class="tags"><li>Next.js</li><li>Flutter</li><li>Node.js</li><li>MongoDB</li></ul>
+              <div class="wf-foot"><p class="wr-status"><i aria-hidden="true"></i>In production</p><a class="go" href="/work/sabboura/">Read the case study →</a></div>
+            </div>
+            <figure class="wf-shot"><div class="mock learn" role="img" aria-label="Sabboura lesson screen: Derivatives, lesson 4, showing a parabola and its tangent">
+              <div class="side"><span class="logo">Sabboura</span><span class="on">Learn</span><span>Practice</span><span>Progress</span></div>
+              <div class="body">
+                <div class="lesson"><div><h4>Derivatives</h4><p>Lesson 4</p></div><div class="lesson-fig"><svg class="curve" viewBox="0 0 74 74" aria-hidden="true"><path class="ax" d="M6 62 H70 M37 6 V68"/><path d="M11 10 Q37 114 63 10"/><path class="tan" d="M40 70 L66 14"/><path class="dot" d="M52 41 h4 v4 h-4z"/></svg><div class="fx"><span>f(x) = x²</span><span>f′(x) = 2x</span></div></div></div>
+                <div class="lesson dim"><div><h4>Practice</h4><p>Find f′(3)</p></div><div class="arrow" aria-hidden="true">→</div></div>
+              </div>
+            </div><figcaption class="note">Design illustration, not a screenshot.</figcaption></figure>
           </li>
           <li class="work-row" data-reveal>
             <p class="wr-code"><b>W.03</b> <span>EdTech / AI</span></p>
@@ -228,9 +245,9 @@
       <div class="foot copy flat">
         <span class="brand-word">innovia<b>BURST</b></span>
         <nav aria-label="Footer" class="foot-nav"><a href="/work/">Work</a><a href="/capabilities/">Capabilities</a><a href="/lab/">Lab</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
-        <nav aria-label="Legal" class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cookies/">Cookies</a><a href="/trust/">Trust</a></nav>
-        <span>Tunis · Worldwide</span>
-        <span>V2 prototype · not production</span>
+        <nav aria-label="Legal" class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cookies/">Cookies</a><a href="/trust/">Trust</a><a href="https://www.linkedin.com/company/innoviaburst" rel="noopener">LinkedIn ↗</a></nav>
+        <nav aria-label="Services" class="foot-services"><span class="foot-k">Services</span><a href="/ai-ops-sprint/">AI Ops Sprint</a><a href="/automation-build/">Automation Build</a><a href="/mvp-launch/">MVP Launch</a><a href="/automations/">Automations</a><a href="/training/">Training</a></nav>
+        <p class="foot-legal"><span>Built in Tunis for teams in Europe and Africa.</span><span>InnoviaBurst SUARL · Tax ID 1985775/A/M/000 · Registered office Jendouba, studio in Tunis</span></p>
       </div>
     </div>
   </footer>

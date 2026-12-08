@@ -16,6 +16,8 @@ import { initChrome } from './chrome.js';
 const root = document.documentElement;
 const params = new URLSearchParams(location.search);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || params.has('reduced');
+// QA hooks (window.__lab, __intro) exist only on localhost or with ?debug in the URL
+const DEBUG = params.has('debug') || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
 const variant = /^[123]$/.test(params.get('variant') || '') ? params.get('variant') : '1';
 const sections = [...document.querySelectorAll('.chapter')];
 const header = document.querySelector('.site-header');
@@ -53,12 +55,13 @@ let anchors = [], holds = [], bp = 'd', dyn = null;
 const bandEls = [...document.querySelectorAll('main .band')];
 const ownBand = (s) => s.querySelector(':scope > .band');
 const stageH = (s) => { const b = ownBand(s); return b ? b.offsetTop : s.offsetHeight; }; // chapter height without its bands
-let bandRuns = [], maxScroll = 1, rulerLen = 0; // bandRuns: document [top, bottom] of each run of touching bands
+let bandRuns = [], maxScroll = 1, rulerLen = 0, labelMinX = 12; // bandRuns: document [top, bottom] of each run of touching bands
 const rulerEl = document.querySelector('.ruler'), rulerMark = document.getElementById('ruler-mark'), sheetTag = document.getElementById('sheet-tag');
 const bandAt = (docY) => { for (const r of bandRuns) if (docY >= r[0] && docY <= r[1]) return true; return false; };
 const breakpoint = () => (innerWidth >= 1280 ? 'd' : innerWidth >= 1024 ? 'l' : innerWidth >= 768 ? 't' : 'm');
 function measure() {
   bp = breakpoint(); const vh = innerHeight;
+  { const g = Math.min(64, Math.max(20, innerWidth * 0.042)); labelMinX = Math.max(g, (innerWidth - 1440) / 2 + g) + 24; } // callout labels stay clear of the left ruler: content edge + 24px
   anchors = sections.map((s, i) => (i === 0 ? 0 : Math.max(0, s.offsetTop - vh * 0.38)));
   snapPts = sections.map((x, i) => [i === 0 ? 0 : x.offsetTop, x.classList.contains('tall') || !!x.querySelector('.pin')]); // a chapter's rest position is its own top edge
   holds = sections.map((s, i) => (i >= sections.length - 1 ? 0.1 : Math.min(0.7, Math.max(0.08, (s.offsetHeight - vh) / Math.max(1, anchors[i + 1] - anchors[i])))));
@@ -79,9 +82,9 @@ function measure() {
     const vw = innerWidth, top = 60;
     dyn = sections.map((sec, i) => {
       let a, b;
-      if (i === 0) { const st = sec.getBoundingClientRect().top; a = sec.querySelector('.lede').getBoundingClientRect().bottom - st + 8; b = sec.querySelector('.cta-row').getBoundingClientRect().top - st - 8; }
+      if (i === 0) { const st = sec.getBoundingClientRect().top; a = sec.querySelector('.lede').getBoundingClientRect().bottom - st + 8; b = sec.querySelector('.cta-row').getBoundingClientRect().top - st - 8 - 40; } // 40px lane under the object for the first-visit hint
       else { const w = sec.querySelector('.wrap'); a = top + 8; b = w.firstElementChild.getBoundingClientRect().top - w.getBoundingClientRect().top - 12; }
-      const share = [1.08, 0.95, 0.62, 0.9, 0.95, 0.9][i];
+      const share = [1.08, 0.95, 0.9, 0.9, 0.95, 0.9][i];
       const r = Math.min((b - a) / 2, vw * 0.5) * share;
       return { x: 0, y: 0.5 - (a + b) / 2 / vh, s: Math.max(0.3, r / (0.3 * vw)) };
     });
@@ -112,7 +115,7 @@ if (webgl) import('./burst-stage.js').then(({ BurstStage }) => {
   const boot = (attempt) => {
     // a hung model request should not leave the poster up forever: give it 25 s, then try once more
     const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('stage load timed out')), 25000));
-    Promise.race([stage.load(), timeout]).then(() => { measure(); frame(true); requestAnimationFrame(() => root.classList.add('stage-ready')); startIntro(); })
+    Promise.race([stage.load(), timeout]).then(() => { measure(); frame(true); requestAnimationFrame(() => root.classList.add('stage-ready')); setTimeout(() => root.classList.add('stage-live'), 900); startIntro(); })
       .catch((e) => { console.error(e); if (attempt === 0 && !stage.ready) { stage = new BurstStage(cvEl, { variant, reduced, quality: params.get('q') }); stage.setTheme(root.dataset.theme); stageFit = null; attachFit(); setTimeout(() => boot(1), 1200); } else if (!stage.ready) root.classList.add('no-webgl', 'stage-failed'); });
   };
   boot(0);
@@ -182,7 +185,7 @@ document.querySelectorAll('a[href^="#"]').forEach((a) => a.addEventListener('cli
 // ------------------------------------------------------------------ first-visit hint (hidden after the first interaction or 7 s)
 const hint = document.getElementById('stage-hint');
 const hideHint = () => hint?.classList.add('gone');
-if (hint) { const showHint = (n) => { if (root.classList.contains('stage-ready')) { if (innerWidth < 768) { const c = document.querySelector('.hero .cta-row'); if (c) { hint.style.top = Math.round(c.getBoundingClientRect().top - 48) + 'px'; hint.style.bottom = 'auto'; } } hint.classList.add('on'); } else if (n > 0 && !root.classList.contains('no-webgl')) setTimeout(() => showHint(n - 1), 1000); }; setTimeout(() => showHint(6), 3600); setTimeout(hideHint, 10600); ['pointerdown', 'keydown'].forEach((ev) => stageEl.addEventListener(ev, hideHint, { once: true })); addEventListener('scroll', hideHint, { once: true, passive: true }); }
+if (hint) { const showHint = (n) => { if (root.classList.contains('stage-ready')) { if (innerWidth < 768) { const c = document.querySelector('.hero .cta-row'); if (c) { hint.style.top = Math.round(c.getBoundingClientRect().top - 42) + 'px'; hint.style.bottom = 'auto'; } } hint.classList.add('on'); } else if (n > 0 && !root.classList.contains('no-webgl')) setTimeout(() => showHint(n - 1), 1000); }; setTimeout(() => showHint(6), 3600); setTimeout(hideHint, 10600); ['pointerdown', 'keydown'].forEach((ev) => stageEl.addEventListener(ev, hideHint, { once: true })); addEventListener('scroll', hideHint, { once: true, passive: true }); }
 
 // ------------------------------------------------------------------ interaction
 let dragging = false, lastX = 0, downX = 0;
@@ -262,7 +265,7 @@ function productBuild(y) { if (bp === 'm') return 1; const top = prodSec.offsetT
 function productProgress(y) { const top = prodSec.offsetTop; return Math.max(0, Math.min(1, (y - top) / pinLen())); }
 
 function callout(key, html) { let el = callouts.get(key); if (!el) { el = document.createElement('div'); el.className = 'callout'; el.innerHTML = html; annoLayer.appendChild(el); callouts.set(key, el); } return el; }
-let prodBuilt = 1, frameY = 0, wasCovered = false, sheetN = 1;
+let prodBuilt = 1, frameY = 0, wasCovered = false, sheetN = 1, stageO = 1;
 function drawBlueprint(c) {
   if (!stage || !stage.ready) return;
   const visSys = Math.max(0, 1 - Math.abs(c - 2) / 0.25), visProd = (c < 3 ? Math.max(0, (c - 2.88) / 0.12) : Math.max(0, 1 - (c - 3) / 0.4)) * Math.max(0, Math.min(1, (prodBuilt - 0.8) / 0.2)), wide = bp === 'd' || bp === 'l';
@@ -273,10 +276,10 @@ function drawBlueprint(c) {
     if (!wide) { el.classList.remove('on'); return; }
     const w = el.offsetWidth || 120; let L = dir.L || 70;
     // keep every label inside the viewport: shorten the leader, and flip side if it still does not fit
-    if (dir.x < 0 && scr.x - L - 8 - w < 12) { L = scr.x - 8 - w - 12; if (L < 16) { dir = { ...dir, x: 1 }; L = dir.L ? 70 : L; } }
+    if (dir.x < 0 && scr.x - L - 8 - w < labelMinX) { L = scr.x - 8 - w - labelMinX; if (L < 16) { dir = { ...dir, x: 1 }; L = dir.L ? 70 : L; } }
     if (dir.x > 0 && scr.x + L + 8 + w > innerWidth - 12) { L = innerWidth - 12 - w - 8 - scr.x; if (L < 16) { dir = { ...dir, x: -1 }; L = 70; } }
     L = Math.max(16, L);
-    const dx = dir.x * L, dy = dir.y * 42; const lx = scr.x + dx + (dir.x < 0 ? -8 : 8), ly = scr.y + dy; el.style.transform = `translate(${dir.x < 0 ? lx - w : lx}px, ${ly - 7}px)`; el.classList.toggle('on', vis > 0.35 && !bandAt(frameY + ly));
+    const dx = dir.x * L, dy = dir.y * 42; const lx = scr.x + dx + (dir.x < 0 ? -8 : 8), ly = scr.y + dy; el.style.transform = `translate(${Math.round(dir.x < 0 ? lx - w : lx)}px, ${Math.round(ly - (el.offsetHeight || 14) / 2)}px)`; el.classList.toggle('on', vis > 0.35 && !bandAt(frameY + ly));
     if (vis > 0.01) { const ph = prodHover || prodFocus; const hc = focusCat || hoverCat || autoCat; const hi = (!!hc && key.endsWith(hc)) || (!!ph && key === 'prod-' + ph); html += `<polyline points="${scr.x},${scr.y} ${scr.x + dx * 0.55},${scr.y + dy} ${scr.x + dx},${scr.y + dy}" fill="none" stroke="${hi ? acc : ink}" stroke-width="${hi ? 1.5 : 1}" opacity="${vis}"/><circle cx="${scr.x}" cy="${scr.y}" r="${hi ? 4 : 2.5}" fill="${acc}" opacity="${vis}"/>`; }
   };
   if (visSys > 0.01) {
@@ -308,6 +311,7 @@ function veil() {
 }
 
 // ------------------------------------------------------------------ intro: the spark ignites and unfolds into the burst
+let introTl = null;
 function startIntro() {
   const lines = document.querySelectorAll('.hero .line > span'), reveals = document.querySelectorAll('.hero .reveal');
   if (reduced) { stage.intro = 1; return; }
@@ -315,7 +319,7 @@ function startIntro() {
   tl.to(stage, { intro: 1, duration: 3.2, ease: 'power2.inOut' }, 0)
     .from(lines, { yPercent: 110, duration: 1.3, stagger: 0.1 }, 0.9)
     .from(reveals, { opacity: 0, y: 14, duration: 1, stagger: 0.08, ease: 'power3.out' }, 1.5);
-  window.__intro = tl;
+  introTl = tl; if (DEBUG) window.__intro = tl;
 }
 
 // ------------------------------------------------------------------ frame
@@ -325,9 +329,19 @@ function frame(force) {
   chapter = override != null ? (step.shown = step.to = override) : stepChapter(chapterAt(y), now, force === true);
   softSnap(y, vh, now);
   // bands: is one under the fixed rail, and does one cover the whole screen (then the stage is not drawn)
-  let covered = false, underRail = false;
-  for (const r of bandRuns) { if (y >= r[0] && y + vh <= r[1]) covered = true; if (r[0] < y + vh - 8 && r[1] > y + vh - 64) underRail = true; }
-  root.classList.toggle('over-band', underRail);
+  let covered = false, underRail = false, underHead = false, bandPx = 0;
+  for (const r of bandRuns) { if (y >= r[0] && y + vh <= r[1]) covered = true; if (r[0] < y + vh - 8 && r[1] > y + vh - 64) underRail = true; if (r[0] <= y + 4 && r[1] > y + 40) underHead = true; bandPx += Math.max(0, Math.min(r[1], y + vh) - Math.max(r[0], y)); }
+  root.classList.toggle('over-band', underRail); root.classList.toggle('band-top', underHead);
+  // the object leaves before a band has finished covering it: once bands fill 60% of the screen it fades, at 90% it is gone
+  let so = Math.max(0, Math.min(1, 1 - (bandPx / vh - 0.6) / 0.3));
+  // ...and sooner when the band is over the object itself: a band never shows a sliver of the model along its edge
+  if (stage && stage.ready && bandPx > 0) {
+    const c = stage.cur, m = Math.min(innerWidth, vh), prod = c.prod > 0.5;
+    const cy = (0.5 - (prod ? c.py : c.y)) * vh, R = Math.max(40, prod ? c.ps * 0.3 * m * 1.25 : c.s * 0.3 * m * (1 + 0.35 * Math.min(1, c.explode)));
+    let over = 0; for (const r of bandRuns) over += Math.max(0, Math.min(r[1] - y, cy + R) - Math.max(r[0] - y, cy - R));
+    so = Math.min(so, Math.max(0, Math.min(1, 1 - (over / (2 * R) - 0.2) / 0.3)));
+  } if (Math.abs(so - stageO) > 0.004 || (so !== stageO && (so === 0 || so === 1))) { stageO = so; root.style.setProperty('--stage-o', so.toFixed(3)); }
+  if (so === 0) covered = true;
   if (rulerMark) rulerMark.style.transform = `translateY(${(Math.max(0, Math.min(1, y / maxScroll)) * rulerLen).toFixed(1)}px)`;
   const sn = Math.min(sections.length, Math.round(chapter) + 1); if (sheetTag && sn !== sheetN) { sheetN = sn; sheetTag.dataset.n = '0' + sn; }
   header.classList.toggle('scrolled', y > 8);
@@ -360,12 +374,25 @@ let stageFit = null;
 function attachFit() { if (!stage || stageFit) return; const cv = document.getElementById('stage-canvas'); stageFit = () => { stage.resize(cv.clientWidth, cv.clientHeight); measure(); }; new ResizeObserver(stageFit).observe(cv); stageFit(); }
 attachFit();
 buildParts(); // the System list exists even when 3D is unavailable
+// offer timelines count up once as they come into view (the figures are the page's own; reduced motion shows them as written)
+if (!reduced && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver((es) => es.forEach((e) => {
+    if (!e.isIntersecting) return; io.unobserve(e.target);
+    const el = e.target, final = el.textContent, parts = final.split(/(\d+)/), t0 = performance.now(), dur = 900;
+    el.style.minWidth = el.offsetWidth + 'px'; el.style.display = 'inline-block';
+    const tick = (now) => { const p = Math.min(1, (now - t0) / dur), k = 1 - Math.pow(1 - p, 3);
+      el.textContent = p >= 1 ? final : parts.map((x) => (/^\d+$/.test(x) ? String(Math.round(+x * k)) : x)).join('');
+      if (p < 1) requestAnimationFrame(tick); else el.style.minWidth = ''; };
+    requestAnimationFrame(tick);
+  }), { rootMargin: '0px 0px -12% 0px' });
+  document.querySelectorAll('.offer .tl b').forEach((el) => io.observe(el));
+}
 requestAnimationFrame(loop); document.fonts?.ready.then(measure);
 // a deploy can remove the chunk an open tab is about to load: reload once to pick up the new build
 addEventListener('vite:preloadError', () => { try { if (sessionStorage.getItem('ib-reloaded')) return; sessionStorage.setItem('ib-reloaded', '1'); } catch (e) { return; } location.reload(); });
 
 // ------------------------------------------------------------------ hooks for automated capture
-window.__lab = {
+const lab = {
   get ready() { return !!(stage && stage.ready); },
   stage: () => stage,
   goto(c) {
@@ -380,8 +407,9 @@ window.__lab = {
   to(y) { override = null; y = Math.max(0, Math.min(y, document.documentElement.scrollHeight - innerHeight)); if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y); scrollNow = y; frame(true); return y; },
   layout: () => ({ anchors, holds, bandRuns, bp, seg: { ...seg }, chapter, snapPts, step: { ...step } }),
   prodAt(pr, focus) { const y = prodSec.offsetTop + pr * pinLen(); if (lenis) lenis.scrollTo(y, { immediate: true, force: true }); else scrollTo(0, y); scrollNow = y; override = 3; if (focus !== undefined) setProdFocus(focus); for (let i = 0; i < (window.__prodSteps ?? 24); i++) { if (stage) stage.render(); } frame(true); return y; },
-  introAt(p) { if (window.__intro) window.__intro.pause().progress(p); override = 0; frame(true); },
-  finishIntro() { if (window.__intro) window.__intro.progress(1); if (stage) stage.intro = 1; },
+  introAt(p) { if (introTl) introTl.pause().progress(p); override = 0; frame(true); },
+  finishIntro() { if (introTl) introTl.progress(1); if (stage) stage.intro = 1; },
   setTheme(t) { root.dataset.theme = t; syncTheme(); if (stage) stage.toneCur = t === 'light' ? 1 : 0; frame(true); },
   stats() { const r = stage?.renderer.info.render; return { calls: r?.calls, triangles: r?.triangles, dpr: stage?.dpr, lowPowerSteps: stage?.lowPowerSteps, tier: stage?.tier, gpu: stage?.gpu }; },
 };
+if (DEBUG) window.__lab = lab;

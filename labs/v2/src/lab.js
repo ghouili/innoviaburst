@@ -66,7 +66,7 @@ function kinetic() {
     group.rotation.set(pitch, yaw, Math.sin(clock.elapsedTime * 0.3) * (reduced ? 0 : 0.06));
     renderer.render(scene, cam);
   });
-  window.__labKinetic = { renderer };
+  if (new URLSearchParams(location.search).has('debug') || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) window.__labKinetic = { renderer }; // QA hook: local or ?debug only
 }
 
 /* ================================================================ 002 Automation Playground (illustrative, DOM only) */

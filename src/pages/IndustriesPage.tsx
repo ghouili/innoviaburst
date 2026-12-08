@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { SeoHead, buildAlternates, siteUrl } from "@/components/SeoHead";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -79,7 +79,7 @@ export default function IndustriesPage() {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen">
+      <main id="main-content" className="page-main min-h-screen">
         {/* Hero */}
         <section className="section-y bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6">
@@ -88,7 +88,7 @@ export default function IndustriesPage() {
               {t("industriesPage.backToHome")}
             </Link>
             <h1 className="display-1 mb-4">
-              {t("industriesPage.headingPrefix")}<span className="text-gradient-brand">{t("industriesPage.headingHighlight")}</span>
+              {t("industriesPage.headingPrefix")}{t("industriesPage.headingHighlight")}<span className="display-stop">.</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl">
               {t("industriesPage.intro")}
@@ -160,6 +160,7 @@ export default function IndustriesPage() {
                           <li key={i} className="text-sm font-medium text-foreground">{kpi}</li>
                         ))}
                       </ul>
+                      <p className="mt-3 text-xs text-muted-foreground">{t("industriesPage.kpisNote")}</p>
                     </div>
                   </div>
 

@@ -857,11 +857,22 @@ body:has(.legacy-skin)::before { display: none; }
     text-wrap: balance;
     overflow-wrap: break-word;
   }
+  /* V2 scale (--fs-h1 in labs/v2/src/tokens.css): up to 7rem on wide screens.
+     Sentence-length headlines add .display-1-long (smaller, capped at 22ch) so a
+     two-column hero never runs to 5 lines. */
   .display-1 {
-    font-size: clamp(2.5rem, 1.5rem + 3.6vw, 5.5rem);
-    line-height: 0.98;
-    letter-spacing: -0.045em;
+    font-size: clamp(2.5rem, 1.4rem + 5.4vw, 7rem);
+    line-height: 0.94;
+    letter-spacing: -0.05em;
   }
+  .display-1-long {
+    font-size: clamp(2.25rem, 1.35rem + 2.7vw, 4.25rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    max-width: 22ch;
+  }
+  /* V2 convention for headlines: one ink colour, then a vermilion full stop. */
+  .display-stop { color: hsl(var(--primary)); }
   .display-2 {
     font-size: clamp(2rem, 1.3rem + 2.4vw, 3.25rem);
     line-height: 1.02;
@@ -886,6 +897,15 @@ body:has(.legacy-skin)::before { display: none; }
   .section-y-sm {
     padding-top: clamp(3rem, 6.5vw, 6rem);
     padding-bottom: clamp(3rem, 6.5vw, 6rem);
+  }
+
+  /* Page shell: clears the fixed header (60px phones, 72px desktop, as V2), and
+     the first band of a page starts 36 to 60px under it (V2 .page-hero) instead
+     of a full section gap. */
+  .page-main { padding-top: 60px; }
+  @media (min-width: 1024px) { .page-main { padding-top: 72px; } }
+  .page-main > section:first-child {
+    padding-top: clamp(2.25rem, 4.2vw, 3.75rem);
   }
 
   /* Section header: index + mono label + hairline, then H2 and optional aside */
@@ -984,3 +1004,9 @@ body:has(.legacy-skin)::before { display: none; }
   letter-spacing: 0.06em;
   text-transform: uppercase;
 }
+
+/* Mobile menu open (Navbar sets .menu-open on <html>): lock the page behind the
+   sheet and move fixed bars out of the way so nothing covers the menu. */
+.menu-open,
+.menu-open body { overflow: hidden; }
+.menu-open [data-cookie-banner] { display: none; }

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { SeoHead, buildAlternates, siteUrl } from "@/components/SeoHead";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -37,7 +37,7 @@ export default function TermsPage() {
       <SkipLink />
       <Navbar />
 
-      <main id="main-content" className="pt-20 min-h-screen">
+      <main id="main-content" className="page-main min-h-screen">
         <section className="section-y">
           <div className="container mx-auto px-4 lg:px-6 max-w-4xl">
             <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">

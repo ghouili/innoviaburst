@@ -1,13 +1,13 @@
 {
   "/en/": {
-    "title": "InnoviaBurst | AI &amp; Automation for UK/EU SMEs, Delivered in Weeks",
+    "title": "InnoviaBurst | AI, product and engineering studio in Tunis",
     "canonical": "https://innoviaburst.com/en/",
-    "description": "We help UK/EU SMEs automate workflows, ship AI copilots, and launch MVPs with compliance-ready delivery. Fast delivery in weeks, not months."
+    "description": "InnoviaBurst is an independent technology studio in Tunis. We design and build web platforms, mobile apps, automation and AI products."
   },
   "/en/about": {
-    "title": "About InnoviaBurst | GDPR-by-design AI automation for UK &amp; EU SMEs",
+    "title": "About InnoviaBurst | AI, product and engineering studio in Tunis",
     "canonical": "https://innoviaburst.com/en/about",
-    "description": "InnoviaBurst builds GDPR-by-design AI automation, AI copilots and MVPs for UK and EU SMEs. Fixed scope, delivered in weeks, with the audit trail built in."
+    "description": "InnoviaBurst is an independent technology studio in Tunis, founded in 2023. We design and build web platforms, mobile apps, automation and AI products for teams in Europe and Africa."
   },
   "/en/capabilities": {
     "title": "Capabilities · innoviaBURST",
@@ -30,34 +30,34 @@
     "description": "Sabboura: a voice-first AI tutor for bac maths and physics that explains, draws and animates as it teaches. Designed and engineered by InnoviaBurst."
   },
   "/en/automations": {
-    "title": "AI Workflow Automation for UK &amp; EU SMEs | InnoviaBurst",
+    "title": "AI Workflow Automation Library | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/automations",
-    "description": "Browse 10+ example automations for Sales, Ops, Support, Finance and Knowledge teams. See workflows, tools, delivery times and KPI impacts."
+    "description": "Browse 10 example automations for Sales, Ops, Support, Finance and Knowledge teams. See workflows, tools and delivery times."
   },
   "/en/resources": {
     "title": "Resources: Playbooks, Templates &amp; Checklists | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/resources",
-    "description": "Practical guides, templates, and checklists for UK/EU teams automating operations and deploying AI responsibly."
+    "description": "Practical guides, templates and checklists for teams automating operations and deploying AI responsibly. Sent by email on request."
   },
   "/en/industries": {
     "title": "Industries We Serve | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/industries",
-    "description": "Deep expertise in automation for Professional Services SMEs, B2B SaaS, and more. UK/EU focused delivery with compliance awareness."
+    "description": "Automation for professional services, B2B SaaS and more. Built in Tunis for teams in Europe and Africa."
   },
   "/en/training": {
     "title": "AI, Development &amp; Automation Training for Teams | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/training",
-    "description": "Hands-on training for UK and EU teams across four tracks: AI and copilots, software development, automation and workflows, and AI governance under the EU AI Act. Workshops and cohorts, on-site or remote, English or French."
+    "description": "Hands-on training for teams in Europe and Africa across four tracks: AI and copilots, software development, automation and workflows, and AI governance under the EU AI Act. Workshops and cohorts, on-site or remote, English or French."
   },
   "/en/trust": {
     "title": "Trust &amp; Compliance | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/trust",
-    "description": "How InnoviaBurst protects your data: Trust Pack, DPA readiness, sub-processors, SCCs/UK Addendum, retention, incident response, and AI oversight for UK/EU buyers."
+    "description": "How InnoviaBurst protects your data: Trust Pack, DPA and sub-processor list on request, Standard Contractual Clauses, retention, incident response and AI oversight."
   },
   "/en/subprocessors": {
     "title": "Sub-Processors | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/subprocessors",
-    "description": "List of third-party sub-processors used by InnoviaBurst for service delivery. Full transparency on data handling."
+    "description": "Third-party providers that may process personal data when you use the InnoviaBurst website. Project-specific sub-processors are listed in each project&#x27;s DPA."
   },
   "/en/privacy": {
     "title": "Privacy Policy | InnoviaBurst",
@@ -82,27 +82,27 @@
   "/en/ai-ops-sprint": {
     "title": "Workflow Automation Sprint: Automate One Workflow in 10 Days | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/ai-ops-sprint",
-    "description": "Fixed-scope workflow automation and AI copilots for UK and EU ops teams. Ship one automation live inside your existing tools in 10 business days, GDPR and EU AI Act-ready from day one."
+    "description": "Fixed-scope workflow automation and AI copilots for operations teams. One automation live inside your existing tools in 10 business days, built with GDPR and EU AI Act requirements in mind."
   },
   "/en/automation-build": {
-    "title": "Automation Build: Production Workflow Automation for UK &amp; EU SMEs | InnoviaBurst",
+    "title": "Automation Build: Production Workflow Automation | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/automation-build",
-    "description": "Production-grade workflow automation connecting 3 to 5 of your tools, with approvals, monitoring, and error handling. Fixed scope, delivered in 4 to 6 weeks, GDPR and EU AI Act-ready."
+    "description": "Production-grade workflow automation connecting 3 to 5 of your tools, with approvals, monitoring, and error handling. Fixed scope, delivered in 4 to 6 weeks, built with GDPR and EU AI Act requirements in mind."
   },
   "/en/mvp-launch": {
-    "title": "MVP Development: Build an Investor-Ready MVP in Weeks | InnoviaBurst",
+    "title": "MVP Development: A Live MVP in 6 to 10 Weeks | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/mvp-launch",
-    "description": "Fixed-scope MVP development for UK and EU startups. Ship a live, investor-ready product in weeks. You own the code and IP, GDPR and EU AI Act-ready from day one."
+    "description": "Fixed-scope MVP development for startups and SMEs. A live product in 6 to 10 weeks. You own the code and IP, and it is built with GDPR and EU AI Act requirements in mind."
   },
   "/fr/": {
-    "title": "InnoviaBurst | IA &amp; Automatisation pour PME UK/EU, Livré en semaines",
+    "title": "InnoviaBurst | Studio IA, produit et ingénierie à Tunis",
     "canonical": "https://innoviaburst.com/fr/",
-    "description": "Nous aidons les PME UK/EU à automatiser leurs workflows, déployer des copilotes IA et lancer des MVP avec une livraison conforme. Livraison rapide, en semaines."
+    "description": "InnoviaBurst est un studio technologique indépendant basé à Tunis. Nous concevons et développons des plateformes web, des applications mobiles, des automatisations et des produits IA."
   },
   "/fr/about": {
-    "title": "About InnoviaBurst | GDPR-by-design AI automation for UK &amp; EU SMEs",
+    "title": "À propos d&#x27;InnoviaBurst | Studio IA, produit et ingénierie à Tunis",
     "canonical": "https://innoviaburst.com/fr/about",
-    "description": "InnoviaBurst builds GDPR-by-design AI automation, AI copilots and MVPs for UK and EU SMEs. Fixed scope, delivered in weeks, with the audit trail built in."
+    "description": "InnoviaBurst est un studio technologique indépendant basé à Tunis, fondé en 2023. Nous concevons et développons des plateformes web, des applications mobiles, des automatisations et des produits IA pour des équipes en Europe et en Afrique."
   },
   "/fr/capabilities": {
     "title": "Expertises · innoviaBURST",
@@ -127,32 +127,32 @@
   "/fr/automations": {
     "title": "Bibliothèque d&#x27;Automatisations | InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/automations",
-    "description": "Parcourez 10+ exemples d&#x27;automatisations pour les équipes Sales, Ops, Support, Finance et Knowledge. Voir workflows, outils, délais et impacts KPI."
+    "description": "Parcourez 10 exemples d&#x27;automatisations pour les équipes Sales, Ops, Support, Finance et Knowledge. Workflows, outils et délais."
   },
   "/fr/resources": {
     "title": "Ressources, Guides, Modèles &amp; Checklists | InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/resources",
-    "description": "Guides pratiques, modèles et checklists pour les équipes UK/EU automatisant leurs opérations et déployant l&#x27;IA de manière responsable."
+    "description": "Guides pratiques, modèles et check-lists pour les équipes qui automatisent leurs opérations et déploient l&#x27;IA de façon responsable. Envoyés par e-mail sur demande."
   },
   "/fr/industries": {
     "title": "Secteurs que nous servons | InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/industries",
-    "description": "Expertise en automatisation pour les PME de services professionnels, le SaaS B2B et plus. Livraison axée UK/EU, soucieuse de la conformité."
+    "description": "Automatisation pour les services professionnels, le SaaS B2B et d&#x27;autres secteurs. Conçu à Tunis pour des équipes en Europe et en Afrique."
   },
   "/fr/training": {
-    "title": "AI, Development &amp; Automation Training for Teams | InnoviaBurst",
+    "title": "Formation IA, développement et automatisation pour les équipes | InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/training",
-    "description": "Hands-on training for UK and EU teams across four tracks: AI and copilots, software development, automation and workflows, and AI governance under the EU AI Act. Workshops and cohorts, on-site or remote, English or French."
+    "description": "Formations pratiques pour les équipes en Europe et en Afrique, sur quatre parcours : IA et copilotes, développement logiciel, automatisation et workflows, gouvernance de l&#x27;IA selon le règlement européen sur l&#x27;IA. Ateliers et cohortes, sur site ou à distance, en français ou en anglais."
   },
   "/fr/trust": {
     "title": "Confiance &amp; Conformité | InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/trust",
-    "description": "Comment InnoviaBurst protège vos données : Trust Pack, DPA, sous-traitants, SCCs/Avenant UK, rétention, gestion des incidents et supervision IA pour les clients UK/EU."
+    "description": "Comment InnoviaBurst protège vos données : Trust Pack, DPA et liste des sous-traitants sur demande, clauses contractuelles types, conservation, gestion des incidents et supervision de l&#x27;IA."
   },
   "/fr/subprocessors": {
     "title": "Sous-traitants | InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/subprocessors",
-    "description": "Liste des sous-traitants tiers utilisés par InnoviaBurst pour la prestation de services. Transparence totale sur le traitement des données."
+    "description": "Prestataires tiers susceptibles de traiter des données personnelles lorsque vous utilisez le site InnoviaBurst. Les sous-traitants propres à un projet figurent dans le DPA de ce projet."
   },
   "/fr/privacy": {
     "title": "Politique de confidentialité | InnoviaBurst",
@@ -175,18 +175,18 @@
     "description": "Dix projets InnoviaBurst : produits, plateformes et sites web conçus et développés de bout en bout."
   },
   "/fr/ai-ops-sprint": {
-    "title": "Workflow Automation Sprint: Automate One Workflow in 10 Days | InnoviaBurst",
+    "title": "Sprint d&#x27;automatisation : un workflow automatisé en 10 jours | InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/ai-ops-sprint",
-    "description": "Fixed-scope workflow automation and AI copilots for UK and EU ops teams. Ship one automation live inside your existing tools in 10 business days, GDPR and EU AI Act-ready from day one."
+    "description": "Automatisation de workflows et copilotes IA à périmètre fixe pour les équipes opérations. Une automatisation en production dans vos outils en 10 jours ouvrés, conçue en tenant compte du RGPD et du règlement européen sur l&#x27;IA."
   },
   "/fr/automation-build": {
-    "title": "Automation Build: Production Workflow Automation for UK &amp; EU SMEs | InnoviaBurst",
+    "title": "Automation Build : automatisation de workflows en production | InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/automation-build",
-    "description": "Production-grade workflow automation connecting 3 to 5 of your tools, with approvals, monitoring, and error handling. Fixed scope, delivered in 4 to 6 weeks, GDPR and EU AI Act-ready."
+    "description": "Une automatisation de niveau production qui relie 3 à 5 de vos outils, avec validations, supervision et gestion des erreurs. Périmètre fixe, livrée en 4 à 6 semaines, conçue en tenant compte du RGPD et du règlement européen sur l&#x27;IA."
   },
   "/fr/mvp-launch": {
-    "title": "Développement de MVP, un MVP prêt pour les investisseurs en quelques semaines | InnoviaBurst",
+    "title": "Développement de MVP : un MVP en ligne en 6 à 10 semaines | InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/mvp-launch",
-    "description": "Développement de MVP pour startups et PME : de l&#x27;idée à un MVP en production, prêt pour les investisseurs, en quelques semaines. Vous êtes propriétaire du code et de la PI, avec conformité RGPD &amp; règlement IA de l&#x27;UE et analytics dès le premier jour."
+    "description": "Développement de MVP à périmètre fixe pour startups et PME. Un produit en ligne en 6 à 10 semaines. Vous possédez le code et la PI, et il est conçu en tenant compte du RGPD et du règlement européen sur l&#x27;IA."
   }
 }

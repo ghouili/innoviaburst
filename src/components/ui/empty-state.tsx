@@ -2,6 +2,7 @@ import * as React from "react";
 import { cn } from "@/lib/utils";
 import { Button } from "./button";
 import { ArrowRight } from "lucide-react";
+import { SiteLink } from "@/components/SiteLink";
 import type { LucideIcon } from "lucide-react";
 
 export interface EmptyStateProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -63,10 +64,11 @@ const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
                 className="min-h-[48px] gap-2"
               >
                 {primaryCta.href ? (
-                  <a href={primaryCta.href}>
+                  // Internal path: goes through the router so the locale prefix is kept.
+                  <SiteLink to={primaryCta.href}>
                     {primaryCta.label}
                     <ArrowRight className="h-4 w-4" />
-                  </a>
+                  </SiteLink>
                 ) : (
                   <>
                     {primaryCta.label}
@@ -84,7 +86,7 @@ const EmptyState = React.forwardRef<HTMLDivElement, EmptyStateProps>(
                 className="min-h-[48px]"
               >
                 {secondaryCta.href ? (
-                  <a href={secondaryCta.href}>{secondaryCta.label}</a>
+                  <SiteLink to={secondaryCta.href}>{secondaryCta.label}</SiteLink>
                 ) : (
                   secondaryCta.label
                 )}

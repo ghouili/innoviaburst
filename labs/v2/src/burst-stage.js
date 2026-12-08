@@ -39,8 +39,8 @@ export const KEYS = [
 ];
 // placement per breakpoint: x,y as fraction of the frame from centre, s = size
 export const COMP = {
-  d: [{ x: 0.23, y: -0.02, s: 1.22 }, { x: 0.21, y: 0, s: 1.0 }, { x: -0.2, y: 0.0, s: 0.8 }, { x: 0.42, y: 0.3, s: 0.001 }, { x: 0.24, y: 0.02, s: 1.02 }, { x: 0.27, y: 0.02, s: 0.78 }],
-  l: [{ x: 0.22, y: -0.03, s: 1.05 }, { x: 0.23, y: 0, s: 0.9 }, { x: -0.18, y: 0, s: 0.82 }, { x: 0.42, y: 0.3, s: 0.001 }, { x: 0.25, y: 0.02, s: 0.9 }, { x: 0.28, y: 0.02, s: 0.7 }],
+  d: [{ x: 0.23, y: 0.03, s: 1.16 }, { x: 0.21, y: 0, s: 1.0 }, { x: -0.2, y: 0.0, s: 0.8 }, { x: 0.42, y: 0.3, s: 0.001 }, { x: 0.27, y: 0.02, s: 0.9 }, { x: 0.27, y: 0.07, s: 0.78 }],
+  l: [{ x: 0.22, y: 0.02, s: 1.0 }, { x: 0.23, y: 0, s: 0.9 }, { x: -0.18, y: 0, s: 0.82 }, { x: 0.42, y: 0.3, s: 0.001 }, { x: 0.28, y: 0.02, s: 0.8 }, { x: 0.28, y: 0.07, s: 0.7 }],
   t: [{ x: 0.12, y: 0.2, s: 0.86 }, { x: 0.18, y: 0.24, s: 0.72 }, { x: -0.1, y: 0.26, s: 0.5 }, { x: 0.42, y: 0.36, s: 0.001 }, { x: 0.16, y: 0.24, s: 0.72 }, { x: 0.2, y: 0.24, s: 0.6 }],
   m: null, // measured at runtime (mobile bands)
 };
@@ -105,6 +105,9 @@ export class BurstStage {
     this.inner = [0, 1].map(() => { const l = new THREE.PointLight(col('#ff6a3d'), 0, 6, 2); this.shift.add(l); return l; });
     this.glow = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTexture(), color: col(C.vermilion), blending: THREE.AdditiveBlending, depthTest: false, depthWrite: false, transparent: true, toneMapped: false }));
     this.glow.renderOrder = 10; this.scene.add(this.glow);
+    // warm bounce from below, as if the vermilion core lit the floor (dark theme mostly)
+    this.bounce = new THREE.PointLight(col('#ff6a3d'), 0, 0, 2); this.scene.add(this.bounce);
+    this.lamLight = col('#aeb3b9'); this.lamDark = col('#c6cbd1');
     this.product = null;
     this.target = { fan: 0, explode: 0, core: 1, orbit: 1, channel: 0, prod: 0, bp: 0, x: 0, y: 0, s: 1, px: 0, py: 0, ps: 1, turn: 0, pturn: 0, build: 1 };
     this.scrollTurn = 0; this.prodTurn = 0; this.prodBuild = 1; this.auto = null;
@@ -130,7 +133,8 @@ export class BurstStage {
       Core: new THREE.MeshPhysicalMaterial({ color: col('#2b2d32'), metalness: 1, roughness: 0.4, clearcoat: 0.4, emissive: 0x000000 }),
       Glass: this.tier === 'high'
         ? new THREE.MeshPhysicalMaterial({ color: col('#ffffff'), metalness: 0, roughness: 0.03, transmission: 1, thickness: 0.3, ior: 1.47, emissive: 0x000000 })
-        : new THREE.MeshPhysicalMaterial({ color: col('#ffffff'), metalness: 0, roughness: 0.05, transparent: true, opacity: 0.25, envMapIntensity: 1.6, depthWrite: false, emissive: 0x000000 }),
+        // low tier (no transmission pass): an opaque dark lens with a clearcoat reads as glass; a pale see-through disc did not
+        : new THREE.MeshPhysicalMaterial({ color: col('#15161a'), metalness: 0, roughness: 0.12, clearcoat: 1, clearcoatRoughness: 0.04, envMapIntensity: 1.5, emissive: 0x000000 }),
       Vermilion: new THREE.MeshBasicMaterial({ color: col(C.vermilion).multiplyScalar(1.35), toneMapped: false, transparent: true }),
       CoreEnergy: new THREE.MeshBasicMaterial({ color: col('#ff5124').multiplyScalar(0.9), toneMapped: false, transparent: true }),
     };
@@ -143,6 +147,8 @@ export class BurstStage {
       if (role === 'lamella') { o.material = u.material === 'Graphite' ? mats.lamellaDark : mats.lamella; this.lamellae.push(o); o.userData.cat = 'fan'; }
       else if (role === 'hub') { const key = o.name.split('.')[0]; o.material = mats[key] || mats.Core; this.hub[key] = { obj: o, rest: o.position.clone(), restS: o.scale.x, exp: new THREE.Vector3().fromArray(u.explode), es: u.exp_scale }; o.userData.cat = key; }
       else if (role === 'core_glow') { o.material = mats.Vermilion; o.userData.cat = 'Core'; }
+      // the engineering core is an unnamed mesh under the Core node: give it the Core material so it can be anchored, picked and highlighted
+      else if (!role && o.parent?.userData?.role === 'hub' && /^Core/.test(o.parent.name)) { o.material = mats.Core; o.userData.cat = 'Core'; this.coreMesh = o; }
       else if (role === 'energy_core') { o.material = mats.CoreEnergy; this.energy.core = o; }
       else if (role === 'orbit') { o.material = mats.Vermilion.clone(); (this.energy.orbits ||= []).push({ obj: o, s: o.scale.clone() }); }
       else if (role === 'channel') { o.material = mats.Vermilion.clone(); this.energy.channel = { obj: o, s: o.scale.clone() }; }
@@ -160,7 +166,7 @@ export class BurstStage {
       arc.rotation.x = Math.PI / 2; a.obj.parent.add(arc);
       this.arcs.push({ arc, a, b, ra: rad(a), rb: rad(b), spin: 0.5 + k * 0.35, ph: k * 2.1 });
     }
-    this.pickables = [...this.lamellae, ...Object.values(this.hub).map((h) => h.obj)];
+    this.pickables = [...this.lamellae, ...Object.values(this.hub).map((h) => h.obj), ...(this.coreMesh ? [this.coreMesh] : [])];
     this.product = buildProduct(THREE, { mats, theme: this.theme });
     this.scene.add(this.product.group);
     this.ready = true;
@@ -229,7 +235,11 @@ export class BurstStage {
     for (const o of this.energy.orbits || []) { o.obj.visible = c.orbit > 0.02; this.mats.Vermilion.opacity = 1; o.obj.scale.copy(o.s).multiplyScalar(0.92 + 0.08 * c.orbit); o.obj.material.opacity = c.orbit; }
     if (this.energy.orbits) this.energy.orbits.forEach((o, i) => { o.obj.rotation.z += dt * (0.12 + 0.05 * i) * (this.reduced ? 0 : 1); });
     if (this.energy.channel) { const ch = this.energy.channel; ch.obj.visible = c.channel * ex > 0.02; ch.obj.material.opacity = Math.min(1, c.channel * ex * 1.4); }
-    this.inner.forEach((l, i) => { l.position.set(0, 0, i ? -1.1 : -0.4); l.intensity = 14 * ex * pulse; });
+    const dk = 1 - this.toneCur; // 1 on graphite, 0 on ivory
+    this.inner.forEach((l, i) => { l.position.set(0, 0, i ? -1.1 : -0.4); l.intensity = (14 + 9 * dk) * ex * pulse; });
+    // dark theme: brighter titanium and a warm floor bounce under the object
+    if (this.mats.lamella) { this.mats.lamella.color.copy(this.lamLight).lerp(this.lamDark, dk); this.mats.lamella.envMapIntensity = 1.25 + 0.3 * dk; }
+    this.bounce.position.set(c.x * this.view.w, c.y * this.view.h - size * R0 * 1.25, size * R0 * 0.9); this.bounce.intensity = (0.8 + 5 * dk) * Math.min(1, c.s) * size * size;
     // highlight
     const hiCat = this.focus || this.hover || this.auto;
     for (const key of ['lamella', 'SplitBand', 'PerforatedBand', 'SlottedRing', 'Core', 'Glass']) {
@@ -255,14 +265,14 @@ export class BurstStage {
     const u = this.bg.material.uniforms; u.uTime.value = t; this.toneCur = damp(this.toneCur, this.theme === 'light' ? 1 : 0, 8, dt);
     u.uColor.value.copy(col(C.graphite)).lerp(col(C.ivory), this.toneCur); u.uTone.value = this.toneCur;
     const sc = this.project(centre); u.uFocus.value.set(sc.x, sc.y); u.uFocusR.value = Math.max(300, size * R0 / this.view.h * this.h * 1.6);
-    this.scene.environmentIntensity = 1 + this.toneCur * 0.1; this.key.intensity = 1.5 - this.toneCur * 0.3;
+    this.scene.environmentIntensity = 1 + this.toneCur * 0.1; this.key.intensity = 1.7 - this.toneCur * 0.5;
     this.sizeWorld = size * R0; this.centre = centre;
   }
 
   project(v) { const p = v.clone().project(this.camera); return { x: (p.x * 0.5 + 0.5) * this.w, y: (-p.y * 0.5 + 0.5) * this.h, z: p.z }; }
   screenRadius() { const a = this.project(this.centre); const b = this.project(this.centre.clone().add(new THREE.Vector3(this.sizeWorld, 0, 0))); return { cx: a.x, cy: a.y, r: Math.abs(b.x - a.x) }; }
   anchor(id) {
-    let obj = id === 'fan' ? (this.lamellaAnchor || this.lamellae[Math.floor(this.lamellae.length * 0.5)]) : this.hub[id]?.obj; if (!obj) return null;
+    let obj = id === 'fan' ? (this.lamellaAnchor || this.lamellae[Math.floor(this.lamellae.length * 0.5)]) : id === 'Core' ? (this.hub.Core?.obj || this.coreMesh) : this.hub[id]?.obj; if (!obj) return null;
     obj.geometry.computeBoundingSphere(); const v = obj.geometry.boundingSphere.center.clone();
     if (id === 'fan' && obj.morphTargetInfluences) { /* fan petal tip approximated by bounding centre of the morphed state */ }
     v.applyMatrix4(obj.matrixWorld); return { world: v, screen: this.project(v) };

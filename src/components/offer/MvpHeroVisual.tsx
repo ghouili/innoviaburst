@@ -48,20 +48,10 @@ export function MvpHeroVisual() {
   return (
     <div className="relative min-w-0 w-full">
       <div className="ib-frame relative" style={{ animationDelay: "0.1s" }}>
-        {/* Soft glow behind the frame */}
-        <div
-          className="pointer-events-none absolute -inset-x-[6%] -top-[8%] -bottom-[14%] rounded-2xl blur-[6px]"
-          style={{
-            background:
-              "radial-gradient(60% 60% at 50% 40%, hsl(var(--accent) / 0.2), hsl(var(--accent) / 0) 70%)",
-          }}
-          aria-hidden="true"
-        />
-
         <div
           role="img"
           aria-label={t("mvpHero.visualAlt")}
-          className="relative rounded-2xl border border-border bg-card shadow-lg"
+          className="relative border border-input bg-background"
         >
           {/* Title bar */}
           <div className="flex items-center gap-2.5 border-b border-border px-4 py-3">
@@ -69,19 +59,19 @@ export function MvpHeroVisual() {
               <span key={i} className="h-2.5 w-2.5 shrink-0 rounded-full bg-muted" aria-hidden="true" />
             ))}
             <div className="flex min-w-0 flex-1 justify-center">
-              <span className="inline-flex max-w-full items-center gap-1.5 overflow-hidden text-ellipsis whitespace-nowrap rounded-full border border-border bg-muted/60 px-3.5 py-1 text-[11.5px] font-semibold tracking-wide text-muted-foreground">
+              <span className="inline-flex max-w-full items-center gap-1.5 overflow-hidden text-ellipsis whitespace-nowrap border border-border px-3.5 py-1 font-mono text-[11.5px] font-medium tracking-wide text-muted-foreground">
                 <svg width="10" height="10" viewBox="0 0 12 12" aria-hidden="true" focusable="false">
-                  <rect x="2.4" y="5.2" width="7.2" height="5.4" rx="1.3" fill="none" stroke="hsl(var(--secondary))" strokeWidth="1.2" />
-                  <path d="M4.1 5.2 V3.9 a1.9 1.9 0 0 1 3.8 0 V5.2" fill="none" stroke="hsl(var(--secondary))" strokeWidth="1.2" />
+                  <rect x="2.4" y="5.2" width="7.2" height="5.4" rx="1.3" fill="none" stroke="hsl(var(--foreground))" strokeWidth="1.2" />
+                  <path d="M4.1 5.2 V3.9 a1.9 1.9 0 0 1 3.8 0 V5.2" fill="none" stroke="hsl(var(--foreground))" strokeWidth="1.2" />
                 </svg>
                 app.yourproduct.eu
               </span>
             </div>
             <span
-              className="ib-fade inline-flex shrink-0 items-center gap-1.5 rounded-full bg-secondary/10 px-2.5 py-1 text-[10.5px] font-bold uppercase tracking-[0.06em] text-deep-blue-dark"
+              className="ib-fade inline-flex shrink-0 items-center gap-1.5 border border-input px-2.5 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.06em] text-foreground"
               style={{ animationDelay: "3.5s" }}
             >
-              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden="true" />
+              <span className="h-1.5 w-1.5 shrink-0 bg-primary" aria-hidden="true" />
               v1.0
             </span>
           </div>
@@ -89,9 +79,9 @@ export function MvpHeroVisual() {
           {/* Frame body */}
           <div className="relative flex h-[250px] overflow-hidden rounded-b-2xl sm:h-[336px]">
             {/* Sidebar */}
-            <div className="flex w-[68px] shrink-0 flex-col items-center gap-3 border-r border-border bg-muted/30 py-4">
+            <div className="flex w-[68px] shrink-0 flex-col items-center gap-3 border-r border-border py-4">
               <span
-                className="ib-pop h-[30px] w-[30px] rounded-md bg-gradient-blue shadow-md"
+                className="ib-pop h-[30px] w-[30px] bg-foreground"
                 style={{ animationDelay: "1.5s" }}
                 aria-hidden="true"
               />
@@ -109,12 +99,12 @@ export function MvpHeroVisual() {
             <div className="flex min-w-0 flex-1 flex-col gap-3 px-5 py-4">
               <div className="ib-pop flex items-center justify-between gap-3" style={{ animationDelay: "1.7s" }}>
                 <div className="flex min-w-0 flex-col gap-1.5">
-                  <span className="block h-2.5 w-[118px] max-w-full rounded-full bg-deep-blue-dark/85" aria-hidden="true" />
+                  <span className="block h-2.5 w-[118px] max-w-full rounded-full bg-foreground" aria-hidden="true" />
                   <span className="block h-[7px] w-[74px] max-w-full rounded-full bg-border" aria-hidden="true" />
                 </div>
                 <div className="flex shrink-0 items-center gap-2">
-                  <span className="h-[26px] w-[26px] rounded-full border border-border bg-secondary/10" aria-hidden="true" />
-                  <span className="h-[26px] w-[26px] rounded-full bg-gradient-blue" aria-hidden="true" />
+                  <span className="h-[26px] w-[26px] rounded-full border border-border bg-transparent" aria-hidden="true" />
+                  <span className="h-[26px] w-[26px] rounded-full bg-foreground" aria-hidden="true" />
                 </div>
               </div>
 
@@ -123,28 +113,28 @@ export function MvpHeroVisual() {
                 {STATS.map((s) => (
                   <div
                     key={s.value}
-                    className="ib-pop flex flex-col gap-1.5 rounded-xl border border-border bg-card p-2.5"
+                    className="ib-pop flex flex-col gap-1.5 border border-border p-2.5"
                     style={{ animationDelay: s.delay }}
                   >
                     <span className="h-1.5 rounded-full bg-border" style={{ width: s.label }} aria-hidden="true" />
-                    <span className={`text-base font-extrabold tracking-tight ${s.accent ? "text-secondary" : "text-foreground"}`}>
+                    <span className={`text-base font-extrabold tracking-tight ${s.accent ? "text-accent-strong" : "text-foreground"}`}>
                       {s.value}
                     </span>
-                    <span className="h-[5px] rounded-full bg-accent/25" style={{ width: s.bar }} aria-hidden="true" />
+                    <span className="h-[5px] rounded-full bg-input" style={{ width: s.bar }} aria-hidden="true" />
                   </div>
                 ))}
               </div>
 
               {/* Chart panel */}
               <div
-                className="ib-pop relative min-h-0 flex-1 overflow-hidden rounded-xl border border-border bg-muted/20 px-3.5 pt-3"
+                className="ib-pop relative min-h-0 flex-1 overflow-hidden border border-border px-3.5 pt-3"
                 style={{ animationDelay: "2.2s" }}
               >
                 <div className="flex items-center justify-between gap-2.5">
                   <span className="h-[7px] w-[84px] rounded-full bg-border" aria-hidden="true" />
                   <div className="flex shrink-0 gap-1.5">
-                    <span className="h-1.5 w-[26px] rounded-full bg-secondary/10" aria-hidden="true" />
-                    <span className="h-1.5 w-[18px] rounded-full bg-secondary/10" aria-hidden="true" />
+                    <span className="h-1.5 w-[26px] rounded-full bg-transparent" aria-hidden="true" />
+                    <span className="h-1.5 w-[18px] rounded-full bg-transparent" aria-hidden="true" />
                   </div>
                 </div>
                 <svg
@@ -156,8 +146,8 @@ export function MvpHeroVisual() {
                 >
                   <defs>
                     <linearGradient id="ibHeroArea" x1="0" y1="0" x2="0" y2="1">
-                      <stop offset="0%" stopColor="hsl(var(--accent))" stopOpacity="0.34" />
-                      <stop offset="100%" stopColor="hsl(var(--accent))" stopOpacity="0" />
+                      <stop offset="0%" stopColor="hsl(var(--foreground))" stopOpacity="0.08" />
+                      <stop offset="100%" stopColor="hsl(var(--foreground))" stopOpacity="0" />
                     </linearGradient>
                   </defs>
                   <path
@@ -173,12 +163,12 @@ export function MvpHeroVisual() {
                     strokeDasharray={1}
                     d="M0 74 C 24 74 34 52 56 50 C 80 48 92 64 116 60 C 140 56 150 32 176 30 C 202 28 214 42 238 36 C 262 30 276 14 300 12"
                     fill="none"
-                    stroke="hsl(var(--secondary))"
-                    strokeWidth="2.4"
+                    stroke="hsl(var(--foreground))"
+                    strokeWidth="1.6"
                     strokeLinecap="round"
                     vectorEffect="non-scaling-stroke"
                   />
-                  <circle className="ib-pop" style={{ animationDelay: "3.5s" }} cx="300" cy="12" r="4" fill="hsl(var(--orange))" />
+                  <circle className="ib-pop" style={{ animationDelay: "3.5s" }} cx="300" cy="12" r="4" fill="hsl(var(--primary))" />
                 </svg>
               </div>
 
@@ -190,9 +180,9 @@ export function MvpHeroVisual() {
                   { delay: "3.08s", w: 40 },
                 ].map((row) => (
                   <div key={row.delay} className="ib-pop-left flex items-center gap-2.5" style={{ animationDelay: row.delay }}>
-                    <span className="h-5 w-5 shrink-0 rounded-full border border-border bg-secondary/10" aria-hidden="true" />
+                    <span className="h-5 w-5 shrink-0 rounded-full border border-border bg-transparent" aria-hidden="true" />
                     <span className="h-[7px] flex-1 rounded-full bg-muted" aria-hidden="true" />
-                    <span className="h-[7px] shrink-0 rounded-full bg-accent/25" style={{ width: row.w }} aria-hidden="true" />
+                    <span className="h-[7px] shrink-0 rounded-full bg-input" style={{ width: row.w }} aria-hidden="true" />
                   </div>
                 ))}
               </div>
@@ -206,7 +196,7 @@ export function MvpHeroVisual() {
               aria-hidden="true"
               focusable="false"
             >
-              <g fill="none" stroke="hsl(var(--secondary))" strokeOpacity="0.5" strokeWidth="1.5" strokeLinejoin="round">
+              <g fill="none" stroke="hsl(var(--foreground))" strokeOpacity="0.5" strokeWidth="1" strokeLinejoin="round">
                 {WIRE_SHAPES.map((s, i) =>
                   s.rect ? (
                     <rect
@@ -234,14 +224,14 @@ export function MvpHeroVisual() {
                 className="ib-sweep absolute bottom-0 top-0 w-[28%]"
                 style={{
                   background:
-                    "linear-gradient(90deg, hsl(var(--accent) / 0) 0%, hsl(var(--accent) / 0.16) 50%, hsl(var(--accent) / 0) 100%)",
+                    "linear-gradient(90deg, hsl(var(--foreground) / 0) 0%, hsl(var(--foreground) / 0.06) 50%, hsl(var(--foreground) / 0) 100%)",
                 }}
               />
             </div>
           </div>
 
           {/* Live badge */}
-          <div className="ib-live absolute -bottom-[18px] right-3.5 inline-flex items-center gap-2 rounded-full bg-orange px-3.5 py-2 text-[12.5px] font-bold tracking-wide text-[hsl(22_55%_15%)]">
+          <div className="ib-live absolute -bottom-[18px] right-3.5 inline-flex items-center gap-2 bg-primary px-3.5 py-2 text-[12.5px] font-bold tracking-wide text-primary-foreground">
             <svg width="13" height="13" viewBox="0 0 14 14" aria-hidden="true" focusable="false">
               <path d="M3.4 7.4 L5.8 9.8 L10.6 4.4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
@@ -256,8 +246,7 @@ export function MvpHeroVisual() {
           <div
             className="ib-rail-fill absolute bottom-0 left-0 top-0 rounded-full"
             style={{
-              background:
-                "linear-gradient(90deg, hsl(var(--deep-blue-dark)), hsl(var(--secondary)) 55%, hsl(var(--accent)) 88%, hsl(var(--orange)) 100%)",
+              background: "hsl(var(--foreground))",
             }}
             aria-hidden="true"
           />
@@ -274,7 +263,7 @@ export function MvpHeroVisual() {
           {PHASES.map((p, i) => (
             <li
               key={p.key}
-              className={`ib-fade absolute top-0 ${p.live ? "text-orange-dark" : "text-deep-blue-dark"}`}
+              className={`ib-fade absolute top-0 ${p.live ? "text-accent-strong" : "text-foreground"}`}
               style={{
                 animationDelay: p.delay,
                 ...(i === 0
@@ -289,6 +278,11 @@ export function MvpHeroVisual() {
           ))}
         </ol>
       </div>
+
+      {/* The figures in the frame are a drawing, not client data. Say so. */}
+      <p className="mt-4 text-right font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+        {t("common.illustration")}
+      </p>
     </div>
   );
 }

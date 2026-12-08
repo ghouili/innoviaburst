@@ -4,7 +4,7 @@
 import json, re, html, os, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FR = json.load(open(os.path.join(ROOT, 'i18n/fr.json')))
-PAGES = ['index.html', 'work/index.html', 'work/sabboura/index.html', 'capabilities/index.html', 'lab/index.html', 'about/index.html', 'contact/index.html']
+PAGES = ['index.html', 'work/index.html', 'work/sabboura/index.html', 'capabilities/index.html', 'lab/index.html', 'about/index.html', 'contact/index.html', '404/index.html']
 PARTS = ['header', 'footer']
 ATTR = re.compile(r'\b(alt|aria-label|placeholder|title|content|value|aria-roledescription)="([^"]*)"')
 SECTIONS = ('/work/', '/capabilities/', '/lab/', '/about/', '/contact/')

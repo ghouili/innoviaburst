@@ -22,6 +22,7 @@ const FR = {
   'Done in a simulated run. Nothing was sent.': 'Exécution simulée terminée. Rien n’a été envoyé.',
   'Choose the option closest to your goal.': 'Choisissez l’option la plus proche de votre objectif.', 'Choose a timing.': 'Choisissez un calendrier.',
   'Please add your name.': 'Merci d’indiquer votre nom.', 'Please add a valid email address.': 'Merci d’indiquer une adresse e-mail valide.',
+  'Your brief was sent.': 'Votre brief a bien été envoyé.',
   'Sent': 'Envoyé', 'Review': 'Récapitulatif', 'Review your answers': 'Vérifiez vos réponses', 'Step': 'Étape', 'of': 'sur',
   'Goal': 'Objectif', 'Idea': 'Idée', 'Timing': 'Calendrier', 'Name': 'Nom', 'Email': 'E-mail', 'Company': 'Entreprise',
   'New project: ': 'Nouveau projet : ', 'Sending… ': 'Envoi… ', 'Send brief ': 'Envoyer le brief ',

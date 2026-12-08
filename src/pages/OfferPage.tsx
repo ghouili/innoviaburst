@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link, useLocation } from "react-router-dom";
+import { useLocation } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { SeoHead, buildAlternates, siteUrl } from "@/components/SeoHead";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -8,6 +9,7 @@ import { CookieConsent } from "@/components/CookieConsent";
 import { BookingModal } from "@/components/BookingModal";
 import { RequestModal } from "@/components/RequestModal";
 import { SkipLink } from "@/components/SkipLink";
+import NotFound from "@/pages/NotFound";
 import { Button } from "@/components/ui/button";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 
@@ -53,7 +55,6 @@ interface OfferContent {
   objections: { q: string; a: string }[] | null;
   stickyCard: { label: string; line1: string; line2: string; priceLine: string; note: string } | null;
   credibilityNote: string;
-  proofPlaceholder: string;
   representativeBuilds: {
     heading: string;
     disclaimer: string;
@@ -67,7 +68,7 @@ interface OfferContent {
   summaryFacts: string[];
   deliverables: string[];
   exclusions: string[];
-  successMetrics: { metric: string; example: string }[];
+  successMetrics: { metric: string }[];
   weekByWeek: { week: string; activities: string[] }[];
   clientInputs: string[];
   aeo: { q: string; a: string }[];
@@ -109,7 +110,6 @@ export default function OfferPage() {
         objections: optional<{ q: string; a: string }[]>("objections"),
         stickyCard: optional<{ label: string; line1: string; line2: string; priceLine: string; note: string }>("stickyCard"),
         credibilityNote: t(`offerDetails.${slug}.credibilityNote`, { defaultValue: "" }),
-        proofPlaceholder: t(`offerDetails.${slug}.proofPlaceholder`, { defaultValue: "" }),
         representativeBuilds: optional<{
           heading: string;
           disclaimer: string;
@@ -129,7 +129,7 @@ export default function OfferPage() {
         summaryFacts: t(`offerDetails.${slug}.summaryFacts`, { returnObjects: true }) as string[],
         deliverables: t(`offerDetails.${slug}.deliverables`, { returnObjects: true }) as string[],
         exclusions: t(`offerDetails.${slug}.exclusions`, { returnObjects: true }) as string[],
-        successMetrics: t(`offerDetails.${slug}.successMetrics`, { returnObjects: true }) as { metric: string; example: string }[],
+        successMetrics: t(`offerDetails.${slug}.successMetrics`, { returnObjects: true }) as { metric: string }[],
         weekByWeek: t(`offerDetails.${slug}.weekByWeek`, { returnObjects: true }) as { week: string; activities: string[] }[],
         clientInputs: t(`offerDetails.${slug}.clientInputs`, { returnObjects: true }) as string[],
         // Phase 6 AEO: answer-first Q&A. {{price}} -> EUR primary + GBP from
@@ -179,7 +179,7 @@ export default function OfferPage() {
   const breadcrumbSchema = offer
     ? breadcrumbJsonLd([
         { name: "Home", url: siteUrl },
-        { name: "Offers", url: `${siteUrl}/#offers` },
+        { name: "Offers", url: `${siteUrl}/capabilities#offers` },
         { name: offer.title, url: `${siteUrl}/${slug}` },
       ])
     : null;
@@ -203,26 +203,9 @@ export default function OfferPage() {
   let sectionCount = 0;
   const nextIndex = () => String(++sectionCount).padStart(2, "0");
 
-  if (!offer) {
-    return (
-      <>
-        <SeoHead
-          title={t("offerPage.notFound.seoTitle")}
-          description={t("offerPage.notFound.seoDescription")}
-          robots="noindex, nofollow"
-        />
-        <SkipLink />
-        <Navbar onBookingClick={() => setBookingOpen(true)} />
-        <main id="main-content" className="pt-20 min-h-screen flex items-center justify-center">
-          <div className="text-center">
-            <h1 className="display-1 mb-4">{t("offerPage.notFound.heading")}</h1>
-            <Link to="/" className="text-accent-strong hover:underline">{t("offerPage.notFound.returnHome")}</Link>
-          </div>
-        </main>
-        <Footer />
-      </>
-    );
-  }
+  // Unknown /<slug>: this is the catch-all single-segment route, so anything that
+  // is not an offer is simply a page that does not exist.
+  if (!offer) return <NotFound />;
 
   return (
     <>
@@ -247,7 +230,7 @@ export default function OfferPage() {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen">
+      <main id="main-content" className="page-main min-h-screen">
         {/*
           /mvp-launch runs the ported animated hero; the other offers keep the
           original one until their own design lands. Everything below the hero is
@@ -262,7 +245,7 @@ export default function OfferPage() {
         ) : (
         <section className="section-y bg-gradient-hero relative">
           <div className="container mx-auto px-4 lg:px-6">
-            <Link to="/#offers" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
+            <Link to="/capabilities#offers" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
               <ArrowLeft className="w-4 h-4" />
               {t("offerPage.ui.backToOffers")}
             </Link>
@@ -420,7 +403,7 @@ export default function OfferPage() {
                 {t("offerPage.ui.links.automations")}
               </Link>
               <Link to="/works" className="text-secondary hover:underline">
-                {t("offerPage.ui.links.caseStudies")}
+                {t("offerPage.ui.links.work")}
               </Link>
               <Link to="/trust" className="text-secondary hover:underline">
                 {t("offerPage.ui.links.trust")}
@@ -521,19 +504,21 @@ export default function OfferPage() {
                 </section>
               )}
 
-              {/* Success Metrics — big-number cards (P1) */}
+              {/* What we measure: metric names only. No figures here, because a
+                  result is only a result once it has been measured on a real
+                  project, before and after. */}
               <section className="section-y-sm border-b border-border">
                 <SectionHeader index={nextIndex()} label={t("sectionLabels.outcomes")} title={t("offerPage.ui.successMetrics")} size="md" />
-                <div className="grid sm:grid-cols-3 gap-x-8 gap-y-8">
+                <ul className="grid sm:grid-cols-3 gap-x-8 gap-y-6">
                   {offer.successMetrics.map((metric, i) => (
-                    <div key={i} className="row-top">
-                      <p className="font-display text-2xl font-bold tracking-tight text-accent-strong leading-tight mb-2 text-balance">
-                        {metric.example}
+                    <li key={i} className="row-top">
+                      <p className="font-display text-xl font-bold tracking-tight text-foreground leading-tight text-balance">
+                        {metric.metric}
                       </p>
-                      <p className="text-sm font-medium text-muted-foreground">{metric.metric}</p>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
+                <p className="mt-6 text-sm text-muted-foreground">{t("offerPage.ui.successMetricsNote")}</p>
               </section>
 
               {/* Client Inputs */}

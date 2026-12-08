@@ -2,7 +2,7 @@
   "name": "innoviaburst-v2-lab",
   "private": true,
   "type": "module",
-  "description": "InnoviaBurst V2 Phase 1 prototype. Not part of the production build.",
+  "description": "innoviaBURST V2 static pages (home, work, capabilities, lab, about, contact, 404). Built by scripts/integrate-v2.mjs during the production build and placed into dist/client.",
   "scripts": {
     "dev": "vite",
     "build": "vite build",

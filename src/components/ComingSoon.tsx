@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { ArrowLeft, ArrowRight, CalendarDays } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -25,7 +25,7 @@ export interface ComingSoonProps {
   /**
    * Opens the booking modal. Optional because this can be dropped onto a
    * surface that mounts no modal, in which case the secondary CTA links to the
-   * homepage contact section instead.
+   * contact page instead.
    */
   onBookCall?: () => void;
   /**
@@ -88,7 +88,7 @@ export function ComingSoon({
               </Button>
             ) : (
               <Button variant="hero-outline" size="lg" asChild className="w-full sm:w-auto min-h-[48px]">
-                <Link to="/#contact">
+                <Link to="/contact">
                   <CalendarDays className="mr-2 h-4 w-4" aria-hidden="true" />
                   {t("comingSoon.state.bookCta")}
                 </Link>

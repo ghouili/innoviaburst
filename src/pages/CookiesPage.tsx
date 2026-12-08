@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { SeoHead, buildAlternates, siteUrl } from "@/components/SeoHead";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -37,7 +37,7 @@ export default function CookiesPage() {
       <SkipLink />
       <Navbar />
 
-      <main id="main-content" className="pt-20 min-h-screen">
+      <main id="main-content" className="page-main min-h-screen">
         <section className="section-y">
           <div className="container mx-auto px-4 lg:px-6 max-w-4xl">
             <Link to="/" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
@@ -74,16 +74,8 @@ export default function CookiesPage() {
                   </p>
                 </div>
 
-                <h3 className="text-lg font-semibold text-foreground mb-2">{t("cookiesPage.sections.howWeUse.analytics.title")}</h3>
-                <p className="text-muted-foreground mb-4">
-                  {t("cookiesPage.sections.howWeUse.analytics.body")}
-                </p>
-                <div className="p-4 bg-muted rounded-lg mb-6">
-                  <p className="text-sm text-muted-foreground">
-                    {t("cookiesPage.sections.howWeUse.analytics.note")}
-                  </p>
-                </div>
-
+                {/* No analytics section: no analytics vendor is wired on this site.
+                    Add one here on the day a vendor is actually loaded. */}
                 <h3 className="text-lg font-semibold text-foreground mb-2">{t("cookiesPage.sections.howWeUse.marketing.title")}</h3>
                 <p className="text-muted-foreground mb-4">
                   {t("cookiesPage.sections.howWeUse.marketing.body")}

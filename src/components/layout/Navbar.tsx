@@ -1,8 +1,8 @@
 import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
-import { Menu, X, ChevronDown, Sun } from "lucide-react";
-import { Link, useLocation } from "react-router-dom";
-import { hashLinkProps, isHashLink } from "@/lib/hash-nav";
+import { Menu, X, ChevronDown, Sun, ArrowUpRight } from "lucide-react";
+import { useLocation } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { Button } from "@/components/ui/button";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import {
@@ -27,29 +27,32 @@ interface NavItem {
 }
 
 /**
- * Top-level navigation. The four service destinations live under a single
- * "Services" dropdown: six flat links overflowed the bar at the `lg` breakpoint
- * (1024px), where the desktop nav first appears, by ~72px.
+ * Same items, same order as the V2 header (labs/v2/partials/header.html):
+ * Work, Capabilities, Services (dropdown), Lab, About, Contact. Work,
+ * Capabilities, Lab, About and Contact are V2 documents, so <SiteLink> loads
+ * them as real pages; the Services children are pages of this React app.
  */
-// V2 information architecture (same as the V2 pages) plus a Services dropdown for the
-// offer pages, which live in this React app. Trust and Resources moved to the footer.
+const serviceLinks: NavChild[] = [
+  { labelKey: "nav.aiOpsSprint", href: "/ai-ops-sprint" },
+  { labelKey: "nav.automationBuild", href: "/automation-build" },
+  { labelKey: "nav.mvpLaunch", href: "/mvp-launch" },
+  { labelKey: "nav.automations", href: "/automations" },
+  { labelKey: "nav.training", href: "/training" },
+];
+
 const navItems: NavItem[] = [
-  {
-    labelKey: "nav.services",
-    children: [
-      { labelKey: "nav.automations", href: "/automations" },
-      { labelKey: "nav.aiOpsSprint", href: "/ai-ops-sprint" },
-      { labelKey: "nav.automationBuild", href: "/automation-build" },
-      { labelKey: "nav.mvpLaunch", href: "/mvp-launch" },
-      { labelKey: "nav.training", href: "/training" },
-    ],
-  },
   { labelKey: "nav.work", href: "/works" },
   { labelKey: "nav.capabilities", href: "/capabilities" },
+  { labelKey: "nav.services", children: serviceLinks },
   { labelKey: "nav.lab", href: "/lab" },
   { labelKey: "nav.about", href: "/about" },
   { labelKey: "nav.contact", href: "/contact" },
 ];
+
+/** The five top-level destinations, numbered 01 to 05 in the mobile sheet as on V2. */
+const primaryLinks: NavChild[] = navItems
+  .filter((item) => item.href)
+  .map((item) => ({ labelKey: item.labelKey, href: item.href! }));
 
 /** Theme shared with the V2 pages: data-theme on <html>, persisted as ib-theme. */
 function toggleTheme() {
@@ -59,16 +62,16 @@ function toggleTheme() {
   try { localStorage.setItem("ib-theme", next); } catch { /* storage blocked */ }
 }
 
-/** Flat list of every destination — used by the mobile menu and active checks. */
-const allLinks: NavChild[] = navItems.flatMap((item) =>
-  item.children ? item.children : [{ labelKey: item.labelKey, href: item.href! }],
-);
-
 interface NavbarProps {
+  /**
+   * Kept so pages can go on passing their booking handler. The header itself no
+   * longer carries a filled CTA (the V2 header has none either, and each page
+   * hero owns the one primary action), so this is currently unused here.
+   */
   onBookingClick?: () => void;
 }
 
-export function Navbar({ onBookingClick }: NavbarProps = {}) {
+export function Navbar(_props: NavbarProps = {}) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
@@ -78,8 +81,9 @@ export function Navbar({ onBookingClick }: NavbarProps = {}) {
 
   useEffect(() => {
     const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
+      setIsScrolled(window.scrollY > 8);
     };
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
@@ -123,6 +127,14 @@ export function Navbar({ onBookingClick }: NavbarProps = {}) {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [isOpen]);
 
+  // While the sheet is open: lock page scroll and flag <html>, so fixed bars
+  // (cookie banner, sticky CTAs) can step aside instead of covering the menu.
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("menu-open", isOpen);
+    return () => root.classList.remove("menu-open");
+  }, [isOpen]);
+
   // Close mobile menu on route change
   useEffect(() => {
     setIsOpen(false);
@@ -155,25 +167,6 @@ export function Navbar({ onBookingClick }: NavbarProps = {}) {
     };
   }, [isOpen]);
 
-  const handleCTAClick = () => {
-    window.dispatchEvent(new CustomEvent("analytics", { detail: { event: "cta_click", location: "navbar" } }));
-    if (onBookingClick) {
-      onBookingClick();
-    }
-  };
-
-  const handleNavLinkClick = (href: string) => {
-    setIsOpen(false);
-    // Handle hash links on same page
-    if (href.includes('#') && location.pathname === '/') {
-      const hash = href.split('#')[1];
-      const element = document.getElementById(hash);
-      if (element) {
-        element.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
-
   const isActive = (href: string) => {
     if (href.includes('#')) return false;
     return location.pathname === href;
@@ -183,35 +176,36 @@ export function Navbar({ onBookingClick }: NavbarProps = {}) {
   const isGroupActive = (item: NavItem) =>
     !!item.children?.some((child) => isActive(child.href));
 
-  // Active state uses --deep-blue-dark, not --secondary: secondary on
-  // secondary/10 measures 4.11:1, under the 4.5 AA floor. It only showed up on
-  // pages that are nav children (e.g. /mvp-launch under Services), so it sat
-  // unnoticed. deep-blue-dark on the same tint is 8.1:1.
-  // V2 style: square, no tint, a vermilion underline marks the current page.
+  // V2 style: no tint, a vermilion underline marks the current page.
   const desktopItemClasses = (active: boolean) =>
-    `px-2.5 xl:px-3.5 py-2 text-sm font-medium transition-colors min-h-[40px] flex items-center gap-1 border-b-2 focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-      active ? "text-foreground border-primary" : "text-foreground/85 border-transparent hover:text-foreground hover:border-primary/60"
+    `py-1.5 text-sm font-medium transition-colors flex items-center gap-1.5 border-b focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+      active ? "text-foreground border-primary" : "text-foreground/85 border-transparent hover:text-foreground hover:border-primary"
     }`;
+
+  const squareButton =
+    "grid h-11 w-11 shrink-0 place-items-center border border-input text-foreground transition-colors hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:h-10 lg:w-10";
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-[90] transition-all duration-300 ${
-        isScrolled ? "bg-background/95 backdrop-blur-md border-b border-border" : "bg-transparent"
-      }`}
+      // V2 header: 60px on phones, 72px on desktop, transparent over the page until
+      // it scrolls, then the page colour at 96% with no border or blur.
+      className={`fixed top-0 left-0 right-0 z-[90] transition-colors duration-300 ${
+        isScrolled || isOpen ? "bg-background/[0.96]" : "bg-transparent"
+      } ${isOpen ? "!bg-background" : ""}`}
     >
-      <nav className="container mx-auto px-4 lg:px-6">
-        <div className="flex items-center justify-between h-16 lg:h-20">
+      <nav className="container mx-auto px-4 lg:px-6" aria-label={t("nav.primaryLabel", "Primary")}>
+        <div className="flex items-center gap-3 h-[60px] lg:h-[72px] lg:gap-8">
           {/* Logo */}
           <Link
             to="/"
-            aria-label="innoviaBURST, home"
+            aria-label={t("nav.homeLabel", "innoviaBURST, home")}
             className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <BurstWordmark />
           </Link>
 
           {/* Desktop Navigation */}
-          <div className="hidden lg:flex items-center gap-1">
+          <div className="hidden lg:flex items-center gap-8 ml-auto">
             {navItems.map((item) => {
               // Grouped item -> dropdown. Radix DropdownMenu gives us the full
               // keyboard contract for free: Enter/Space/ArrowDown to open,
@@ -223,34 +217,30 @@ export function Navbar({ onBookingClick }: NavbarProps = {}) {
                   // (modal) locks body scroll and marks the rest of the page
                   // aria-hidden while open, which hides the nav from AT users.
                   <DropdownMenu key={item.labelKey} modal={false}>
-                    <DropdownMenuTrigger className={`${desktopItemClasses(active)} group`}>
+                    <DropdownMenuTrigger className={`${desktopItemClasses(active)} group data-[state=open]:border-primary`}>
                       {t(item.labelKey)}
                       <ChevronDown
-                        className="w-4 h-4 transition-transform duration-200 group-data-[state=open]:rotate-180"
+                        className="w-3.5 h-3.5 transition-transform duration-200 group-data-[state=open]:rotate-180"
                         aria-hidden="true"
                       />
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="start" className="min-w-[13rem]">
-                      {item.children.map((child) => {
+                    <DropdownMenuContent align="start" sideOffset={14} className="min-w-[14.5rem] border-input bg-background p-0 py-1.5 shadow-none">
+                      {item.children.map((child, i) => {
                         const childActive = isActive(child.href);
-                        const childClasses = `w-full cursor-pointer text-sm font-medium ${
-                          childActive ? "text-secondary" : ""
-                        }`;
                         return (
                           <DropdownMenuItem key={child.href} asChild>
-                            {isHashLink(child.href) ? (
-                              <Link {...hashLinkProps(child.href)} className={childClasses}>
-                                {t(child.labelKey)}
-                              </Link>
-                            ) : (
-                              <Link
-                                to={child.href}
-                                aria-current={childActive ? "page" : undefined}
-                                className={childClasses}
-                              >
-                                {t(child.labelKey)}
-                              </Link>
-                            )}
+                            <Link
+                              to={child.href}
+                              aria-current={childActive ? "page" : undefined}
+                              className={`flex w-full cursor-pointer items-baseline gap-3 px-4 py-2.5 text-sm font-medium ${
+                                childActive ? "text-accent-strong" : "text-foreground"
+                              }`}
+                            >
+                              <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-muted-foreground" aria-hidden="true">
+                                S.{String(i + 1).padStart(2, "0")}
+                              </span>
+                              {t(child.labelKey)}
+                            </Link>
                           </DropdownMenuItem>
                         );
                       })}
@@ -274,50 +264,31 @@ export function Navbar({ onBookingClick }: NavbarProps = {}) {
             })}
           </div>
 
-          {/* Desktop CTA */}
-          <div className="hidden lg:flex items-center gap-2 xl:gap-3">
-            <LanguageSwitcher />
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={t("nav.toggleTheme", "Switch light or dark theme")}
-              className="w-10 h-10 min-h-[40px] grid place-items-center border border-border text-foreground hover:border-primary focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <Sun className="w-4 h-4" aria-hidden="true" />
-            </button>
-            <Button
-              variant="hero"
-              size="default"
-              onClick={handleCTAClick}
-              className="min-h-[44px] px-4 xl:px-5"
-            >
-              {t("nav.bookCall")}
-            </Button>
-          </div>
+          {/* Language + theme, as in the V2 header. No CTA button up here. */}
+          <LanguageSwitcher className="ml-auto lg:ml-0" />
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={t("nav.toggleTheme", "Switch light or dark theme")}
+            className={squareButton}
+          >
+            <Sun className="w-[18px] h-[18px]" strokeWidth={1.6} aria-hidden="true" />
+          </button>
 
           {/* Mobile Menu Button */}
           <button
             ref={menuButtonRef}
-            className="lg:hidden p-2 text-foreground min-w-[44px] min-h-[44px] flex items-center justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+            className={`lg:hidden ${squareButton}`}
             onClick={() => setIsOpen(!isOpen)}
             aria-label={isOpen ? t("nav.closeMenu", "Close menu") : t("nav.openMenu", "Open menu")}
             aria-expanded={isOpen}
             aria-controls="mobile-menu"
           >
-            {isOpen ? <X size={24} /> : <Menu size={24} />}
+            {isOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
           </button>
         </div>
 
-        {/* Mobile Navigation Overlay */}
-        {isOpen && (
-          <div
-            className="lg:hidden fixed inset-0 top-16 bg-black/40 z-40 animate-fade-in"
-            onClick={() => setIsOpen(false)}
-            aria-hidden="true"
-          />
-        )}
-
-        {/* Mobile Navigation */}
+        {/* Mobile sheet: full height under the header, as the V2 menu sheet */}
         {isOpen && (
           <div
             ref={mobileMenuRef}
@@ -325,62 +296,53 @@ export function Navbar({ onBookingClick }: NavbarProps = {}) {
             role="dialog"
             aria-modal="true"
             aria-label={t("nav.menuLabel", "Navigation menu")}
-            className="lg:hidden absolute top-full left-0 right-0 bg-background border-b border-border animate-fade-in z-50"
-            onClick={(e) => e.stopPropagation()}
+            className="lg:hidden fixed inset-x-0 top-[60px] bottom-0 z-50 overflow-y-auto bg-background animate-fade-in"
           >
-            <div className="container mx-auto px-4 py-6 flex flex-col gap-1">
-              {/* Flat list on mobile — a vertical sheet has the room, so the
-                  "Services" grouping would only add a tap to reach each item. */}
-              {allLinks.map((link) => {
-                const label = t(link.labelKey);
-                const isExternal = link.href.includes('#');
-                const active = isActive(link.href);
-                
-                return isExternal ? (
-                  <a
-                    key={link.href}
-                    href={link.href}
-                    onClick={() => handleNavLinkClick(link.href)}
-                    className={`font-display text-2xl font-bold tracking-tight py-3 px-1 min-h-[48px] flex items-center border-b border-border focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                      active ? "text-primary" : "text-foreground hover:text-primary"
-                    }`}
-                  >
-                    {label}
-                  </a>
-                ) : (
-                  <Link
-                    key={link.href}
-                    to={link.href}
-                    onClick={() => setIsOpen(false)}
-                    className={`font-display text-2xl font-bold tracking-tight py-3 px-1 min-h-[48px] flex items-center border-b border-border focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
-                      active ? "text-primary" : "text-foreground hover:text-primary"
-                    }`}
-                  >
-                    {label}
-                  </Link>
-                );
-              })}
-              <div className="pt-4 mt-2 flex items-center gap-3">
-                <LanguageSwitcher />
-                <button
-                  type="button"
-                  onClick={toggleTheme}
-                  aria-label={t("nav.toggleTheme", "Switch light or dark theme")}
-                  className="w-11 h-11 grid place-items-center border border-border text-foreground"
-                >
-                  <Sun className="w-4 h-4" aria-hidden="true" />
-                </button>
+            <div className="container mx-auto flex min-h-full flex-col px-4 pt-8 pb-10">
+              <div className="grid">
+                {primaryLinks.map((link, i) => {
+                  const active = isActive(link.href);
+                  return (
+                    <Link
+                      key={link.href}
+                      to={link.href}
+                      onClick={() => setIsOpen(false)}
+                      aria-current={active ? "page" : undefined}
+                      className={`flex items-baseline gap-3.5 border-b border-border py-4 font-display text-[clamp(2rem,8vw,3rem)] font-bold leading-none tracking-[-0.035em] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring ${
+                        active ? "text-accent-strong" : "text-foreground"
+                      }`}
+                    >
+                      <span className="font-mono text-xs font-medium tracking-normal text-accent-strong" aria-hidden="true">
+                        {String(i + 1).padStart(2, "0")}
+                      </span>
+                      {t(link.labelKey)}
+                    </Link>
+                  );
+                })}
               </div>
-              <Button 
-                variant="hero" 
-                size="lg" 
-                className="mt-4 min-h-[48px]" 
-                onClick={() => {
-                  setIsOpen(false);
-                  handleCTAClick();
-                }}
-              >
-                {t("nav.bookCall")}
+
+              <div className="mt-8">
+                <p className="eyebrow mb-1">{t("nav.services")}</p>
+                <div className="flex flex-wrap gap-x-6">
+                  {serviceLinks.map((link) => (
+                    <Link
+                      key={link.href}
+                      to={link.href}
+                      onClick={() => setIsOpen(false)}
+                      aria-current={isActive(link.href) ? "page" : undefined}
+                      className="inline-flex min-h-[44px] items-center text-base font-medium text-foreground underline decoration-input underline-offset-[5px] focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    >
+                      {t(link.labelKey)}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+
+              <Button variant="hero" size="lg" asChild className="mt-8 min-h-[48px] self-start">
+                <Link to="/contact" onClick={() => setIsOpen(false)}>
+                  {t("nav.startProject")}
+                  <ArrowUpRight className="ml-2 h-4 w-4" aria-hidden="true" />
+                </Link>
               </Button>
             </div>
           </div>

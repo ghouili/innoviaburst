@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { SeoHead, buildAlternates, siteUrl } from "@/components/SeoHead";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -13,14 +13,15 @@ import { breadcrumbJsonLd, orgJsonLd, websiteJsonLd } from "@/seo/jsonld";
 
 // Vendor names are brand names and stay literal; the i18n key references the
 // `subprocessorsPage.vendors.<key>` object for purpose/dataCategories/location/notes.
+//
+// Only vendors this website actually uses are listed, each one verifiable in the
+// code: EmailJS carries every form (src/lib/submit-lead.ts) and the Meta Pixel
+// loads only with marketing consent (src/lib/meta-pixel.ts). Vendors used on a
+// client project are listed in that project's DPA, not here. Add a row only when
+// the site really starts using the vendor.
 const subprocessors = [
-  { name: "Amazon Web Services (AWS)", key: "aws" },
-  { name: "Supabase", key: "supabase" },
-  { name: "OpenAI", key: "openai" },
-  { name: "Stripe", key: "stripe" },
-  { name: "Vercel", key: "vercel" },
-  { name: "Google Workspace", key: "googleWorkspace" },
-  { name: "Calendly", key: "calendly" },
+  { name: "EmailJS", key: "emailjs" },
+  { name: "Meta Platforms (Meta Pixel)", key: "metaPixel" },
 ];
 
 export default function SubprocessorsPage() {
@@ -53,7 +54,7 @@ export default function SubprocessorsPage() {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen">
+      <main id="main-content" className="page-main min-h-screen">
         <section className="section-y">
           <div className="container mx-auto px-4 lg:px-6 max-w-5xl">
             <Link to="/trust" className="inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground mb-6">
@@ -68,7 +69,7 @@ export default function SubprocessorsPage() {
             </p>
 
             {/* Sub-processors Table */}
-            <div className="overflow-x-auto mb-12">
+            <div className="overflow-x-auto mb-6">
               <table className="w-full text-sm border-t border-input">
                 <thead>
                   <tr>
@@ -92,6 +93,10 @@ export default function SubprocessorsPage() {
                 </tbody>
               </table>
             </div>
+
+            <p className="mb-12 text-sm font-medium text-foreground">
+              {t("subprocessorsPage.projectNote")}
+            </p>
 
             {/* Notes */}
             <div className="space-y-4">

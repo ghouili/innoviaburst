@@ -40,11 +40,41 @@ export function initChrome({ themeHandler } = {}) {
       root.classList.toggle('menu-open', open);
       if (open) sheet.querySelector('a')?.focus(); else menuBtn.focus({ preventScroll: true });
     };
+    // while the sheet is open, Tab cycles through the menu button and the sheet only
+    document.addEventListener('keydown', (e) => {
+      if (e.key !== 'Tab' || sheet.hidden) return;
+      const items = [menuBtn, ...sheet.querySelectorAll('a[href], button:not([disabled])')].filter((el) => el.offsetParent !== null);
+      const i = items.indexOf(document.activeElement), last = items.length - 1;
+      if (i === -1) { e.preventDefault(); items[e.shiftKey ? last : 0].focus(); }
+      else if (e.shiftKey && i === 0) { e.preventDefault(); items[last].focus(); }
+      else if (!e.shiftKey && i === last) { e.preventDefault(); items[0].focus(); }
+    });
     menuBtn.addEventListener('click', () => setOpen(sheet.hidden));
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !sheet.hidden) setOpen(false); });
     sheet.addEventListener('click', (e) => { if (e.target.closest('a')) setOpen(false); });
     addEventListener('resize', () => { if (innerWidth >= 1024 && !sheet.hidden) setOpen(false); });
   }
+
+  // Services disclosure in the desktop nav: click or Enter/Space toggles, Escape closes and returns focus,
+  // a click or focus move outside closes it
+  const ddBtn = document.querySelector('.nav-dd-btn'), ddPanel = document.getElementById('nav-services');
+  if (ddBtn && ddPanel) {
+    const setDd = (open, refocus) => { ddPanel.hidden = !open; ddBtn.setAttribute('aria-expanded', String(open)); if (!open && refocus) ddBtn.focus({ preventScroll: true }); };
+    ddBtn.addEventListener('click', () => setDd(ddPanel.hidden));
+    ddBtn.addEventListener('keydown', (e) => { if (e.key === 'ArrowDown') { e.preventDefault(); setDd(true); ddPanel.querySelector('a')?.focus(); } });
+    ddPanel.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return; e.preventDefault();
+      const links = [...ddPanel.querySelectorAll('a')], i = links.indexOf(document.activeElement);
+      links[(i + (e.key === 'ArrowDown' ? 1 : links.length - 1)) % links.length].focus();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !ddPanel.hidden) setDd(false, ddBtn.parentElement.contains(document.activeElement)); });
+    document.addEventListener('pointerdown', (e) => { if (!ddPanel.hidden && !ddBtn.parentElement.contains(e.target)) setDd(false); });
+    ddBtn.parentElement.addEventListener('focusout', (e) => { if (!ddPanel.hidden && e.relatedTarget && !ddBtn.parentElement.contains(e.relatedTarget)) setDd(false); });
+  }
+
+  // Back from a page served by the React app can restore this document under another URL: reload so the two never mix
+  const ownPath = location.pathname;
+  addEventListener('popstate', () => { if (location.pathname !== ownPath) location.reload(); });
 
   document.querySelector('.lang')?.addEventListener('click', (e) => { try { document.cookie = `locale=${e.currentTarget.getAttribute('hreflang')}; path=/; max-age=31536000; samesite=lax`; } catch (err) {} if (location.hash) { e.preventDefault(); location.href = e.currentTarget.getAttribute('href') + location.hash; } });
 

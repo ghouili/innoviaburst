@@ -1,6 +1,6 @@
 import { useState, useMemo, useCallback, useEffect } from "react";
 import type React from "react";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { useTranslation } from "react-i18next";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -409,7 +409,7 @@ export default function AutomationsPage() {
 
       <Navbar onBookingClick={() => setRequestOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen">
+      <main id="main-content" className="page-main min-h-screen">
         {/* Hero */}
         <section className="section-y bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6">
@@ -421,14 +421,14 @@ export default function AutomationsPage() {
               {t("automationsPage.backToHome")}
             </Link>
             <h1 className="display-1 mb-4">
-              {t("automationsPage.title")} <span className="text-gradient-brand">{t("automationsPage.titleHighlight")}</span>
+              {t("automationsPage.title")} {t("automationsPage.titleHighlight")}<span className="display-stop">.</span>
             </h1>
             <p className="text-lg text-muted-foreground max-w-2xl">
               {t("automationsPage.subtitle")}
             </p>
             <div className="flex flex-wrap gap-3 text-sm text-muted-foreground mt-3">
               <Link to="/works" className="text-secondary hover:underline">
-                {t("work.viewCaseStudy")}
+                {t("common.seeOurWork")}
               </Link>
               <Link to="/trust" className="text-secondary hover:underline">
                 {t("trust.viewPage")}
@@ -897,25 +897,26 @@ function AutomationCard({
               <div className="eyebrow eyebrow-accent text-[11px]">
                 {t("automationsPage.card.exampleImpact")}
               </div>
-              <div className="text-sm font-semibold text-muted-foreground line-clamp-1">
+              <div className="text-sm font-semibold text-muted-foreground line-clamp-2">
                 {automation.kpi}
               </div>
             </div>
           </div>
         </div>
         <div className="border-t border-border/50" />
-        <Button
-          variant="hero"
-          size="default"
-          className="w-full min-h-[44px] group/button"
+        {/* Text link, not a filled button: one filled vermilion CTA per view, and
+            the page-level CTA below already holds it. */}
+        <button
+          type="button"
+          className="link-rule group/button inline-flex min-h-[44px] items-center text-sm font-semibold focus:outline-none focus-visible:ring-2 focus-visible:ring-ring"
           onClick={(e) => {
             e.stopPropagation();
             onRequest();
           }}
         >
           {t("automationsPage.card.requestBuild")}
-          <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/button:translate-x-0.5" />
-        </Button>
+          <ArrowRight className="w-4 h-4 ml-2 transition-transform group-hover/button:translate-x-0.5" aria-hidden="true" />
+        </button>
       </div>
     </article>
   );

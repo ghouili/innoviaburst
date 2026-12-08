@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { Button } from "@/components/ui/button";
 import logo from "@/assets/innoviaburst-logo.webp";
 import logoT from "@/assets/Logo-Text.webp";

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { SeoHead, buildAlternates } from "@/components/SeoHead";
 import { Navbar } from "@/components/layout/Navbar";
 import { Footer } from "@/components/layout/Footer";
@@ -12,7 +12,7 @@ const NotFound = () => {
 
   const quickLinks = [
     { label: t("nav.automations"), href: "/automations", icon: Zap },
-    { label: t("nav.offers"), href: "/offers", icon: Briefcase },
+    { label: t("nav.capabilities"), href: "/capabilities", icon: Briefcase },
     { label: t("nav.trust"), href: "/trust", icon: Shield },
     { label: t("nav.resources"), href: "/resources", icon: BookOpen },
   ];

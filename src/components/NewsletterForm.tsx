@@ -1,5 +1,6 @@
 import { useEffect, useRef, useId, useMemo } from "react";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
+import { Honeypot } from "@/components/Honeypot";
 import { useTranslation } from "react-i18next";
 import {
   ArrowRight,
@@ -144,7 +145,7 @@ export function NewsletterForm({
       >
         <div
           className={`flex items-start gap-3 ${
-            placement === "footer" ? "text-background" : "text-foreground"
+            "text-foreground"
           }`}
         >
           <CheckCircle
@@ -155,9 +156,7 @@ export function NewsletterForm({
             <p className="font-semibold">{t("newsletter.success.title")}</p>
             <p
               className={`text-sm ${
-                placement === "footer"
-                  ? "text-background/70"
-                  : "text-muted-foreground"
+                "text-muted-foreground"
               }`}
             >
               {t("newsletter.success.description")}
@@ -166,9 +165,7 @@ export function NewsletterForm({
               type="button"
               onClick={reset}
               className={`text-sm underline underline-offset-4 hover:no-underline ${
-                placement === "footer"
-                  ? "text-background/70 hover:text-background"
-                  : "text-muted-foreground hover:text-foreground"
+                "text-muted-foreground hover:text-foreground"
               }`}
             >
               {t("newsletter.success.subscribeAnother")}
@@ -185,18 +182,18 @@ export function NewsletterForm({
       <form
         ref={formRef}
         onSubmit={submit}
-        className={`newsletter-form newsletter-form--footer space-y-4 ${className}`}
+        className={`newsletter-form newsletter-form--footer relative space-y-3 ${className}`}
         aria-label={t("newsletter.aria.label")}
         noValidate
       >
         <div className="space-y-2">
-          <h4 className="font-semibold text-background">{content.headline}</h4>
-          <p className="text-sm text-background/70">{content.description}</p>
+          <h3 className="eyebrow">{content.headline}</h3>
+          <p className="text-sm text-muted-foreground">{content.description}</p>
         </div>
 
         <div className="space-y-3">
           {/* Email input */}
-          <div className="flex flex-col sm:flex-row gap-3">
+          <div className="flex flex-col sm:flex-row gap-2">
             <div className="flex-1">
               <label htmlFor={emailId} className="sr-only">
                 {t("newsletter.fields.emailLabel")}
@@ -217,7 +214,7 @@ export function NewsletterForm({
                 aria-describedby={error ? errorId : undefined}
                 aria-invalid={!!error}
                 disabled={isLoading}
-                className="w-full px-4 py-3 rounded-lg bg-background/10 border border-background/20 text-background placeholder:text-background/50 focus:outline-none focus:ring-2 focus:ring-background/60 focus:border-transparent disabled:opacity-50"
+                className="w-full min-h-[44px] px-3 py-2 bg-transparent border border-input text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-ring disabled:opacity-50"
               />
             </div>
             <Button
@@ -245,7 +242,6 @@ export function NewsletterForm({
           </div>
 
           {/* Consent checkbox */}
-          {/* Consent checkbox */}
           <div className="pt-1">
             <label
               htmlFor={consentId}
@@ -266,19 +262,19 @@ export function NewsletterForm({
                   disabled={isLoading}
                   className={[
                     "h-4 w-4",
-                    "rounded-sm border border-background/30 bg-background/10",
+                    "rounded-sm border border-input bg-transparent",
                     "text-primary",
-                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-background/60 focus-visible:ring-offset-0",
+                    "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-0",
                     "disabled:opacity-50",
                   ].join(" ")}
                 />
               </span>
 
-              <span className="text-xs leading-snug text-background/70 ">
+              <span className="text-xs leading-snug text-muted-foreground">
                 {t("newsletter.consent.short")}{" "}
                 <Link
                   to="/privacy"
-                  className="underline underline-offset-2 hover:text-background"
+                  className="underline underline-offset-2 hover:text-foreground"
                 >
                   {t("newsletter.consent.linkLabel")}
                 </Link>
@@ -291,7 +287,7 @@ export function NewsletterForm({
             <div
               id={errorId}
               role="alert"
-              className="flex items-start gap-2 text-sm text-orange-light"
+              className="flex items-start gap-2 text-sm text-destructive-strong"
             >
               <AlertCircle
                 className="w-4 h-4 shrink-0 mt-0.5"
@@ -301,6 +297,8 @@ export function NewsletterForm({
             </div>
           )}
         </div>
+        {/* Last child, so it never shifts the spacing of the real fields */}
+        <Honeypot />
       </form>
     );
   }
@@ -310,7 +308,7 @@ export function NewsletterForm({
     <form
       ref={formRef}
       onSubmit={submit}
-      className={`newsletter-form newsletter-form--${placement} p-6 bg-card rounded-2xl border border-border shadow-card ${className}`}
+      className={`newsletter-form newsletter-form--${placement} relative p-6 bg-card rounded-2xl border border-border shadow-card ${className}`}
       aria-label={t("newsletter.aria.label")}
       noValidate
     >
@@ -417,6 +415,8 @@ export function NewsletterForm({
           </Button>
         </div>
       </div>
+      {/* Last child, so it never shifts the spacing of the real fields */}
+      <Honeypot />
     </form>
   );
 }

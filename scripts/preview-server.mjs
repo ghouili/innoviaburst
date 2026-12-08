@@ -1,8 +1,8 @@
 // Local production-parity static server for Phase 1 verification.
 // Mirrors nginx.prod.conf behavior so HTTP status codes (301 / 200 / 404) can
 // be checked locally: applies the canonical legacyRedirects() map, serves the
-// Vike pre-rendered files from dist/client, and returns a REAL 404 (with
-// 404.html) for anything that wasn't pre-rendered.
+// Vike pre-rendered files from dist/client, and returns a REAL 404 (with the
+// /en/404 or /fr/404 page) for anything that wasn't pre-rendered.
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
@@ -40,6 +40,9 @@ const MIME = {
   ".svg": "image/svg+xml",
   ".ico": "image/x-icon",
   ".woff2": "font/woff2",
+  ".jpeg": "image/jpeg",
+  ".webmanifest": "application/manifest+json",
+  ".glb": "model/gltf-binary",
 };
 
 const send = (res, status, body, type = "text/html; charset=utf-8") => {
@@ -99,8 +102,9 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // 3) real 404 with the fully pre-rendered /en/404 page (matches nginx error_page)
-  const notFound = path.join(ROOT, "en", "404", "index.html");
+  // 3) real 404 with the pre-rendered 404 page: French under /fr/, English otherwise
+  //    (matches `map $uri $ib_404` + `error_page 404 $ib_404` in nginx.prod.conf)
+  const notFound = path.join(ROOT, /^\/fr(\/|$)/.test(urlPath) ? "fr" : "en", "404", "index.html");
   const body = fs.existsSync(notFound) ? fs.readFileSync(notFound) : "Not Found";
   send(res, 404, body);
 });

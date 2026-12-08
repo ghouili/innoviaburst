@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, type MouseEvent } from "react";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { useTranslation } from "react-i18next";
 import { SeoHead, buildAlternates, siteUrl } from "@/components/SeoHead";
 import { Navbar } from "@/components/layout/Navbar";
@@ -201,7 +201,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen">
+      <main id="main-content" className="page-main min-h-screen">
         {/* Hero */}
         <section className="section-y bg-gradient-hero border-b border-border/60">
           <div className="container mx-auto px-4 lg:px-6">
@@ -218,7 +218,7 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
                 <div className="space-y-4">
                   <p className="eyebrow">{t("trustPage.badge")}</p>
                   <h1 className="display-1">
-                    {t("trustPage.title")} <span className="text-gradient-brand">{t("trustPage.titleHighlight")}</span>
+                    {t("trustPage.title")} {t("trustPage.titleHighlight")}<span className="display-stop">.</span>
                   </h1>
                   <p className="text-lg text-muted-foreground max-w-2xl">
                     {t("trustPage.subtitle")}
@@ -234,12 +234,12 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                   <Button variant="outline" size="lg" asChild className="w-full sm:w-auto min-h-[44px]">
-                    <a href="/trust-pack.pdf" download>
-                      {t("trustPage.downloadTrustPack")}
+                    <a href="mailto:hello@innoviaburst.com?subject=Trust%20Pack%20request">
+                      {t("trustPage.requestTrustPack")}
                     </a>
                   </Button>
                   <Button variant="ghost" size="lg" asChild className="w-full sm:w-auto min-h-[44px] text-foreground">
-                    <a href="mailto:hello@innoviaburst.com">{t("trustPage.requestDpa")}</a>
+                    <a href="mailto:hello@innoviaburst.com?subject=DPA%20%2F%20security%20questionnaire%20request">{t("trustPage.requestDpa")}</a>
                   </Button>
                 </div>
 
@@ -597,12 +597,12 @@ const handleTocClick = (event: MouseEvent<HTMLAnchorElement>, id: string) => {
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
                     <Button variant="outline" size="lg" asChild className="w-full sm:w-auto min-h-[44px]">
-                      <a href="/trust-pack.pdf" download>
-                        {t("trustPage.downloadTrustPack")}
+                      <a href="mailto:hello@innoviaburst.com?subject=Trust%20Pack%20request">
+                        {t("trustPage.requestTrustPack")}
                       </a>
                     </Button>
                     <Button variant="ghost" size="lg" asChild className="w-full sm:w-auto min-h-[44px] text-foreground">
-                      <a href="mailto:hello@innoviaburst.com">{t("trustPage.requestDpa")}</a>
+                      <a href="mailto:hello@innoviaburst.com?subject=DPA%20%2F%20security%20questionnaire%20request">{t("trustPage.requestDpa")}</a>
                     </Button>
                   </div>
                 </div>

@@ -1,5 +1,5 @@
 import { useMemo, useState, useId } from "react";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { useTranslation } from "react-i18next";
 import { SeoHead, buildAlternates, siteUrl } from "@/components/SeoHead";
 import { Navbar } from "@/components/layout/Navbar";
@@ -64,11 +64,14 @@ type Resource = {
   category: CategoryKey;
   tags: string[];
   featured?: boolean;
-  updatedAt?: string;
   timeToComplete?: string;
   usefulness?: number;
-  href: string;
 };
+
+/** Resources are sent by email on request: there is no download behind a card. */
+const RESOURCE_EMAIL = "hello@innoviaburst.com";
+const resourceMailto = (title: string) =>
+  `mailto:${RESOURCE_EMAIL}?subject=${encodeURIComponent(`Resource request: ${title}`)}`;
 
 const categoryKeys: CategoryKey[] = ["all", "roi", "ai", "crm", "ops", "compliance"];
 
@@ -80,10 +83,8 @@ const resourcesData: Resource[] = [
     category: "roi",
     featured: true,
     tags: ["roi", "calculator", "savings", "assessment"],
-    updatedAt: "2025-12-30",
     timeToComplete: "15 min",
     usefulness: 9,
-    href: "#contact",
   },
   {
     icon: CheckSquare,
@@ -92,10 +93,8 @@ const resourcesData: Resource[] = [
     category: "ai",
     featured: true,
     tags: ["ai", "copilot", "deployment", "checklist"],
-    updatedAt: "2025-12-30",
     timeToComplete: "30 min",
     usefulness: 10,
-    href: "#contact",
   },
   {
     icon: RefreshCw,
@@ -104,10 +103,8 @@ const resourcesData: Resource[] = [
     category: "crm",
     featured: true,
     tags: ["crm", "hubspot", "quality", "data"],
-    updatedAt: "2025-12-30",
     timeToComplete: "25 min",
     usefulness: 8,
-    href: "#contact",
   },
   {
     icon: Shield,
@@ -116,10 +113,8 @@ const resourcesData: Resource[] = [
     category: "compliance",
     featured: true,
     tags: ["gdpr", "ai-act", "ico", "roadmap"],
-    updatedAt: "2025-12-30",
     timeToComplete: "40 min",
     usefulness: 9,
-    href: "#contact",
   },
   {
     icon: Plug,
@@ -127,10 +122,8 @@ const resourcesData: Resource[] = [
     type: "Playbook",
     category: "ops",
     tags: ["integration", "api", "reliability", "playbook"],
-    updatedAt: "2025-12-30",
     timeToComplete: "45 min",
     usefulness: 8,
-    href: "#contact",
   },
   {
     icon: Brain,
@@ -138,10 +131,8 @@ const resourcesData: Resource[] = [
     type: "Guide",
     category: "ai",
     tags: ["knowledge-base", "rag", "governance"],
-    updatedAt: "2025-12-30",
     timeToComplete: "1 hour",
     usefulness: 9,
-    href: "#contact",
   },
   {
     icon: Settings,
@@ -149,10 +140,8 @@ const resourcesData: Resource[] = [
     type: "Template",
     category: "ops",
     tags: ["audit", "template", "efficiency", "workflow"],
-    updatedAt: "2025-12-30",
     timeToComplete: "30 min",
     usefulness: 8,
-    href: "#contact",
   },
   {
     icon: FileText,
@@ -160,10 +149,8 @@ const resourcesData: Resource[] = [
     type: "Reference",
     category: "compliance",
     tags: ["dpa", "privacy", "edpb", "reference"],
-    updatedAt: "2025-12-30",
     timeToComplete: "10 min",
     usefulness: 8,
-    href: "#contact",
   },
   {
     icon: ShieldCheck,
@@ -172,10 +159,8 @@ const resourcesData: Resource[] = [
     category: "compliance",
     featured: true,
     tags: ["ai-act", "compliance", "checklist", "gpai", "readiness"],
-    updatedAt: "2025-12-30",
     timeToComplete: "30 min",
     usefulness: 10,
-    href: "#contact",
   },
   {
     icon: Scale,
@@ -183,10 +168,8 @@ const resourcesData: Resource[] = [
     type: "Template",
     category: "compliance",
     tags: ["ico", "fairness", "gdpr", "bias", "audit", "transparency"],
-    updatedAt: "2025-12-30",
     timeToComplete: "45 min",
     usefulness: 9,
-    href: "#contact",
   },
   {
     icon: ClipboardList,
@@ -194,10 +177,8 @@ const resourcesData: Resource[] = [
     type: "Template",
     category: "compliance",
     tags: ["vendor", "security", "ddq", "dpa", "procurement", "sub-processors"],
-    updatedAt: "2025-12-30",
     timeToComplete: "20 min",
     usefulness: 9,
-    href: "#contact",
   },
   {
     icon: Activity,
@@ -205,10 +186,8 @@ const resourcesData: Resource[] = [
     type: "Playbook",
     category: "ops",
     tags: ["zapier", "make", "error-handling", "monitoring", "retries", "webhooks"],
-    updatedAt: "2025-12-30",
     timeToComplete: "40 min",
     usefulness: 9,
-    href: "#contact",
   },
   {
     icon: BarChart3,
@@ -216,10 +195,8 @@ const resourcesData: Resource[] = [
     type: "Checklist",
     category: "crm",
     tags: ["hubspot", "crm", "hygiene", "data-quality", "revops", "scorecard"],
-    updatedAt: "2025-12-30",
     timeToComplete: "25 min",
     usefulness: 8,
-    href: "#contact",
   },
   {
     icon: FileSpreadsheet,
@@ -227,10 +204,8 @@ const resourcesData: Resource[] = [
     type: "Template",
     category: "roi",
     tags: ["roi", "business-case", "template", "savings", "automation"],
-    updatedAt: "2025-12-30",
     timeToComplete: "30 min",
     usefulness: 8,
-    href: "#contact",
   },
 ];
 
@@ -257,7 +232,8 @@ export default function ResourcesPage() {
       ...resource,
       title: t(`resourcesPage.resources.${resource.key}.title`),
       description: t(`resourcesPage.resources.${resource.key}.description`),
-      ctaLabel: t(`resourcesPage.resources.${resource.key}.ctaLabel`),
+      ctaLabel: t("resourcesPage.resourceCard.requestByEmail"),
+      href: resourceMailto(t(`resourcesPage.resources.${resource.key}.title`)),
       translatedType: t(`resourcesPage.types.${typeToKey[resource.type]}`)
     })),
     [t]
@@ -280,11 +256,6 @@ export default function ResourcesPage() {
 
   const sortedResources = useMemo(() => {
     const copy = [...filteredResources];
-    if (sortOption === "newest") {
-      return copy.sort((a, b) =>
-        (b.updatedAt ?? "").localeCompare(a.updatedAt ?? "")
-      );
-    }
     if (sortOption === "useful") {
       return copy.sort((a, b) => (b.usefulness ?? 0) - (a.usefulness ?? 0));
     }
@@ -344,16 +315,6 @@ export default function ResourcesPage() {
     [t]
   );
 
-  const formatUpdated = (value?: string) => {
-    if (!value) return "";
-    const date = new Date(value);
-    if (Number.isNaN(date.getTime())) return "";
-    return date.toLocaleDateString("en-GB", {
-      month: "short",
-      year: "numeric",
-    });
-  };
-
   return (
     <>
       <SeoHead
@@ -368,7 +329,7 @@ export default function ResourcesPage() {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen">
+      <main id="main-content" className="page-main min-h-screen">
         {/* Hero */}
         <section className="section-y bg-gradient-hero relative overflow-hidden">
           
@@ -387,10 +348,14 @@ export default function ResourcesPage() {
                 {/* Title + Subtitle */}
                 <div className="space-y-4">
                   <h1 className="display-1">
-                    <span className="text-gradient-brand">{t("resourcesPage.hero.title")}</span> {t("resourcesPage.hero.titleHighlight")}
+                    {t("resourcesPage.hero.title")} {t("resourcesPage.hero.titleHighlight")}<span className="display-stop">.</span>
                   </h1>
                   <p className="text-lg text-muted-foreground max-w-xl leading-relaxed">
                     {t("resourcesPage.hero.subtitle")}
+                  </p>
+                  <p className="eyebrow">
+                    <span className="h-[7px] w-[7px] shrink-0 self-center bg-primary" aria-hidden="true" />
+                    <span>{t("resourcesPage.hero.onRequest")}</span>
                   </p>
                 </div>
 
@@ -534,7 +499,6 @@ export default function ResourcesPage() {
                       className="px-3 py-2 rounded-lg border border-border bg-card text-sm min-h-[36px]"
                     >
                       <option value="featured">{t("resourcesPage.filters.sortFeatured")}</option>
-                      <option value="newest">{t("resourcesPage.filters.sortNewest")}</option>
                       <option value="useful">{t("resourcesPage.filters.sortUseful")}</option>
                     </select>
                   </label>
@@ -591,11 +555,6 @@ export default function ResourcesPage() {
                         <span className="tag tag-muted">
                           {resource.translatedType}
                         </span>
-                        {resource.updatedAt && (
-                          <span>
-                            {t("resourcesPage.resourceCard.updated")} {formatUpdated(resource.updatedAt)}
-                          </span>
-                        )}
                         {resource.timeToComplete && (
                           <span className="flex items-center gap-1">
                             <Clock className="w-3 h-3" />
@@ -653,9 +612,6 @@ export default function ResourcesPage() {
                     {resource.description}
                   </p>
                   <div className="flex items-center gap-3 text-xs text-muted-foreground mb-4">
-                    {resource.updatedAt && (
-                      <span>{t("resourcesPage.resourceCard.updated")} {formatUpdated(resource.updatedAt)}</span>
-                    )}
                     {resource.timeToComplete && (
                       <span className="flex items-center gap-1">
                         <Clock className="w-3 h-3" />

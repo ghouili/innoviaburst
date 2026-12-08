@@ -190,24 +190,13 @@ export default function LpMvpPage() {
             </div>
           </section>
 
-          {/* ===================== PROOF STRIP (placeholders) ===================== */}
+          {/* ===================== PROOF STRIP: offer terms, no logos ===================== */}
           <section className="border-y border-border bg-card py-10">
             <div className="container mx-auto px-4 lg:px-6">
               <Reveal className="flex flex-col items-center gap-6 text-center">
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted-foreground">
                   {t("lpMvp.proof.logosLabel")}
                 </p>
-                {/* Clearly-marked placeholders until real logos land. */}
-                <div className="flex flex-wrap items-center justify-center gap-3">
-                  {[0, 1, 2, 3].map((i) => (
-                    <span
-                      key={i}
-                      className="flex h-10 w-28 items-center justify-center rounded-lg border border-dashed border-border bg-muted/40 text-[11px] font-medium uppercase tracking-wide text-muted-foreground"
-                    >
-                      {t("lpMvp.proof.logoPlaceholder")}
-                    </span>
-                  ))}
-                </div>
                 <div className="grid w-full max-w-3xl grid-cols-1 gap-4 sm:grid-cols-3">
                   {proofStats.map((stat) => (
                     <div key={stat.label} className="rounded-xl border border-border bg-background p-4">
@@ -216,7 +205,6 @@ export default function LpMvpPage() {
                     </div>
                   ))}
                 </div>
-                <p className="text-xs italic text-muted-foreground">{t("lpMvp.proof.note")}</p>
               </Reveal>
             </div>
           </section>

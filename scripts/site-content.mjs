@@ -31,7 +31,9 @@ export const flatRoutes = [
   { path: "/capabilities", source: "labs/v2/capabilities/index.html", changefreq: "monthly", priority: 0.9 },
   { path: "/lab", source: "labs/v2/lab/index.html", changefreq: "monthly", priority: 0.6 },
   { path: "/contact", source: "labs/v2/contact/index.html", changefreq: "yearly", priority: 0.7 },
-  { path: "/work/sabboura", source: "labs/v2/work/sabboura/index.html", changefreq: "monthly", priority: 0.7, newRoute: true },
+  // Not flagged newRoute: nginx.prod.conf has always 301'd flat /work/sabboura -> /en/work/sabboura,
+  // so it belongs in legacyRedirects() too (nginx, preview-server and qa:status must agree).
+  { path: "/work/sabboura", source: "labs/v2/work/sabboura/index.html", changefreq: "monthly", priority: 0.7 },
   { path: "/automations", source: "src/pages/AutomationsPage.tsx", changefreq: "weekly", priority: 0.9 },
   { path: "/resources", source: "src/pages/ResourcesPage.tsx", changefreq: "weekly", priority: 0.85 },
   { path: "/industries", source: "src/pages/IndustriesPage.tsx", changefreq: "monthly", priority: 0.6 },
@@ -41,8 +43,7 @@ export const flatRoutes = [
   { path: "/privacy", source: "src/pages/PrivacyPage.tsx", changefreq: "yearly", priority: 0.4 },
   { path: "/cookies", source: "src/pages/CookiesPage.tsx", changefreq: "yearly", priority: 0.4 },
   { path: "/terms", source: "src/pages/TermsPage.tsx", changefreq: "yearly", priority: 0.4 },
-  // Coming-soon listing — noindex (out of sitemap) until real cases exist, but
-  // still 301s legacy flat /works -> /en/works (not a newRoute).
+  // Work listing (V2, indexable, in the sitemap). Legacy flat /works 301s to /en/works.
   { path: "/works", source: "labs/v2/work/index.html", changefreq: "monthly", priority: 0.8 },
   // Emits noindex,nofollow (it's a placeholder state), so keep it OUT of the
   // sitemap to match its robots meta — same rule as the case-study routes.
@@ -59,7 +60,12 @@ export const flatRoutes = [
   // are noindex and kept OUT of the sitemap to match their robots meta. Flip
   // noindex off here and restore the App.tsx route when real content ships.
   ...caseStudies.map((c) => ({ path: `/work/${c.slug}`, source: c.source, changefreq: c.changefreq, priority: c.priority, noindex: true })),
-  // Pre-rendered but noindex — served as the real 404 body (nginx error_page).
+  // (2026-12-08) The two case-study routes above are placeholders, but they are still
+  // pre-rendered Vike routes with legacy 301s, so they stay in this list. They were already
+  // out of the sitemap, llms.txt no longer advertises them. Remove them here only together
+  // with the route in src/ and the two nginx 301 lines.
+  // Pre-rendered but noindex — served as the real 404 body (nginx error_page). When
+  // labs/v2/404/index.html exists, scripts/integrate-v2.mjs replaces the body with the V2 one.
   { path: "/404", source: "src/pages/NotFound.tsx", changefreq: "yearly", priority: 0.0, noindex: true, newRoute: true },
 ];
 
@@ -90,8 +96,10 @@ export const sitemapRoutes = () =>
 export const legacyRedirects = () => {
   const map = {};
   for (const r of flatRoutes) {
-    // Skip routes with no legacy flat URL (/404, /lp). noindex routes like /works
+    // Skip routes with no legacy flat URL (/404, /lp, /training). noindex routes
     // are LEGACY URLs and must still redirect — so gate on `newRoute`, not noindex.
+    // This map is the single source for the flat 301 list: nginx.prod.conf must list
+    // exactly these (scripts/check-dist.mjs compares them), preview-server.mjs uses it directly.
     if (r.newRoute) continue;
     // `/` is content-negotiated (302), not a permanent 301 to one locale.
     if (r.path === "/") continue;

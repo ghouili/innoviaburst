@@ -13,7 +13,7 @@ import type { LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FlowText } from "@/components/ui/flow-text";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 
 /**
  * Top Workflows — a category explorer, not a card grid.

@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { MonitorPlay, Users, Award, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { UnifiedCard } from "@/components/ui/unified-card";

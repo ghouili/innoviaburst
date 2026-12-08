@@ -1,7 +1,7 @@
 # List every translatable string in the page sources and partials (text nodes + user-facing attributes).
 import re, sys, json
 from html.parser import HTMLParser
-FILES = ['index.html', 'work/index.html', 'work/sabboura/index.html', 'capabilities/index.html', 'lab/index.html', 'about/index.html', 'contact/index.html', 'partials/header.html', 'partials/footer.html', 'partials/head.html']
+FILES = ['index.html', 'work/index.html', 'work/sabboura/index.html', 'capabilities/index.html', 'lab/index.html', 'about/index.html', 'contact/index.html', '404/index.html', 'partials/header.html', 'partials/footer.html', 'partials/head.html']
 ATTRS = {'alt', 'aria-label', 'placeholder', 'title', 'content', 'aria-roledescription'}
 class P(HTMLParser):
     def __init__(s): super().__init__(); s.out = []; s.skip = 0

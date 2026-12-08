@@ -17,21 +17,26 @@ if (pre) { const r = form.querySelector(`input[data-key="${pre}"]`); if (r) r.ch
 // answers survive a reload for this session only
 const KEY = 'ib-intake';
 try { const saved = JSON.parse(sessionStorage.getItem(KEY) || '{}'); for (const [k, v] of Object.entries(saved)) { const els = form.querySelectorAll(`[name="${k}"]`); els.forEach((el) => { if (el.type === 'radio') el.checked = el.value === v; else el.value = v; }); } } catch (e) {}
-form.addEventListener('input', () => { const d = {}; new FormData(form).forEach((v, k) => { d[k] = v; }); try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} });
+form.addEventListener('input', () => { const d = {}; new FormData(form).forEach((v, k) => { if (k !== 'hp_confirm') d[k] = v; }); try { sessionStorage.setItem(KEY, JSON.stringify(d)); } catch (e) {} });
 const val = (n) => (form.elements[n]?.value || '').trim();
+// the field at fault is marked for assistive tech and focused; typing in it clears the mark
+function invalid(n) { const el = form.elements[n]; if (!el) return; el.setAttribute('aria-invalid', 'true'); el.setAttribute('aria-describedby', 'err'); el.focus(); }
+function clearInvalid() { form.querySelectorAll('[aria-invalid]').forEach((el) => { el.removeAttribute('aria-invalid'); el.removeAttribute('aria-describedby'); }); }
+form.addEventListener('input', (e) => { if (e.target.hasAttribute?.('aria-invalid')) { e.target.removeAttribute('aria-invalid'); e.target.removeAttribute('aria-describedby'); err.textContent = ''; } });
 function check(i) {
+  clearInvalid();
   if (i === 0 && !form.querySelector('input[name="goal"]:checked')) return t('Choose the option closest to your goal.');
   if (i === 2 && !form.querySelector('input[name="timing"]:checked')) return t('Choose a timing.');
   if (i === 3) {
-    if (!val('name')) return t('Please add your name.');
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) return t('Please add a valid email address.');
+    if (!val('name')) { invalid('name'); return t('Please add your name.'); }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val('email'))) { invalid('email'); return t('Please add a valid email address.'); }
   }
   return '';
 }
 function show(i) {
   cur = i; steps.forEach((s, k) => (s.hidden = k !== i)); err.textContent = '';
   const n = Math.min(i + 1, 4); stepN.textContent = i >= 4 ? t(i === 5 ? 'Sent' : 'Review') : `${n}/4`; bars.forEach((b, k) => b.classList.toggle('on', k <= Math.min(i, 3)));
-  live.textContent = i === 4 ? t('Review your answers') : `${t('Step')} ${n} ${t('of')} 4`;
+  live.textContent = i === 5 ? t('Your brief was sent.') : i === 4 ? t('Review your answers') : `${t('Step')} ${n} ${t('of')} 4`;
   back.hidden = i === 0 || i === 5; next.hidden = i >= 4; send.hidden = !(i === 4 && !leadConfigured); submit.hidden = !(i === 4 && leadConfigured);
   navEl.hidden = i === 5; if (i === 5) { steps[i].focus(); return; }
   if (i === 4) review();
@@ -49,6 +54,8 @@ form.addEventListener('submit', (e) => { e.preventDefault(); const m = check(cur
 back.addEventListener('click', () => show(Math.max(0, cur - 1)));
 if (leadConfigured) document.getElementById('send-note').textContent = t('Sending goes straight to our inbox. Nothing is shared with anyone else.');
 submit.addEventListener('click', async () => {
+  // honeypot: a real visitor never sees or fills this field. A filled one is dropped without a word and nothing is sent
+  if (val('hp_confirm')) { try { sessionStorage.removeItem(KEY); } catch (e) {} document.getElementById('done-email').textContent = val('email'); show(5); return; }
   submit.disabled = true; submit.firstChild.textContent = t('Sending… '); err.textContent = '';
   const r = await submitLead({ name: val('name'), email: val('email'), rows: rowsNow });
   submit.disabled = false; submit.firstChild.textContent = t('Send brief ');
@@ -57,4 +64,4 @@ submit.addEventListener('click', async () => {
   err.textContent = t('That did not go through. You can send the same answers by email instead.');
   send.hidden = false;
 });
-window.__intake = { show };
+if (new URLSearchParams(location.search).has('debug') || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) window.__intake = { show }; // QA hook: local or ?debug only

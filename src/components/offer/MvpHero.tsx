@@ -1,5 +1,5 @@
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import { ArrowLeft, ArrowRight, Clock, ShieldCheck, CalendarDays, CircleCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { MvpHeroVisual } from "./MvpHeroVisual";
@@ -44,7 +44,7 @@ export function MvpHero({
     >
       <div className="container relative mx-auto px-4 lg:px-6">
         <Link
-          to="/#offers"
+          to="/capabilities#offers"
           className="mb-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground"
         >
           <ArrowLeft className="h-4 w-4" aria-hidden="true" />
@@ -60,12 +60,12 @@ export function MvpHero({
             </p>
 
             <h1
-              className="display-1 ib-pop"
+              className="display-1 display-1-long ib-pop"
               style={{ animationDelay: "0.12s" }}
             >
               {t(`offerDetails.${slug}.h1Pre`)}
-              <span className="text-gradient-brand">{t(`offerDetails.${slug}.h1Accent`)}</span>
-              {t(`offerDetails.${slug}.h1Post`)}
+              {t(`offerDetails.${slug}.h1Accent`)}
+              <span className="display-stop">{t(`offerDetails.${slug}.h1Post`)}</span>
             </h1>
 
             <h2

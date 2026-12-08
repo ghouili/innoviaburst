@@ -23,6 +23,7 @@
 </script>
 </head>
 <body data-page="home">
+<!--@header-->
 
 <!-- static poster: first paint, and the fallback when WebGL is unavailable -->
 <div class="poster" aria-hidden="true"><img id="poster-img" alt="" width="1600" height="1056" fetchpriority="high" /></div>
@@ -32,14 +33,13 @@
      aria-label="Le Burst, sculpture signature d&#x27;InnoviaBurst" aria-describedby="stage-help"></div>
 <p id="part-live" class="sr-only" aria-live="polite"></p>
 <p id="stage-help" class="sr-only">Faites glisser, ou utilisez les flèches gauche et droite, pour faire tourner la sculpture. Appuyez sur Espace pour l'ouvrir ou la fermer.</p>
-<p class="stage-hint" id="stage-hint" aria-hidden="true">Glissez pour tourner · Espace pour ouvrir</p>
+<p class="stage-hint" id="stage-hint" aria-hidden="true"><span class="h-desk">Glissez pour tourner · Espace pour ouvrir</span><span class="h-touch">Glisser pour tourner</span></p>
 <svg id="blueprint" aria-hidden="true"></svg>
 <div id="annotations" aria-hidden="true"></div>
 <div class="bp-layer" aria-hidden="true"><i class="reg tl"></i><i class="reg tr"></i><i class="reg bl"></i><i class="reg br"></i><div class="ruler"><i id="ruler-mark"></i></div></div>
 <p class="sheet-tag" id="sheet-tag" data-n="01" aria-hidden="true"></p>
 <div class="gizmo" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M16 48 L16 12 M16 48 L54 48 M16 48 L38 36" /><text x="11" y="9">Z</text><text x="56" y="52">X</text><text x="40" y="33">Y</text></svg></div>
 
-<!--@header-->
 
 <main id="main">
   <section id="hero" class="chapter hero" data-ch="0" aria-labelledby="hero-title">
@@ -59,7 +59,7 @@
       <dl class="facts">
         <div class="reveal f-min"><dt>Studio</dt><dd>Tunis, TN</dd></div>
         <div class="reveal"><dt>Depuis</dt><dd>2023</dd></div>
-        <div class="reveal"><dt>Livrés</dt><dd>Plus de 20 produits</dd></div>
+        <div class="reveal"><dt>Livrés</dt><dd>10+ produits</dd></div>
         <div class="reveal"><dt>Mission la plus courte</dt><dd>10 jours ouvrés</dd></div>
         <div class="reveal f-min"><dt>Langues</dt><dd>FR · EN · AR</dd></div>
         <div class="reveal"><dt>Réponse</dt><dd>sous 48 heures</dd></div>
@@ -153,7 +153,7 @@
       <div class="copy fit">
         <p data-reveal="1" class="kicker"><b>04</b> Impact <span>/ En usage</span></p>
         <h2 data-reveal="2" id="impact-title" class="display xl">Conçu pour vous<br />faire avancer<i>.</i></h2>
-        <p data-reveal="3" class="lede">Un studio technologique indépendant à Tunis, qui travaille avec des équipes du monde entier.</p>
+        <p data-reveal="3" class="lede">Conçu à Tunis pour des équipes en Europe et en Afrique.</p>
       </div>
     </div>
     <div class="band band-work">
@@ -163,19 +163,36 @@
           <a class="btn btn-link" data-reveal="3" href="/fr/work/">Toutes les réalisations →</a>
         </div>
         <ol class="work-list">
-          <li class="work-row" data-reveal>
-            <p class="wr-code"><b>W.01</b> <span>FinTech / Facturation électronique, France</span></p>
-            <div class="wr-main"><h4>Facturra</h4><p>La facturation électronique Factur-X pour les indépendants et les petites entreprises, conçue pour l'obligation française de 2026.</p></div>
-            <ul class="tags"><li>Next.js</li><li>Node.js</li><li>MongoDB</li><li>Factur-X</li></ul>
-            <p class="wr-status"><i aria-hidden="true"></i>En ligne</p>
-            <a class="go" href="https://facturra.com" rel="noopener">Visiter facturra.com ↗</a>
+          <li class="work-row work-feature" data-reveal>
+            <div class="wf-meta">
+              <p class="wr-code"><b>W.01</b> <span>FinTech / Facturation électronique, France</span></p>
+              <div class="wr-main"><h4>Facturra</h4><p>La facturation électronique Factur-X pour les indépendants et les petites entreprises, conçue pour l'obligation française de 2026.</p></div>
+              <ul class="tags"><li>Next.js</li><li>Node.js</li><li>MongoDB</li><li>Factur-X</li></ul>
+              <div class="wf-foot"><p class="wr-status"><i aria-hidden="true"></i>En ligne</p><a class="go" href="https://facturra.com" rel="noopener">Visiter facturra.com ↗</a></div>
+            </div>
+            <figure class="wf-shot"><div class="mock" role="img" aria-label="Écran Facturra avec une liste de factures et leur statut">
+              <div class="side"><span class="logo">Facturra</span><span class="on">Factures</span><span>Clients</span><span>Produits</span></div>
+              <div class="body">
+                <div class="bar">Factures <span class="pill">Nouvelle facture</span></div>
+                <table><thead><tr><th>Facture</th><th>Client</th><th>Statut</th></tr></thead>
+                <tbody><tr><td>INV-1042</td><td>Atlas Trading</td><td><span class="ok">Payée</span></td></tr><tr><td>INV-1041</td><td>Medina Studio</td><td><span class="due">Échéance dans 5 jours</span></td></tr><tr><td>INV-1040</td><td>Nord Logistics</td><td><span class="ok">Payée</span></td></tr></tbody></table>
+              </div>
+            </div><figcaption class="note">Illustration de design, pas une capture d'écran.</figcaption></figure>
           </li>
-          <li class="work-row" data-reveal>
-            <p class="wr-code"><b>W.02</b> <span>EdTech / IA, Tunisie</span></p>
-            <div class="wr-main"><h4>Sabboura</h4><p>Un tuteur IA vocal pour les maths et la physique du bac, qui explique, dessine et anime pendant qu'il enseigne.</p></div>
-            <ul class="tags"><li>Next.js</li><li>Flutter</li><li>Node.js</li><li>MongoDB</li></ul>
-            <p class="wr-status"><i aria-hidden="true"></i>En production</p>
-            <a class="go" href="/fr/work/sabboura/">Lire l'étude de cas →</a>
+          <li class="work-row work-feature" data-reveal>
+            <div class="wf-meta">
+              <p class="wr-code"><b>W.02</b> <span>EdTech / IA, Tunisie</span></p>
+              <div class="wr-main"><h4>Sabboura</h4><p>Un tuteur IA vocal pour les maths et la physique du bac, qui explique, dessine et anime pendant qu'il enseigne.</p></div>
+              <ul class="tags"><li>Next.js</li><li>Flutter</li><li>Node.js</li><li>MongoDB</li></ul>
+              <div class="wf-foot"><p class="wr-status"><i aria-hidden="true"></i>En production</p><a class="go" href="/fr/work/sabboura/">Lire l'étude de cas →</a></div>
+            </div>
+            <figure class="wf-shot"><div class="mock learn" role="img" aria-label="Écran de leçon Sabboura : Dérivées, leçon 4, une parabole et sa tangente">
+              <div class="side"><span class="logo">Sabboura</span><span class="on">Apprendre</span><span>S'exercer</span><span>Progrès</span></div>
+              <div class="body">
+                <div class="lesson"><div><h4>Dérivées</h4><p>Leçon 4</p></div><div class="lesson-fig"><svg class="curve" viewBox="0 0 74 74" aria-hidden="true"><path class="ax" d="M6 62 H70 M37 6 V68"/><path d="M11 10 Q37 114 63 10"/><path class="tan" d="M40 70 L66 14"/><path class="dot" d="M52 41 h4 v4 h-4z"/></svg><div class="fx"><span>f(x) = x²</span><span>f′(x) = 2x</span></div></div></div>
+                <div class="lesson dim"><div><h4>S'exercer</h4><p>Calculer f′(3)</p></div><div class="arrow" aria-hidden="true">→</div></div>
+              </div>
+            </div><figcaption class="note">Illustration de design, pas une capture d'écran.</figcaption></figure>
           </li>
           <li class="work-row" data-reveal>
             <p class="wr-code"><b>W.03</b> <span>EdTech / IA</span></p>
@@ -229,9 +246,9 @@
       <div class="foot copy flat">
         <span class="brand-word">innovia<b>BURST</b></span>
         <nav aria-label="Pied de page" class="foot-nav"><a href="/fr/work/">Réalisations</a><a href="/fr/capabilities/">Expertises</a><a href="/fr/lab/">Lab</a><a href="/fr/about/">À propos</a><a href="/fr/contact/">Contact</a></nav>
-        <nav aria-label="Informations légales" class="legal"><a href="/privacy/">Confidentialité</a><a href="/terms/">Conditions</a><a href="/cookies/">Cookies</a><a href="/trust/">Confiance</a></nav>
-        <span>Tunis · Monde entier</span>
-        <span>Prototype V2 · hors production</span>
+        <nav aria-label="Informations légales" class="legal"><a href="/privacy/">Confidentialité</a><a href="/terms/">Conditions</a><a href="/cookies/">Cookies</a><a href="/trust/">Confiance</a><a href="https://www.linkedin.com/company/innoviaburst" rel="noopener">LinkedIn ↗</a></nav>
+        <nav aria-label="Services" class="foot-services"><span class="foot-k">Services</span><a href="/ai-ops-sprint/">AI Ops Sprint</a><a href="/automation-build/">Automation Build</a><a href="/mvp-launch/">MVP Launch</a><a href="/automations/">Automatisations</a><a href="/training/">Formations</a></nav>
+        <p class="foot-legal"><span>Conçu à Tunis pour des équipes en Europe et en Afrique.</span><span>InnoviaBurst SUARL · Matricule fiscal 1985775/A/M/000 · Siège social Jendouba, studio à Tunis</span></p>
       </div>
     </div>
   </footer>

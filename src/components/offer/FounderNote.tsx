@@ -5,9 +5,8 @@ import { useTranslation } from "react-i18next";
  *
  * Deliberately NOT a testimonial: it is a signed statement about how we work,
  * which is a claim we can stand behind today, rather than a quote attributed to
- * a client we don't have permission to name. The "proof placeholder" box that
- * used to sit underneath is not rendered: nothing shows there until real proof
- * exists (the copy stays in i18n under offerDetails.*.proofPlaceholder).
+ * a client we don't have permission to name. No "proof placeholder" sits
+ * underneath: nothing shows there until real proof exists.
  *
  * When real quotes exist, this block is the container: swap the note for the
  * quote and the monogram for the client's avatar.
@@ -38,7 +37,7 @@ export function FounderNote({ note }: { note: string }) {
           >
             IB
           </text>
-          <circle cx="43" cy="14" r="4" fill="hsl(var(--orange))" />
+          <circle cx="43" cy="14" r="4" fill="hsl(var(--primary))" />
         </svg>
 
         <div className="min-w-0">

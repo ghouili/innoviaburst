@@ -2,6 +2,7 @@ import { useState, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation } from "react-router-dom";
 import { submitLead } from "@/lib/submit-lead";
+import { isHoneypotFilled } from "@/lib/honeypot";
 
 // Consent configuration - update version when consent text changes
 export const NEWSLETTER_CONSENT_VERSION = "1.0";
@@ -113,6 +114,14 @@ export function useNewsletterSignup({
       return;
     }
 
+    // Honeypot: a filled decoy field means a script, not a person. Show the normal
+    // success state and send nothing.
+    if (isHoneypotFilled(e?.currentTarget as HTMLFormElement | undefined)) {
+      setError(null);
+      setIsSuccess(true);
+      return;
+    }
+
     setIsLoading(true);
     setError(null);
     setErrorType(null);
@@ -147,7 +156,7 @@ export function useNewsletterSignup({
       setIsSuccess(true);
       fireAnalyticsEvent("newsletter_form_success", {
         placement,
-        requiresConfirmation: true, // Assuming double opt-in
+        requiresConfirmation: false, // single opt-in: no confirmation email is sent
       });
     } else {
       // Every failure is shown. This used to fake success on a network error,

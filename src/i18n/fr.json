@@ -52,7 +52,10 @@
     "seeAutomations": "Voir les automatisations",
     "closeMenu": "Fermer le menu",
     "openMenu": "Ouvrir le menu",
-    "menuLabel": "Menu de navigation"
+    "menuLabel": "Menu de navigation",
+    "startProject": "Démarrer un projet",
+    "primaryLabel": "Navigation principale",
+    "homeLabel": "innoviaBURST, accueil"
   },
   "common": {
     "learnMore": "En savoir plus",
@@ -66,27 +69,31 @@
     "continue": "Continuer",
     "submit": "Envoyer",
     "sending": "Envoi en cours...",
-    "loading": "Chargement..."
+    "loading": "Chargement...",
+    "seeOurWork": "Voir nos réalisations",
+    "illustration": "Illustration"
   },
   "cookies": {
     "title": "Nous respectons votre vie privée",
-    "description": "Nous utilisons des cookies pour améliorer votre navigation et analyser le trafic. Choisissez les cookies que vous acceptez.",
+    "description": "Nous utilisons un stockage essentiel au fonctionnement du site. Les cookies marketing (Meta Pixel) ne se chargent que si vous les acceptez.",
     "necessary": "Nécessaires",
     "necessaryDesc": "Essentiels au fonctionnement du site. Ne peuvent être désactivés.",
     "analytics": "Analytiques",
-    "analyticsDesc": "Nous aident à comprendre comment les visiteurs interagissent avec notre site.",
+    "analyticsDesc": "Aucun outil d'analyse n'est actif sur ce site aujourd'hui. Ce choix s'appliquera si nous en ajoutons un.",
     "marketing": "Marketing",
-    "marketingDesc": "Utilisés pour diffuser des publicités pertinentes et suivre les campagnes.",
+    "marketingDesc": "Meta Pixel, utilisé pour mesurer nos campagnes publicitaires. Chargé uniquement avec votre accord.",
     "acceptAll": "Tout accepter",
     "acceptSelected": "Accepter la sélection",
     "rejectAll": "Tout refuser",
     "bannerTitle": "Nous utilisons des cookies",
-    "bannerDesc": "Nous utilisons des cookies pour améliorer votre expérience et analyser l'utilisation du site. Les cookies non essentiels sont désactivés par défaut.",
+    "bannerDesc": "Stockage essentiel uniquement par défaut. Les cookies marketing (Meta Pixel) ne se chargent que si vous les acceptez.",
+    "bannerShort": "Essentiel uniquement par défaut.",
     "readPolicy": "Lire notre politique de cookies",
     "preferencesTitle": "Préférences de cookies",
     "actions": {
       "acceptAll": "Tout accepter",
       "reject": "Refuser les non essentiels",
+      "rejectShort": "Refuser",
       "manage": "Gérer les préférences",
       "confirm": "Confirmer mes choix",
       "back": "Retour"
@@ -104,12 +111,12 @@
       },
       "analytics": {
         "title": "Cookies analytiques",
-        "desc": "Nous aident à comprendre comment les visiteurs utilisent le site afin de l'améliorer.",
+        "desc": "Aucun outil d'analyse n'est actif sur ce site aujourd'hui. Ce choix s'appliquera si nous en ajoutons un.",
         "aria": "Cookies analytiques"
       },
       "marketing": {
         "title": "Cookies marketing",
-        "desc": "Utilisés pour diffuser des publicités pertinentes et mesurer l'efficacité des campagnes.",
+        "desc": "Meta Pixel, utilisé pour mesurer nos campagnes publicitaires. Chargé uniquement avec votre accord.",
         "aria": "Cookies marketing"
       }
     }
@@ -118,11 +125,6 @@
     "label": "Étape suivante",
     "primaryCta": "Obtenez un périmètre fixe en 48h",
     "secondaryCta": "Réserver un appel (15 min)"
-  },
-  "credibility": {
-    "label": "Références clients",
-    "badge": "Emplacement réservé",
-    "note": "Logos clients nommés et résultats cités viendront ici. Nous le laissons vide tant que nos premiers pilotes européens n'ont pas accepté d'être nommés, pas de logos génériques, pas de citations anonymes."
   },
   "hero": {
     "eyebrow": "IA, automatisation & MVP pour les PME européennes",
@@ -259,7 +261,7 @@
     },
     "benefits": {
       "duration": "Appel de 15 min",
-      "timezone": "Fuseau UK/EU",
+      "timezone": "Heure d'Europe centrale",
       "privacy": "Pas de spam"
     },
     "cta": {
@@ -270,10 +272,16 @@
     },
     "success": {
       "title": "Demande reçue",
-      "description": "Merci — nous avons vos coordonnées. Choisissez un créneau maintenant, ou nous vous écrivons sous 24 h.",
+      "description": "Merci. Nous avons vos coordonnées. Choisissez un créneau maintenant, ou nous répondons sous 48 heures.",
+      "descriptionEmail": "Merci. Nous répondons sous 48 heures pour convenir d'un créneau.",
       "checklist": [
         "Choisissez un créneau, ou attendez notre email",
-        "Vous recevrez une invitation dans les deux cas",
+        "Nous confirmons l'heure par e-mail",
+        "Venez avec un workflow en tête"
+      ],
+      "checklistEmail": [
+        "Nous répondons par e-mail sous 48 heures",
+        "Nous convenons d'un créneau qui vous arrange",
         "Venez avec un workflow en tête"
       ]
     },
@@ -290,9 +298,9 @@
       ]
     },
     "trustBadges": [
-      "Réponse sous 24h",
+      "Réponse sous 48 heures",
       "Sans pression",
-      "Focus UK/EU"
+      "Europe et Afrique"
     ]
   },
   "request": {
@@ -336,7 +344,7 @@
       "title": "Demande reçue !",
       "description": "Nous analysons vos besoins et revenons avec des questions ou un lien vers un plan.",
       "details": [
-        "Réponse sous 24h (jours ouvrés UK)",
+        "Réponse sous 48 heures",
         "Plan d'automatisation sur mesure",
         "Prochaines étapes claires"
       ]
@@ -393,14 +401,14 @@
       "none": "Pas de préférence"
     },
     "trustBadges": [
-      "Réponse sous 24h",
+      "Réponse sous 48 heures",
       "DPA sur demande",
-      "Focus UK/EU"
+      "Europe et Afrique"
     ],
     "whatNext": {
       "title": "Et ensuite ?",
       "items": [
-        "Réponse sous 24h (jours ouvrés UK)",
+        "Réponse sous 48 heures",
         "Accès privilège minimal"
       ]
     },
@@ -418,7 +426,6 @@
     "bestFor": "Idéal pour",
     "deliverables": "Livrables",
     "successMetrics": "Métriques de succès",
-    "mostPopular": "Plus populaire",
     "swipeHint": "← Glisser pour comparer →",
     "table": {
       "feature": "Caractéristique",
@@ -484,47 +491,67 @@
   },
   "offerDetails": {
     "mvp-launch": {
-      "seoTitle": "Développement de MVP, un MVP prêt pour les investisseurs en quelques semaines | InnoviaBurst",
-      "seoDescription": "Développement de MVP pour startups et PME : de l'idée à un MVP en production, prêt pour les investisseurs, en quelques semaines. Vous êtes propriétaire du code et de la PI, avec conformité RGPD & règlement IA de l'UE et analytics dès le premier jour.",
+      "seoTitle": "Développement de MVP : un MVP en ligne en 6 à 10 semaines | InnoviaBurst",
+      "seoDescription": "Développement de MVP à périmètre fixe pour startups et PME. Un produit en ligne en 6 à 10 semaines. Vous possédez le code et la PI, et il est conçu en tenant compte du RGPD et du règlement européen sur l'IA.",
       "subheading": "Développement de MVP pour startups & PME européennes",
       "summaryFacts": [
         "Vous possédez le code et la PI",
-        "Prêt RGPD & règlement IA de l'UE dès le départ"
-      ]
+        "RGPD dès la conception"
+      ],
+      "h1Pre": "Lancez votre MVP en 6 à 10 semaines, avec ",
+      "h1Accent": "la protection des données intégrée",
+      "h1Post": "."
     },
     "ai-ops-sprint": {
-      "subheading": "Automatisation de workflows & copilotes IA pour les équipes ops UK et UE",
+      "subheading": "Automatisation de workflows & copilotes IA pour les équipes opérations",
       "summaryFacts": [
         "Un workflow en production dans vos outils existants",
-        "Prêt RGPD & règlement IA de l'UE dès le départ"
+        "RGPD dès la conception"
+      ],
+      "seoTitle": "Sprint d'automatisation : un workflow automatisé en 10 jours | InnoviaBurst",
+      "seoDescription": "Automatisation de workflows et copilotes IA à périmètre fixe pour les équipes opérations. Une automatisation en production dans vos outils en 10 jours ouvrés, conçue en tenant compte du RGPD et du règlement européen sur l'IA.",
+      "faq": [
+        {
+          "q": "Qu'est-ce qui compte comme « un workflow » ?",
+          "a": "Un seul déclencheur d'automatisation, avec jusqu'à 8 étapes. Les workflows complexes à plusieurs branches relèvent plutôt de l'offre Automation Build."
+        },
+        {
+          "q": "Puis-je avoir à la fois l'automatisation et le copilote ?",
+          "a": "Le sprint couvre l'un OU l'autre. Pour les deux, nous cadrons un projet combiné."
+        },
+        {
+          "q": "Et si nous avons besoin de changements après la livraison ?",
+          "a": "30 jours de corrections de bugs sont inclus. Les changements supplémentaires sont cadrés dans un sprint suivant."
+        },
+        {
+          "q": "Travaillez-vous avec nos outils existants ?",
+          "a": "Oui, nous nous intégrons à la plupart des outils métier courants. Nous confirmons la compatibilité lors de l'appel de cadrage."
+        },
+        {
+          "q": "Quel est le retour sur investissement habituel ?",
+          "a": "Cela dépend du workflow. Lors de l'appel de cadrage, nous estimons les heures que l'automatisation devrait faire gagner, puis nous mesurons avant et après la livraison pour que vous puissiez vérifier."
+        },
+        {
+          "q": "Comment traitez-vous nos données ?",
+          "a": "Nous appliquons le principe du moindre privilège et signons un NDA et un DPA sur demande. Voir notre page Confiance pour le détail."
+        }
       ]
     },
     "automation-build": {
-      "subheading": "Automatisation de workflows production-ready pour PME UK & UE",
+      "subheading": "Automatisation de workflows de niveau production pour les équipes en croissance",
       "summaryFacts": [
         "Connecte 3 à 5 de vos outils existants",
-        "Prêt RGPD & règlement IA de l'UE dès le départ"
-      ]
-    }
-  },
-  "work": {
-    "title": "Nos Réalisations",
-    "subtitle": "Projets d'automatisation réels avec résultats mesurables.",
-    "requestBreakdown": "Demander le détail",
-    "viewCaseStudy": "Voir l'étude de cas",
-    "pilotLabel": "Étude de cas pilote",
-    "founderCredibility": {
-      "title": "Conçu par des Ingénieurs",
-      "point1": "5+ ans en delivery logiciel & automatisation",
-      "point2": "Expertise technique approfondie en IA/ML",
-      "point3": "Processus de livraison éprouvé avec clients UK/EU"
+        "RGPD dès la conception"
+      ],
+      "seoTitle": "Automation Build : automatisation de workflows en production | InnoviaBurst",
+      "seoDescription": "Une automatisation de niveau production qui relie 3 à 5 de vos outils, avec validations, supervision et gestion des erreurs. Périmètre fixe, livrée en 4 à 6 semaines, conçue en tenant compte du RGPD et du règlement européen sur l'IA."
     }
   },
   "trust": {
     "title": "Confiance &",
     "titleHighlight": "Conformité",
     "subtitle": "Sécurité et conformité ne sont pas des options, elles sont intégrées dès le départ.",
-    "downloadPack": "Télécharger le Pack Confiance (PDF)",
+    "requestPack": "Demander le Trust Pack",
     "viewPage": "Voir la page Confiance & Conformité",
     "viewPolicy": "Voir la politique complète",
     "disclaimer": "Ceci n'est pas un avis juridique. Pour toute question de conformité, consultez un professionnel qualifié.",
@@ -546,8 +573,8 @@
         "description": "Processus de réponse aux incidents documenté. Notification client pour tout événement affectant vos données."
       },
       "dpa": {
-        "title": "DPA disponible",
-        "description": "Accord de traitement des données compatible UK/EU disponible pour les engagements de sous-traitance."
+        "title": "DPA sur demande",
+        "description": "Accord de traitement des données (DPA) disponible sur demande pour les missions de sous-traitance."
       },
       "ai": {
         "title": "Transparence IA",
@@ -559,7 +586,7 @@
     "title": "Prêt à automatiser",
     "titleHighlight": "ce mois-ci",
     "subtitle": "Parlez-nous de votre défi. Nous vous répondons avec un périmètre clair sous 48 heures.",
-    "responseTime": "Nous répondons sous 24h (jours ouvrés UK)",
+    "responseTime": "Nous répondons sous 48 heures",
     "primaryCta": "Obtenez un périmètre fixe en 48h",
     "emailCta": "Nous écrire directement",
     "bookCall": "Réserver un appel",
@@ -567,31 +594,27 @@
     "formTitle": "Ou parlez-nous de votre projet"
   },
   "footer": {
-    "tagline": "IA & automatisation livrées en semaines. Focus UK/EU, conformité intégrée.",
-    "blurb": "IA, automatisation & MVP pour les PME du UK et de l'UE.",
-    "description": "IA & automatisation livrées en semaines. Pensé pour les équipes UK/EU avec gouvernance et clarté dès le départ.",
-    "remoteFirst": "Full remote • Clients UK/EU",
-    "compliance": {
-      "label": "Posture de conformité",
-      "gdpr": "RGPD UK & UE",
-      "aiAct": "Prêt règlement IA de l'UE",
-      "cyberEssentials": "Cyber Essentials",
-      "inProgress": "en cours"
-    },
     "booking": {
-      "headline": "Vous préférez en parler ?",
-      "description": "15 minutes, sans argumentaire. Présentez un workflow et nous vous dirons si l'automatiser en vaut la peine.",
       "cta": "Réserver un appel (15 min)"
     },
-    "company": "Entreprise",
-    "resources": "Ressources",
+    "closing": {
+      "kicker": "Suivant",
+      "label": "Démarrer un projet",
+      "title": "Que construit-on ensemble",
+      "mark": " ?",
+      "cta": "Démarrer un projet"
+    },
+    "positioning": "Conçu à Tunis pour des équipes en Europe et en Afrique.",
+    "location": "Tunis · Monde entier",
+    "studio": "Studio",
+    "services": "Services",
     "legal": "Légal",
     "cookieSettings": "Paramètres cookies",
     "links": {
       "offers": "Offres",
-      "solutions": "Solutions",
       "industries": "Secteurs",
       "work": "Réalisations",
+      "sabboura": "Étude de cas Sabboura",
       "automations": "Automatisations",
       "trust": "Confiance & Conformité",
       "subprocessors": "Sous-traitants",
@@ -600,7 +623,10 @@
       "privacy": "Politique de confidentialité",
       "cookies": "Politique cookies",
       "terms": "Conditions d'utilisation",
-      "accessibility": "Accessibilité"
+      "accessibility": "Accessibilité",
+      "mvp": "Développement MVP",
+      "training": "Formation des équipes",
+      "about": "À propos"
     },
     "social": {
       "email": "Nous écrire",
@@ -608,15 +634,16 @@
       "instagram": "Instagram"
     },
     "bottom": {
-      "copyright": "© {{year}} InnoviaBurst. Tous droits réservés.",
-      "privacyNote": "Focus UK/EU, infos confidentialité & sécurité disponibles dans Confiance & Conformité."
+      "copyright": "© {{year}} InnoviaBurst. Tous droits réservés."
     },
-    "complianceNote": "Conçu avec un focus sur la conformité RGPD UK & EU."
+    "companyNo": "Matricule fiscal",
+    "registeredOffice": "Siège social",
+    "alsoAt": "Également à"
   },
   "solutions": {
     "title": "Top",
     "titleHighlight": "Workflows",
-    "subtitle": "Patterns d'automatisation éprouvés avec un ROI mesurable.",
+    "subtitle": "Des schémas d'automatisation courants que nous construisons.",
     "whatItFixes": "Ce que ça résout",
     "typicalTools": "Outils typiques",
     "exampleKpi": "Exemple de KPI",
@@ -638,10 +665,10 @@
     },
     "items": {
       "leadToMeeting": {
-        "title": "Lead-to-Meeting en 60 secondes",
+        "title": "Routage lead vers rendez-vous",
         "fixes": "Les leads chauds restent non assignés, les relances tardent, et les prospects se refroidissent.",
         "tools": "HubSpot, Slack, Calendly, Webhook",
-        "kpi": "Temps de réponse : heures → minutes"
+        "kpi": "Réponse plus rapide aux nouveaux leads"
       },
       "demoQualification": {
         "title": "Qualification & routage des demandes de démo",
@@ -653,7 +680,7 @@
         "title": "Triage IA Support + brouillon de réponse",
         "fixes": "Tickets répétitifs et routage manuel ralentissent l'équipe et cassent les SLAs.",
         "tools": "Zendesk, Slack, OpenAI, Notion",
-        "kpi": "30-60% plus rapide en première réponse"
+        "kpi": "Première réponse plus rapide"
       },
       "dunning": {
         "title": "Dunning intelligent + sync CRM",
@@ -665,13 +692,13 @@
         "title": "Handoff Ventes → Onboarding",
         "fixes": "Les étapes post-vente sont oubliées, retardant la valeur et augmentant le churn.",
         "tools": "HubSpot, Notion, Slack, Gmail",
-        "kpi": "Zéro oubli d'onboarding, activation plus rapide"
+        "kpi": "Moins d'oublis d'onboarding, activation plus rapide"
       },
       "knowledgeBase": {
         "title": "Constructeur de base de connaissances IA",
         "fixes": "Le savoir est dispersé, les réponses se répètent, et l'onboarding est lent.",
         "tools": "Notion, Zendesk, OpenAI, Slack",
-        "kpi": "50% de tickets répétitifs en moins"
+        "kpi": "Moins de tickets répétitifs"
       }
     }
   },
@@ -682,11 +709,11 @@
     "default": {
       "footer": {
         "headline": "Restez en avance",
-        "description": "Briefs et templates d'automatisation prêts pour les dirigeants. Sans bruit."
+        "description": "Notes et modèles d'automatisation, courts et utiles. Sans bruit."
       },
       "inline": {
         "headline": "Recevez nos playbooks + templates",
-        "description": "Rejoignez les responsables ops UK/EU pour des updates concises."
+        "description": "Des nouvelles concises sur l'automatisation pour les équipes opérations."
       },
       "library": {
         "headline": "Averti des nouveaux templates",
@@ -713,8 +740,8 @@
       "subscribing": "Abonnement..."
     },
     "success": {
-      "title": "Merci pour votre inscription !",
-      "description": "Consultez votre boîte mail pour confirmer votre abonnement.",
+      "title": "Merci, vous êtes inscrit.",
+      "description": "Nous écrivons seulement quand nous avons quelque chose d'utile à partager.",
       "subscribeAnother": "Ajouter un autre email"
     },
     "errors": {
@@ -728,16 +755,16 @@
   "automationsPage": {
     "title": "Bibliothèque",
     "titleHighlight": "d'Automatisations",
-    "subtitle": "Exemples de workflows que nous construisons pour les entreprises UK/EU. Chacun montre le délai, les outils et l'impact attendu.",
+    "subtitle": "Exemples de workflows que nous construisons. Chacun indique le délai, les outils et le type d'impact attendu.",
     "metaTitle": "Bibliothèque d'Automatisations | InnoviaBurst",
-    "metaDescription": "Parcourez 10+ exemples d'automatisations pour les équipes Sales, Ops, Support, Finance et Knowledge. Voir workflows, outils, délais et impacts KPI.",
+    "metaDescription": "Parcourez 10 exemples d'automatisations pour les équipes Sales, Ops, Support, Finance et Knowledge. Workflows, outils et délais.",
     "backToHome": "Retour à l'accueil",
     "searchPlaceholder": "Rechercher des automatisations...",
     "sort": "Trier",
     "sortOptions": {
-      "impact": "Meilleur ROI",
+      "impact": "Plus fort impact",
       "fastest": "Livraison la plus rapide",
-      "popular": "Plus demandées",
+      "popular": "Recommandés",
       "newest": "Plus récentes"
     },
     "filters": "Filtres",
@@ -799,7 +826,7 @@
     },
     "items": {
       "leadToMeeting": {
-        "title": "Lead vers RDV en 60 secondes",
+        "title": "Routage lead vers rendez-vous",
         "outcome": "Routez les leads instantanément + réservez des RDV plus vite",
         "problem": "Les leads restent non assignés, les suivis sont lents et les prospects chauds abandonnent avant qu'un commercial ne réponde.",
         "steps": [
@@ -811,7 +838,7 @@
           "Envoi du lien de réservation + email de suivi intelligent",
           "Démarrage du timer SLA + création de tâche de suivi"
         ],
-        "kpi": "EXEMPLE : temps de réponse réduit de plusieurs heures à quelques minutes"
+        "kpi": "EXEMPLE : réponse plus rapide aux nouveaux leads"
       },
       "aiSupportTriage": {
         "title": "Triage Support IA + Brouillon de réponse",
@@ -825,7 +852,7 @@
           "Publication du résumé dans Slack + demande d'approbation pour les cas à risque",
           "Démarrage du suivi SLA + escalade si dépassé"
         ],
-        "kpi": "EXEMPLE : première réponse 30-60% plus rapide"
+        "kpi": "EXEMPLE : première réponse plus rapide sur les tickets courants"
       },
       "stripeDunning": {
         "title": "Paiement Stripe échoué → Relance intelligente + MAJ CRM",
@@ -869,7 +896,7 @@
           "Mise à jour du statut CRM + date de prochaine action",
           "Génération du rapport financier hebdomadaire"
         ],
-        "kpi": "EXEMPLE : économie de 3-8 h/semaine et réduction des factures en retard"
+        "kpi": "EXEMPLE : moins de factures en retard et moins de relances manuelles"
       },
       "recruitmentPipeline": {
         "title": "Automatisation Pipeline de Recrutement",
@@ -928,7 +955,7 @@
           "Création de tâches de suivi pour les principaux blocages",
           "Archivage du rapport pour piste d'audit"
         ],
-        "kpi": "EXEMPLE : économie de 2-6 h/semaine de temps de reporting"
+        "kpi": "EXEMPLE : reporting hebdomadaire compilé sans travail manuel"
       },
       "aiKnowledgeBase": {
         "title": "Builder de Base de Connaissances IA (Tickets/Docs → Suggestions FAQ)",
@@ -949,70 +976,45 @@
   "comingSoon": {
     "seo": {
       "title": "Bientôt disponible | InnoviaBurst",
-      "description": "Nous construisons cette page pour vous aider à choisir la bonne automatisation plus rapidement."
+      "description": "Cette page n'est pas encore prête."
     },
     "skipLink": "Aller au contenu principal",
-    "badge": "InnoviaBurst, Livraison hebdomadaire",
-    "headline": "Cette page est",
-    "headlineHighlight": "bientôt disponible",
-    "subheadline": "Nous construisons cette section pour vous aider à choisir le bon workflow plus vite. En attendant, découvrez ce que nous pouvons déjà livrer.",
-    "primaryCta": "Réserver un appel",
-    "secondaryCta": "Voir les automatisations",
-    "visual": {
-      "title": "Quelque chose d'ambitieux est en cours",
-      "subtitle": "Revenez bientôt"
-    },
-    "features": {
-      "title": "Ce que vous y trouverez",
-      "subtitle": "Nous concevons cette page pour simplifier vos décisions d'automatisation.",
-      "clearOptions": {
-        "title": "Options claires",
-        "description": "Présélection par taille d'équipe, outils et urgence pour trouver ce qui vous convient."
-      },
-      "realExamples": {
-        "title": "Exemples concrets",
-        "description": "Workflows avec étapes + impact attendu, sans approximation."
-      },
-      "fastScoping": {
-        "title": "Cadrage rapide",
-        "description": "Nous confirmons le périmètre en 48h, livraison en semaines pas en mois."
-      }
-    },
-    "cta": {
-      "title": "Vous le voulez plus tôt ?",
-      "subtitle": "Dites-nous ce que vous cherchez à automatiser et nous prioriserons les bons workflows.",
-      "primaryLabel": "Réserver un appel",
-      "secondaryLabel": "Voir les automatisations"
+    "state": {
+      "eyebrow": "En cours",
+      "title": "Cette page n'est pas encore prête",
+      "description": "Nous la préparons encore. En attendant, parcourez ce qui est déjà en ligne.",
+      "backCta": "Retour à l'accueil",
+      "bookCta": "Réserver un appel (15 min)"
     }
   },
   "trustPage": {
     "seo": {
       "title": "Confiance & Conformité | InnoviaBurst",
-      "description": "Comment InnoviaBurst protège vos données : Trust Pack, DPA, sous-traitants, SCCs/Avenant UK, rétention, gestion des incidents et supervision IA pour les clients UK/EU."
+      "description": "Comment InnoviaBurst protège vos données : Trust Pack, DPA et liste des sous-traitants sur demande, clauses contractuelles types, conservation, gestion des incidents et supervision de l'IA."
     },
     "backToHome": "Retour à l'accueil",
-    "badge": "Focus UK/EU",
+    "badge": "Europe et Afrique",
     "title": "Confiance &",
     "titleHighlight": "Conformité",
     "subtitle": "Comment nous protégeons vos données et livrons en toute confiance, en langage clair, sans jargon juridique.",
     "trustPackAvailable": "Nous pouvons partager un Trust Pack (PDF), DPA et liste de sous-traitants sur demande.",
     "primaryCta": "Réserver un appel",
-    "downloadTrustPack": "Télécharger le Trust Pack (PDF)",
+    "requestTrustPack": "Demander le Trust Pack",
     "requestDpa": "Demander DPA / Questionnaire sécurité",
     "heroTags": [
-      "DPA disponible",
+      "DPA sur demande",
       "Sous-traitants",
       "Rétention",
       "Gestion des incidents",
-      "SCCs + Avenant UK",
+      "CCT si nécessaire",
       "Supervision IA"
     ],
     "trustPackHighlights": {
       "title": "Points clés du Trust Pack",
       "items": [
-        "DPA disponible pour les engagements de sous-traitance",
-        "Liste des sous-traitants et notifications de changement",
-        "SCCs EU + Avenant UK le cas échéant",
+        "DPA sur demande pour les missions de sous-traitance",
+        "Liste des sous-traitants sur demande, avec notification des changements",
+        "Clauses contractuelles types de l'UE lorsque nécessaire",
         "Rétention et suppression à la fin du projet sauf accord contraire",
         "Transparence IA avec supervision humaine"
       ]
@@ -1030,22 +1032,22 @@
     },
     "trustPack": {
       "title": "Trust Pack en bref",
-      "subtitle": "Aperçu rapide des essentiels que les acheteurs demandent dans les 10 premières secondes.",
+      "subtitle": "Un aperçu rapide des points que les acheteurs demandent le plus souvent.",
       "items": {
         "dpa": {
-          "title": "DPA disponible",
-          "subtitle": "Nous signons un DPA conforme RGPD UK pour les travaux de sous-traitance.",
+          "title": "DPA sur demande",
+          "subtitle": "Nous signons un accord de traitement des données (DPA) sur demande.",
           "detail": "Disponible sur demande lors de l'onboarding."
         },
         "subprocessors": {
           "title": "Transparence sous-traitants",
           "subtitle": "Nous divulguons les outils pouvant traiter des données et notifions les changements importants.",
-          "detail": "Liste des sous-traitants disponible."
+          "detail": "Liste des sous-traitants disponible sur demande."
         },
         "transfers": {
           "title": "Transferts internationaux sécurisés",
-          "subtitle": "SCCs EU + Avenant UK le cas échéant.",
-          "detail": "Répond aux exigences des acheteurs EU/UK."
+          "subtitle": "Clauses contractuelles types de l'UE lorsque nécessaire.",
+          "detail": "Convenu avec vous dans le DPA."
         },
         "retention": {
           "title": "Rétention & suppression",
@@ -1055,7 +1057,7 @@
         "incident": {
           "title": "Gestion des incidents",
           "subtitle": "Processus documenté de gestion des incidents et notification client.",
-          "detail": "Préparation à la notification de violation."
+          "detail": "Processus communiqué sur demande."
         },
         "ai": {
           "title": "Transparence IA",
@@ -1066,7 +1068,7 @@
     },
     "security": {
       "title": "Posture sécurité",
-      "subtitle": "Nous appliquons des contrôles de sécurité pratiques alignés sur les standards UK/EU :",
+      "subtitle": "Nous appliquons des contrôles de sécurité concrets sur chaque projet :",
       "items": {
         "leastPrivilege": {
           "title": "Accès au moindre privilège",
@@ -1141,7 +1143,7 @@
       "title": "Transferts internationaux",
       "subtitle": "Pour les transferts transfrontaliers, nous utilisons des garanties standard modernes :",
       "sccs": "Clauses Contractuelles Types UE (Décision (UE) 2021/914)",
-      "ukAddendum": "Avenant UK pour les scénarios RGPD UK",
+      "ukAddendum": "Avenant britannique, lorsque le droit britannique s'applique à vous",
       "note": "Nous alignerons les garanties de transfert avec votre contexte contractuel et réglementaire."
     },
     "ai": {
@@ -1182,13 +1184,14 @@
   "resourcesPage": {
     "seo": {
       "title": "Ressources, Guides, Modèles & Checklists | InnoviaBurst",
-      "description": "Guides pratiques, modèles et checklists pour les équipes UK/EU automatisant leurs opérations et déployant l'IA de manière responsable."
+      "description": "Guides pratiques, modèles et check-lists pour les équipes qui automatisent leurs opérations et déploient l'IA de façon responsable. Envoyés par e-mail sur demande."
     },
     "hero": {
       "backToHome": "Retour à l'accueil",
-      "title": "Ressources pour les",
-      "titleHighlight": "équipes UK/EU",
-      "subtitle": "Guides pratiques, modèles et checklists pour les opérations, l'IA et la conformité, conçus pour les équipes qui doivent livrer, pas étudier."
+      "title": "Ressources pour",
+      "titleHighlight": "votre équipe",
+      "subtitle": "Guides pratiques, modèles et checklists pour les opérations, l'IA et la conformité, conçus pour les équipes qui doivent livrer, pas étudier.",
+      "onRequest": "Les modèles et check-lists sont envoyés sur demande."
     },
     "whatYouFind": {
       "title": "Ce que vous trouverez",
@@ -1206,11 +1209,11 @@
       },
       "examples": {
         "title": "Exemples",
-        "description": "Automatisations réelles"
+        "description": "Exemples d'automatisations"
       }
     },
     "featured": {
-      "title": "À la une ce mois-ci",
+      "title": "Commencez par celle-ci",
       "badge": "À la une"
     },
     "categories": {
@@ -1227,15 +1230,14 @@
       "resultsCount": "{{count}} ressources trouvées",
       "sortLabel": "Trier",
       "sortFeatured": "À la une",
-      "sortNewest": "Plus récent",
       "sortUseful": "Plus utile"
     },
     "startHere": {
       "title": "Commencez ici (recommandé)"
     },
     "resourceCard": {
-      "updated": "Mis à jour",
-      "featured": "À la une"
+      "featured": "À la une",
+      "requestByEmail": "Demander par e-mail"
     },
     "empty": {
       "title": "Aucune ressource ne correspond à vos filtres.",
@@ -1243,15 +1245,15 @@
     },
     "customRequest": {
       "title": "Besoin de quelque chose de spécifique ?",
-      "subtitle": "Nous créons des guides et évaluations sur mesure pour les clients entreprise.",
+      "subtitle": "Nous pouvons préparer un guide ou une évaluation pour votre équipe, sur demande.",
       "cta": "Demander une ressource personnalisée"
     },
     "newsletter": {
-      "title": "Recevez modèles + guides chaque mois",
-      "subtitle": "Nouvelles ressources dans votre boîte mail, outils pratiques pour les équipes ops UK/EU.",
+      "title": "Recevez les nouveaux modèles et guides",
+      "subtitle": "Les nouvelles ressources par e-mail, dès leur publication.",
       "benefits": [
-        "Nouveaux guides + modèles (mensuel)",
-        "Opportunités d'automatisation pour ops UK/EU",
+        "Nouveaux guides et modèles",
+        "Idées d'automatisation pour les équipes opérations",
         "Notes sécurité & confidentialité (langage simple)"
       ],
       "emailLabel": "Email professionnel",
@@ -1266,7 +1268,7 @@
       "successReset": "Inscrire une autre adresse",
       "trustLine": "Pas de spam. Désabonnement à tout moment.",
       "privacyLink": "Politique de confidentialité",
-      "mobileTitle": "Recevez les modèles chaque mois",
+      "mobileTitle": "Recevez les nouveaux modèles",
       "mobileSuccessTitle": "Vous êtes inscrit !",
       "mobileSuccessSubtitle": "Nouvelles ressources → votre boîte mail.",
       "mobilePrivacy": "Confidentialité",
@@ -1281,73 +1283,59 @@
     "resources": {
       "roiCalculator": {
         "title": "Outil d'évaluation du ROI d'automatisation",
-        "description": "Quantifiez les économies grâce aux automatisations en utilisant le temps, le volume et les erreurs, conçu pour les PME UK/EU.",
-        "ctaLabel": "Calculer le ROI"
+        "description": "Quantifiez les économies liées aux automatisations à partir du temps, du volume et des erreurs."
       },
       "aiChecklist": {
         "title": "Checklist de déploiement Copilote IA",
-        "description": "Une checklist pratique du pilote au monitoring, préparation des données, tests, gouvernance et lancement.",
-        "ctaLabel": "Obtenir la checklist"
+        "description": "Une checklist pratique du pilote au monitoring, préparation des données, tests, gouvernance et lancement."
       },
       "hubspotHygiene": {
         "title": "Checklist qualité données HubSpot",
-        "description": "Tâches mensuelles d'hygiène CRM (déduplication, standardisation, validation) pour que vos automatisations + entrées IA restent fiables.",
-        "ctaLabel": "Obtenir la checklist"
+        "description": "Tâches mensuelles d'hygiène CRM (déduplication, standardisation, validation) pour que vos automatisations + entrées IA restent fiables."
       },
       "complianceRoadmap": {
-        "title": "Feuille de route conformité IA UK/EU",
-        "description": "Feuille de route en langage simple pour les décisions RGPD + conformité IA, ce qu'il faut vérifier avant de livrer des fonctionnalités IA.",
-        "ctaLabel": "Ouvrir la feuille de route"
+        "title": "Feuille de route conformité RGPD et règlement IA",
+        "description": "Feuille de route en langage simple pour les décisions RGPD + conformité IA, ce qu'il faut vérifier avant de livrer des fonctionnalités IA."
       },
       "apiPlaybook": {
         "title": "Guide de fiabilité des intégrations API",
-        "description": "Patterns pour intégrations Zapier/Make/API avec monitoring, retries et gestion pratique des erreurs.",
-        "ctaLabel": "Ouvrir le guide"
+        "description": "Patterns pour intégrations Zapier/Make/API avec monitoring, retries et gestion pratique des erreurs."
       },
       "ragGuide": {
         "title": "Guide d'implémentation RAG KB",
-        "description": "Comment construire un assistant base de connaissances vraiment utile, préparation des données, structure, gouvernance, déploiement.",
-        "ctaLabel": "Ouvrir le guide"
+        "description": "Comment construire un assistant base de connaissances vraiment utile, préparation des données, structure, gouvernance, déploiement."
       },
       "workflowAudit": {
         "title": "Modèle d'audit d'efficacité des workflows",
-        "description": "Évaluez vos workflows pour identifier les opportunités d'automatisation à fort impact, inclut une matrice de priorisation.",
-        "ctaLabel": "Obtenir le modèle"
+        "description": "Évaluez vos workflows pour identifier les opportunités d'automatisation à fort impact, inclut une matrice de priorisation."
       },
       "dpaReference": {
         "title": "Référence DPA + traitement données IA",
-        "description": "Référence rapide pour les DPA + attentes de traitement données IA (sous-traitants, rétention, incidents, transparence).",
-        "ctaLabel": "Ouvrir la référence"
+        "description": "Référence rapide pour les DPA + attentes de traitement données IA (sous-traitants, rétention, incidents, transparence)."
       },
       "euAiAct": {
         "title": "Checklist de préparation EU AI Act",
-        "description": "Checklist rapide pour vérifier vos fonctionnalités IA par rapport aux obligations EU AI Act avant le déploiement.",
-        "ctaLabel": "Télécharger la checklist"
+        "description": "Checklist rapide pour vérifier vos fonctionnalités IA par rapport aux obligations EU AI Act avant le déploiement."
       },
       "icoFairness": {
-        "title": "Modèle d'audit équité IA UK ICO",
-        "description": "Un modèle structuré pour évaluer les risques d'équité et de biais dans les décisions assistées par IA (conforme UK GDPR).",
-        "ctaLabel": "Obtenir le modèle"
+        "title": "Modèle d'audit d'équité IA",
+        "description": "Un modèle structuré pour évaluer les risques d'équité et de biais dans les décisions assistées par IA (aligné RGPD)."
       },
       "vendorSecurity": {
         "title": "Questionnaire d'évaluation sécurité fournisseurs",
-        "description": "Checklist légère style DDQ pour évaluer les fournisseurs IA/automatisation : sous-traitants, rétention, incidents, contrôles d'accès.",
-        "ctaLabel": "Obtenir le questionnaire"
+        "description": "Checklist légère style DDQ pour évaluer les fournisseurs IA/automatisation : sous-traitants, rétention, incidents, contrôles d'accès."
       },
       "monitoringPlaybook": {
         "title": "Guide monitoring & retry d'automatisation (Zapier/Make)",
-        "description": "Guide pratique pour la fiabilité : logging, stratégie de retry, résilience webhook et alertes d'échec.",
-        "ctaLabel": "Ouvrir le guide"
+        "description": "Guide pratique pour la fiabilité : logging, stratégie de retry, résilience webhook et alertes d'échec."
       },
       "revopsScorecard": {
         "title": "Scorecard hygiène CRM RevOps (HubSpot)",
-        "description": "Évaluez la qualité de vos données CRM en quelques minutes et obtenez un plan d'amélioration clair pour des automatisations + rapports fiables.",
-        "ctaLabel": "Obtenir le scorecard"
+        "description": "Évaluez la qualité de vos données CRM en quelques minutes et obtenez un plan d'amélioration clair pour des automatisations + rapports fiables."
       },
       "businessCase": {
         "title": "Modèle de business case IA",
-        "description": "Modèle simple pour construire un cas ROI interne : temps économisé, erreurs réduites, retour sur investissement et hypothèses de déploiement.",
-        "ctaLabel": "Obtenir le modèle"
+        "description": "Modèle simple pour construire un cas ROI interne : temps économisé, erreurs réduites, retour sur investissement et hypothèses de déploiement."
       }
     },
     "types": {
@@ -1418,8 +1406,6 @@
     },
     "proof": {
       "logosLabel": "Conçu pour les équipes qui lancent leur premier produit",
-      "logoPlaceholder": "Votre logo",
-      "note": "Emplacement réservé, vrais logos & chiffres ajoutés avant le lancement de la campagne",
       "stats": [
         { "value": "90 jours", "label": "de support correctifs inclus" },
         { "value": "5-8", "label": "écrans clés, cadrés avec vous" },
@@ -1460,7 +1446,7 @@
     },
     "risk": {
       "eyebrow": "Une façon sûre de démarrer",
-      "title": "Le risque est pour nous, pas pour vous",
+      "title": "Vous voyez le périmètre et le prix avant de vous engager",
       "items": [
         { "title": "Cadrage gratuit 48 h", "body": "Voyez exactement ce que nous construirions et à quel prix, avant d'engager le moindre euro." },
         { "title": "Périmètre & prix fixes", "body": "Convenus par écrit à l'avance. Pas de taux horaire, pas de facture surprise." },
@@ -1474,14 +1460,14 @@
         { "q": "Combien ça coûte ?", "a": "Chaque MVP est à périmètre et prix fixes, convenus lors de votre cadrage gratuit 48 h avant tout démarrage, pas de taux horaire, pas de surprise. Vous connaissez le prix exact avant de vous engager." },
         { "q": "Combien de temps ça prend ?", "a": "La plupart des MVP passent de l'idée au lancement en 6-10 semaines : découverte et design en semaines 1-2, cœur en 3-4, fonctionnalités et UI en 5-6, tests et sécurité en 7-8, puis recette et lancement en 9-10." },
         { "q": "Suis-je propriétaire du code et de la PI ?", "a": "Oui, à 100 %. Vous obtenez la pleine propriété et l'accès au code à la livraison. Aucun verrouillage, aucune licence à payer." },
-        { "q": "Et si le périmètre change ?", "a": "Nous prévoyons de la flexibilité. Les petits ajustements sont absorbés au fil de l'eau ; tout changement important est re-cadré en toute transparence, vous gardez la main sur le coût et le délai." }
+        { "q": "Et si le périmètre change ?", "a": "Le périmètre est fixe. Les nouvelles idées en cours de projet sont notées et chiffrées à part, vous gardez la maîtrise du coût et du délai." }
       ]
     },
     "details": {
       "title": "Les détails, hors périmètre & ce que nous attendons de vous",
       "notIncludedTitle": "Ce qui n'est pas inclus",
       "notIncluded": [
-        "Applications mobiles natives (nous construisons d'abord pour le web)",
+        "Les applications mobiles natives sont cadrées séparément",
         "Certifications de sécurité avancées",
         "Périmètre de fonctionnalités illimité",
         "Développement de fonctionnalités après le lancement"
@@ -1505,7 +1491,7 @@
       "secondary": "Réserver un appel"
     },
     "footer": {
-      "tagline": "Développement de MVP pour startups & PME UK/EU, périmètre fixe, vous possédez le code & la PI."
+      "tagline": "Développement de MVP pour startups et PME. Conçu à Tunis pour des équipes en Europe et en Afrique."
     },
     "preview": {
       "appName": "votremvp.app",
@@ -1527,16 +1513,12 @@
   },
   "seo": {
     "home": {
-      "title": "InnoviaBurst | IA & Automatisation pour PME UK/EU, Livré en semaines",
-      "description": "Nous aidons les PME UK/EU à automatiser leurs workflows, déployer des copilotes IA et lancer des MVP avec une livraison conforme. Livraison rapide, en semaines."
+      "title": "InnoviaBurst | Studio IA, produit et ingénierie à Tunis",
+      "description": "InnoviaBurst est un studio technologique indépendant basé à Tunis. Nous concevons et développons des plateformes web, des applications mobiles, des automatisations et des produits IA."
     },
     "industries": {
       "title": "Secteurs que nous servons | InnoviaBurst",
-      "description": "Expertise en automatisation pour les PME de services professionnels, le SaaS B2B et plus. Livraison axée UK/EU, soucieuse de la conformité."
-    },
-    "works": {
-      "title": "Nos réalisations, Études de cas | InnoviaBurst",
-      "description": "Des projets d'automatisation réels aux résultats mesurables. Découvrez comment nous aidons les entreprises UK/EU à gagner du temps et à passer à l'échelle."
+      "description": "Automatisation pour les services professionnels, le SaaS B2B et d'autres secteurs. Conçu à Tunis pour des équipes en Europe et en Afrique."
     },
     "lp": {
       "title": "Automatisation IA pour les PME européennes, conforme par conception | InnoviaBurst",
@@ -1544,7 +1526,7 @@
     },
     "lpMvp": {
       "title": "Créez votre MVP en 6-10 semaines, périmètre fixe, la PI est à vous | InnoviaBurst",
-      "description": "Développement de MVP pour startups & PME UK/EU. De l'idée à un MVP en ligne, prêt pour les investisseurs, en 6-10 semaines. Cadrage gratuit en 48 h, prix fixe, vous possédez le code & la PI, prêt RGPD & règlement IA de l'UE."
+      "description": "Développement de MVP pour startups et PME en Europe et en Afrique. De l'idée à un MVP en ligne en 6-10 semaines. Cadrage gratuit en 48 h, prix fixe, vous possédez le code et la PI."
     },
     "cookies": {
       "title": "Politique de cookies | InnoviaBurst",
@@ -1560,7 +1542,22 @@
     },
     "subprocessors": {
       "title": "Sous-traitants | InnoviaBurst",
-      "description": "Liste des sous-traitants tiers utilisés par InnoviaBurst pour la prestation de services. Transparence totale sur le traitement des données."
+      "description": "Prestataires tiers susceptibles de traiter des données personnelles lorsque vous utilisez le site InnoviaBurst. Les sous-traitants propres à un projet figurent dans le DPA de ce projet."
+    },
+    "training": {
+      "description": "Formations pratiques pour les équipes en Europe et en Afrique, sur quatre parcours : IA et copilotes, développement logiciel, automatisation et workflows, gouvernance de l'IA selon le règlement européen sur l'IA. Ateliers et cohortes, sur site ou à distance, en français ou en anglais.",
+      "title": "Formation IA, développement et automatisation pour les équipes | InnoviaBurst"
+    },
+    "services": {
+      "automation": {
+        "description": "Nous connectons les outils que votre équipe utilise déjà et automatisons les étapes manuelles et répétitives, avec journalisation, validations et gestion des erreurs. Périmètre fixe, RGPD dès la conception, livré en quelques semaines."
+      },
+      "mvp": {
+        "description": "Développement de MVP à périmètre fixe : d'une idée de produit à un MVP déployé et prêt pour la production en 6 à 10 semaines. Vous possédez le code et la PI, et il est conçu en tenant compte du RGPD et du règlement européen sur l'IA."
+      },
+      "training": {
+        "description": "Formations pratiques en IA, développement et automatisation, animées avec des partenaires de formation, de l'atelier d'une demi-journée à la cohorte de plusieurs semaines, gouvernance et conformité de l'IA comprises."
+      }
     }
   },
   "offerPage": {
@@ -1568,22 +1565,114 @@
       "bookCall": "Réserver un appel (15 min)",
       "founderRole": "Fondateur & CTO, InnoviaBurst",
       "billing": {
-        "bodyNoPrice": "Missions à prix fixe, facturées en EUR ou GBP, un acompte pour démarrer, puis des paiements par jalons."
+        "bodyNoPrice": "Missions à prix fixe, facturées en EUR ou GBP, un acompte pour démarrer, puis des paiements par jalons.",
+        "body": "Factures en EUR ou GBP. Paiement par virement bancaire ou Wise. Un acompte pour démarrer, puis des paiements par jalons."
       },
       "summary": {
         "label": "Résumé de l'offre",
         "title": "En bref",
         "note": "Sans engagement. Le périmètre et le prix sont convenus par écrit avant le début des travaux."
+      },
+      "links": {
+        "work": "Voir nos réalisations"
+      },
+      "successMetrics": "Ce que nous mesurons",
+      "successMetricsNote": "Mesuré avant et après la livraison, par écrit.",
+      "trustRow": {
+        "aiAct": "Règlement IA de l'UE pris en compte"
       }
     }
   },
-  "workPage": {
-    "comingSoon": {
-      "title": "Études de cas bientôt disponibles",
-      "body": "Nous rédigeons nos premiers projets. En attendant, réservez un appel, découvrez ce que nous automatisons, ou consultez notre gestion des données.",
-      "bookCall": "Réserver un appel de 15 min",
-      "browse": "Voir les automatisations",
-      "trust": "Consulter la page Confiance"
+  "industriesPage": {
+    "intro": "Des automatisations pensées pour les workflows, les outils et les exigences de conformité de votre secteur. Conçu à Tunis pour des équipes en Europe et en Afrique.",
+    "kpisHeading": "Ce que nous mesurons",
+    "kpisNote": "Mesuré avant et après la livraison, par écrit."
+  },
+  "cookiesPage": {
+    "lastUpdated": "Dernière mise à jour : décembre 2026",
+    "sections": {
+      "howWeUse": {
+        "necessary": {
+          "body": "Ils sont indispensables au fonctionnement du site, par exemple pour mémoriser votre choix en matière de cookies. Le site ne peut pas fonctionner correctement sans eux.",
+          "sessionLabel": "Langue et thème :",
+          "sessionDesc": "Mémorisent la langue et le thème clair ou sombre que vous avez choisis"
+        },
+        "marketing": {
+          "body": "Nous utilisons le Meta Pixel pour mesurer nos campagnes publicitaires. Il n'est chargé qu'après votre accord pour les cookies marketing, jamais avant."
+        }
+      },
+      "pecr": {
+        "title": "Consentement",
+        "body": "Nous ne déposons des cookies non essentiels qu'après avoir obtenu votre consentement, et nous expliquons le rôle de chaque catégorie. Vous pouvez retirer votre consentement à tout moment via les Paramètres cookies en pied de page."
+      }
+    }
+  },
+  "privacyPage": {
+    "lastUpdated": "Dernière mise à jour : décembre 2026",
+    "sections": {
+      "whoWeAre": {
+        "body": "InnoviaBurst SUARL (« nous ») est une société immatriculée en Tunisie (matricule fiscal 1985775/A/M/000), dont le siège social est situé Rue Habib Thameur, Résidence Haj Dahman, Étage 1, Jendouba Sud 8100, Tunisie. Nous sommes responsable du traitement des données personnelles collectées via ce site et nos services."
+      },
+      "yourRights": {
+        "intro": "En vertu du RGPD et du RGPD britannique, lorsqu'ils s'appliquent à vous, vous avez le droit de :"
+      },
+      "transfers": {
+        "body": "InnoviaBurst est établie en Tunisie. Vos données sont traitées en Tunisie et dans l'Union européenne. Lorsqu'un transfert l'exige, nous utilisons des garanties appropriées telles que les clauses contractuelles types."
+      }
+    }
+  },
+  "termsPage": {
+    "lastUpdated": "Dernière mise à jour : décembre 2026",
+    "sections": {
+      "aboutUs": {
+        "body": "InnoviaBurst SUARL est une société immatriculée en Tunisie (matricule fiscal 1985775/A/M/000). Siège social : Rue Habib Thameur, Résidence Haj Dahman, Étage 1, Jendouba Sud 8100, Tunisie."
+      }
+    }
+  },
+  "subprocessorsPage": {
+    "intro": "Ces prestataires tiers peuvent traiter des données personnelles lorsque vous utilisez ce site. Nous choisissons des prestataires offrant des engagements appropriés en matière de sécurité et de protection des données.",
+    "vendors": {
+      "emailjs": {
+        "purpose": "Achemine les messages que vous envoyez via nos formulaires",
+        "dataCategories": "Nom, e-mail, entreprise et message saisi",
+        "location": "Hors de Tunisie (infrastructure du prestataire)",
+        "notes": "Utilisé par tous les formulaires de ce site"
+      },
+      "metaPixel": {
+        "purpose": "Mesure nos campagnes publicitaires",
+        "dataCategories": "Pages vues, identifiants du navigateur et de l'appareil",
+        "location": "Union européenne et États-Unis",
+        "notes": "Chargé uniquement si vous acceptez les cookies marketing"
+      }
+    },
+    "projectNote": "Les sous-traitants propres à un projet figurent dans le DPA de ce projet.",
+    "updates": {
+      "body": "Nous informons nos clients de tout changement important de cette liste avec un préavis raisonnable. Dernière mise à jour : décembre 2026."
+    },
+    "fullList": {
+      "title": "Liste par projet sur demande",
+      "body": "Pour la liste des sous-traitants de votre projet, ou pour un questionnaire de due diligence, contactez-nous.",
+      "cta": "Demander la liste"
+    }
+  },
+  "notFound": {
+    "seo": {
+      "title": "Page introuvable | InnoviaBurst",
+      "description": "La page que vous cherchez n'existe pas ou a été déplacée."
+    },
+    "title": "Page introuvable",
+    "description": "La page que vous cherchez n'existe pas ou a été déplacée. Reprenons depuis le bon endroit.",
+    "popularPages": "Pages utiles",
+    "home": "Accueil"
+  },
+  "about": {
+    "seo": {
+      "title": "À propos d'InnoviaBurst | Studio IA, produit et ingénierie à Tunis",
+      "description": "InnoviaBurst est un studio technologique indépendant basé à Tunis, fondé en 2023. Nous concevons et développons des plateformes web, des applications mobiles, des automatisations et des produits IA pour des équipes en Europe et en Afrique."
+    },
+    "hero": {
+      "title": "Un studio à Tunis pour des équipes en Europe et en Afrique",
+      "lede": "InnoviaBurst est un studio technologique indépendant basé à Tunis. Nous concevons et développons des plateformes web, des applications mobiles, des automatisations et des produits IA. Périmètre fixe, livraison en quelques semaines, avec une piste d'audit complète."
     }
   }
 }

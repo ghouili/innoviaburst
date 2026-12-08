@@ -51,7 +51,7 @@ export default function ComingSoonPage() {
 
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="min-h-screen pt-20">
+      <main id="main-content" className="page-main min-h-screen">
         <ComingSoon onBookCall={() => setBookingOpen(true)} worksHref={onWorksIndex ? null : "/works"} />
       </main>
 

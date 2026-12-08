@@ -11,7 +11,7 @@
  */
 export interface OrgFacts {
   name: string;
-  /** Registered legal name, e.g. "InnoviaBurst" or "Acme Ltd". */
+  /** Registered legal name, e.g. "InnoviaBurst SUARL" or "Acme Ltd". */
   legalName: string | null;
   /** ISO 8601 — a year ("2023") or year-month ("2023-06") is fine. */
   foundingDate: string | null;
@@ -50,12 +50,12 @@ export interface OrgFacts {
 
 export const ORG_FACTS: OrgFacts = {
   name: "InnoviaBurst",
-  legalName: "InnoviaBurst",
+  legalName: "InnoviaBurst SUARL",
   foundingDate: "2023",
   founder: {
     name: "Walid Ghouili",
     jobTitle: "Founder & CTO",
-    sameAs: [], // No public founder profile supplied yet.
+    sameAs: ["https://www.linkedin.com/in/walid-ghouili-b485b01b5/"],
   },
   address: {
     // Registered office (siège social), Tunisia.

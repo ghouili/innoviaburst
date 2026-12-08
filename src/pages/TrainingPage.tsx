@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { Link } from "react-router-dom";
+import { SiteLink as Link } from "@/components/SiteLink";
 import {
   ArrowLeft,
   ArrowRight,
@@ -127,7 +127,7 @@ export default function TrainingPage() {
       <SkipLink />
       <Navbar onBookingClick={() => setBookingOpen(true)} />
 
-      <main id="main-content" className="pt-20 min-h-screen">
+      <main id="main-content" className="page-main min-h-screen">
         {/* Hero */}
         <section className="section-y bg-gradient-hero">
           <div className="container mx-auto px-4 lg:px-6">
@@ -146,9 +146,10 @@ export default function TrainingPage() {
                   {t("trainingPage.eyebrow")}
                 </PillBadge>
 
-                <h1 className="display-1 mt-6">
+                <h1 className="display-1 display-1-long mt-6">
                   {t("trainingPage.headingPrefix")}
-                  <span className="text-gradient-brand">{t("trainingPage.headingHighlight")}</span>
+                  {t("trainingPage.headingHighlight")}
+                  <span className="display-stop">.</span>
                 </h1>
 
                 <p className="lede mt-6 max-w-xl">

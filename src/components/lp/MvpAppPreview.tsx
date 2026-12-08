@@ -123,6 +123,11 @@ export function MvpAppPreview({ className = "" }: MvpAppPreviewProps) {
         <Check className="h-3.5 w-3.5 text-accent" />
         {t("lpMvp.preview.badgeGdpr")}
       </div>
+
+      {/* The figures above are a drawing, not client data. Say so. */}
+      <p className="mt-6 text-right font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground">
+        {t("common.illustration")}
+      </p>
     </div>
   );
 }
