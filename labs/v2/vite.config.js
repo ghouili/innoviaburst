@@ -29,7 +29,7 @@ export default defineConfig({
       const lang = fr ? `<a class="lang" href="${enPath}" hreflang="en" lang="en" >EN<span class="sr-only"> · English version</span></a>` : `<a class="lang" href="${frPath}" hreflang="fr" lang="fr" >FR<span class="sr-only"> · version française</span></a>`;
       header = header.replace('<!--@lang-->', lang);
       const SITE = process.env.SITE_URL || 'https://innoviaburst.com';
-      const title = (html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'innoviaBURST';
+      const title = ((html.match(/<title>([^<]*)<\/title>/) || [])[1] || 'innoviaBURST').replace(INTEGRATED ? / \((?:V2 prototype|prototype V2)\)/g : /$^/, '');
       const desc = (html.match(/<meta name="description" content="([^"]*)"/) || [])[1] || '';
       const alt = `<link rel="canonical" href="${SITE}${path}" />\n<link rel="alternate" hreflang="en" href="${SITE}${enPath}" />\n<link rel="alternate" hreflang="fr" href="${SITE}${frPath}" />\n<link rel="alternate" hreflang="x-default" href="${SITE}${enPath}" />\n`
         + `<meta property="og:type" content="website" />\n<meta property="og:site_name" content="innoviaBURST" />\n<meta property="og:title" content="${title}" />\n<meta property="og:description" content="${desc}" />\n<meta property="og:url" content="${SITE}${path}" />\n<meta property="og:image" content="${SITE}/og/innoviaburst-${fr ? 'fr' : 'en'}.jpg" />\n<meta property="og:locale" content="${fr ? 'fr_FR' : 'en_GB'}" />\n<meta name="twitter:card" content="summary_large_image" />\n`;
@@ -38,7 +38,10 @@ export default defineConfig({
           .replace(/ \((?:V2 prototype|prototype V2)\)/g, '');
         html = html.replace(/<span>(?:V2 prototype · not production|Prototype V2 · hors production)<\/span>\n?/g, '');
       }
-      return html.replace('<!--@head-->', part('head', fr)).replace('<!--@header-->', header).replace('<!--@footer-->', part('footer', fr)).replace('</head>', alt + '</head>');
+      html = html.replace('<!--@head-->', part('head', fr)).replace('<!--@header-->', header).replace('<!--@footer-->', part('footer', fr)).replace('</head>', alt + '</head>');
+      // the prototype label lives in the footer partial, so it is removed after the partials are in
+      if (INTEGRATED) html = html.replace(/<span>(?:V2 prototype · not production|Prototype V2 · hors production)<\/span>\n?/g, '').replace(/ \((?:V2 prototype|prototype V2)\)/g, '');
+      return html;
     },
   }],
 });

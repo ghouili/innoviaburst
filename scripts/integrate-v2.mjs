@@ -104,11 +104,11 @@ for (const loc of ["en", "fr"]) {
     const prev = harvest(path.join(WEB, loc, PAGES[p], "index.html"));
     const keep = prev.length && /"(Organization|WebSite|WebPage|BreadcrumbList|AboutPage|CollectionPage)"/.test(prev.join(" ")) && !/NotFound|404/.test(prev.join(" "));
     // pages that already rank keep their search title and description
-    if (["", "works/", "about/"].includes(PAGES[p]) && fs.existsSync(path.join(WEB, loc, PAGES[p], "index.html"))) {
+    if (["", "about/"].includes(PAGES[p]) && fs.existsSync(path.join(WEB, loc, PAGES[p], "index.html"))) { // /works was a "Coming soon" page: it takes the V2 title
       const old = fs.readFileSync(path.join(WEB, loc, PAGES[p], "index.html"), "utf8");
       const t = (old.match(/<title[^>]*>([^<]*)<\/title>/i) || [])[1];
       const d = (old.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i) || [])[1];
-      if (t && !/not found|404/i.test(t)) meta[loc + p] = { t, d };
+      if (t && !/not found|404|coming soon|bient[oô]t/i.test(t)) meta[loc + p] = { t, d };
     }
     if (keep && ["", "works/", "about/"].includes(PAGES[p])) { ld[loc + p] = prev; continue; }
     const crumbs = [{ name: NAMES[loc][""], url: `${SITE}/${loc}/` }];

@@ -128,11 +128,16 @@ let lenis = null, scrollNow = 0, chapter = 0, override = null;
 const step = { shown: 0, from: 0, to: 0, t0: 0, dur: 0, init: false };
 const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 function stepChapter(raw, now, snapNow) {
-  // which chapter the scroll position belongs to, with a little hysteresis so it cannot flicker at the threshold
-  const i = seg.i; let tgt = step.to === i + 1 ? (seg.e > 0.38 ? i + 1 : i) : (seg.e > 0.5 ? i + 1 : i);
-  tgt = Math.min(sections.length - 1, tgt);
+  // a chapter takes the stage when its section top comes within 45% of the screen from the top edge
+  // (55% on the way back, so it cannot flicker). This keeps the outgoing object up until the next copy is on screen.
+  const y = frameY, vh = innerHeight; let tgt = 0;
+  for (let i = 1; i < sections.length; i++) { const top = sections[i].offsetTop; if (y >= top - vh * (i <= step.to ? 0.55 : 0.45)) tgt = i; }
   if (!step.init || snapNow) { step.init = true; step.shown = step.from = step.to = tgt; step.dur = 0; return tgt; }
-  if (tgt !== step.to) { step.from = step.shown; step.to = tgt; step.t0 = now; step.dur = reduced ? 180 : Math.min(1500, 900 * Math.sqrt(Math.abs(tgt - step.shown))); }
+  if (tgt !== step.to) {
+    const fwd = tgt > step.to; step.from = step.shown; step.to = tgt; step.t0 = now; step.dur = reduced ? 180 : Math.min(1500, 900 * Math.sqrt(Math.abs(tgt - step.shown)));
+    // scrolling forward into a chapter: carry the page the rest of the way on the same beat as the 3D move
+    const top = sections[tgt].offsetTop; if (fwd && top - y > 2 && top - y < vh * 0.5 && now - lastWheelT > 90) snapTo(top, now); // while the wheel is still turning, the idle snap below finishes the job
+  }
   const p = step.dur ? Math.min(1, (now - step.t0) / step.dur) : 1;
   step.shown = step.from + (step.to - step.from) * easeIO(p);
   return step.shown;
@@ -142,15 +147,29 @@ let snapPts = [], snapPrevY = -1, snapMoveT = 0, touching = false, snapBusyUntil
 addEventListener('touchstart', () => { touching = true; }, { passive: true });
 addEventListener('touchend', () => { touching = false; snapMoveT = performance.now(); }, { passive: true });
 addEventListener('touchcancel', () => { touching = false; }, { passive: true });
+// keyboard scrolling is left alone: arrows, Page and Space keys pause the snap
+addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', ' ', 'Home', 'End', 'Tab'].includes(e.key)) snapBusyUntil = performance.now() + 1500; });
+function snapTo(pt, now) {
+  if (reduced || override != null || touching || now < snapBusyUntil) return;
+  snapBusyUntil = now + 900; pt = Math.min(pt, document.documentElement.scrollHeight - innerHeight);
+  if (lenis) lenis.scrollTo(pt, { duration: 0.8, easing: (t) => 1 - Math.pow(1 - t, 3) }); else scrollTo({ top: pt, behavior: 'smooth' });
+}
+let snapOrigin = 0, lastWheelT = 0;
+addEventListener('wheel', () => { lastWheelT = performance.now(); }, { passive: true });
 function softSnap(y, vh, now) {
   if (Math.abs(y - snapPrevY) > 0.5) { snapPrevY = y; snapMoveT = now; return; }
-  if (reduced || override != null || touching || now < snapBusyUntil || now - snapMoveT < 150 || !snapPts.length) return;
-  const reach = vh * (bp === 'm' ? 0.16 : 0.34), max = document.documentElement.scrollHeight - vh;
+  if (now - snapMoveT < 150 || !snapPts.length || y === snapOrigin) return;
+  // direction of the whole gesture (from the last resting place), not of its last pixel
+  const travel = y - snapOrigin, dir = Math.sign(travel); snapOrigin = y;
+  if (Math.abs(travel) < 30) return;
+  // only ever finishes the move you were making: a stop just short of a chapter start is carried onto it,
+  // a single wheel notch or key press away from one is never undone
+  const reach = vh * (bp === 'm' ? 0.2 : 0.46), max = document.documentElement.scrollHeight - vh;
   let best = null, bd = reach;
-  for (const [pt, tall] of snapPts) { const q = Math.min(pt, max), d = Math.abs(q - y); if (d < bd && (y <= q || d < vh * (tall ? 0.06 : bp === 'm' ? 0.16 : 0.3))) { bd = d; best = q; } } // pinned chapters only pull you in, never back out
-  if (best == null || bd < 2) return;
-  snapBusyUntil = now + 900;
-  if (lenis) lenis.scrollTo(best, { duration: 0.7, easing: (t) => 1 - Math.pow(1 - t, 3) }); else scrollTo({ top: best, behavior: 'smooth' });
+  for (const [pt] of snapPts) { const q = Math.min(pt, max), d = (q - y) * dir; if (d > 2 && d < bd) { bd = d; best = q; } }
+  // a real flick that ran a little past a chapter start is eased back onto it
+  if (best == null && Math.abs(travel) > vh * 0.3) for (const [pt] of snapPts) { const q = Math.min(pt, max), over = (y - q) * dir; if (over > 2 && over < vh * 0.18) best = q; }
+  if (best != null) snapTo(best, now);
 }
 if (!reduced) { lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 }); lenis.on('scroll', (e) => { scrollNow = e.scroll; }); }
 addEventListener('scroll', () => { if (!lenis) scrollNow = scrollY; }, { passive: true });
