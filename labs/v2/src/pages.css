@@ -8,9 +8,8 @@
 .g12 { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--s-5); }
 
 /* ---------------------------------------------------------------- reveal */
-[data-reveal] { opacity: 0; transform: translateY(18px); transition: opacity 700ms var(--ease-out), transform 700ms var(--ease-out); }
 [data-reveal].in { opacity: 1; transform: none; }
-@media (prefers-reduced-motion: reduce) { [data-reveal] { transform: none; transition: opacity 150ms linear; } }
+@media (prefers-reduced-motion: reduce) { .js [data-reveal] { transform: none; transition: opacity 150ms linear; } }
 
 /* ---------------------------------------------------------------- page hero */
 .page-hero { position: relative; min-height: 92vh; min-height: 92svh; padding: 132px 0 72px; display: flex; align-items: center; }
@@ -397,6 +396,15 @@ legend b { color: var(--accent-text); font-weight: 500; }
 .caprow .label { grid-column: 1 / span 2; margin: 8px 0 0; }
 .caprow h3 { grid-column: 3 / span 4; margin: 0; font: 700 clamp(1.6rem, 1.2rem + 1.5vw, 2.6rem)/1 var(--font-display); letter-spacing: -0.035em; }
 .caprow > p:not(.label) { grid-column: 7 / span 5; margin: 0; font-size: var(--fs-lede); line-height: 1.45; color: var(--ink-muted); }
+.caprow { scroll-margin-top: 96px; }
+.caprow .cap-body { grid-column: 7 / span 5; }
+.caprow .cap-body > p { margin: 0; font-size: var(--fs-lede); line-height: 1.45; color: var(--ink-muted); }
+.cap-meta { display: grid; grid-template-columns: max-content 1fr; gap: 8px var(--s-5); margin: var(--s-5) 0 var(--s-5); font-size: 15px; line-height: 1.45; }
+.cap-meta dt { font: 500 11px/1.9 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
+.cap-meta dd { margin: 0; }
+.cap-meta a { color: var(--ink); text-underline-offset: 3px; }
+.cap-meta a:hover, .cap-meta a:focus-visible { color: var(--accent-text); }
+.caprow:target h3 { color: var(--accent-text); }
 .caprow svg { grid-column: 12; justify-self: end; width: 56px; height: 56px; fill: none; stroke: var(--line-strong); stroke-width: 1; }
 .caprow svg .on { stroke: var(--c-vermilion); stroke-width: 2.5; }
 
@@ -410,7 +418,7 @@ legend b { color: var(--accent-text); font-weight: 500; }
   .pipe li::after { display: none; }
   .pipe li:last-child { padding-bottom: 0; }
   .pipe b { margin-top: 4px; } .pipe p { max-width: 40ch; }
-  .caprow .label { grid-column: 1 / span 2; } .caprow h3 { grid-column: 3 / span 9; } .caprow > p:not(.label) { grid-column: 3 / span 9; margin-top: var(--s-4); } .caprow svg { grid-row: 1; }
+  .caprow .label { grid-column: 1 / span 2; } .caprow h3 { grid-column: 3 / span 9; } .caprow > p:not(.label), .caprow .cap-body { grid-column: 3 / span 9; margin-top: var(--s-4); } .caprow svg { grid-row: 1; }
   .cs-aside .label { grid-column: 1 / -1; margin-bottom: var(--s-4); } .cs-aside p:last-child { grid-column: 1 / -1; }
   .process.flow { row-gap: var(--s-8); }
 }
@@ -480,3 +488,10 @@ a.go::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; heig
 @media (min-width: 1024px) { .page-hero .cap-visual img.render { max-width: min(78%, calc(100% - 150px)); margin-left: 0; } }
 /* the French case-study title is one long word: it stays inside its column */
 :root[lang="fr"] .cs-hero .display.xl { font-size: min(clamp(2.6rem, 0.9rem + 4.1vw, 5.4rem), 15vh); }
+
+/* phones: the 12-column grid stacks. Some sections place their children with inline grid-column spans
+   (Capabilities, Automation demo); on a phone those squeezed the heading and pushed the button off screen. */
+@media (max-width: 767px) { .g12 > [style*="grid-column"] { grid-column: 1 / -1 !important; } }
+
+/* very narrow phones: a section label row ("Index des projets ... 10 projets") wraps instead of overflowing */
+@media (max-width: 359px) { .sec-top { flex-wrap: wrap; row-gap: 6px; } }

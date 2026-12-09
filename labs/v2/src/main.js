@@ -11,7 +11,7 @@ import './home-bands.css';
 import gsap from 'gsap';
 import Lenis from 'lenis';
 import { PARTS } from './parts.js';
-import { initChrome } from './chrome.js';
+import { initChrome, motionPaused } from './chrome.js';
 
 const root = document.documentElement;
 const params = new URLSearchParams(location.search);
@@ -21,7 +21,7 @@ const DEBUG = params.has('debug') || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(l
 const variant = /^[123]$/.test(params.get('variant') || '') ? params.get('variant') : '1';
 const sections = [...document.querySelectorAll('.chapter')];
 const header = document.querySelector('.site-header');
-const railLinks = [...document.querySelectorAll('.rail a')];
+const railLinks = [...document.querySelectorAll('.rail a')], railEl = document.querySelector('.rail');
 const stageEl = document.getElementById('stage');
 const svg = document.getElementById('blueprint');
 const annoLayer = document.getElementById('annotations');
@@ -109,9 +109,12 @@ const webgl = (() => { try { return !!document.createElement('canvas').getContex
 if (webgl) import('./burst-stage.js').then(({ BurstStage }) => {
   stage = new BurstStage(document.getElementById('stage-canvas'), { variant, reduced, quality: params.get('q') });
   const cvEl = document.getElementById('stage-canvas');
-  cvEl.addEventListener('webglcontextlost', (e) => { e.preventDefault(); root.classList.remove('stage-ready'); root.classList.add('gl-lost'); });
-  cvEl.addEventListener('webglcontextrestored', () => { root.classList.remove('gl-lost'); root.classList.add('stage-ready'); });
+  // a lost GPU context: nothing is drawn, so nothing may point at the object (callouts, leaders, the hint)
+  cvEl.addEventListener('webglcontextlost', (e) => { e.preventDefault(); if (stage) stage.lost = true; root.classList.remove('stage-ready'); root.classList.add('gl-lost'); clearBlueprint(); hideHint(); });
+  cvEl.addEventListener('webglcontextrestored', () => { if (!stage) return; stage.lost = false; stage.restoreContext(); lastSig = ''; root.classList.remove('gl-lost'); root.classList.add('stage-ready'); frame(true); });
   stage.setTheme(root.dataset.theme);
+  applyMotion();
+  stage.toneCur = root.dataset.theme === 'light' ? 1 : 0; // start on the right backdrop, not a fade from graphite (grey wash on light)
   const boot = (attempt) => {
     // a hung model request should not leave the poster up forever: give it 25 s, then try once more
     const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('stage load timed out')), 25000));
@@ -123,6 +126,10 @@ if (webgl) import('./burst-stage.js').then(({ BurstStage }) => {
 }).catch((e) => { console.error(e); root.classList.add('no-webgl'); });
 else root.classList.add('no-webgl');
 syncTheme();
+
+// the visitor's "Pause motion" choice: the stage stops its ambient motion (a CPU renderer never had any)
+function applyMotion() { if (!stage) return; stage.reduced = reduced || motionPaused() || stage.tier === 'soft'; stage.active = true; lastSig = ''; }
+addEventListener('ib-motion', applyMotion);
 
 // ------------------------------------------------------------------ scroll
 let lenis = null, scrollNow = 0, chapter = 0, override = null;
@@ -181,6 +188,12 @@ function softSnap(y, vh, now) {
 }
 if (!reduced) { lenis = new Lenis({ lerp: 0.12, wheelMultiplier: 1 }); lenis.on('scroll', (e) => { scrollNow = e.scroll; }); }
 addEventListener('scroll', () => { if (!lenis) scrollNow = scrollY; }, { passive: true });
+// A reload (or Back from another page) restores the scroll position, often before this module runs, so no
+// scroll event ever reports it. Read it directly, or the page would think it is at the top: hero sculpture
+// on screen, chapter copy faded out.
+scrollNow = scrollY;
+const resync = () => { if (nav.busy) return; if (lenis) lenis.resize(); if (Math.abs(scrollY - scrollNow) > 1) { scrollNow = scrollY; step.init = false; } frame(true); };
+addEventListener('pageshow', resync); addEventListener('load', () => requestAnimationFrame(resync));
 // ---- chapter links (the story rail, #contact, Back and Forward). The page travels to the exact start of the chapter:
 // snapping is suspended on the way, the address gets the chapter hash, and Back returns to the chapter before.
 const nav = { busy: false, id: 0, timer: 0 };
@@ -227,7 +240,7 @@ addEventListener('touchmove', (e) => { if (root.classList.contains('menu-open') 
 // ------------------------------------------------------------------ first-visit hint (hidden after the first interaction or 7 s)
 const hint = document.getElementById('stage-hint');
 const hideHint = () => hint?.classList.add('gone');
-if (hint) { const showHint = (n) => { if (root.classList.contains('stage-ready')) { if (innerWidth < 768) { const c = document.querySelector('.hero .cta-row'); if (c) { hint.style.top = Math.round(c.getBoundingClientRect().top - 42) + 'px'; hint.style.bottom = 'auto'; } } hint.classList.add('on'); } else if (n > 0 && !root.classList.contains('no-webgl')) setTimeout(() => showHint(n - 1), 1000); }; setTimeout(() => showHint(6), 3600); setTimeout(hideHint, 10600); ['pointerdown', 'keydown'].forEach((ev) => stageEl.addEventListener(ev, hideHint, { once: true })); addEventListener('scroll', hideHint, { once: true, passive: true }); }
+if (hint) { const showHint = (n) => { if (root.classList.contains('consent-open')) { if (n > 0) setTimeout(() => showHint(n), 1000); return; } if (root.classList.contains('stage-ready')) { if (innerWidth < 768) { const c = document.querySelector('.hero .cta-row'); if (c) { hint.style.top = Math.round(c.getBoundingClientRect().top - 42) + 'px'; hint.style.bottom = 'auto'; } } hint.classList.add('on'); } else if (n > 0 && !root.classList.contains('no-webgl')) setTimeout(() => showHint(n - 1), 1000); }; setTimeout(() => showHint(6), 3600); setTimeout(hideHint, 10600); ['pointerdown', 'keydown'].forEach((ev) => stageEl.addEventListener(ev, hideHint, { once: true })); addEventListener('scroll', hideHint, { once: true, passive: true }); }
 
 // ------------------------------------------------------------------ interaction
 let dragging = false, lastX = 0, downX = 0;
@@ -269,13 +282,13 @@ let autoCat = null, autoParts = null;
 function setAuto(c) { if (c === autoCat) return; autoCat = c; if (stage) stage.auto = c; for (const [id, b] of listButtons) b.classList.toggle('auto', id === c); }
 function buildParts() {
   if (listButtons.size) return;
+  // the buttons are in the HTML (readable without JavaScript, translated at build time); this wires them up
   PARTS.forEach((p) => {
-    const li = document.createElement('li'); const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-pressed', 'false');
-    b.innerHTML = `<span class="n">${p.code}</span><span class="t">${t(p.t)}</span><span class="d"><span class="sr-only">: </span>${t(p.d)}</span>`;
+    const b = partsList.querySelector(`button[data-part="${p.id}"]`); if (!b) return;
     b.addEventListener('mouseenter', () => setHover(p.id)); b.addEventListener('mouseleave', () => setHover(null));
     b.addEventListener('focus', () => setHover(p.id)); b.addEventListener('blur', () => setHover(null));
     b.addEventListener('click', () => setFocus(focusCat === p.id ? null : p.id));
-    li.appendChild(b); partsList.appendChild(li); listButtons.set(p.id, b);
+    listButtons.set(p.id, b);
   });
 }
 // ------------------------------------------------------------------ product chapter: parts list, focus, explode
@@ -294,7 +307,7 @@ function prodSync() {
   stageEl.style.cursor = prodHover ? 'pointer' : stageEl.style.cursor;
 }
 function setProdHover(c) { if (c === prodHover) return; prodHover = c; if (!c && Math.abs(chapter - 2) >= 0.5) stageEl.style.cursor = ''; prodSync(); }
-function setProdFocus(c) { prodFocus = c; const n = PROD_NAMES[c]; if (partLive) partLive.textContent = n ? `${n[0]} ${t(n[1])} ${t('selected')}` : ''; prodSync(); }
+function setProdFocus(c) { prodFocus = c; const n = PROD_NAMES[c]; if (partLive) partLive.textContent = n ? `${n[0]} ${t(n[1])} ${t('selected')}. ${t(PROD_DETAIL[c])}` : ''; prodSync(); } // announced on a click only: hover and focus stay quiet
 prodButtons.forEach((b) => {
   b.addEventListener('mouseenter', () => setProdHover(b.dataset.part)); b.addEventListener('mouseleave', () => setProdHover(null));
   b.addEventListener('focus', () => setProdHover(b.dataset.part)); b.addEventListener('blur', () => setProdHover(null));
@@ -307,17 +320,20 @@ function toggleExplode() {
 explodeBtn?.addEventListener('click', toggleExplode);
 const prodSec = document.getElementById('product');
 const sysCopy = document.querySelector('#system .copy');
-// build: starts as the Product copy enters and finishes a third of the way into the pin; explode owns the rest
+// build: starts as the Product copy enters and is complete when the chapter lands (its top edge, where the story
+// rail, links and the snap put it). It used to finish a third of the way into the pin, so a visitor arriving by
+// link saw a half-built product with no callouts. The explode still owns the pin after 35%.
 // the pin length is read from the pinned area only (.pin), never from the section, which also holds the offers band
 const prodPin = prodSec.querySelector('.pin') || prodSec;
 const pinLen = () => Math.max(1, prodPin.offsetHeight - innerHeight);
-function productBuild(y) { if (bp === 'm') return 1; const top = prodSec.offsetTop, pin = pinLen(), a = top - innerHeight * 0.7, b = top + pin * 0.35; return Math.max(0, Math.min(1, (y - a) / Math.max(1, b - a))); }
+function productBuild(y) { if (bp === 'm') return 1; const top = prodSec.offsetTop, a = top - innerHeight * 0.7, b = top; return Math.max(0, Math.min(1, (y - a) / Math.max(1, b - a))); }
 function productProgress(y) { const top = prodSec.offsetTop; return Math.max(0, Math.min(1, (y - top) / pinLen())); }
 
 function callout(key, html) { let el = callouts.get(key); if (!el) { el = document.createElement('div'); el.className = 'callout'; el.innerHTML = html; annoLayer.appendChild(el); callouts.set(key, el); } return el; }
-let prodBuilt = 1, frameY = 0, wasCovered = false, sheetN = 1, stageO = 1; const copyIn = [];
+let heroOut = -1, prodBuilt = 1, frameY = 0, wasCovered = false, sheetN = 1, stageO = 1; const copyIn = [];
+function clearBlueprint() { svg.innerHTML = ''; for (const el of callouts.values()) el.classList.remove('on'); }
 function drawBlueprint(c) {
-  if (!stage || !stage.ready) return;
+  if (!stage || !stage.ready || stage.lost) return;
   const visSys = Math.max(0, 1 - Math.abs(c - 2) / 0.25) * Math.max(0, Math.min(1, ((prodSec.offsetTop - frameY) / innerHeight - 0.5) / 0.1)), visProd = (c < 3 ? Math.max(0, (c - 2.88) / 0.12) : Math.max(0, 1 - (c - 3) / 0.4)) * Math.max(0, Math.min(1, (prodBuilt - 0.8) / 0.2)), wide = bp === 'd' || bp === 'l';
   const light = root.dataset.theme === 'light'; const ink = light ? 'rgba(16,17,20,.6)' : 'rgba(243,241,235,.6)', acc = light ? '#c23a17' : '#ff5c35';
   let html = ''; const used = new Set();
@@ -361,14 +377,16 @@ function veil() {
 }
 
 // ------------------------------------------------------------------ intro: the spark ignites and unfolds into the burst
-let introTl = null;
+let introTl = null; const BOOT_T = performance.now();
 function startIntro() {
   const lines = document.querySelectorAll('.hero .line > span'), reveals = document.querySelectorAll('.hero .reveal');
   if (reduced) { stage.intro = 1; return; }
   const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-  tl.to(stage, { intro: 1, duration: 3.2, ease: 'power2.inOut' }, 0)
-    .from(lines, { yPercent: 110, duration: 1.3, stagger: 0.1 }, 0.9)
-    .from(reveals, { opacity: 0, y: 14, duration: 1, stagger: 0.08, ease: 'power3.out' }, 1.5);
+  tl.to(stage, { intro: 1, duration: 3.2, ease: 'power2.inOut' }, 0);
+  // the copy is plain HTML and already readable: it only plays its entrance if the sculpture arrived quickly.
+  // A slow model (or a slow phone) must never take away text the visitor has started reading.
+  if (performance.now() - BOOT_T < 1400 && scrollY < 8) tl.from(lines, { yPercent: 110, duration: 1.3, stagger: 0.1 }, 0.9)
+    .from(reveals, { opacity: 0, y: 14, duration: 1, stagger: 0.08, ease: 'power3.out', clearProps: 'opacity,transform' }, 1.5); // cleared after: the stylesheet owns them again (the hero-exit fade)
   introTl = tl; if (DEBUG) window.__intro = tl;
 }
 
@@ -377,7 +395,7 @@ function frame(force) {
   const y = lenis ? scrollNow : scrollY, vh = innerHeight; frameY = y;
   const now = performance.now();
   chapter = override != null ? (step.shown = step.to = override) : stepChapter(chapterAt(y), now, force === true);
-  softSnap(y, vh, now);
+  if (!reduced) softSnap(y, vh, now); // reduced motion: the page never moves by itself
   // bands: is one under the fixed rail, and does one cover the whole screen (then the stage is not drawn)
   let covered = false, underRail = false, underHead = false, bandPx = 0;
   for (const r of bandRuns) { if (y >= r[0] && y + vh <= r[1]) covered = true; if (r[0] < y + vh - 8 && r[1] > y + vh - 64) underRail = true; if (r[0] <= y + 4 && r[1] > y + 40) underHead = true; bandPx += Math.max(0, Math.min(r[1], y + vh) - Math.max(r[0], y)); }
@@ -397,8 +415,9 @@ function frame(force) {
   header.classList.toggle('scrolled', y > 8);
   const cur = Math.round(Math.min(4, chapter));
   railLinks.forEach((a) => { const n = +a.dataset.ch; a.style.setProperty('--p', Math.max(0, Math.min(1, chapter - n + 1)).toFixed(3)); n === cur && cur > 0 ? a.setAttribute('aria-current', 'step') : a.removeAttribute('aria-current'); });
-  root.classList.toggle('rail-hidden', chapter > 4.6);
+  const railOff = chapter > 4.6; if (railOff !== root.classList.contains('rail-hidden')) { root.classList.toggle('rail-hidden', railOff); if (railEl) railEl.inert = railOff; } // hidden = not focusable
   root.style.setProperty('--gizmo-o', Math.max(0, 1 - chapter * 2).toFixed(2));
+  { const ho = bp === 'm' ? 0 : Math.max(0, Math.min(1, y / (vh * 0.12))); if (ho !== heroOut) { heroOut = ho; root.style.setProperty('--hero-out', ho.toFixed(3)); } }
   // (phones scroll freely, so everything is simply there)
   for (let i = 1; i < sections.length; i++) { const d = (sections[i].offsetTop - y) / vh, o = bp === 'm' ? 1 : Math.max(0, Math.min(1, (0.5 - d) / 0.12)); if (o !== copyIn[i]) { copyIn[i] = o; sections[i].style.setProperty('--in', o.toFixed(3)); } }
   if (sysCopy) { const f = Math.max(0, Math.min(1, (chapter - 2.45) / 0.35)); sysCopy.style.opacity = ((1 - f) * (copyIn[2] ?? 1)).toFixed(3); sysCopy.style.visibility = f > 0.99 ? 'hidden' : ''; }
@@ -412,8 +431,12 @@ function frame(force) {
   const hp = Math.min(1, seg.t / Math.max(0.001, seg.h)), inSys = override == null && seg.i === 2 && seg.e === 0 && stage && stage.ready;
   if (inSys && !autoParts) autoParts = PARTS.filter((p) => stage.anchor(p.id)); // only parts that have a callout on the object
   setAuto(inSys && autoParts.length && !focusCat && !hoverCat && hp > 0.04 && hp < 0.98 ? autoParts[Math.min(autoParts.length - 1, Math.floor(hp * autoParts.length))].id : null);
-  if (stage && stage.ready) {
-    stage.setChapter(Math.min(5, chapter), bp, dyn); if (force === true) stage.snap();
+  if (stage && stage.ready && !stage.lost) {
+    // phones: the hero's object sits in a band between the lede and the CTAs. The canvas is fixed and the copy
+    // scrolls, so during the hero the object moves up with the page; otherwise the CTAs slide across it.
+    let dynNow = dyn;
+    if (bp === 'm' && dyn && seg.i === 0) { dynNow = Object.assign(dyn.slice(), { product: dyn.product }); dynNow[0] = { ...dyn[0], y: dyn[0].y + Math.min(0.35, y / vh) }; }
+    stage.setChapter(Math.min(5, chapter), bp, dynNow); if (force === true) stage.snap();
     if (root.classList.contains('menu-open')) covered = true; // the menu sheet covers the stage
     if (covered && force !== true) { if (!wasCovered) { wasCovered = true; svg.innerHTML = ''; for (const el of callouts.values()) el.classList.remove('on'); } } // a band hides the whole stage: skip the draw
     else {

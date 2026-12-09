@@ -54,6 +54,9 @@ body[data-page="home"]::before { z-index: 1; opacity: 1; background-image: var(-
 }
 @media (min-width: 768px) and (max-height: 640px) { .hero .wrap { padding-bottom: 96px; } .facts { bottom: 24px; } .fig-label { bottom: 96px; } .stage-hint { bottom: 124px; } }
 @media (min-width: 768px) and (max-height: 520px) { .facts { display: none; } }
+/* landscape phones: the pinned System and Product copy is taller than the space under the header, which cut the
+   chapter heading off at the top. The heading and the parts carry the chapter; the lede steps aside. */
+@media (min-width: 768px) and (max-height: 480px) { #system .lede, #product .lede { display: none; } #system .parts-list button { padding-block: 6px; } }
 
 /* ---------------------------------------------------------------- spark: process strip docked at the bottom of the screen */
 .steps { position: absolute; left: var(--gutter); right: var(--gutter); bottom: 96px; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, 1fr);
@@ -90,6 +93,16 @@ body[data-page="home"]::before { z-index: 1; opacity: 1; background-image: var(-
 .offer .for { max-width: 34ch; margin: 10px 0 var(--s-5); font-size: 15px; line-height: 1.45; }
 .offer .for span { display: block; margin-bottom: 4px; font: 500 11px/1.3 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-muted); }
 .offer .go { margin-top: auto; }
+/* 03.1 Services: four pathways. The fixed-scope links sit above the card's whole-cell link so both work */
+.offer .fixed { position: relative; z-index: 1; margin: 0 0 var(--s-5); max-width: 36ch; font: 500 12px/1.6 var(--font-mono); letter-spacing: 0.04em; text-transform: uppercase; color: var(--ink-muted); }
+.offer .fixed a { display: inline-block; padding: 3px 0; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+.offer .fixed a:hover, .offer .fixed a:focus-visible { color: var(--accent-text); }
+@media (min-width: 1280px) { .offer-grid.paths { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 768px) and (max-width: 1279px) {
+  .offer-grid.paths { grid-template-columns: repeat(2, 1fr); }
+  .offer-grid.paths .offer:nth-child(3) { padding-left: 0; border-left: 0; }
+  .offer-grid.paths .offer:nth-child(n+3) { border-top: 1px solid var(--hair); }
+}
 .offer:hover .go { color: var(--accent-text); }
 
 /* ---------------------------------------------------------------- impact: selected work */
@@ -327,3 +340,6 @@ body[data-page="home"]::before { z-index: 1; opacity: 1; background-image: var(-
 @media (max-width: 767px) { .footer .foot { position: relative; z-index: 1; margin-left: calc(-1 * var(--gutter)); margin-right: calc(-1 * var(--gutter)); padding-left: var(--gutter); padding-right: var(--gutter); padding-bottom: var(--s-6); width: auto; background: var(--bg); } .footer .wrap { padding-bottom: 0; } }
 /* a chapter address lands on the exact start of the chapter (the header sits over the stage, not over the copy) */
 .chapter[id] { scroll-margin-top: 0; }
+
+/* very narrow phones: the French fact labels ("Mission la plus courte") wrap instead of spilling out of their cell */
+@media (max-width: 359px) { .facts dt { white-space: normal; } }

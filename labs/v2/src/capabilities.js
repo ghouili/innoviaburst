@@ -1,7 +1,7 @@
 import './page.js';
 import { t } from './i18n.js';
 // Illustrative automation flow: request → AI classification → human approval. No data leaves the page.
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { osReduced as reduced } from './chrome.js';
 const nodes = [...document.querySelectorAll('#sim .node')], wires = [...document.querySelectorAll('#sim .wire')];
 const log = document.getElementById('sim-log'), run = document.getElementById('sim-run');
 const SAMPLES = {
