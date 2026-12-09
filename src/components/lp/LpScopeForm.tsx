@@ -1,12 +1,15 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { useTranslation } from "react-i18next";
 import { SiteLink as Link } from "@/components/SiteLink";
-import { AlertCircle, ArrowRight, CalendarClock, Loader2, ShieldCheck } from "lucide-react";
+import { ArrowRight, CalendarClock, Loader2, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { FormField, SuccessState } from "@/components/ui/modal-primitives";
 import { cn } from "@/lib/utils";
 import { trackLpConversion } from "@/lib/lp-tracking";
 import { submitLead } from "@/lib/submit-lead";
+import { Honeypot } from "@/components/Honeypot";
+import { isHoneypotFilled } from "@/lib/honeypot";
+import { LeadFailureNotice } from "@/components/LeadFailureNotice";
 
 interface LpScopeFormProps {
   /** Primary submit label (campaign-driven). */
@@ -53,6 +56,7 @@ export function LpScopeForm({
   const [done, setDone] = useState(false);
   const [submitError, setSubmitError] = useState(false);
   const successRef = useRef<HTMLDivElement | null>(null);
+  const honeypotRef = useRef<HTMLInputElement | null>(null);
 
   const idFor = (field: string) => `lp-scope-${placement}-${field}`;
   const errIdFor = (field: string) => `${idFor(field)}-error`;
@@ -79,6 +83,12 @@ export function LpScopeForm({
     if (Object.keys(next).length > 0) {
       const first = FIELD_ORDER.find((f) => next[f]);
       if (first) document.getElementById(idFor(first))?.focus();
+      return;
+    }
+
+    // a filled decoy field means a script: show the usual confirmation and send nothing
+    if (isHoneypotFilled(honeypotRef.current)) {
+      setDone(true);
       return;
     }
 
@@ -253,11 +263,13 @@ export function LpScopeForm({
           )}
         </Button>
 
+        <Honeypot ref={honeypotRef} />
+
         {submitError && (
-          <p role="alert" className="flex items-center gap-1.5 text-sm text-destructive-strong">
-            <AlertCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-            {t("lpMvp.form.errors.submit")}
-          </p>
+          <LeadFailureNotice
+            subject={`Scope request: ${values.name.trim() || values.email.trim()}`}
+            lines={[["Name", values.name], ["Email", values.email], ["Building", values.building]]}
+          />
         )}
 
         <div className="flex flex-col items-center gap-3 pt-1 sm:flex-row sm:justify-between">

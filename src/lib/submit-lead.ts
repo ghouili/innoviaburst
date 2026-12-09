@@ -52,7 +52,7 @@ export interface LeadPayload {
   extra?: Record<string, string | number | boolean | undefined>;
 }
 
-export type LeadFailure = "not_configured" | "network" | "server";
+export type LeadFailure = "not_configured" | "network" | "server" | "timeout";
 
 /**
  * Never throws, and never reports success it cannot verify. `not_configured`
@@ -129,7 +129,46 @@ function buildMessage(payload: LeadPayload): string {
   return rows.map(([l, v]) => `${l.padEnd(width)}  ${v}`).join("\n");
 }
 
+/** A send that has not answered after this long is treated as failed, so the visitor gets the email fallback. */
+const SEND_TIMEOUT_MS = 15_000;
+
+/** Markup has no place in an email subject or sender name (the template may not escape it). */
+const plain = (s: string) => s.replace(/[<>]/g, "").trim();
+
+/**
+ * Every failed send is reported to our own server (nginx logs `/lead-fail`, see nginx.prod.conf), so a
+ * full EmailJS quota or an outage is noticed the same day instead of at the end of the month. The beacon
+ * carries the reason, the status and the page, never what the visitor typed.
+ */
+export function reportLeadFailure(result: LeadResult, form: string): void {
+  if (result.ok || result.reason === "not_configured") return;
+  try {
+    const q = new URLSearchParams({ r: result.reason ?? "unknown", s: String(result.status ?? 0), f: form, p: location.pathname });
+    navigator.sendBeacon?.(`/lead-fail?${q}`);
+  } catch {
+    /* reporting must never break the form */
+  }
+}
+
+/** Conversion measurement without cookies or identifiers: see reportLeadFailure, and labs/v2/src/submit-lead.js. */
+function reportLeadSuccess(form: string): void {
+  try {
+    let ref = "";
+    try { const r = document.referrer ? new URL(document.referrer) : null; ref = r && r.host !== location.host ? r.host : ""; } catch { /* no referrer */ }
+    navigator.sendBeacon?.(`/lead-ok?${new URLSearchParams({ f: form, p: location.pathname, ref })}`);
+  } catch {
+    /* measurement must never break the form */
+  }
+}
+
 export async function submitLead(payload: LeadPayload): Promise<LeadResult> {
+  const result = await send(payload);
+  if (result.ok) reportLeadSuccess(payload.type);
+  else reportLeadFailure(result, payload.type);
+  return result;
+}
+
+async function send(payload: LeadPayload): Promise<LeadResult> {
   if (!SERVICE_ID || !TEMPLATE_ID || !PUBLIC_KEY) {
     // Loud in dev, silent in prod — but either way the caller shows an error
     // rather than a success screen.
@@ -149,23 +188,26 @@ export async function submitLead(payload: LeadPayload): Promise<LeadResult> {
    * inbox answer the person who filled the form.
    */
   const params = {
-    subject: `New ${TYPE_LABEL[payload.type]}: ${payload.name || payload.email}`,
-    from_name: payload.name || payload.email,
+    subject: `New ${TYPE_LABEL[payload.type]}: ${plain(payload.name || payload.email)}`,
+    from_name: plain(payload.name || payload.email),
     reply_to: payload.email,
     lead_type: payload.type,
     message: buildMessage(payload),
   };
 
   try {
-    const response = await emailjs.send(SERVICE_ID, TEMPLATE_ID, params, {
-      publicKey: PUBLIC_KEY,
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const timeout = new Promise<never>((_, reject) => {
+      timer = setTimeout(() => reject({ timeout: true }), SEND_TIMEOUT_MS);
     });
+    const response = await Promise.race([emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY }), timeout]).finally(() => clearTimeout(timer));
     // The SDK rejects on failure, so reaching here with a 2xx is a real send.
     if (response.status >= 200 && response.status < 300) return { ok: true };
     return { ok: false, reason: "server", status: response.status };
   } catch (err) {
     // EmailJSResponseStatus carries a numeric status; a genuine network failure
     // does not. Distinguishing them keeps the caller's message honest.
+    if ((err as { timeout?: boolean })?.timeout) return { ok: false, reason: "timeout" };
     const status = (err as { status?: number })?.status;
     if (typeof status === "number" && status > 0) {
       return { ok: false, reason: "server", status };

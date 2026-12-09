@@ -16,6 +16,9 @@ import {
 } from "@/components/ui/modal-primitives";
 import { useToast } from "@/hooks/use-toast";
 import { submitLead } from "@/lib/submit-lead";
+import { Honeypot } from "@/components/Honeypot";
+import { isHoneypotFilled } from "@/lib/honeypot";
+import { LeadFailureNotice } from "@/components/LeadFailureNotice";
 import { useReturnFocus } from "@/hooks/useReturnFocus";
 
 /**
@@ -67,6 +70,8 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
   const returnFocus = useReturnFocus(isOpen);
 
   const [submitting, setSubmitting] = useState(false);
+  const [sendFailed, setSendFailed] = useState(false);
+  const honeypotRef = useRef<HTMLInputElement>(null);
   const [done, setDone] = useState(false);
   // True after the first submit attempt: from then on errors show, and clear live.
   const [submitted, setSubmitted] = useState(false);
@@ -197,6 +202,13 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
       return;
     }
 
+    // a filled decoy field means a script: show the usual confirmation and send nothing
+    if (isHoneypotFilled(honeypotRef.current)) {
+      setDone(true);
+      return;
+    }
+
+    setSendFailed(false);
     setSubmitting(true);
     try {
       window.dispatchEvent(
@@ -237,6 +249,8 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
       if (!result.ok) throw new Error(result.reason);
       setDone(true);
     } catch {
+      // the toast fades; the notice above the buttons stays, with the email fallback
+      setSendFailed(true);
       toast({
         title: t("request.toast.errorTitle"),
         description: t("request.toast.errorDesc"),
@@ -556,6 +570,14 @@ export function TrainingRequestModal({ isOpen, mode, onClose }: Props) {
             </p>
             </DialogBody>
 
+            <Honeypot ref={honeypotRef} />
+            {sendFailed && (
+              <LeadFailureNotice
+                className="px-6"
+                subject={`Training request: ${(form.company || form.organization || form.name).trim()}`}
+                lines={[["Name", form.name], ["Email", form.email], ["Company", form.company || form.organization], ["Tracks", form.tracks.join(", ")], ["Team size", form.teamSize], ["Dates", [form.dateFirst, form.dateSecond, form.dateThird].filter(Boolean).join(", ")], ["Message", form.message || form.notes]]}
+              />
+            )}
             <DialogFooter>
               <Button type="button" variant="hero-outline" onClick={onClose} className="sm:w-auto">
                 {t("trainingPage.forms.close")}
