@@ -1,0 +1,37 @@
+# V2.1 regression suite: notes and test corrections
+
+The suite (`tests/e2e`, Playwright) was written **before** the fixes and run against the unchanged production
+build (`0495bb8`) first. 11 tests passed and the rest failed for the reported defects; the raw output is in
+`evidence/baseline-test-run.txt`. Every fix was then verified against the same assertions.
+
+Where a test itself was wrong, it was corrected, and the correction is recorded here. No assertion was
+loosened to get a pass. Where a correction made a test stricter, that is noted too.
+
+| Test | What was wrong with the test | Correction | Stricter or looser |
+|---|---|---|---|
+| `axe WCAG 2.2 AA` (a11y) | Ran 300 ms after forcing reveals, while fades take 700 ms, so contrast was judged on half-faded text (false `color-contrast` on /lab). | Transitions and animations are switched off before the scan. | Same rule set, on the settled page. |
+| `NOJS-6` (stage) | Required the lede's opacity to stay above 0.9, but its designed resting opacity is 0.86, so it could never pass. | Threshold 0.8. A re-hide still drops it to 0 and fails (the baseline did). | Same intent. |
+| `THM-5` (theme) | Read a `.dark` class; the React pages use `data-theme` like V2. | Reads `data-theme` on both stacks. | Same intent. |
+| `NOJS-4` (nojs) | Expected the light poster without JavaScript, but without JavaScript the page is always the dark theme. | Expects the dark poster for both OS preferences. | Same intent. |
+| `WGL-2` (stage) | Counted the hint as shown from the `on` class, ignoring `gone` (hidden). | Shown = `on` and not `gone`. | Same intent. |
+| `WGL-6` (stage) | Fixed 3 s wait after a rail click whose scroll alone can take 2.2 s. | Polls up to 8 s for the build and 4 s for the callouts. | Same thresholds. |
+| `NOJS-1` (nojs) | Counted `display:none` (a deliberate responsive choice, e.g. the coordinates line on short screens) and the multi-step controls deliberately not offered without a script (`.js-only`) as "hidden content". | Counts text hidden by opacity or visibility only (what the reveal gate does), and skips `.js-only`. | Same intent. |
+| `FORM-7/8` (forms) | Reloaded the form between attempts, but answers survive a reload by design, so it landed on step 4. | Clears session storage before each attempt. | Same assertions. |
+| `PATH contact` (content) | Clicked a link while its row was still sliding in (700 ms) and missed it. | Waits for the reveal before clicking. Verified by hand that a settled click navigates. | Same assertion. |
+| `PATH … Services navigation` (content) | Read the React menu items straight after the click, sometimes before the menu opened or before hydration. | Waits for network idle, then for the menu items. | Same assertion. |
+| `LAY-3/4` (layout) | Judged visibility from the element's own opacity, so statistics whose row had already faded to 0 counted as overlapping. | Effective opacity (the element and its ancestors). | Same 2 % threshold. |
+| `LAY-6/7` (layout) | Flagged tabs inside a deliberate horizontal scroller (Training track tabs). | Skips elements inside an `overflow-x: auto/scroll` ancestor. | Real overflow is still caught (FR Works at 320 px was found and fixed). |
+| Links to anchors (content) | Expected `/en/capabilities/#web`; the integration step writes the site's canonical `/en/capabilities#web`. | Expects the canonical form. Links, JSON-LD `@id` and the React menu were aligned to it. | Same intent. |
+| `RM-2` (a11y) | **Stricter.** Under SwiftShader the stage runs its "soft" tier, which has no ambient motion, so the first version passed whether or not the toggle worked. | Forces the `low` tier (`?q=low`), holds the frame-time guard, requires drawing before the pause (control run: 45 renders in 3 s), none after, at the same chapter, and checks the choice survives a reload. Uses the keyboard. | Stricter. |
+
+## How to run
+
+```
+npm run build
+PREVIEW_PORT=5055 node scripts/preview-server.mjs        # one server
+sh scripts/test-one.sh <spec> [grep]                     # one spec, one worker, report saved to evidence/test-runs
+npm run test:e2e                                         # everything (CI uses this)
+```
+
+Memory: WebGL runs on the CPU (SwiftShader). On this 16 GB machine, run one spec at a time with one worker
+(`scripts/test-one.sh`); CI uses two workers.

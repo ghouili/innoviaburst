@@ -1,0 +1,12 @@
+free memory before: 4494 MB
+
+Running 5 tests using 1 worker
+
+  ok 1 tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (768x1024) (1.3s)
+  ok 2 tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (834x1194) (1.6s)
+  ok 3 tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (844x390) (1.4s)
+  ok 4 tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (1024x768) (1.4s)
+  ok 5 tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (390x844) (1.5s)
+
+  5 passed (8.6s)
+exit=0; free memory after: 4500 MB

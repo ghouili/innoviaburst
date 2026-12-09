@@ -1,0 +1,17 @@
+free memory before: 4023 MB
+
+Running 10 tests using 1 worker
+
+  ok  1 tests\e2e\a11y.spec.ts:9:5 › axe WCAG 2.2 AA: en dark (12.1s)
+  ok  2 tests\e2e\a11y.spec.ts:9:5 › axe WCAG 2.2 AA: en light (11.6s)
+  ok  3 tests\e2e\a11y.spec.ts:9:5 › axe WCAG 2.2 AA: fr dark (13.1s)
+  ok  4 tests\e2e\a11y.spec.ts:9:5 › axe WCAG 2.2 AA: fr light (12.2s)
+  ok  5 tests\e2e\a11y.spec.ts:25:1 › A11Y-4 home: every element sits in a landmark and the footer is a contentinfo landmark (4.8s)
+  ok  6 tests\e2e\a11y.spec.ts:35:1 › RM-1 reduced motion: the page never moves by itself after the visitor stops scrolling (4.5s)
+  ok  7 tests\e2e\a11y.spec.ts:45:1 › RM-2 a visible control pauses all ambient motion, and the choice persists (13.5s)
+  ok  8 tests\e2e\a11y.spec.ts:77:1 › A11Y-1 the hidden story rail cannot take keyboard focus (5.7s)
+  ok  9 tests\e2e\a11y.spec.ts:87:1 › A11Y-3 hovering or tabbing through the product parts does not spam screen readers (5.7s)
+  ok 10 tests\e2e\a11y.spec.ts:105:1 › A11Y-2 focusing a list still fading in shows it immediately (920ms)
+
+  10 passed (1.5m)
+exit=0; free memory after: 4276 MB

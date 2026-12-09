@@ -1,0 +1,11 @@
+free memory before: 3503 MB
+
+Running 4 tests using 1 worker
+
+  ok 1 tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 844x390 en: the sculpture stays below the header and on screen (8.2s)
+  ok 2 tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 844x390 fr: the sculpture stays below the header and on screen (7.0s)
+  ok 3 tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 932x430 en: the sculpture stays below the header and on screen (7.3s)
+  ok 4 tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 932x430 fr: the sculpture stays below the header and on screen (7.3s)
+
+  4 passed (32.3s)
+exit=0; free memory after: 3642 MB

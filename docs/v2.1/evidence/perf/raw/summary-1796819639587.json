@@ -1,0 +1,111 @@
+[
+ {
+  "url": "http://localhost:5055/en/",
+  "ff": "mobile",
+  "gpu": "swiftshader",
+  "perf": 51,
+  "FCP_s": 1.95,
+  "LCP_s": 4.51,
+  "CLS": 0,
+  "TBT_ms": 5209,
+  "SI_s": 3.94,
+  "totalKB": 942,
+  "phases": "timeToFirstByte:4 resourceLoadDelay:9 resourceLoadDuration:8 elementRenderDelay:458",
+  "lcpEl": "body > div.poster > img#poster-img :: <img id=\"poster-img\" alt=\"\" width=\"1600\" height=\"1600\" fetchpriority=\"high\" src=\"/posters/hero-dark.webp\">",
+  "three": [
+   "burst-stage-KaZbU3ab.js:34KB",
+   "three.module-BOYXCalt.js:182KB"
+  ],
+  "glb": [
+   "burst-1.web.glb:480KB"
+  ],
+  "poster": [
+   "hero-dark.webp:42KB"
+  ],
+  "runtimeError": null,
+  "warnings": []
+ },
+ {
+  "url": "http://localhost:5055/en/",
+  "ff": "desktop",
+  "gpu": "swiftshader",
+  "perf": 74,
+  "FCP_s": 0.44,
+  "LCP_s": 0.89,
+  "CLS": 0.006,
+  "TBT_ms": 637,
+  "SI_s": 1.02,
+  "totalKB": 942,
+  "phases": "timeToFirstByte:3 resourceLoadDelay:9 resourceLoadDuration:7 elementRenderDelay:580",
+  "lcpEl": "body > div.poster > img#poster-img :: <img id=\"poster-img\" alt=\"\" width=\"1600\" height=\"1600\" fetchpriority=\"high\" src=\"/posters/hero-dark.webp\">",
+  "three": [
+   "burst-stage-KaZbU3ab.js:34KB",
+   "three.module-BOYXCalt.js:182KB"
+  ],
+  "glb": [
+   "burst-1.web.glb:480KB"
+  ],
+  "poster": [
+   "hero-dark.webp:42KB"
+  ],
+  "runtimeError": null,
+  "warnings": []
+ },
+ {
+  "url": "http://localhost:5055/en/contact/",
+  "ff": "mobile",
+  "gpu": "swiftshader",
+  "perf": 97,
+  "FCP_s": 1.96,
+  "LCP_s": 2.11,
+  "CLS": 0,
+  "TBT_ms": 0,
+  "SI_s": 1.96,
+  "totalKB": 165,
+  "phases": "timeToFirstByte:3 elementRenderDelay:270",
+  "lcpEl": "main#main > div.container > div.intake > h1#intake-title :: <h1 class=\"display xl\" style=\"font-size:clamp(3rem,1.4rem + 6vw,7.2rem)\" id=\"intake-title\">",
+  "three": [],
+  "glb": [],
+  "poster": [],
+  "runtimeError": null,
+  "warnings": []
+ },
+ {
+  "url": "http://localhost:5055/en/contact/",
+  "ff": "desktop",
+  "gpu": "swiftshader",
+  "perf": 100,
+  "FCP_s": 0.41,
+  "LCP_s": 0.45,
+  "CLS": 0,
+  "TBT_ms": 0,
+  "SI_s": 0.41,
+  "totalKB": 165,
+  "phases": "timeToFirstByte:3 elementRenderDelay:402",
+  "lcpEl": "main#main > div.container > div.intake > h1#intake-title :: <h1 class=\"display xl\" style=\"font-size:clamp(3rem,1.4rem + 6vw,7.2rem)\" id=\"intake-title\">",
+  "three": [],
+  "glb": [],
+  "poster": [],
+  "runtimeError": null,
+  "warnings": []
+ },
+ {
+  "url": "http://localhost:5055/en/capabilities/",
+  "ff": "mobile",
+  "gpu": "swiftshader",
+  "perf": 95,
+  "FCP_s": 1.96,
+  "LCP_s": 2.55,
+  "CLS": 0.013,
+  "TBT_ms": 0,
+  "SI_s": 1.96,
+  "totalKB": 231,
+  "phases": "timeToFirstByte:2 resourceLoadDelay:6 resourceLoadDuration:6 elementRenderDelay:144",
+  "lcpEl": "section.page-hero > div.container > div.ph-visual > img.render :: <img class=\"render dark\" src=\"/renders/burst-system-dark.webp\" alt=\"\" width=\"661\" height=\"700\" fetchpriority=\"high\">",
+  "three": [],
+  "glb": [],
+  "poster": [],
+  "runtimeError": null,
+  "warnings": []
+ }
+]

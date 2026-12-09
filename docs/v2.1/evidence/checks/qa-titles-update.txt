@@ -1,0 +1,6 @@
+
+> vite_react_shadcn_ts@0.0.0 qa:titles
+> node scripts/qa-titles.mjs --update
+
+Re-baselined 38 routes -> scripts\seo-baseline.json
+Review the diff before committing: every changed title/description is an intentional SEO edit.

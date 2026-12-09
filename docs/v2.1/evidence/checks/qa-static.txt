@@ -1,0 +1,15 @@
+
+> vite_react_shadcn_ts@0.0.0 qa:static
+> node scripts/qa-static.mjs
+
+
+[RENDER] 56/56 pass
+
+[HREFLANG] 8/8 pass
+
+[PARITY] 8/8 pass
+
+[LINKS] 10/10 pass
+
+===== QA STATIC: 82/82 checks pass =====
+RESULT: PASS ✅

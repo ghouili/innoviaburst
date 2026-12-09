@@ -1,0 +1,12 @@
+
+> vite_react_shadcn_ts@0.0.0 qa:axe
+> node scripts/qa-axe.mjs
+
+
+===== PHASE 11 AXE A11Y =====
+{"path":"/en/","lang":"en","criticals":0,"serious":0,"moderate":0,"rules":[],"focusRing":true,"focusEl":"a·Skip to content","h1s":1,"heroAccent":{"expected":false,"ok":true}}
+{"path":"/fr/","lang":"fr","criticals":0,"serious":0,"moderate":0,"rules":[],"focusRing":true,"focusEl":"a·Aller au contenu","h1s":1,"heroAccent":{"expected":false,"ok":true}}
+{"path":"/en/contact/","lang":"en","criticals":0,"serious":0,"moderate":0,"rules":[],"focusRing":true,"focusEl":"a·Skip to content","h1s":1,"heroAccent":{"expected":false,"ok":true}}
+{"path":"/en/ai-ops-sprint","lang":"en","criticals":0,"serious":0,"moderate":0,"rules":[],"focusRing":true,"focusEl":"a·Skip to main conte","h1s":1,"heroAccent":{"expected":false,"ok":true}}
+
+VERDICT (0 critical + 0 serious + lang + focus ring + single h1 + hero gradient where expected): PASS ✅

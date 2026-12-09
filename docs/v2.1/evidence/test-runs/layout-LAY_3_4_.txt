@@ -1,0 +1,12 @@
+free memory before: 4257 MB
+
+Running 5 tests using 1 worker
+
+  ok 1 tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (1440x900) (10.1s)
+  ok 2 tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (1280x650) (8.9s)
+  ok 3 tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (1024x768) (8.5s)
+  ok 4 tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (390x844) (7.6s)
+  ok 5 tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (320x568) (7.3s)
+
+  5 passed (44.9s)
+exit=0; free memory after: 4501 MB
