@@ -79,6 +79,13 @@ const server = http.createServer((req, res) => {
     return;
   }
 
+  // 0) lead beacons: nginx logs them and answers 204 (nginx.prod.conf, locations /lead-ok and /lead-fail)
+  if (urlPath === "/lead-ok" || urlPath === "/lead-fail") {
+    res.writeHead(204, { "Cache-Control": "no-store" });
+    res.end();
+    return;
+  }
+
   // 1) exact-match 301 redirects (locale migration)
   if (Object.prototype.hasOwnProperty.call(REDIRECTS, urlPath)) {
     res.writeHead(301, { Location: REDIRECTS[urlPath] });

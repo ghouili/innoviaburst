@@ -21,7 +21,9 @@
     "qa:status": "node scripts/qa-status.mjs",
     "qa:consent": "node scripts/qa-consent.mjs",
     "lint": "eslint .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test:e2e": "playwright test",
+    "test:e2e:install": "playwright install chromium"
   },
   "dependencies": {
     "@emailjs/browser": "^4.4.1",
@@ -53,7 +55,9 @@
     "vaul": "^0.9.9"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@eslint/js": "^9.32.0",
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/typography": "^0.5.16",
     "@types/node": "^22.16.5",
     "@types/react": "^18.3.23",
