@@ -170,6 +170,8 @@ const run = async () => {
   fs.writeFileSync(path.join(outputDir, "seo-verification.md"), markdown, "utf8");
   console.log(`SEO verification complete. ${summary.passed}/${summary.scanned} passed.`);
   console.log(`Reports written to ${outputDir}`);
+  // a failed page (or a server that could not be reached at all) must fail CI
+  if (summary.failed > 0 || summary.passed === 0) process.exitCode = 1;
 };
 
 run().catch((error) => {

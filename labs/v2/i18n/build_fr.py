@@ -2,8 +2,12 @@
 # Only text nodes and user-facing attributes are translated; markup, classes and scripts are untouched.
 # Prints any visible string that has no translation, so nothing ships half in English.
 import json, re, html, os, sys
+if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')  # the report prints French text and arrows
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-FR = json.load(open(os.path.join(ROOT, 'i18n/fr.json')))
+# explicit UTF-8 and LF: the default encoding is cp1252 on Windows, which cannot read the French strings
+def read(p): return open(p, encoding='utf-8').read()
+def write(p, s): open(p, 'w', encoding='utf-8', newline='\n').write(s)
+FR = json.loads(read(os.path.join(ROOT, 'i18n/fr.json')))
 PAGES = ['index.html', 'work/index.html', 'work/sabboura/index.html', 'capabilities/index.html', 'lab/index.html', 'about/index.html', 'contact/index.html', '404/index.html']
 PARTS = ['header', 'footer']
 ATTR = re.compile(r'\b(alt|aria-label|placeholder|title|content|value|aria-roledescription)="([^"]*)"')
@@ -39,10 +43,10 @@ def translate(src):
 
 for p in PAGES:
     out = os.path.join(ROOT, 'fr', p); os.makedirs(os.path.dirname(out), exist_ok=True)
-    t = translate(open(os.path.join(ROOT, p)).read()); i = t.index('\n') + 1
-    open(out, 'w').write(t[:i] + '<!-- generated from /' + p + ' by i18n/build_fr.py: edit the English source and fr.json -->\n' + t[i:])
+    t = translate(read(os.path.join(ROOT, p))); i = t.index('\n') + 1
+    write(out, t[:i] + '<!-- generated from /' + p + ' by i18n/build_fr.py: edit the English source and fr.json -->\n' + t[i:])
 for p in PARTS:
-    open(os.path.join(ROOT, 'partials', p + '.fr.html'), 'w').write(translate(open(os.path.join(ROOT, 'partials', p + '.html')).read()))
+    write(os.path.join(ROOT, 'partials', p + '.fr.html'), translate(read(os.path.join(ROOT, 'partials', p + '.html'))))
 ignore = {'innovia', 'BURST', 'hello@innoviaburst.com', 'Sabboura', 'Facturra', 'Zorro Services', 'INV-1042', 'INV-1041', 'INV-1040', 'Atlas Trading', 'Medina Studio', 'Nord Logistics', 'WG', 'Walid Ghouili', 'TN · 36.8065° N / 10.1815° E · REF IB / V2', 'LinkedIn ↗', 'Instagram ↗'}
 left = sorted(m for m in missing if m not in ignore)
 print('fr pages written;', 'untranslated:', left if left else 'none')

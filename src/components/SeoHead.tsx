@@ -116,7 +116,7 @@ export function SeoHead({
         <script
           key={index}
           type="application/ld+json"
-          // eslint-disable-next-line react/no-danger
+          // JSON-LD is serialised by safeJsonLd, which escapes </script> sequences
           dangerouslySetInnerHTML={{ __html: safeJsonLd(data) }}
         />
       ))}

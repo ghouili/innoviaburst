@@ -1,15 +1,23 @@
 import fs from "node:fs";
 import path from "node:path";
+import { execFileSync } from "node:child_process";
 import { sitemapRoutes, siteUrl } from "./site-content.mjs";
 
 const outPath = path.resolve(process.cwd(), "public", "sitemap.xml");
 
+// lastmod = the date the page's source last changed in git. File mtimes are useless here: a fresh checkout
+// (CI, a new worktree) stamps every file with today's date, which tells search engines everything changed.
 const resolveLastmod = (sourcePath, fallback) => {
   try {
-    const stat = fs.statSync(path.resolve(process.cwd(), sourcePath));
-    return stat.mtime.toISOString().split("T")[0];
+    const date = execFileSync("git", ["log", "-1", "--format=%cs", "--", sourcePath], { encoding: "utf8", stdio: ["ignore", "pipe", "ignore"] }).trim();
+    if (/^\d{4}-\d{2}-\d{2}$/.test(date)) return date;
+  } catch {
+    // not a git checkout: fall through to the file's mtime
+  }
+  try {
+    return fs.statSync(path.resolve(process.cwd(), sourcePath)).mtime.toISOString().split("T")[0];
   } catch (error) {
-    console.warn(`[sitemap] Unable to read mtime for ${sourcePath}: ${error.message}`);
+    console.warn(`[sitemap] Unable to date ${sourcePath}: ${error.message}`);
     return fallback;
   }
 };

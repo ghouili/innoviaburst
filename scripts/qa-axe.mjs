@@ -22,9 +22,11 @@ const server = spawn(process.execPath, ["scripts/preview-server.mjs"], { env: { 
  * the pattern applies and silent where it doesn't — if a marketing page ever
  * loses its accent, this still fails.
  */
+// The home page is the V2 page since 0495bb8: its H1 has no gradient accent, so it is not expected there.
 const PAGES = [
-  { path: "/en/", heroAccent: true },
-  { path: "/fr/", heroAccent: true },
+  { path: "/en/", heroAccent: false },
+  { path: "/fr/", heroAccent: false },
+  { path: "/en/contact/", heroAccent: false },
   { path: "/en/ai-ops-sprint", heroAccent: false },
 ];
 
@@ -70,6 +72,6 @@ try {
 finally { if (browser) await browser.close().catch(() => {}); server.kill(); }
 console.log("\n===== PHASE 11 AXE A11Y =====");
 for (const r of out) console.log(JSON.stringify(r));
-const pass = out.every((r) => !r.fatal && r.criticals === 0 && r.lang && r.focusRing && r.h1s === 1 && r.heroAccent?.ok);
-console.log("\nVERDICT (0 critical + lang + focus ring + single h1 + hero gradient where expected):", pass ? "PASS ✅" : "REVIEW ❌");
-process.exit(0);
+const pass = out.every((r) => !r.fatal && r.criticals === 0 && r.serious === 0 && r.lang && r.focusRing && r.h1s === 1 && r.heroAccent?.ok);
+console.log("\nVERDICT (0 critical + 0 serious + lang + focus ring + single h1 + hero gradient where expected):", pass ? "PASS ✅" : "REVIEW ❌");
+process.exit(pass ? 0 : 1);

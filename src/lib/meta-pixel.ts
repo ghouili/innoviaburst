@@ -34,7 +34,8 @@ export function loadMetaPixel(): void {
 
   if (!window.fbq) {
     const fbq = function (this: unknown, ...args: unknown[]) {
-      fbq.callMethod ? fbq.callMethod.apply(fbq, args) : fbq.queue!.push(args);
+      if (fbq.callMethod) fbq.callMethod(...args);
+      else fbq.queue!.push(args);
     } as Fbq;
     fbq.push = fbq;
     fbq.loaded = true;
