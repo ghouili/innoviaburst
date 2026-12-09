@@ -96,7 +96,7 @@ export const orgJsonLd = () => ({
     { "@type": "Country", name: "Tunisia" },
     { "@type": "Place", name: "Africa" },
   ],
-  serviceType: ["Workflow automation", "AI copilots", "MVP development", "Team training"],
+  serviceType: ["Consulting and scoping", "Web platform development", "Mobile app development", "Systems integration", "Workflow automation", "AI copilots", "MVP development", "Team training"],
   knowsAbout: [
     "Workflow automation",
     "AI copilots",

@@ -17,7 +17,8 @@ export const SiteLink = forwardRef<HTMLAnchorElement, LinkProps>(function SiteLi
   { to, reloadDocument, ...rest },
   ref,
 ) {
-  const pathname = typeof to === "string" ? to : to.pathname ?? "";
+  // "/capabilities/#web" is still the Capabilities document: the hash and query do not change the page
+  const pathname = (typeof to === "string" ? to : to.pathname ?? "").split(/[?#]/)[0];
   const isDocument = reloadDocument ?? (pathname !== "" && isV2Route(pathname));
   const { i18n } = useTranslation();
   // Home is always written "/en/" or "/fr/" (with the trailing slash), the same

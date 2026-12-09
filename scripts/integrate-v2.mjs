@@ -101,6 +101,25 @@ const LD = /<script[^>]*type=["']application\/ld\+json["'][^>]*>[\s\S]*?<\/scrip
 const harvest = (file) => (fs.existsSync(file) ? fs.readFileSync(file, "utf8").match(LD) || [] : []);
 const NAMES = { en: { "": "Home", "works/": "Work", "work/sabboura/": "Sabboura", "capabilities/": "Capabilities", "lab/": "Lab", "about/": "About", "contact/": "Contact" },
   fr: { "": "Accueil", "works/": "Réalisations", "work/sabboura/": "Sabboura", "capabilities/": "Expertises", "lab/": "Lab", "about/": "À propos", "contact/": "Contact" } };
+// The service pathways on /capabilities (anchors #consulting, #web, #mobile, #integration, #ai), described as
+// schema.org Services provided by the Organization, so search and answer engines see the same offer as visitors.
+const PATHWAYS = {
+  en: [["consulting", "Consulting and scoping", "Discovery, scoping and technical advice before a product, integration or AI project is built."],
+    ["web", "Web platform development", "Websites, web apps, customer portals and SaaS products, designed and engineered end to end."],
+    ["mobile", "Mobile app development", "iOS and Android apps in Flutter or React Native, with their back end and admin tools."],
+    ["integration", "Systems integration and automation", "Integrations between CRM, helpdesk, invoicing and ERP systems, with logging, alerts and retries."],
+    ["ai", "AI workflow automation", "AI steps inside business processes: sorting, extraction and copilots, with human approval."]],
+  fr: [["consulting", "Conseil et cadrage", "Découverte, cadrage et conseil technique avant de construire un produit, une intégration ou un projet IA."],
+    ["web", "Développement de plateformes web", "Sites, applications web, portails clients et produits SaaS, conçus et développés de bout en bout."],
+    ["mobile", "Développement d'applications mobiles", "Applications iOS et Android en Flutter ou React Native, avec leur back-end et leurs outils d'administration."],
+    ["integration", "Intégration de systèmes et automatisation", "Intégrations entre CRM, support, facturation et ERP, avec journalisation, alertes et relances."],
+    ["ai", "Automatisation de processus par l'IA", "Des étapes IA dans les processus métier : tri, extraction et copilotes, avec validation humaine."]],
+};
+// one block per Service, like the rest of the site's JSON-LD (scripts/validate-jsonld.mjs wants a top-level @type)
+const pathwayLd = (loc) => PATHWAYS[loc].map(([id, name, description]) => `<script type="application/ld+json">${JSON.stringify({
+  "@context": "https://schema.org", "@type": "Service", "@id": `${SITE}/${loc}/capabilities#${id}`, url: `${SITE}/${loc}/capabilities#${id}`,
+  name, description, serviceType: name, provider: { "@id": `${SITE}/#organization` }, areaServed: ["Europe", "Africa"], inLanguage: loc,
+})}</script>`);
 const ld = {}, meta = {};
 for (const loc of ["en", "fr"]) {
   const home = harvest(path.join(WEB, loc, "index.html"));
@@ -120,7 +139,7 @@ for (const loc of ["en", "fr"]) {
     if (PAGES[p] === "work/sabboura/") crumbs.push({ name: NAMES[loc]["works/"], url: `${SITE}/${loc}/works` });
     if (PAGES[p]) crumbs.push({ name: NAMES[loc][PAGES[p]], url: `${SITE}/${loc}/${PAGES[p].replace(/\/$/, "")}` });
     const bc = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })) };
-    ld[loc + p] = [...org, `<script type="application/ld+json">${JSON.stringify(bc)}</script>`];
+    ld[loc + p] = [...org, `<script type="application/ld+json">${JSON.stringify(bc)}</script>`, ...(PAGES[p] === "capabilities/" ? pathwayLd(loc) : [])];
   }
 }
 

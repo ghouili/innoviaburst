@@ -55,7 +55,15 @@
     "about": "À propos",
     "startProject": "Démarrer un projet",
     "primaryLabel": "Navigation principale",
-    "homeLabel": "InnoviaBurst, accueil"
+    "homeLabel": "InnoviaBurst, accueil",
+    "pathConsulting": "Conseil et cadrage",
+    "pathWeb": "Plateformes web",
+    "pathMobile": "Applications mobiles",
+    "pathIntegration": "Intégration et automatisation",
+    "byNeed": "Par besoin",
+    "fixedScope": "Périmètre fixe",
+    "toLight": "Passer au thème clair",
+    "toDark": "Passer au thème sombre"
   },
   "common": {
     "learnMore": "En savoir plus",
@@ -2950,5 +2958,8 @@
     "lpAutomation": "Automatisation par IA",
     "lpMvp": "MVP",
     "comingSoon": "Bientôt disponible"
+  },
+  "leadFailure": {
+    "message": "L'envoi n'a pas abouti. Vous pouvez envoyer la même demande par e-mail :"
   }
 }

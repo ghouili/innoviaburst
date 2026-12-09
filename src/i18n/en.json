@@ -55,7 +55,15 @@
     "about": "About",
     "startProject": "Start a project",
     "primaryLabel": "Primary",
-    "homeLabel": "InnoviaBurst, home"
+    "homeLabel": "InnoviaBurst, home",
+    "pathConsulting": "Consulting & scoping",
+    "pathWeb": "Web platforms",
+    "pathMobile": "Mobile apps",
+    "pathIntegration": "Integration & automation",
+    "byNeed": "By need",
+    "fixedScope": "Fixed scope",
+    "toLight": "Switch to light theme",
+    "toDark": "Switch to dark theme"
   },
   "common": {
     "learnMore": "Learn more",
@@ -2950,5 +2958,8 @@
     "lpAutomation": "AI automation",
     "lpMvp": "MVP",
     "comingSoon": "Coming soon"
+  },
+  "leadFailure": {
+    "message": "That did not go through. You can send the same request by email:"
   }
 }
