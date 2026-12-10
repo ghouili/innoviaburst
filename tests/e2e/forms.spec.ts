@@ -184,7 +184,9 @@ test("CAPTCHA-1 the token and the structured enquiry fields reach EmailJS; Googl
   const { ctx, page, calls } = await intake(browser, (r) => { body = r.request().postData() || ""; return ok(r); });
   const google: string[] = [];
   ctx.on("request", (r) => { if (r.url().includes("google.com/recaptcha")) google.push(r.url()); });
-  // a campaign landing first: utm_* and the landing page are kept for the visit
+  // a campaign landing first: utm_* and the landing page are kept for the visit. The helper already opened the
+  // contact page, which (correctly) recorded that as the visit's first touch: start a fresh visit.
+  await page.evaluate(() => sessionStorage.clear());
   await page.goto("/en/?utm_source=linkedin&utm_medium=social&utm_campaign=v211-launch&utm_content=post-1");
   await page.goto("/en/contact/");
   await fillIntake(page);
