@@ -63,12 +63,15 @@ submit.addEventListener('click', async () => {
   // honeypot: a real visitor never sees or fills this field. A filled one is dropped without a word and nothing is sent
   if (val('hp_confirm')) { try { sessionStorage.removeItem(KEY); sessionStorage.removeItem(KEY + '-step'); } catch (e) {} document.getElementById('done-email').textContent = val('email'); show(5); return; }
   submit.disabled = true; submit.firstChild.textContent = t('Sending… '); err.textContent = '';
-  const r = await submitLead({ name: val('name'), email: val('email'), rows: rowsNow, goal: form.querySelector('input[name="goal"]:checked')?.dataset.key });
+  const goalEl = form.querySelector('input[name="goal"]:checked'), timingEl = form.querySelector('input[name="timing"]:checked');
+  const r = await submitLead({ name: val('name'), email: val('email'), rows: rowsNow, goal: goalEl?.dataset.key, goalLabel: goalEl?.value, company: val('company'), timing: timingEl?.value });
   submit.disabled = false; submit.firstChild.textContent = t('Send brief ');
   if (r.ok) { try { sessionStorage.removeItem(KEY); sessionStorage.removeItem(KEY + '-step'); } catch (e) {} document.getElementById('done-email').textContent = val('email'); show(5); return; }
   // never a silent failure: say so, and offer the email route with the same answers (focused, so keyboard and
   // screen-reader users land on it; the disabled Send button had focus)
   err.textContent = r.reason === 'throttled' ? t('We received a brief from you a moment ago. To add to it, send these answers by email.')
+    : r.reason === 'captcha' ? t('Nothing was sent: the check was not completed. Press Send brief to try again, or send these answers by email.')
+    : r.reason === 'captcha_unavailable' ? t('The anti-spam check could not load (blocked or offline). You can send the same answers by email instead.')
     : r.reason === 'timeout' ? t('This is taking too long, so we stopped. You can send the same answers by email instead.')
     : t('That did not go through. You can send the same answers by email instead.');
   send.hidden = false; send.focus();

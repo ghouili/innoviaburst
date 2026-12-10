@@ -2553,7 +2553,9 @@
           "consentLabel": "Consentement aux cookies :",
           "consentDesc": "Enregistre vos préférences en matière de cookies",
           "sessionLabel": "Langue et thème :",
-          "sessionDesc": "Mémorisent la langue et le thème clair ou sombre que vous avez choisis"
+          "sessionDesc": "Mémorisent la langue et le thème clair ou sombre que vous avez choisis",
+          "recaptchaLabel": "Protection anti-spam (Google reCAPTCHA, _GRECAPTCHA) :",
+          "recaptchaDesc": "Déposé par Google uniquement quand vous envoyez un formulaire, pour vérifier que la demande vient d'une personne"
         },
         "marketing": {
           "title": "Cookies marketing",
@@ -2612,6 +2614,10 @@
           {
             "label": "Données de projet :",
             "text": "Les informations que vous nous confiez pendant la prestation"
+          },
+          {
+            "label": "Protection anti-spam",
+            "text": "Quand vous envoyez un formulaire, Google reCAPTCHA vérifie que vous êtes une personne. Google reçoit pour cela des signaux techniques de votre navigateur et dépose un cookie de sécurité (_GRECAPTCHA). Il n'est chargé qu'à ce moment-là. La politique de confidentialité de Google s'applique : https://policies.google.com/privacy"
           }
         ]
       },
@@ -2763,6 +2769,12 @@
         "dataCategories": "Adresse IP, informations sur le navigateur et l'appareil dans les journaux du serveur",
         "location": "Confirmée sur demande",
         "notes": "Reçoit chaque requête adressée à ce site"
+      },
+      "recaptcha": {
+        "purpose": "Vérifie qu'un formulaire est envoyé par une personne et non par un robot (case reCAPTCHA v2)",
+        "dataCategories": "Signaux d'interaction et d'appareil collectés par Google pendant la vérification ; cookie _GRECAPTCHA de Google",
+        "location": "États-Unis et autres sites de Google",
+        "notes": "Chargé uniquement quand vous envoyez un formulaire, jamais au chargement de la page"
       }
     },
     "projectNote": "Les sous-traitants ultérieurs propres à un projet figurent dans le DPA de ce projet.",

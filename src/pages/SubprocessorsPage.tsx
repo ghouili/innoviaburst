@@ -21,6 +21,8 @@ import { breadcrumbJsonLd, orgJsonLd, websiteJsonLd } from "@/seo/jsonld";
 // the site really starts using the vendor.
 const subprocessors = [
   { name: "EmailJS", key: "emailjs" },
+  // loaded only when a visitor sends a form (src/lib/human-check.ts, labs/v2/src/human-check.js)
+  { name: "Google reCAPTCHA", key: "recaptcha" },
   { name: "Meta Platforms (Meta Pixel)", key: "metaPixel" },
   // The host is not named anywhere in this repository, so the row does not
   // name it either. Its label comes from the translations.

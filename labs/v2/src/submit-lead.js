@@ -1,7 +1,9 @@
 // Port of production src/lib/submit-lead.ts for the V2 lab: same EmailJS template contract
 // ({{subject}}, {{from_name}}, {{reply_to}}, {{lead_type}}, {{message}}), same rule:
 // never throw, never claim a success it cannot verify.
-import { t } from './i18n.js';
+import { t, lang } from './i18n.js';
+import { humanCheck } from './human-check.js';
+import { attribution } from './attribution.js';
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || '';
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '';
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '';
@@ -35,19 +37,39 @@ function reportSuccess(goal) {
   } catch (e) {}
 }
 function reportFailure(r) {
-  if (r.ok || r.reason === 'not_configured' || r.reason === 'throttled') return;
+  if (r.ok || r.reason === 'not_configured' || r.reason === 'throttled' || r.reason === 'captcha') return;
   try { navigator.sendBeacon?.('/lead-fail?' + new URLSearchParams({ r: r.reason, s: String(r.status ?? 0), f: 'intake', p: location.pathname })); } catch (e) {}
 }
 
-async function send({ name, email, rows }) {
+// a short, unique reference per enquiry (in the email, and quotable by the visitor): IB-YYMMDD-XXXXX
+export function newReference() {
+  const d = new Date(), p = (n) => String(n).padStart(2, '0');
+  const r = Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789'[b % 32]).join('');
+  return `IB-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${r}`;
+}
+
+async function send({ name, email, rows, goal, goalLabel, company, timing, reference }) {
   if (!leadConfigured) return { ok: false, reason: 'not_configured' };
   if (recentlySent()) return { ok: false, reason: 'throttled' };
+  // the human check comes before the send: EmailJS rejects a send without a valid token once enforcement is on
+  const check = await humanCheck();
+  if (!check.token && check.reason) return { ok: false, reason: check.reason };
   let timer;
   try {
     const { default: emailjs } = await import('@emailjs/browser');
     const who = plain(name || email);
-    // the EmailJS template's subject field holds at most 70 characters (Free plan): a long name is cut, not refused
-    const params = { subject: (t('New scope request: ') + who).slice(0, 70), from_name: who, reply_to: email, lead_type: 'request', message: buildMessage(rows) };
+    const a = attribution();
+    // the EmailJS template's subject field holds at most 70 characters (Free plan): a long name is cut, not refused.
+    // subject/from_name/reply_to/lead_type/message are unchanged (T01); the rest are additions the templates may use.
+    const params = {
+      subject: (t('New scope request: ') + who).slice(0, 70), from_name: who, reply_to: email, lead_type: 'request', message: buildMessage(rows),
+      lang_fr: lang === 'fr' ? '1' : '', lang_en: lang === 'fr' ? '' : '1',
+      request_topic: plain(goalLabel || '').slice(0, 80), request_key: goal || '', company: plain(company || '').slice(0, 120), timeline: plain(timing || '').slice(0, 80),
+      page: location.pathname, submitted_at: new Date().toISOString(), reference: reference || newReference(),
+      utm_source: a.utm_source || '', utm_medium: a.utm_medium || '', utm_campaign: a.utm_campaign || '', utm_content: a.utm_content || '',
+      referrer: a.referrer || '', landing_page: a.landing_page || '',
+    };
+    if (check.token) params['g-recaptcha-response'] = check.token;
     const timeout = new Promise((_, rej) => { timer = setTimeout(() => rej({ timeout: true }), SEND_TIMEOUT_MS); });
     const res = await Promise.race([emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY }), timeout]);
     if (res.status === 200) { markSent(); return { ok: true }; }

@@ -1,6 +1,7 @@
 export { onRenderClient };
 
 import { hydrateRoot } from "react-dom/client";
+import { captureAttribution } from "@/lib/attribution";
 import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter } from "react-router-dom";
 import type { OnRenderClientAsync } from "vike/types";
@@ -8,6 +9,7 @@ import i18n from "@/i18n";
 import { basenameFor, getLocaleFromPath } from "@/lib/i18n-routing";
 
 const onRenderClient: OnRenderClientAsync = async (pageContext) => {
+  captureAttribution(); // first page of the visit: utm_* and referring host, sessionStorage only
   const Page = (pageContext as { Page?: () => JSX.Element }).Page;
   if (!Page) return;
 
