@@ -41,6 +41,14 @@ wait, not in what they require:
 - `WGL-6` 1440: the build target was right but the callouts were not drawn yet after 4 s; they now get the same
   30 s as the drawn model.
 
+## Final-commit CI run (48486431132, on 8311af5): green, 98 passed, 1 flaky
+
+`WGL-7` failed once, then passed on retry. The test's wait was one-sided (`top >= -2`), which is already true the
+moment the viewport shrinks (the System section then sits 90 px *below* the top), so the exact `|top| <= 2` check
+ran before the re-anchor had happened on CI's slower renderer. The product re-anchors (the retry passed); the
+test now waits for the real condition, `|top| <= 2`, with the same 8 s limit. Not re-run locally (no browser or
+server started, by request); verified by the next CI run.
+
 ## How to run
 
 ```

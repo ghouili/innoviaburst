@@ -108,8 +108,9 @@ test("WGL-7 crossing a breakpoint mid-page keeps the visitor on the same chapter
   await chapter(page, 2);
   await page.evaluate(() => (window as any).__lab.release());
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect.poll(() => page.evaluate(() => Math.round(document.getElementById("system")!.getBoundingClientRect().top)), { timeout: 8000 }).toBeGreaterThanOrEqual(-2);
-  expect(await page.evaluate(() => Math.abs(document.getElementById("system")!.getBoundingClientRect().top))).toBeLessThanOrEqual(2);
+  // test correction (CI run 48486431132): the old one-sided wait (top >= -2) was already true right after the
+  // resize, while the section still sat 90 px below the top, so the exact check ran before the re-anchor
+  await expect.poll(() => page.evaluate(() => Math.abs(document.getElementById("system")!.getBoundingClientRect().top)), { timeout: 8000 }).toBeLessThanOrEqual(2);
   await expect.poll(() => page.evaluate(() => Math.round((window as any).__lab.layout().chapter)), { timeout: 8000 }).toBe(2);
 });
 

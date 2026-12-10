@@ -103,7 +103,7 @@ None of these needs code or money.
 - **First run:** found one real layout margin (French cookie banner at 1024 px, fixed in the product) and one timing-sensitive test.
 - **Second run:** green, but with 2 retries.
 - **Third run (`3a2ae4b`, run 48481602429):** **96 passed, no retries**.
-- **Pending:** CI on the final commit, which adds 3 P3 tests.
+- **Final commit `8311af5` (runs 48486431132 and 48486423613):** both green, 98 passed, 1 flaky (`WGL-7`, passed on retry). Cause: a one-sided wait in the test, not the product; corrected, see `TEST_NOTES.md`. The CI run on the correction commit is the confirmation.
 
 | Suite | Tests | Covers |
 |---|---|---|
@@ -165,6 +165,25 @@ Lighthouse 13, SwiftShader, the same runner as the baseline (`evidence/perf/`).
 - **Home LCP:** the element is the hero poster on both builds. Its simulated time clusters at 4.5 or 6.2 s from run to run under software rendering, inside the baseline's own range (4.33–5.95 s). Lab data cannot show a real difference here.
 - **After deploy:** check field data (Search Console Core Web Vitals) after 28 days.
 - **Page weight:** unchanged at about 940 KB.
+
+### P3 completion
+
+| ID | Item | Status |
+|---|---|---|
+| WGL-7 | Re-anchor on a breakpoint change mid-scroll | Done; tested (test wait corrected after CI) |
+| WGL-8 | Clean stage retry; reload-after-deploy can recur without looping | Done (code review; failure injection not automated) |
+| WGL-5 | Poster framing jump | Not changed: your decision to keep the posters |
+| A11Y-2 | Focus inside a fading block | Done; tested |
+| A11Y-4 | Landmarks (footer contentinfo, sculpture region) | Done; tested |
+| A11Y-5 | Focus never under the story rail | Done; tested |
+| LAY-7 | Narrow-screen spills (FR facts, section labels, capabilities demo) | Done; tested |
+| LAY-8 | 44 px footer targets on touch | Done; tested |
+| THM-2 to THM-5 | React toggle state, theme-color before JS, OS fallback parity | Done; tested |
+| RM-3 | `?reduced` on every page | Done |
+| FORM-7 to FORM-10 | Bounds, validation, false success, FR subject, intent links | Done; tested |
+| QA-5 | Lab QA scripts against the production build | Done |
+| MSG-6 | Product part toggles share the offer style | Kept (identity) |
+| QA-10 | `?debug` QA hooks on production | Kept (no data; enables evidence) |
 
 ## 4. Visual review
 
@@ -228,9 +247,10 @@ node scripts/lead-delivery-test.mjs https://innoviaburst.com <your-reply-to-addr
 - **Accepted as is:**
   - `?debug` exposes QA hooks on production. They hold no data, and they enable before/after evidence.
   - The product part toggles keep the offer styling (identity).
-- **CI:** the latest commit's CI run (with the 3 P3 tests) is reported in the pull request.
 
 ## 8. Deployment (after your approval)
+The step-by-step checklists (EmailJS verification, deployment, post-deploy, rollback) are in `RELEASE_CHECKLIST.md`.
+
 1. Confirm CI is green on the pull request.
 2. Merge the pull request into `production`. GitHub Actions runs the tests, then `deploy.sh`; the deploy runs only if the tests pass.
 3. Install the nginx locations (§6.3).
