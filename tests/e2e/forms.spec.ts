@@ -202,7 +202,7 @@ test("CAPTCHA-1 the token and the structured enquiry fields reach EmailJS; Googl
   expect(p.request_topic).toBe("Automate a workflow");
   expect(p.request_key).toBe("automate");
   expect(p.timeline.length).toBeGreaterThan(0);
-  expect(p.page).toMatch(/^/en/contact/?$/); // canonical form has no final slash once the V2.1.1 nginx region is live
+  expect(p.page).toMatch(/^\/en\/contact\/?$/); // canonical form has no final slash once the V2.1.1 nginx region is live
   expect(new Date(p.submitted_at).toString()).not.toBe("Invalid Date");
   expect(p.reference).toMatch(/^IB-\d{6}-[A-HJ-NP-Z2-9]{5}$/);
   expect([p.utm_source, p.utm_medium, p.utm_campaign, p.utm_content, p.landing_page]).toEqual(["linkedin", "social", "v211-launch", "post-1", "/en/"]);
