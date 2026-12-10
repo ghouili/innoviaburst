@@ -27,7 +27,17 @@ const fileFor = (root, url) => {
   for (const c of [path.join(root, p, "index.html"), path.join(root, `${p.replace(/\/$/, "")}.html`)]) if (existsSync(c)) return c;
   return null;
 };
-const hash = (f) => (f ? createHash("sha256").update(readFileSync(f)).digest("hex") : null);
+/**
+ * What a reader or a crawler sees, not how it is bundled: scripts and modulepreload/stylesheet links are dropped and
+ * content-hashed asset names are normalized, so a JS/CSS-only change (new bundle hashes in every page) is NOT
+ * reported as 38 changed pages.
+ */
+export const content = (html) => html
+  .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+  .replace(/<link\b[^>]*rel=["'](?:modulepreload|stylesheet|preload)["'][^>]*>/gi, "")
+  .replace(/(\/assets\/[\w/.-]*?)[-.][A-Za-z0-9_-]{8,}(\.[a-z0-9]+)/g, "$1$2")
+  .replace(/\s+/g, " ");
+const hash = (f) => (f ? createHash("sha256").update(content(readFileSync(f, "utf8"))).digest("hex") : null);
 
 export function changedUrls(prevRoot, liveRoot) {
   const now = urls(liveRoot), before = urls(prevRoot);
