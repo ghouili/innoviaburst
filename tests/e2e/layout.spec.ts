@@ -40,7 +40,7 @@ for (const [w, h] of [[844, 390], [932, 430]]) {
   }
 }
 
-for (const [w, h] of [[768, 1024], [834, 1194], [844, 390], [1024, 768], [390, 844]]) {
+for (const [w, h] of [[768, 1024], [834, 1194], [844, 390], [1024, 768], [1280, 800], [390, 844]]) {
   test(`LAY-2 React cookie banner fits and stays usable in French (${w}x${h})`, async ({ browser }) => {
     const ctx = await context(browser, { viewport: { width: w, height: h }, consent: false });
     const page = await ctx.newPage();

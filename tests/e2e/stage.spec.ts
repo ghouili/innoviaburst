@@ -93,7 +93,11 @@ for (const w of [1440, 1024]) {
     // the chapter rail is how visitors jump there
     await page.locator('.rail a[href="#product"]').click();
     // the rail travels with an eased scroll (up to 2.2 s), then the chapter move plays
-    await expect.poll(() => page.evaluate(() => (window as any).__lab.stage().cur.build), { timeout: 8000 }).toBeGreaterThan(0.95);
+    // the defect was the build target stopping at 0.62 where the chapter lands: check the target first...
+    await expect.poll(() => page.evaluate(() => (window as any).__lab.stage().target.build), { timeout: 8000 }).toBeGreaterThan(0.95);
+    // ...then the drawn model reaching it. The stage caps a frame's step at 50 ms, so at the few frames per
+    // second of CI's software rendering the easing takes longer in real time (CI run 48477922054: 0.75 at 8 s).
+    await expect.poll(() => page.evaluate(() => (window as any).__lab.stage().cur.build), { timeout: 30000 }).toBeGreaterThan(0.95);
     await expect.poll(() => page.evaluate(() => document.querySelectorAll("#annotations .callout.on").length), { timeout: 4000 }).toBeGreaterThanOrEqual(3);
   });
 }

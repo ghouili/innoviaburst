@@ -1,0 +1,9 @@
+free memory before: 2289 MB
+
+Running 2 tests using 1 worker
+
+  ok 1 tests\e2e\stage.spec.ts:88:3 › WGL-6 Product is fully assembled when its chapter is reached (1440) (6.5s)
+  ok 2 tests\e2e\stage.spec.ts:88:3 › WGL-6 Product is fully assembled when its chapter is reached (1024) (5.0s)
+
+  2 passed (14.3s)
+exit=0; free memory after: 2591 MB

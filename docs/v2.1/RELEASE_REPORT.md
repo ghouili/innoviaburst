@@ -37,7 +37,7 @@
   - **`?goal=`:** a malformed value no longer breaks the form. Explicit intents win over saved answers.
   - **French leads:** they arrive with a French subject.
   - **React forms (MVP landing page, Training):** they gain the honeypot and a persistent failure notice with a pre-filled email link.
-- **React cookie banner:** usable in French on tablets and landscape phones.
+- **React cookie banner:** usable in French on tablets and landscape phones; side by side only from 1280 px.
 - **Build and tooling:**
   - The build runs on Windows (Python detection, UTF-8).
   - Sitemap `lastmod` comes from git history.
@@ -78,7 +78,7 @@
 
 ## 2. Verification (final build)
 
-### Regression suite: 95/95 passed
+### Regression suite: 96/96 passed locally
 One worker, one spec at a time, reports in `evidence/test-runs/`.
 
 | Suite | Tests | Result | Covers |
@@ -90,9 +90,12 @@ One worker, one spec at a time, reports in `evidence/test-runs/`.
 | content | 9 | pass | services named in the first screen (EN/FR, desktop + phone), pathways on home, capabilities sections and intent links, Services menu (V2 + React), JSON-LD Services, contact intents |
 | stage | 9 | pass | reload state (3 chapters × 3 reloads), context loss + restore, no-WebGL poster, Product assembly (1440, 1024), light backdrop, slow model |
 | a11y | 10 | pass | axe WCAG 2.2 AA on 9 pages × EN/FR × dark/light; landmarks; reduced motion; pause motion; rail focus; live region; focus in fades |
-| layout | 26 | pass | hero overlap at 5 sizes; landscape EN/FR at 2 sizes; FR cookie banner at 5 sizes; hint vs card at 3 sizes; overflow at 4 widths × EN/FR on 8 pages; FR facts at 320 |
+| layout | 27 | pass | hero overlap at 5 sizes; landscape EN/FR at 2 sizes; FR cookie banner at 6 sizes; hint vs card at 3 sizes; overflow at 4 widths × EN/FR on 8 pages; FR facts at 320 |
 
 **Baseline:** the same suite on production `0495bb8` passed 11 tests (`evidence/baseline-test-run.txt`).
+
+**GitHub CI (Linux):** the first pull-request run found one real layout margin (French cookie banner at 1024 px,
+fixed in the product) and one timing-sensitive test (fixed in the test). See `TEST_NOTES.md`.
 
 ### Static, SEO and accessibility checks
 Outputs are in `evidence/checks/`.

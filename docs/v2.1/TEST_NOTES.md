@@ -14,7 +14,7 @@ loosened to get a pass. Where a correction made a test stricter, that is noted t
 | `THM-5` (theme) | Read a `.dark` class; the React pages use `data-theme` like V2. | Reads `data-theme` on both stacks. | Same intent. |
 | `NOJS-4` (nojs) | Expected the light poster without JavaScript, but without JavaScript the page is always the dark theme. | Expects the dark poster for both OS preferences. | Same intent. |
 | `WGL-2` (stage) | Counted the hint as shown from the `on` class, ignoring `gone` (hidden). | Shown = `on` and not `gone`. | Same intent. |
-| `WGL-6` (stage) | Fixed 3 s wait after a rail click whose scroll alone can take 2.2 s. | Polls up to 8 s for the build and 4 s for the callouts. | Same thresholds. |
+| `WGL-6` (stage) | Fixed 3 s wait after a rail click whose scroll alone can take 2.2 s. Then, on the first GitHub CI run (48477922054), flaky: the drawn build was 0.75 after 8 s because the stage caps a frame's step at 50 ms and CI's software rendering draws few frames per second. | Checks the build **target** (the value the defect left at 0.62) within 8 s, then the drawn build within 30 s; callouts within 4 s. | Same thresholds; more time only for the eased drawing. |
 | `NOJS-1` (nojs) | Counted `display:none` (a deliberate responsive choice, e.g. the coordinates line on short screens) and the multi-step controls deliberately not offered without a script (`.js-only`) as "hidden content". | Counts text hidden by opacity or visibility only (what the reveal gate does), and skips `.js-only`. | Same intent. |
 | `FORM-7/8` (forms) | Reloaded the form between attempts, but answers survive a reload by design, so it landed on step 4. | Clears session storage before each attempt. | Same assertions. |
 | `PATH contact` (content) | Clicked a link while its row was still sliding in (700 ms) and missed it. | Waits for the reveal before clicking. Verified by hand that a settled click navigates. | Same assertion. |
@@ -23,6 +23,13 @@ loosened to get a pass. Where a correction made a test stricter, that is noted t
 | `LAY-6/7` (layout) | Flagged tabs inside a deliberate horizontal scroller (Training track tabs). | Skips elements inside an `overflow-x: auto/scroll` ancestor. | Real overflow is still caught (FR Works at 320 px was found and fixed). |
 | Links to anchors (content) | Expected `/en/capabilities/#web`; the integration step writes the site's canonical `/en/capabilities#web`. | Expects the canonical form. Links, JSON-LD `@id` and the React menu were aligned to it. | Same intent. |
 | `RM-2` (a11y) | **Stricter.** Under SwiftShader the stage runs its "soft" tier, which has no ambient motion, so the first version passed whether or not the toggle worked. | Forces the `low` tier (`?q=low`), holds the frame-time guard, requires drawing before the pause (control run: 45 renders in 3 s), none after, at the same chapter, and checks the choice survives a reload. Uses the keyboard. | Stricter. |
+
+## First GitHub CI run (Linux, 2 workers)
+
+Run 48477922054 on the pull request: lint, types, build and static checks passed; end-to-end 93 passed, 1 flaky
+(`WGL-6` at 1024, above), 1 failed: `LAY-2` French cookie banner at 1024x768, description column 233 px against
+the 240 px minimum (Linux font metrics). That was a real, narrow layout margin, so the **product** was fixed, not
+the test: the banner now goes side by side only from 1280 px (`xl`), and a 1280x800 French case was added.
 
 ## How to run
 
