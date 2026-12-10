@@ -31,6 +31,16 @@ Run 48477922054 on the pull request: lint, types, build and static checks passed
 the 240 px minimum (Linux font metrics). That was a real, narrow layout margin, so the **product** was fixed, not
 the test: the banner now goes side by side only from 1280 px (`xl`), and a 1280x800 French case was added.
 
+## Second CI run (48480227956): green, 94 passed, 2 flaky
+
+Both passed on retry; both were timing on CI's slow software rendering, and both tests were tightened in how they
+wait, not in what they require:
+- `RM-2`: 2 frames drawn in the "paused" window while the chapter move was still easing. The test now waits until
+  drawing stops (up to 20 s) before the 3 s zero-frames check. Without the pause the drawing never stops, so that
+  wait fails on its own.
+- `WGL-6` 1440: the build target was right but the callouts were not drawn yet after 4 s; they now get the same
+  30 s as the drawn model.
+
 ## How to run
 
 ```

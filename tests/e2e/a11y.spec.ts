@@ -64,7 +64,9 @@ test("RM-2 a visible control pauses all ambient motion, and the choice persists"
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   // back to the hero (the same place as the measurement before), let the move settle, then measure
   await page.evaluate(() => (window as any).__lab.goto(0));
-  await sleep(4000);
+  // wait for the chapter move to finish easing (on CI's software rendering this can take well over 4 s). With idle
+  // motion still on, the drawing never stops, so this wait itself fails the test (control run: 45 renders in 3 s).
+  await expect.poll(async () => { const a = await renders(); await sleep(1500); return (await renders()) - a; }, { timeout: 20_000, intervals: [0] }).toBe(0);
   const r0 = await renders(); await sleep(3000);
   expect(await page.evaluate(() => (window as any).__lab.stats().tier), "tier unchanged").toBe("low");
   expect(await renders(), "no drawing while paused and untouched").toBe(r0);

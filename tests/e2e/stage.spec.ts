@@ -98,7 +98,8 @@ for (const w of [1440, 1024]) {
     // ...then the drawn model reaching it. The stage caps a frame's step at 50 ms, so at the few frames per
     // second of CI's software rendering the easing takes longer in real time (CI run 48477922054: 0.75 at 8 s).
     await expect.poll(() => page.evaluate(() => (window as any).__lab.stage().cur.build), { timeout: 30000 }).toBeGreaterThan(0.95);
-    await expect.poll(() => page.evaluate(() => document.querySelectorAll("#annotations .callout.on").length), { timeout: 4000 }).toBeGreaterThanOrEqual(3);
+    // the callouts are drawn with the model: same allowance as the drawn build (CI run 48480227956: 0 after 4 s)
+    await expect.poll(() => page.evaluate(() => document.querySelectorAll("#annotations .callout.on").length), { timeout: 30000 }).toBeGreaterThanOrEqual(3);
   });
 }
 
