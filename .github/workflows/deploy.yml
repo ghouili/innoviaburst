@@ -54,6 +54,24 @@ jobs:
           npm run qa:titles
           npm run verify:jsonld
 
+      - name: nginx (real) - apply the server script to a live-like config, smoke-test the built site
+        run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq nginx > /dev/null
+          sudo mkdir -p /var/www/innoviaburst/dist && sudo cp -r dist/client /var/www/innoviaburst/dist/client
+          sudo openssl req -x509 -nodes -newkey rsa:2048 -days 1 -subj "/CN=innoviaburst.com" -keyout /etc/nginx/ib.key -out /etc/nginx/ib.crt 2> /dev/null
+          for f in innoviaburst.com n8n; do
+            sed -e "s#__ROOT__#/var/www/innoviaburst/dist/client#" -e "s#__CERT__#/etc/nginx/ib#" "scripts/server/ci/$f.conf" | sudo tee "/etc/nginx/sites-available/$f" > /dev/null
+            sudo ln -sf "/etc/nginx/sites-available/$f" "/etc/nginx/sites-enabled/$f"
+          done
+          sudo rm -f /etc/nginx/sites-enabled/default
+          sudo nginx -t && sudo systemctl restart nginx
+          n8n_before=$(sha256sum /etc/nginx/sites-available/n8n)
+          sudo bash scripts/server/apply-nginx-v2.1.sh                  # dry run (diff)
+          sudo bash scripts/server/apply-nginx-v2.1.sh --apply          # backup, nginx -t, reload, origin smoke test (any miss fails)
+          sudo bash scripts/server/apply-nginx-v2.1.sh | grep -q "Nothing to change"   # idempotent
+          test "$(sha256sum /etc/nginx/sites-available/n8n)" = "$n8n_before"          # other sites untouched
+          sudo systemctl stop nginx
+
       - name: Install Chromium for Playwright
         run: npx playwright install --with-deps chromium
 

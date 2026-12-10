@@ -43,7 +43,8 @@ test("FORM baseline: a complete brief is sent once and confirmed", async ({ brow
   // one privacy-first conversion beacon: the chosen intent and the page, nothing the visitor typed
   await expect.poll(() => conversions.length).toBe(1);
   const q = new URL(conversions[0]).searchParams;
-  expect([q.get("f"), q.get("g"), q.get("p")]).toEqual(["intake", "automate", "/en/contact/"]);
+  expect([q.get("f"), q.get("g")]).toEqual(["intake", "automate"]);
+  expect(q.get("p")).toMatch(/^\/en\/contact\/?$/); // canonical form has no final slash (nginx 301s /x/ -> /x)
   expect(conversions[0]).not.toMatch(/ada|example\.com|CRM/i);
   expect(beacons).toHaveLength(0);
 });
