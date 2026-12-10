@@ -17,7 +17,7 @@
 ## Proof: live products we built and run
 - Facturra, Factur-X e-invoicing for freelancers and small firms: https://facturra.com
 - Sabboura, a voice-first AI tutor that explains, draws and animates: https://sabboura.tn
-- Tnajem, a tutoring marketplace with live video classes: https://tnajem.com
+- Tnajem, a tutoring marketplace with live video classes (public pilot, 18+): https://tnajem.com
 
 ## Key pages
 - Home: https://innoviaburst.com/en/
