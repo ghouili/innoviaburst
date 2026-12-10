@@ -48,7 +48,8 @@ export function aggregate(events) {
     totals: {
       visits: visits.length, pageviews: pv.length, form_starts: starts.length, leads_ok: ok.length, lead_failures: fail.length,
       booking_opens: count((e) => e.event === "booking_open"), email_clicks: count((e) => e.event === "email_click"),
-      visit_to_lead: rate(ok.length, visits.length), start_to_lead: rate(ok.length, starts.length),
+      // rates compare like with like: only enquiries measured since V2.1.1 (their visit was counted too)
+      visit_to_lead: rate(ok.filter(newFormat).length, visits.length), start_to_lead: rate(ok.filter(newFormat).length, starts.length),
     },
     sources: by(visits, (e) => e.q.s),
     campaigns: by(visits.filter((e) => e.q.c), (e) => `${e.q.s} / ${e.q.m || "-"} / ${e.q.c}`),
