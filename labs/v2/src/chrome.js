@@ -4,6 +4,7 @@ import './shared.css';
 window.__ibBoot = 1;
 import { initConsent } from './consent.js';
 import { captureAttribution } from './attribution.js';
+import { startMetrics } from './metrics.js';
 // Shared page chrome: theme toggle (circular view-transition reveal), mobile menu sheet, header state.
 // The home page passes its own theme handler so the 3D stage can follow the change.
 const root = document.documentElement;
@@ -38,6 +39,7 @@ export function setTheme(next, origin) {
 
 export function initChrome({ themeHandler } = {}) {
   captureAttribution();
+  startMetrics(); // privacy-first page views and form starts (metrics.js)
   initConsent();
   const btn = document.querySelector('.theme-toggle');
   syncThemeUI();

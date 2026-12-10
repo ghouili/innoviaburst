@@ -2618,6 +2618,10 @@
           {
             "label": "Protection anti-spam",
             "text": "Quand vous envoyez un formulaire, Google reCAPTCHA vérifie que vous êtes une personne. Google reçoit pour cela des signaux techniques de votre navigateur et dépose un cookie de sécurité (_GRECAPTCHA). Il n'est chargé qu'à ce moment-là. La politique de confidentialité de Google s'applique : https://policies.google.com/privacy"
+          },
+          {
+            "label": "Mesure d'audience",
+            "text": "Pour comprendre l'usage du site, votre navigateur envoie à notre propre serveur un petit signal anonyme quand une page est vue, quand un formulaire de contact est commencé ou envoyé, et quand vous ouvrez le lien de réservation ou d'e-mail : la page, sa langue, un type d'appareil (mobile, tablette ou ordinateur) et la campagne ou le site qui vous a amené. Aucun cookie ni identifiant n'est utilisé, rien de ce que vous saisissez n'est inclus, et notre serveur enregistre ces signaux sans votre adresse IP. Ils ne sont lus qu'en totaux et conservés environ deux semaines."
           }
         ]
       },

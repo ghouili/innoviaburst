@@ -2,6 +2,7 @@ export { onRenderClient };
 
 import { hydrateRoot } from "react-dom/client";
 import { captureAttribution } from "@/lib/attribution";
+import { startMetrics } from "@/lib/metrics";
 import { HelmetProvider } from "react-helmet-async";
 import { BrowserRouter } from "react-router-dom";
 import type { OnRenderClientAsync } from "vike/types";
@@ -10,6 +11,7 @@ import { basenameFor, getLocaleFromPath } from "@/lib/i18n-routing";
 
 const onRenderClient: OnRenderClientAsync = async (pageContext) => {
   captureAttribution(); // first page of the visit: utm_* and referring host, sessionStorage only
+  startMetrics(); // privacy-first page views, form starts and email clicks (src/lib/metrics.ts)
   const Page = (pageContext as { Page?: () => JSX.Element }).Page;
   if (!Page) return;
 
