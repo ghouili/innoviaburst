@@ -79,7 +79,7 @@ test("BRAND: the A1 logo everywhere, from the approved vectors, themed, no dupli
     expect(html, p).not.toMatch(/innovia<b>BURST|id="Blade-/);
   }
   for (const theme of ["dark", "light"] as const) {
-    await page.addInitScript((t) => { try { localStorage.setItem("ib-theme", t); } catch {} }, theme);
+    await page.addInitScript((t) => { try { localStorage.setItem("ib-theme", t); } catch { /* storage blocked: the default theme applies */ } }, theme);
     for (const p of ["/en/capabilities", "/en/privacy"]) {
       await page.goto(p);
       const logo = page.locator("header svg").filter({ has: page.locator('path[fill="#ff5733"]') }).first();
