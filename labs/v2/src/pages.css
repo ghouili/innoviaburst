@@ -190,7 +190,7 @@ input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; background: v
 .intake { grid-column: 1 / span 6; }
 .intake-art { grid-column: 8 / span 5; position: sticky; top: 140px; }
 .intake-art svg { width: 100%; height: auto; }
-.intake-art path { fill: var(--c-vermilion); }
+.intake-art svg { color: var(--logo-neutral, var(--ink)); }
 .progress { display: flex; align-items: center; gap: 14px; margin: 0 0 var(--s-6); font: 500 12px/1 var(--font-mono); color: var(--ink-muted); }
 .progress .bars { display: flex; gap: 6px; } .progress .bars span { width: 34px; height: 3px; background: var(--line-strong); }
 .progress .bars span.on { background: var(--c-vermilion); }
@@ -218,13 +218,13 @@ legend b { color: var(--accent-text); font-weight: 500; }
 /* ---------------------------------------------------------------- footer */
 .site-footer { position: relative; z-index: 3; max-width: var(--maxw); margin: 0 auto; padding: var(--s-10) var(--gutter) var(--s-7); border-top: 1px solid var(--line); }
 .foot-inner { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: var(--s-7); }
-.foot-burst { width: clamp(140px, 22vw, 300px); height: auto; }
-.foot-burst path { fill: var(--c-vermilion); stroke: var(--c-vermilion); stroke-width: 2; stroke-linejoin: round; }
+.foot-burst { display: block; width: clamp(140px, 22vw, 300px); }
+.foot-burst svg { width: 100%; height: auto; }
 .foot-row { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-7); align-items: baseline; margin-top: var(--s-9); padding-top: var(--s-5); border-top: 1px solid var(--line-strong); font: 400 12px/1.4 var(--font-mono); color: var(--ink-muted); }
 .foot-row nav { display: flex; flex-wrap: wrap; gap: 0 var(--s-5); }
 .foot-row nav a { text-decoration: none; color: var(--ink); }
 .foot-row nav a:hover { color: var(--accent-text); }
-.foot-row .brand-word { color: var(--ink); font-size: 16px; }
+.foot-row .brand-logo { height: 28px; width: auto; align-self: center; }
 
 /* ---------------------------------------------------------------- tablet */
 @media (max-width: 1023px) {

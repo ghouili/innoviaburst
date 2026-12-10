@@ -230,7 +230,7 @@ export function Navbar(_props: NavbarProps = {}) {
           {/* Logo */}
           <Link
             to="/"
-            aria-label={t("nav.homeLabel", "innoviaBURST, home")}
+            aria-label={t("nav.homeLabel", "InnoviaBurst, home")}
             className="flex items-center shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
           >
             <BurstWordmark />
