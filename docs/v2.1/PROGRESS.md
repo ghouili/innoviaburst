@@ -88,7 +88,12 @@ node scripts/lead-delivery-test.mjs https://innoviaburst.com <your-reply-to-addr
 - **Rollback:** `git revert -m 1 <merge>` on `production`, then push. The nginx additions stay harmless. Details in `RELEASE_CHECKLIST.md` D.
 - **VPS changes:** exactly the nginx script in §1. No other server change: the Node, Python and pm2 requirements are unchanged from 0495bb8.
 - **Public address:** standardized to `contact@innoviaburst.com` (`a241d02`).
-- **Server identity:** `82.165.222.182` (this workstation's SSH alias) is **not** the InnoviaBurst origin; it answers 404. Waiting for the real `SSH_HOST` and deploy-user access (RELEASE_CHECKLIST A3).
+- **Server identity:** `82.165.222.182` (this workstation's SSH alias) is **not** the InnoviaBurst origin. With SNI `innoviaburst.com` it serves a Plesk default certificate and returns 404 for `/en/`. The origin is known only to the deploy job's `SSH_HOST` secret.
+- **nginx change through the existing pipeline (`1110625`):**
+  - Every deploy prints a dry-run diff and whether the deploy user can apply it (yes/NO, no secrets).
+  - It applies on a manual run with `apply_nginx`, and targets exactly the `innoviaburst.com` HTTPS server block.
+  - No new SSH credentials. The temporary workstation key was never installed and has been deleted.
+  - `apply-nginx-v2.1.sh` SHA-256 at `1110625`: `6ea53c3308b80f0a331834cfafee17f51ba25a8bdb2f2c87cec60db1f6de3638`.
 - **GO/NO-GO (2026-12-10): GO for deploy, conditional on:**
   1. The authorized real test arriving in the inbox (§3).
   2. The nginx script applied on the VPS (§1). Without it the site still works, but the IDM window stays and leads are not logged.
