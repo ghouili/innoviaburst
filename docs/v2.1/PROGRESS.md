@@ -9,8 +9,8 @@
 | # | Priority | Status | Evidence |
 |---|---|---|---|
 | 1 | IDM download window | **Fixed in code (`62bfd6f`). Needs one server change on the VPS** (script ready; this workstation has no SSH access to it). Not reproducible here: IDM is not installed on this workstation. | §1 |
-| 2 | Final CI | **Green on the latest code commit `4b4a1d2`: 101 passed, no retries** | §2 |
-| 3 | Real contact delivery | Ready; **needs your authorization** for one real test (on the current live site, before deploy) | §3 |
+| 2 | Final CI | **Green on `215f35b`: 102 passed, no retries** | §2 |
+| 3 | Real contact delivery | **One real test sent 2026-12-10** via the live form (authorized): EmailJS `200`, confirmation shown. **Receipt not yet confirmed by you.** | §3 |
 | 4 | Deploy | Waiting on 1 (server change), 3 (test) and your final approval | §4 |
 | 5 | Live verification | After deploy | `RELEASE_CHECKLIST.md` C |
 | 6 | Client acquisition | After live verification | — |
@@ -56,6 +56,9 @@ sudo bash /tmp/apply-nginx-v2.1.sh --apply    # backup, insert, nginx -t (auto-r
 | `8311af5` | green, 98 passed, 1 flaky (WGL-7 test wait; fixed in `4566976`) |
 | `4566976` | green (run 48492726867) |
 | `4b4a1d2` | **green, 101 passed, no retries** (run 48494890987), including both IDM tests |
+| `a241d02` | contact@ standardization + nginx script: 101 passed, 1 failed (RM-2 precondition on a slow runner) |
+| `21f34b0`, `9e9d704` | green with 1 flaky (RM-2 timing on CPU rendering), see `TEST_NOTES.md` |
+| `215f35b` | **green, 102 passed, no retries** (run 48518551052) |
 
 Local final-build results (99/99), checks, links (1,748, 0 problems), SEO 38/38, axe 0 violations: `RELEASE_REPORT.md` §3.
 
@@ -71,7 +74,7 @@ Local final-build results (99/99), checks, links (1,748, 0 problems), SEO 38/38,
 
 **Cannot be verified from here:** the EmailJS dashboard (allowed domains, template fields, sending service, quota). It needs your login; the steps are in `RELEASE_CHECKLIST.md` A1.
 
-**Needs your authorization:** one real test, run today on the **current live site**. It uses the same EmailJS service, template and keys as V2.1, so it proves the domain allowlist, the template and the mailbox **before** deploying:
+**Done (authorized):** one real test, reply-to `contact@innoviaburst.com`. EmailJS returned `200` from the live domain, so the allowlist, keys, service and template work. **Waiting:** which mailbox received it, inbox or spam, and whether Reply goes to `contact@`. If nothing arrived, the template's To address is probably `hello@`, which is not a mailbox: set it to `contact@innoviaburst.com` in the EmailJS dashboard and send one more test. Original plan for reference: one real test, run today on the **current live site**. It uses the same EmailJS service, template and keys as V2.1, so it proves the domain allowlist, the template and the mailbox **before** deploying:
 ```
 node scripts/lead-delivery-test.mjs https://innoviaburst.com <your-reply-to-address> --confirm
 ```
@@ -84,6 +87,8 @@ node scripts/lead-delivery-test.mjs https://innoviaburst.com <your-reply-to-addr
 - **Backup branch:** `legacy/production-before-v2.1` = `0495bb8`, on GitHub.
 - **Rollback:** `git revert -m 1 <merge>` on `production`, then push. The nginx additions stay harmless. Details in `RELEASE_CHECKLIST.md` D.
 - **VPS changes:** exactly the nginx script in §1. No other server change: the Node, Python and pm2 requirements are unchanged from 0495bb8.
+- **Public address:** standardized to `contact@innoviaburst.com` (`a241d02`).
+- **Server identity:** `82.165.222.182` (this workstation's SSH alias) is **not** the InnoviaBurst origin; it answers 404. Waiting for the real `SSH_HOST` and deploy-user access (RELEASE_CHECKLIST A3).
 - **GO/NO-GO (2026-12-10): GO for deploy, conditional on:**
   1. The authorized real test arriving in the inbox (§3).
   2. The nginx script applied on the VPS (§1). Without it the site still works, but the IDM window stays and leads are not logged.
