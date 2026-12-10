@@ -31,6 +31,8 @@ const page = await ctx.newPage();
 const log = [];
 page.on("response", (r) => { if (/api\.emailjs\.com|\/lead-(ok|fail)/.test(r.url())) log.push(`${r.status()} ${r.request().method()} ${r.url().split("?")[0]}`); });
 await page.goto(`${base}/en/contact/?goal=consulting`);
+// the current production form (before V2.1) has no "consulting" intent: then take the first option
+if (!(await page.locator("input[name=goal]:checked").count())) await page.locator("input[name=goal]").first().check();
 await page.locator("#next").click();
 await page.locator("textarea[name=idea]").fill("V2.1 delivery test, sent on purpose by the site owner. Please ignore; no reply needed.");
 await page.locator("#next").click();
