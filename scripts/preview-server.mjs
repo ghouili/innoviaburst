@@ -98,7 +98,8 @@ const server = http.createServer((req, res) => {
   if (file) {
     const ext = path.extname(file);
     let body = fs.readFileSync(file);
-    const headers = { "Content-Type": MIME[ext] || "application/octet-stream" };
+    // /models/ mirrors nginx: every model is model/gltf-binary, whatever its name (IDM, see nginx.prod.conf)
+    const headers = { "Content-Type": urlPath.startsWith("/models/") ? "model/gltf-binary" : MIME[ext] || "application/octet-stream" };
     if (COMPRESSIBLE.has(ext) && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
       body = zlib.gzipSync(body, { level: 6 });
       headers["Content-Encoding"] = "gzip";

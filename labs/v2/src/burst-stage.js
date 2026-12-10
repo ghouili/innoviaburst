@@ -142,7 +142,10 @@ export class BurstStage {
 
   async load(base = '') {
     const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-    const gltf = await loader.loadAsync(`${base}/models/burst-${this.variant}.web.glb`);
+    // Extensionless URL, served as model/gltf-binary (nginx.prod.conf, location ^~ /models/). Download managers
+    // such as IDM take over a request that looks like a file download (a .glb name, or application/octet-stream),
+    // which opened a download window on the home page; this one looks like neither.
+    const gltf = await loader.loadAsync(`${base}/models/burst-${this.variant}`);
     const brushed = brushedTexture(); const tl = new THREE.TextureLoader();
     const mask = (f) => { const t = tl.load(`${base}/tex/${f}`, () => { this.active = true; this.awakeUntil = performance.now() + 600; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
     const mats = {

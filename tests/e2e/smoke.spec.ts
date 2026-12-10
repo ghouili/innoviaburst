@@ -24,3 +24,12 @@ for (const loc of ["en", "fr"]) {
 test("smoke: unknown pages return a real 404", async ({ request }) => {
   for (const p of ["/en/this-does-not-exist/", "/fr/nope/", "/en/work/"]) expect((await request.get(p)).status(), p).toBe(404);
 });
+
+test("IDM: nginx serves every /models/ file as model/gltf-binary, cached for a week", async () => {
+  const fs = await import("node:fs");
+  const conf = fs.readFileSync("nginx.prod.conf", "utf8");
+  const block = conf.match(/location \^~ \/models\/ \{[\s\S]*?\n {4}\}/)?.[0] || "";
+  expect(block).toContain("default_type model/gltf-binary;");
+  expect(block).toMatch(/types \{\s*\}/);
+  expect(block).toContain('Cache-Control "public, max-age=604800"');
+});

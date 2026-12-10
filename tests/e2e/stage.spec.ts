@@ -113,7 +113,7 @@ test("THM-3 light theme starts on the light backdrop (no grey wash)", async ({ b
 
 test("NOJS-6 a slow model never hides hero copy that is already on screen", async ({ browser }) => {
   const ctx = await context(browser);
-  await ctx.route("**/models/*.glb", async (r) => { await sleep(5000); await r.continue(); });
+  await ctx.route("**/models/burst-*", async (r) => { await sleep(5000); await r.continue(); });
   const page = await ctx.newPage();
   await page.goto("/en/");
   await expect(page.locator(".hero .lede")).toBeVisible();
@@ -126,4 +126,23 @@ test("NOJS-6 a slow model never hides hero copy that is already on screen", asyn
   }
   // the lede rests at 0.86 opacity by design; a re-hide drops it to 0
   expect(Math.min(...samples), samples.join(",")).toBeGreaterThan(0.8);
+});
+
+test("IDM: the 3D model is fetched from an extensionless URL as model/gltf-binary, and the sculpture loads", async ({ browser }) => {
+  // Download managers (Internet Download Manager) take over requests that look like file downloads: a .glb name or
+  // a generic application/octet-stream type. Production served exactly that and IDM opened a download window.
+  const ctx = await context(browser);
+  const page = await ctx.newPage();
+  const models: { url: string; type: string; status: number }[] = [];
+  page.on("response", (r) => { if (r.url().includes("/models/")) models.push({ url: r.url(), type: r.headers()["content-type"] || "", status: r.status() }); });
+  await page.goto("/en/");
+  await stageReady(page);
+  expect(models.length).toBeGreaterThan(0);
+  for (const m of models) {
+    expect(new URL(m.url).pathname, "no file extension").toMatch(/^\/models\/burst-[123]$/);
+    expect(m.type).toBe("model/gltf-binary");
+    expect(m.status).toBe(200);
+  }
+  await expect(page.locator("html")).toHaveClass(/stage-ready/);
+  await expect(page.locator("html")).not.toHaveClass(/no-webgl|stage-failed/);
 });

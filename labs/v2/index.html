@@ -23,7 +23,7 @@
     window.__posterSrc = pl.href;
     var v = (new URLSearchParams(location.search).get('variant') || '1'); if (!/^[123]$/.test(v)) v = '1';
     // the model is only worth fetching early when the browser can draw it (three.js needs WebGL 2)
-    if (window.WebGL2RenderingContext) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = '/models/burst-' + v + '.web.glb'; document.head.appendChild(l); }
+    if (window.WebGL2RenderingContext) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = '/models/burst-' + v; document.head.appendChild(l); }
   })();
 </script>
 </head>
