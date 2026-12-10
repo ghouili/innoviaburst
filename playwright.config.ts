@@ -23,8 +23,9 @@ export default defineConfig({
   timeout: 90_000,
   expect: { timeout: 15_000 },
   fullyParallel: true,
-  // WebGL on SwiftShader is CPU-heavy: two workers keep the machine responsive
-  workers: process.env.CI ? 2 : Number(process.env.PW_WORKERS || 2),
+  // WebGL on SwiftShader is CPU-heavy. On CI one worker: with two, the browsers starved each other of CPU and
+  // timing-sensitive tests (pause motion, eased chapter moves) needed retries (runs 48512971733, 48525800209).
+  workers: process.env.CI ? 1 : Number(process.env.PW_WORKERS || 2),
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["list"], ["html", { open: "never" }]] : [["list"]],
   use: {
