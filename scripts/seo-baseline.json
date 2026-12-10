@@ -30,9 +30,9 @@
     "description": "Sabboura: a voice-first AI tutor for bac maths and physics that explains, draws and animates as it teaches. Designed and engineered by InnoviaBurst."
   },
   "/en/automations": {
-    "title": "AI workflow automation library | InnoviaBurst",
+    "title": "AI workflow automation examples for SMEs | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/automations",
-    "description": "Browse 10 example automations for sales, ops, support, finance and knowledge teams. See the workflow steps, the tools involved and delivery times."
+    "description": "10 workflow automations for SMEs: lead routing, support triage, invoice reminders, failed-payment recovery, onboarding checklists, with steps, tools and delivery time."
   },
   "/en/resources": {
     "title": "Resources: playbooks, templates, checklists | InnoviaBurst",
@@ -125,9 +125,9 @@
     "description": "Sabboura : un tuteur IA vocal pour les maths et la physique du bac, qui explique, dessine et anime pendant qu&#x27;il enseigne. Conçu et développé par InnoviaBurst."
   },
   "/fr/automations": {
-    "title": "Bibliothèque d&#x27;automatisations par IA | InnoviaBurst",
+    "title": "Exemples d&#x27;automatisation de workflows pour PME | InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/automations",
-    "description": "Parcourez 10 exemples d&#x27;automatisations pour les équipes ventes, opérations, support, finance et documentation : étapes, outils et délais de livraison."
+    "description": "10 automatisations de workflows pour PME : routage des prospects, tri du support, relances de factures et de paiements, checklists d&#x27;intégration, avec étapes, outils et délais."
   },
   "/fr/resources": {
     "title": "Ressources : guides, modèles, listes | InnoviaBurst",

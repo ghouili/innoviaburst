@@ -198,7 +198,8 @@ interface Automation {
 
 export default function AutomationsPage() {
   const { t, i18n } = useTranslation();
-  const [isLoading, setIsLoading] = useState(true);
+  // The catalogue is static data: it renders on the server (crawlers and no-JS visitors see every card).
+  const isLoading = false;
   const [selectedCategory, setSelectedCategory] = useState("all");
   const [selectedTools, setSelectedTools] = useState<string[]>([]);
   const [sortBy, setSortBy] = useState("popular");
@@ -239,11 +240,6 @@ export default function AutomationsPage() {
     }));
   }, [t]);
 
-  // Simulated load - in production this would be data fetching
-  useEffect(() => {
-    const timer = setTimeout(() => setIsLoading(false), 600);
-    return () => clearTimeout(timer);
-  }, []);
 
   const filteredAndSorted = useMemo(() => {
     let results = automations;
