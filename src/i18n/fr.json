@@ -980,9 +980,9 @@
   "automationsPage": {
     "title": "Bibliothèque",
     "titleHighlight": "d'automatisations",
-    "subtitle": "Chaque exemple présente les outils concernés, un délai de livraison habituel et ce que le flux de travail doit améliorer.",
-    "metaTitle": "Bibliothèque d'automatisations par IA | InnoviaBurst",
-    "metaDescription": "Parcourez 10 exemples d'automatisations pour les équipes ventes, opérations, support, finance et documentation : étapes, outils et délais de livraison.",
+    "subtitle": "Des exemples d'automatisation de workflows pour les petites et moyennes équipes. Chacun présente les outils concernés, un délai de livraison habituel et ce que le flux de travail doit améliorer.",
+    "metaTitle": "Exemples d'automatisation de workflows pour PME | InnoviaBurst",
+    "metaDescription": "10 automatisations de workflows pour PME : routage des prospects, tri du support, relances de factures et de paiements, checklists d'intégration, avec étapes, outils et délais.",
     "backToHome": "Retour à l'accueil",
     "searchPlaceholder": "Rechercher une automatisation...",
     "sort": "Trier",

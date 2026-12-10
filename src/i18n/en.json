@@ -980,9 +980,9 @@
   "automationsPage": {
     "title": "Automation",
     "titleHighlight": "library",
-    "subtitle": "Each example shows the tools involved, a typical delivery time and what the workflow is meant to improve.",
-    "metaTitle": "AI workflow automation library | InnoviaBurst",
-    "metaDescription": "Browse 10 example automations for sales, ops, support, finance and knowledge teams. See the workflow steps, the tools involved and delivery times.",
+    "subtitle": "Workflow automation examples for small and mid-sized teams. Each one shows the tools involved, a typical delivery time and what the workflow is meant to improve.",
+    "metaTitle": "AI workflow automation examples for SMEs | InnoviaBurst",
+    "metaDescription": "10 workflow automations for SMEs: lead routing, support triage, invoice reminders, failed-payment recovery, onboarding checklists, with steps, tools and delivery time.",
     "backToHome": "Back to home",
     "searchPlaceholder": "Search automations...",
     "sort": "Sort",
