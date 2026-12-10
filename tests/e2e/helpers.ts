@@ -5,6 +5,23 @@ export type Locale = "en" | "fr";
 
 export const CONSENT_KEY = "innoviaburst_cookie_consent";
 
+export const RECAPTCHA_STUB = `(function () {
+  var n = 0;
+  window.grecaptcha = {
+    render: function (el, o) {
+      n++; var id = n, mode = window.__captchaMode || "auto";
+      var b = document.createElement("button"); b.type = "button"; b.className = "stub-captcha"; b.textContent = "I am not a robot (test)";
+      b.onclick = function () { o.callback("test-token-" + id); }; el.appendChild(b);
+      if (mode === "auto") setTimeout(function () { o.callback("test-token-" + id); }, 50);
+      if (mode === "expire") setTimeout(function () { o["expired-callback"] && o["expired-callback"](); }, 50);
+      return id;
+    },
+    reset: function () {}, getResponse: function () { return ""; }
+  };
+  var m = /onload=([\\w$]+)/.exec((document.currentScript && document.currentScript.src) || "");
+  if (m && window[m[1]]) setTimeout(window[m[1]], 0);
+})();`;
+
 /** V2 pages and their production paths (EN; FR is the same path under /fr/). */
 export const V2_PAGES = ["/", "/works/", "/work/sabboura/", "/capabilities/", "/lab/", "/about/", "/contact/"];
 
@@ -49,6 +66,10 @@ export async function context(browser: Browser, opts: CtxOptions = {}): Promise<
   );
   if (offline) {
     await ctx.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (route) => route.abort());
+    // Google's reCAPTCHA is never reached: a stub with the same API. window.__captchaMode (set per test):
+    // "auto" (default) passes the check at once, "manual" waits for a click on the stub checkbox,
+    // "expire" reports an expired token first; route the URL to abort() to simulate a blocked script.
+    await ctx.route("https://www.google.com/recaptcha/api.js*", (route) => route.fulfill({ contentType: "text/javascript", body: RECAPTCHA_STUB }));
   }
   return ctx;
 }

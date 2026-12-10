@@ -3,6 +3,7 @@ import './shared.css';
 // tells the inline head script that the page script is running, so html.js (reveal animations) can stay
 window.__ibBoot = 1;
 import { initConsent } from './consent.js';
+import { captureAttribution } from './attribution.js';
 // Shared page chrome: theme toggle (circular view-transition reveal), mobile menu sheet, header state.
 // The home page passes its own theme handler so the 3D stage can follow the change.
 const root = document.documentElement;
@@ -36,6 +37,7 @@ export function setTheme(next, origin) {
 }
 
 export function initChrome({ themeHandler } = {}) {
+  captureAttribution();
   initConsent();
   const btn = document.querySelector('.theme-toggle');
   syncThemeUI();

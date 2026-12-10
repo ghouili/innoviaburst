@@ -2553,7 +2553,9 @@
           "consentLabel": "Cookie consent:",
           "consentDesc": "Stores your cookie preferences",
           "sessionLabel": "Language and theme:",
-          "sessionDesc": "Remember the language and the light or dark theme you chose"
+          "sessionDesc": "Remember the language and the light or dark theme you chose",
+          "recaptchaLabel": "Spam protection (Google reCAPTCHA, _GRECAPTCHA):",
+          "recaptchaDesc": "Set by Google only when you send a form, to check the request comes from a person"
         },
         "marketing": {
           "title": "Marketing cookies",
@@ -2612,6 +2614,10 @@
           {
             "label": "Project data:",
             "text": "Information you share during service delivery"
+          },
+          {
+            "label": "Spam protection",
+            "text": "When you send a form, Google reCAPTCHA checks that you are a person. Google receives technical signals from your browser for that check and sets a security cookie (_GRECAPTCHA). It is loaded only at that moment. Google's privacy policy applies: https://policies.google.com/privacy"
           }
         ]
       },
@@ -2763,6 +2769,12 @@
         "dataCategories": "IP address, browser and device information in server logs",
         "location": "Confirmed on request",
         "notes": "Receives every request to this website"
+      },
+      "recaptcha": {
+        "purpose": "Checks that a form is sent by a person, not a bot (reCAPTCHA v2 checkbox)",
+        "dataCategories": "Interaction and device signals collected by Google when the check is shown; Google's _GRECAPTCHA cookie",
+        "location": "United States and other Google locations",
+        "notes": "Loaded only when you send a form, never on page load"
       }
     },
     "projectNote": "Project-specific sub-processors are listed in each project's DPA.",

@@ -70,7 +70,8 @@ export default function CookiesPage() {
                 <div className="p-4 bg-muted rounded-lg mb-6">
                   <p className="text-sm text-muted-foreground">
                     <strong>{t("cookiesPage.sections.howWeUse.necessary.consentLabel")}</strong> {t("cookiesPage.sections.howWeUse.necessary.consentDesc")}<br />
-                    <strong>{t("cookiesPage.sections.howWeUse.necessary.sessionLabel")}</strong> {t("cookiesPage.sections.howWeUse.necessary.sessionDesc")}
+                    <strong>{t("cookiesPage.sections.howWeUse.necessary.sessionLabel")}</strong> {t("cookiesPage.sections.howWeUse.necessary.sessionDesc")}<br />
+                    <strong>{t("cookiesPage.sections.howWeUse.necessary.recaptchaLabel")}</strong> {t("cookiesPage.sections.howWeUse.necessary.recaptchaDesc")}
                   </p>
                 </div>
 

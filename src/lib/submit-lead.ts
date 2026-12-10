@@ -26,6 +26,8 @@
  */
 
 import emailjs from "@emailjs/browser";
+import { humanCheck } from "@/lib/human-check";
+import { attribution } from "@/lib/attribution";
 
 const SERVICE_ID = (import.meta.env.VITE_EMAILJS_SERVICE_ID as string | undefined) ?? "";
 const TEMPLATE_ID = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string | undefined) ?? "";
@@ -52,7 +54,7 @@ export interface LeadPayload {
   extra?: Record<string, string | number | boolean | undefined>;
 }
 
-export type LeadFailure = "not_configured" | "network" | "server" | "timeout";
+export type LeadFailure = "not_configured" | "network" | "server" | "timeout" | "throttled" | "captcha" | "captcha_unavailable";
 
 /**
  * Never throws, and never reports success it cannot verify. `not_configured`
@@ -141,7 +143,7 @@ const plain = (s: string) => s.replace(/[<>]/g, "").trim();
  * carries the reason, the status and the page, never what the visitor typed.
  */
 export function reportLeadFailure(result: LeadResult, form: string): void {
-  if (result.ok || result.reason === "not_configured") return;
+  if (result.ok || result.reason === "not_configured" || result.reason === "throttled" || result.reason === "captcha") return;
   try {
     const q = new URLSearchParams({ r: result.reason ?? "unknown", s: String(result.status ?? 0), f: form, p: location.pathname });
     navigator.sendBeacon?.(`/lead-fail?${q}`);
@@ -159,6 +161,21 @@ function reportLeadSuccess(form: string): void {
   } catch {
     /* measurement must never break the form */
   }
+}
+
+const RESEND_AFTER_MS = 30_000, SENT_KEY = "ib-lead-sent";
+function recentlySent(): boolean {
+  try { return Date.now() - Number(localStorage.getItem(SENT_KEY) || 0) < RESEND_AFTER_MS; } catch { return false; }
+}
+function markSent(): void {
+  try { localStorage.setItem(SENT_KEY, String(Date.now())); } catch { /* storage blocked */ }
+}
+
+/** A short, unique reference per enquiry: IB-YYMMDD-XXXXX (same format as the V2 contact form). */
+export function newReference(): string {
+  const d = new Date(), p = (n: number) => String(n).padStart(2, "0");
+  const r = Array.from(crypto.getRandomValues(new Uint8Array(5)), (b) => "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"[b % 32]).join("");
+  return `IB-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${r}`;
 }
 
 export async function submitLead(payload: LeadPayload): Promise<LeadResult> {
@@ -180,6 +197,13 @@ async function send(payload: LeadPayload): Promise<LeadResult> {
     }
     return { ok: false, reason: "not_configured" };
   }
+  // the same browser cannot send again for 30 s after a success (double clicks, reload and resend); failures never count
+  if (recentlySent()) return { ok: false, reason: "throttled" };
+  // the human check comes before the send: EmailJS rejects a send without a valid token once enforcement is on
+  const check = await humanCheck();
+  if (!check.token && check.reason) return { ok: false, reason: check.reason };
+  const lang = (typeof document !== "undefined" && document.documentElement.lang.startsWith("fr")) ? "fr" : "en";
+  const a = attribution();
 
   /**
    * Template variables. Keep these names in sync with the EmailJS template:
@@ -194,6 +218,22 @@ async function send(payload: LeadPayload): Promise<LeadResult> {
     reply_to: payload.email,
     lead_type: payload.type,
     message: buildMessage(payload),
+    // additions (the templates may use them; the five above are unchanged)
+    lang_fr: lang === "fr" ? "1" : "",
+    lang_en: lang === "fr" ? "" : "1",
+    request_topic: plain(payload.interestedIn || payload.goal || TYPE_LABEL[payload.type]).slice(0, 80),
+    company: plain(payload.company || "").slice(0, 120),
+    timeline: plain(String(payload.extra?.timeframe ?? payload.extra?.timeline ?? "")).slice(0, 80),
+    page: location.pathname,
+    submitted_at: new Date().toISOString(),
+    reference: newReference(),
+    utm_source: a.utm_source || "",
+    utm_medium: a.utm_medium || "",
+    utm_campaign: a.utm_campaign || "",
+    utm_content: a.utm_content || "",
+    referrer: a.referrer || "",
+    landing_page: a.landing_page || "",
+    ...(check.token ? { "g-recaptcha-response": check.token } : {}),
   };
 
   try {
@@ -203,7 +243,7 @@ async function send(payload: LeadPayload): Promise<LeadResult> {
     });
     const response = await Promise.race([emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY }), timeout]).finally(() => clearTimeout(timer));
     // The SDK rejects on failure, so reaching here with a 2xx is a real send.
-    if (response.status >= 200 && response.status < 300) return { ok: true };
+    if (response.status >= 200 && response.status < 300) { markSent(); return { ok: true }; }
     return { ok: false, reason: "server", status: response.status };
   } catch (err) {
     // EmailJSResponseStatus carries a numeric status; a genuine network failure
