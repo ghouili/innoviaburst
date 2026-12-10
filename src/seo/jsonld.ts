@@ -60,7 +60,7 @@ export const orgJsonLd = () => ({
   image: `${base}/og.jpg`,
   // Localized: the French pages describe the organisation in French.
   description: i18n.t("seo.org.description"),
-  email: "hello@innoviaburst.com",
+  email: "contact@innoviaburst.com",
   ...(ORG_FACTS.foundingDate ? { foundingDate: ORG_FACTS.foundingDate } : {}),
   ...(hasFounder() ? { founder: { "@id": FOUNDER_ID } } : {}),
   ...(hasAddress()
@@ -113,7 +113,7 @@ export const orgJsonLd = () => ({
   sameAs: ORG_FACTS.sameAs,
   contactPoint: {
     "@type": "ContactPoint",
-    email: "hello@innoviaburst.com",
+    email: "contact@innoviaburst.com",
     contactType: "sales",
     areaServed: ["EU", "TN", "Africa"],
     availableLanguage: ["en", "fr"],

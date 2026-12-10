@@ -205,12 +205,12 @@ export default function TrustPage() {
                     <ArrowRight className="w-4 h-4 ml-2" />
                   </Button>
                   <Button variant="outline" size="lg" asChild className="w-full sm:w-auto min-h-[44px]">
-                    <a href="mailto:hello@innoviaburst.com?subject=Trust%20Pack%20request">
+                    <a href="mailto:contact@innoviaburst.com?subject=Trust%20Pack%20request">
                       {t("trustPage.requestTrustPack")}
                     </a>
                   </Button>
                   <Button variant="ghost" size="lg" asChild className="w-full sm:w-auto min-h-[44px] h-auto whitespace-normal text-center text-foreground">
-                    <a href="mailto:hello@innoviaburst.com?subject=DPA%20%2F%20security%20questionnaire%20request">{t("trustPage.requestDpa")}</a>
+                    <a href="mailto:contact@innoviaburst.com?subject=DPA%20%2F%20security%20questionnaire%20request">{t("trustPage.requestDpa")}</a>
                   </Button>
                 </div>
 
@@ -564,12 +564,12 @@ export default function TrustPage() {
                       <ArrowRight className="w-4 h-4 ml-2" />
                     </Button>
                     <Button variant="outline" size="lg" asChild className="w-full sm:w-auto min-h-[44px]">
-                      <a href="mailto:hello@innoviaburst.com?subject=Trust%20Pack%20request">
+                      <a href="mailto:contact@innoviaburst.com?subject=Trust%20Pack%20request">
                         {t("trustPage.requestTrustPack")}
                       </a>
                     </Button>
                     <Button variant="ghost" size="lg" asChild className="w-full sm:w-auto min-h-[44px] h-auto whitespace-normal text-center text-foreground">
-                      <a href="mailto:hello@innoviaburst.com?subject=DPA%20%2F%20security%20questionnaire%20request">{t("trustPage.requestDpa")}</a>
+                      <a href="mailto:contact@innoviaburst.com?subject=DPA%20%2F%20security%20questionnaire%20request">{t("trustPage.requestDpa")}</a>
                     </Button>
                   </div>
                 </div>

@@ -1,7 +1,7 @@
 import { AlertCircle } from "lucide-react";
 import { useTranslation } from "react-i18next";
 
-const INBOX = "hello@innoviaburst.com";
+const INBOX = "contact@innoviaburst.com";
 
 interface LeadFailureNoticeProps {
   /** What the visitor entered, so the email they send is the same request. */

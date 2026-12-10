@@ -298,7 +298,7 @@
     },
     "toast": {
       "errorTitle": "Something went wrong",
-      "errorDesc": "Please try again or email us at hello@innoviaburst.com"
+      "errorDesc": "Please try again or email us at contact@innoviaburst.com"
     },
     "whatNext": {
       "title": "What happens next?",
@@ -425,7 +425,7 @@
     },
     "toast": {
       "errorTitle": "Something went wrong",
-      "errorDesc": "Please try again or email us at hello@innoviaburst.com"
+      "errorDesc": "Please try again or email us at contact@innoviaburst.com"
     },
     "titles": {
       "mvp": "Request your MVP scope",
@@ -2576,7 +2576,7 @@
       },
       "contact": {
         "title": "Contact",
-        "body": "Questions about our cookie policy? Write to us at hello@innoviaburst.com"
+        "body": "Questions about our cookie policy? Write to us at contact@innoviaburst.com"
       },
       "consent": {
         "title": "Consent",
@@ -2591,7 +2591,7 @@
       "whoWeAre": {
         "title": "1. Who we are",
         "body": "InnoviaBurst SUARL (\"we\", \"us\", \"our\") is a company registered in Tunisia (Tax ID 1985775/A/M/000), with its registered office at Rue Habib Thameur, Résidence Haj Dahman, Étage 1, Jendouba Sud 8100, Tunisia. We are the data controller for personal data collected through this website and our services.",
-        "contact": "Contact: hello@innoviaburst.com"
+        "contact": "Contact: contact@innoviaburst.com"
       },
       "whatWeCollect": {
         "title": "2. What data we collect",
@@ -2664,7 +2664,7 @@
           "Object to processing",
           "Withdraw consent"
         ],
-        "exercise": "Write to us at hello@innoviaburst.com to exercise these rights."
+        "exercise": "Write to us at contact@innoviaburst.com to exercise these rights."
       },
       "transfers": {
         "title": "8. International transfers",
@@ -2729,7 +2729,7 @@
       },
       "contact": {
         "title": "10. Contact",
-        "body": "Questions? Write to us at hello@innoviaburst.com"
+        "body": "Questions? Write to us at contact@innoviaburst.com"
       }
     }
   },

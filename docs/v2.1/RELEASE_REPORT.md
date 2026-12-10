@@ -126,7 +126,7 @@ None of these needs code or money.
 - **External links (9):** all resolve.
   - facturra.com took **12 s** to answer. It is a "Live" product on your Works page, so check its hosting before sending visitors there.
   - LinkedIn refuses automated checks (405), which is normal.
-- **Contact details:** one address everywhere (`hello@innoviaburst.com`, 39 occurrences), no conflicting phone numbers.
+- **Contact details:** one public address everywhere, `contact@innoviaburst.com` (it replaced `hello@`, not a real mailbox, on 2026-12-10); no conflicting phone numbers.
 - **Share previews:** every key page has a share title and a working share image.
 
 ### SEO, accessibility, consent
@@ -217,7 +217,7 @@ node scripts/lead-delivery-test.mjs https://innoviaburst.com <your-reply-to-addr
 ```
 
 **Then check:**
-- The brief arrives in `hello@innoviaburst.com`, in the inbox and not in spam.
+- The brief arrives in `contact@innoviaburst.com`, in the inbox and not in spam.
 - Reply goes to the address you gave.
 - The subject starts "New scope request: V2.1 delivery test".
 - One line appears in `/var/log/nginx/innoviaburst-leads.log`.
@@ -228,11 +228,11 @@ node scripts/lead-delivery-test.mjs https://innoviaburst.com <your-reply-to-addr
 1. **Before merging:**
    - Review the preview.
    - Approve or decline the delivery test (§5).
-   - In EmailJS: confirm the allowed domains, escaped template fields (`{{ }}`), and the recipient `hello@innoviaburst.com`.
+   - In EmailJS: confirm the allowed domains, escaped template fields (`{{ }}`), and the recipient `contact@innoviaburst.com`.
 2. **EmailJS sending service:** if it is EmailJS's default sender rather than your Zoho account, SPF (`include:zohomail.com`) does not cover it, and lead emails can be filtered. Connecting Zoho SMTP in EmailJS is free.
 3. **After merging:** install the `/lead-ok` and `/lead-fail` locations from `nginx.prod.conf` on the VPS, then `sudo nginx -t && sudo systemctl reload nginx`. `deploy.sh` does not apply nginx config; until then the beacons get a harmless 404.
 4. **Optional, free:**
-   - DMARC record (`_dmarc` TXT `v=DMARC1; p=none; rua=mailto:hello@innoviaburst.com`).
+   - DMARC record (`_dmarc` TXT `v=DMARC1; p=none; rua=mailto:contact@innoviaburst.com`).
    - A native read of the new French copy.
    - Check facturra.com's response time.
 

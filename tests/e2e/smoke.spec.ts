@@ -33,3 +33,11 @@ test("IDM: nginx serves every /models/ file as model/gltf-binary, cached for a w
   expect(block).toMatch(/types \{\s*\}/);
   expect(block).toContain('Cache-Control "public, max-age=604800"');
 });
+
+test("contact: one public address, contact@innoviaburst.com, on V2 and React pages in both languages", async ({ request }) => {
+  for (const p of ["/en/", "/fr/", "/en/contact/", "/fr/contact/", "/en/about/", "/en/trust/", "/fr/ai-ops-sprint/"]) {
+    const html = await (await request.get(p)).text();
+    expect(html, p).not.toMatch(/hello@innoviaburst\.com/);
+    expect(html, p).toContain("contact@innoviaburst.com");
+  }
+});

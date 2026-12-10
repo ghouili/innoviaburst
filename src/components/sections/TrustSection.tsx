@@ -71,7 +71,7 @@ export function TrustSection() {
             </Button>
 
             <Button variant="outline" size="lg" onClick={handleDownloadClick} asChild className="w-full sm:w-auto min-h-[48px]">
-              <a href="mailto:hello@innoviaburst.com?subject=Trust%20Pack%20request">
+              <a href="mailto:contact@innoviaburst.com?subject=Trust%20Pack%20request">
                 <Mail className="w-4 h-4 mr-2" />
                 {t("trust.requestPack", "Request the Trust Pack")}
               </a>

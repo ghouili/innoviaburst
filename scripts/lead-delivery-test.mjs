@@ -10,7 +10,7 @@
  * - Run it against the live site after deploy: EmailJS only accepts requests from the domains allowed in its
  *   dashboard, so a run from localhost is expected to be refused (that refusal is itself a useful check of the
  *   allowlist).
- * - Then check: the brief arrives in hello@innoviaburst.com (inbox, not spam), Reply goes to <reply-to-email>,
+ * - Then check: the brief arrives in contact@innoviaburst.com (inbox, not spam), Reply goes to <reply-to-email>,
  *   the subject starts "New scope request: V2.1 delivery test", and one line appears in
  *   /var/log/nginx/innoviaburst-leads.log on the server.
  */

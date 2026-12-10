@@ -62,8 +62,8 @@ Local final-build results (99/99), checks, links (1,748, 0 problems), SEO 38/38,
 ## 3. Real contact delivery
 
 **Verified without sending anything:**
-- **Inbox:** `hello@innoviaburst.com` has MX records at Zoho (`mx.zoho.com`, `mx2`, `mx3`) and SPF `include:zohomail.com`. There is no DMARC record (optional, free).
-- **One address everywhere:** 39 occurrences across V2 and React pages; no conflicting phone numbers.
+- **Inbox:** `contact@innoviaburst.com` has MX records at Zoho (`mx.zoho.com`, `mx2`, `mx3`) and SPF `include:zohomail.com`. There is no DMARC record (optional, free).
+- **One public address everywhere:** `contact@innoviaburst.com` (standardized 2026-12-10 from `hello@`, which was not a real mailbox). `walid.ghouili@` is reserved for direct correspondence. A test fails if `hello@` reappears on any page.
 - **Every form's failure path ends in an email fallback (mocked tests):**
   - V2 contact: success, 400, 429, 500, network error, 15 s timeout, resend guard, malformed intent, no-JS email route.
   - React MVP landing page and Training: persistent notice with a pre-filled mailto, plus a honeypot.
@@ -78,7 +78,7 @@ node scripts/lead-delivery-test.mjs https://innoviaburst.com <your-reply-to-addr
 - **What it sends:** exactly one brief, named "V2.1 delivery test", with a note to ignore it.
 - **Pass criteria:**
   - The script prints `SENT`, with `200` from `api.emailjs.com`.
-  - **You confirm** the email arrived in the `hello@innoviaburst.com` inbox (not spam), and Reply goes to your address.
+  - **You confirm** the email arrived in the `contact@innoviaburst.com` inbox (not spam), and Reply goes to your address.
 
 ## 4. Deployment readiness
 - **Backup branch:** `legacy/production-before-v2.1` = `0495bb8`, on GitHub.

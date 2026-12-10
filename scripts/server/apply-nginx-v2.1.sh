@@ -1,31 +1,34 @@
 #!/usr/bin/env bash
-# V2.1 nginx changes for the InnoviaBurst VPS. Run once, as root (or with sudo), on the server:
+# V2.1 nginx changes for the InnoviaBurst VPS. Run as root (directly, or via the narrowly scoped sudo rule in
+# docs/v2.1/RELEASE_CHECKLIST.md). Install it root-owned and not writable by the deploy user.
 #
-#   sudo bash apply-nginx-v2.1.sh            # dry run: shows what would change, changes nothing
-#   sudo bash apply-nginx-v2.1.sh --apply    # backs up, inserts, tests, reloads (restores the backup if nginx -t fails)
+#   apply-nginx-v2.1            # dry run: prints the diff, changes nothing
+#   apply-nginx-v2.1 --apply    # backup, rewrite, nginx -t (restores the backup on failure), reload, header check
 #
-# Adds to the HTTPS server block of the site, only if missing:
+# In the HTTPS server block of the innoviaburst.com site, these three blocks are made exactly as below: a block
+# that is missing is inserted, a block that exists but differs (outdated) is replaced, an identical one is kept.
 #   location ^~ /models/   every model served as model/gltf-binary, cached a week. Fixes the IDM download window
-#                          (the model was application/octet-stream, no-cache) and the model re-downloading per visit.
+#                          (models were application/octet-stream, no-cache) and the per-visit model re-download.
 #   location = /lead-ok    privacy-first conversion log  (/var/log/nginx/innoviaburst-leads.log)
 #   location = /lead-fail  lead delivery failure log     (/var/log/nginx/innoviaburst-lead-fail.log)
-# Nothing else in the live config is touched. Safe to run again: blocks that exist are skipped.
+# Nothing else in the config is touched. Safe to run again.
 set -euo pipefail
 APPLY=0; [[ "${1:-}" == "--apply" ]] && APPLY=1
+command -v python3 >/dev/null || { echo "python3 is required (deploy.sh already requires it)."; exit 1; }
 
 CONF=$(grep -lE "server_name[^;]*innoviaburst\.com" /etc/nginx/sites-enabled/* /etc/nginx/conf.d/*.conf 2>/dev/null | head -1 || true)
 [[ -n "$CONF" ]] || { echo "No nginx config with server_name innoviaburst.com found."; exit 1; }
 CONF=$(readlink -f "$CONF")
 echo "Site config: $CONF"
+NEW=$(mktemp); trap 'rm -f "$NEW"' EXIT
 
-SNIPPET=$(mktemp)
-has() { grep -qE "$1" "$CONF"; }
-if has 'location \^~ /models/'; then
-  echo "skip  /models/ (already present: check it says default_type model/gltf-binary)"
-  grep -nA8 'location \^~ /models/' "$CONF" | sed 's/^/      /'
-else
-  cat >> "$SNIPPET" <<'NGINX'
-    # V2.1: every model served as model/gltf-binary (extensionless /models/burst-1); a generic
+python3 - "$CONF" "$NEW" <<'PY'
+import re, sys
+src, dst = sys.argv[1], sys.argv[2]
+text = open(src, encoding="utf-8", newline="").read()  # keep the file's own line endings
+
+BLOCKS = [
+    ("location ^~ /models/", """    # V2.1: every model served as model/gltf-binary (extensionless /models/burst-1); a generic
     # application/octet-stream made download managers (IDM) open a download window on the home page.
     location ^~ /models/ {
         expires 7d;
@@ -35,66 +38,98 @@ else
         default_type model/gltf-binary;
         try_files $uri =404;
     }
-
-NGINX
-  echo "add   /models/"
-fi
-if has 'location = /lead-ok'; then echo "skip  /lead-ok (already present)"; else
-  cat >> "$SNIPPET" <<'NGINX'
-    # V2.1: confirmed leads (form, intent, page, referring host; no personal data)
+"""),
+    ("location = /lead-ok", """    # V2.1: confirmed leads (form, intent, page, referring host; no personal data)
     location = /lead-ok {
         access_log /var/log/nginx/innoviaburst-leads.log;
         limit_except GET POST { deny all; }
         add_header Cache-Control "no-store" always;
         return 204;
     }
-
-NGINX
-  echo "add   /lead-ok"
-fi
-if has 'location = /lead-fail'; then echo "skip  /lead-fail (already present)"; else
-  cat >> "$SNIPPET" <<'NGINX'
-    # V2.1: lead delivery failures (reason, status, form, page; no personal data)
+"""),
+    ("location = /lead-fail", """    # V2.1: lead delivery failures (reason, status, form, page; no personal data)
     location = /lead-fail {
         access_log /var/log/nginx/innoviaburst-lead-fail.log;
         limit_except GET POST { deny all; }
         add_header Cache-Control "no-store" always;
         return 204;
     }
+"""),
+]
 
-NGINX
-  echo "add   /lead-fail"
-fi
+def block_end(s, open_brace):
+    """index just after the brace that closes the one at open_brace (ignores braces in comments and quotes)"""
+    depth, i, q = 0, open_brace, None
+    while i < len(s):
+        c = s[i]
+        if q:
+            if c == q and s[i - 1] != "\\": q = None
+        elif c in "\"'": q = c
+        elif c == "#": i = s.find("\n", i); i = len(s) if i < 0 else i; continue
+        elif c == "{": depth += 1
+        elif c == "}":
+            depth -= 1
+            if depth == 0: return i + 1
+        i += 1
+    raise SystemExit("unbalanced braces in the config: nothing changed")
 
-if [[ ! -s "$SNIPPET" ]]; then echo "Nothing to add."; rm -f "$SNIPPET"; exit 0; fi
+# the HTTPS server block: the "server {" whose body has "listen 443"
+https = None
+for m in re.finditer(r"(?m)^\s*server\s*\{", text):
+    b = m.end() - 1; e = block_end(text, b)
+    if re.search(r"listen\s+[^;]*443", text[b:e]): https = (b, e); break
+if not https: raise SystemExit("no 'listen 443' server block found: nothing changed")
 
-# Insert before the first "location / {" that follows "listen 443" (the HTTPS server block).
-NEW=$(mktemp)
-awk -v snip="$SNIPPET" '
-  /listen[[:space:]]+443/ { in443 = 1 }
-  in443 && !done && /^[[:space:]]*location[[:space:]]+\/[[:space:]]*\{/ { while ((getline l < snip) > 0) print l; done = 1 }
-  { print }
-  END { if (!done) exit 3 }
-' "$CONF" > "$NEW" || { echo "Could not find 'location / {' in the HTTPS server block. Nothing changed."; exit 1; }
+for spec, body in BLOCKS:
+    b, e = https
+    inner = text[b:e]
+    m = re.search(r"(?m)^[ \t]*" + re.escape(spec).replace(r"\ ", r"\s+") + r"\s*\{", inner)
+    if m:
+        start = b + m.start()
+        end = block_end(text, b + m.end() - 1)
+        # take a directly preceding V2.1 comment along, so a rerun does not stack comments
+        pre = text.rfind("\n", 0, start)
+        while True:
+            prev = text.rfind("\n", 0, pre)
+            line = text[prev + 1:pre]
+            if line.strip().startswith("# V2.1") or (line.strip().startswith("#") and "IDM" in line): pre = prev
+            else: break
+        old = text[pre + 1:end].rstrip("\n") + "\n"
+        norm = lambda t: [l.strip() for l in t.splitlines() if l.strip() and not l.strip().startswith("#")]  # directives only
+        if norm(old) == norm(body): print(f"keep     {spec} (already correct)"); continue
+        text = text[:pre + 1] + body.rstrip("\n") + text[end:]
+        print(f"replace  {spec} (outdated)")
+    else:
+        root = re.search(r"(?m)^[ \t]*location\s+/\s*\{", inner)
+        at = b + (root.start() if root else len(inner) - 1)
+        # go above the comment lines that belong to "location / {"
+        while True:
+            prev = text.rfind("\n", 0, at - 1)
+            if prev >= 0 and text[prev + 1:at].strip().startswith("#"): at = prev + 1
+            else: break
+        text = text[:at] + body + "\n" + text[at:]
+        print(f"insert   {spec}")
+    # the HTTPS block moved: find it again
+    for mm in re.finditer(r"(?m)^\s*server\s*\{", text):
+        bb = mm.end() - 1; ee = block_end(text, bb)
+        if re.search(r"listen\s+[^;]*443", text[bb:ee]): https = (bb, ee); break
 
-if [[ $APPLY -eq 0 ]]; then
-  echo; echo "Dry run. Diff of what --apply would write:"; diff -u "$CONF" "$NEW" || true
-  rm -f "$SNIPPET" "$NEW"; exit 0
-fi
+open(dst, "w", encoding="utf-8", newline="").write(text)
+PY
+
+if cmp -s "$CONF" "$NEW"; then echo "Nothing to change."; exit 0; fi
+if [[ $APPLY -eq 0 ]]; then echo; echo "Dry run. Diff of what --apply would write:"; diff -u "$CONF" "$NEW" || true; exit 0; fi
 
 BACKUP="$CONF.bak-v2.1-$(date +%Y%m%d-%H%M%S)"
 cp -p "$CONF" "$BACKUP"; echo "Backup: $BACKUP"
-cat "$NEW" > "$CONF"; rm -f "$SNIPPET" "$NEW"
+cat "$NEW" > "$CONF"
 if nginx -t; then
-  systemctl reload nginx
-  echo "nginx reloaded."
+  systemctl reload nginx; echo "nginx reloaded."
 else
   cp -p "$BACKUP" "$CONF"; echo "nginx -t FAILED: the backup was restored, nothing was reloaded."; exit 1
 fi
-
-echo; echo "Checks (through the origin, bypassing Cloudflare):"
-for p in /models/burst-1 /lead-ok; do
+echo; echo "Origin checks (bypassing Cloudflare):"
+for p in /models/burst-1 /models/burst-1.web.glb /lead-ok; do
   curl -skI --resolve innoviaburst.com:443:127.0.0.1 "https://innoviaburst.com$p" | grep -iE "^HTTP|content-type|cache-control" | sed "s#^#  $p  #"
 done
-echo "Expected: /models/burst-1 200 model/gltf-binary public, max-age=604800 (after V2.1 is deployed) · /lead-ok 204"
 echo "Undo: cp -p '$BACKUP' '$CONF' && nginx -t && systemctl reload nginx"

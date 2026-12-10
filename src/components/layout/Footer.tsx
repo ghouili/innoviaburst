@@ -47,7 +47,7 @@ const legalLinks: FooterLink[] = [
 
 const LINKEDIN_URL = "https://www.linkedin.com/company/innoviaburst/";
 const INSTAGRAM_URL = "https://www.instagram.com/innoviaburst/";
-const EMAIL = "hello@innoviaburst.com";
+const EMAIL = "contact@innoviaburst.com";
 
 const linkClasses =
   "inline-flex min-h-[44px] items-center text-sm text-foreground transition-colors hover:text-accent-strong focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring lg:min-h-0 lg:py-[5px]";

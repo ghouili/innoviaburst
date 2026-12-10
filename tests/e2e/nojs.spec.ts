@@ -86,7 +86,7 @@ test("NOJS-2 / FORM-5: contact without JavaScript offers email and never puts pe
   const page = await ctx.newPage();
   await page.goto("/en/contact/");
   await expect(page.locator("h1")).toBeVisible();
-  await expect(page.locator('main a[href^="mailto:hello@innoviaburst.com"]').first()).toBeVisible();
+  await expect(page.locator('main a[href^="mailto:contact@innoviaburst.com"]').first()).toBeVisible();
   // the multi-step controls need JavaScript and are not shown without it
   await expect(page.locator("#next")).toBeHidden();
   expect(page.url()).not.toContain("email=");

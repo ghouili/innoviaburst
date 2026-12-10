@@ -53,7 +53,7 @@ function review() {
   for (const [k, v] of rows) { const dt = document.createElement('dt'), dd = document.createElement('dd'); dt.textContent = k; dd.textContent = v; dl.append(dt, dd); }
   rowsNow = rows;
   const body = rows.map(([k, v]) => `${k}: ${v}`).join('\n');
-  send.href = `mailto:hello@innoviaburst.com?subject=${encodeURIComponent(t('New project: ') + rows[0][1])}&body=${encodeURIComponent(body)}`;
+  send.href = `mailto:contact@innoviaburst.com?subject=${encodeURIComponent(t('New project: ') + rows[0][1])}&body=${encodeURIComponent(body)}`;
 }
 form.addEventListener('submit', (e) => { e.preventDefault(); if (cur >= 4) return; const m = check(cur); if (m) { err.textContent = m; return; } show(cur + 1); });
 back.addEventListener('click', () => show(Math.max(0, cur - 1)));
