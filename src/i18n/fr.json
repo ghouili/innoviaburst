@@ -501,7 +501,7 @@
     "points": [
       "Développement, déploiement du MVP & tableau de bord analytics",
       "Vous êtes propriétaire du code et de la PI",
-      "Conforme au RGPD et au règlement IA de l'UE dès le premier jour"
+      "Conçu en tenant compte du RGPD"
     ],
     "cta": "Découvrir MVP Launch"
   },
@@ -2917,7 +2917,7 @@
           "body": "Every engagement is scoped up front and quoted per project. No hourly billing. You know exactly what is included before we start."
         },
         {
-          "title": "Built with GDPR in mind",
+          "title": "Conçu en tenant compte du RGPD",
           "body": "What we do is checkable: least-privilege access, a DPA on request, agreed retention and logging where it is needed."
         },
         {
