@@ -54,6 +54,7 @@ jobs:
           npm run qa:titles
           npm run verify:jsonld
           node --test integrations/crm/lead-sync.test.mjs   # CRM sync logic against a mocked HubSpot (no network)
+          node --test scripts/indexnow.test.mjs   # IndexNow announces content changes only
 
       - name: nginx (real) - apply the server script to a live-like config, smoke-test the built site
         run: |
