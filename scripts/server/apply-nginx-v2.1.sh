@@ -35,7 +35,7 @@ def end(s, i):
 hits = 0
 for m in re.finditer(r"(?m)^\s*server\s*\{", t):
     b = t[m.end() - 1:end(t, m.end() - 1)]
-    if re.search(r"listen\s+[^;]*443", b) and re.search(r"server_name[^;]*\binnoviaburst\.com\b", b): hits += 1
+    if re.search(r"listen\s+[^;]*443", b) and any("innoviaburst.com" in m.split() for m in re.findall(r"server_name\s+([^;]*);", b)): hits += 1
 sys.exit(0 if hits else 1)
 PY
   then [[ -z "$CONF" ]] || { echo "innoviaburst.com HTTPS server blocks in more than one file ($CONF, $f). Nothing changed."; exit 1; }; CONF="$f"; fi
@@ -95,12 +95,13 @@ def block_end(s, open_brace):
         i += 1
     raise SystemExit("unbalanced braces in the config: nothing changed")
 
-# THE innoviaburst.com HTTPS server block: "listen ...443" and "server_name ... innoviaburst.com" (exactly one)
+# THE innoviaburst.com HTTPS server block: "listen ...443" and "innoviaburst.com" as a whole server_name entry
+# (subdomains such as n8n.innoviaburst.com do not count), exactly one
 def find_https():
     found = []
     for m in re.finditer(r"(?m)^\s*server\s*\{", text):
         b = m.end() - 1; e = block_end(text, b); body = text[b:e]
-        if re.search(r"listen\s+[^;]*443", body) and re.search(r"server_name[^;]*\binnoviaburst\.com\b", body): found.append((b, e))
+        if re.search(r"listen\s+[^;]*443", body) and any("innoviaburst.com" in m.split() for m in re.findall(r"server_name\s+([^;]*);", body)): found.append((b, e))
     if len(found) != 1: raise SystemExit(f"{len(found)} innoviaburst.com HTTPS server blocks in {src}: nothing changed")
     return found[0]
 https = find_https()
