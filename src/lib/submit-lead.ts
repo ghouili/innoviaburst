@@ -28,6 +28,7 @@
 import emailjs from "@emailjs/browser";
 import { humanCheck } from "@/lib/human-check";
 import { attribution } from "@/lib/attribution";
+import { leadBeacon } from "@/lib/metrics";
 
 const SERVICE_ID = (import.meta.env.VITE_EMAILJS_SERVICE_ID as string | undefined) ?? "";
 const TEMPLATE_ID = (import.meta.env.VITE_EMAILJS_TEMPLATE_ID as string | undefined) ?? "";
@@ -145,8 +146,7 @@ const plain = (s: string) => s.replace(/[<>]/g, "").trim();
 export function reportLeadFailure(result: LeadResult, form: string): void {
   if (result.ok || result.reason === "not_configured" || result.reason === "throttled" || result.reason === "captcha") return;
   try {
-    const q = new URLSearchParams({ r: result.reason ?? "unknown", s: String(result.status ?? 0), f: form, p: location.pathname });
-    navigator.sendBeacon?.(`/lead-fail?${q}`);
+    leadBeacon("lead-fail", { r: result.reason ?? "unknown", s: String(result.status ?? 0), f: form });
   } catch {
     /* reporting must never break the form */
   }
@@ -157,7 +157,7 @@ function reportLeadSuccess(form: string): void {
   try {
     let ref = "";
     try { const r = document.referrer ? new URL(document.referrer) : null; ref = r && r.host !== location.host ? r.host : ""; } catch { /* no referrer */ }
-    navigator.sendBeacon?.(`/lead-ok?${new URLSearchParams({ f: form, p: location.pathname, ref })}`);
+    leadBeacon("lead-ok", { f: form, ref });
   } catch {
     /* measurement must never break the form */
   }

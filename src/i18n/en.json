@@ -2618,6 +2618,10 @@
           {
             "label": "Spam protection",
             "text": "When you send a form, Google reCAPTCHA checks that you are a person. Google receives technical signals from your browser for that check and sets a security cookie (_GRECAPTCHA). It is loaded only at that moment. Google's privacy policy applies: https://policies.google.com/privacy"
+          },
+          {
+            "label": "Audience measurement",
+            "text": "To understand how the site is used, your browser sends our own server a small anonymous signal when a page is viewed, when a contact form is started or sent, and when you open the booking or email link: the page, its language, a device class (mobile, tablet or desktop) and the campaign or website that brought you. No cookie or identifier is used, nothing you type is included, and our server stores these signals without your IP address. They are read only as totals and kept about two weeks."
           }
         ]
       },

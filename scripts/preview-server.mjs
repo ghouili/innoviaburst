@@ -80,7 +80,7 @@ const server = http.createServer((req, res) => {
   }
 
   // 0) lead beacons: nginx logs them and answers 204 (nginx.prod.conf, locations /lead-ok and /lead-fail)
-  if (urlPath === "/lead-ok" || urlPath === "/lead-fail") {
+  if (urlPath === "/lead-ok" || urlPath === "/lead-fail" || urlPath === "/hit") {
     res.writeHead(204, { "Cache-Control": "no-store" });
     res.end();
     return;

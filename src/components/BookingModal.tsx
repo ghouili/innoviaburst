@@ -16,6 +16,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
+import { track } from "@/lib/metrics";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
@@ -86,6 +87,9 @@ export function BookingModal({ isOpen, onClose, prefilledAutomation }: BookingMo
     notes: "",
   });
   const [touched, setTouched] = useState<Record<string, boolean>>({});
+
+  // booking clicks (privacy-first measurement: event only, nothing typed)
+  useEffect(() => { if (isOpen) track("booking_open", { k: prefilledAutomation ? "automation" : "call" }); }, [isOpen, prefilledAutomation]);
 
   const nameInputRef = useRef<HTMLInputElement>(null);
   const emailInputRef = useRef<HTMLInputElement>(null);

@@ -4,6 +4,7 @@
 import { t, lang } from './i18n.js';
 import { humanCheck } from './human-check.js';
 import { attribution } from './attribution.js';
+import { leadBeacon } from './metrics.js';
 const SERVICE_ID = import.meta.env.VITE_EMAILJS_SERVICE_ID || '';
 const TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '';
 const PUBLIC_KEY = import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '';
@@ -33,12 +34,12 @@ export function buildMessage(rows) {
 function reportSuccess(goal) {
   try {
     let ref = ''; try { const r = document.referrer && new URL(document.referrer); ref = r && r.host !== location.host ? r.host : ''; } catch (e) {}
-    navigator.sendBeacon?.('/lead-ok?' + new URLSearchParams({ f: 'intake', g: goal || '', p: location.pathname, ref }));
+    leadBeacon('lead-ok', { f: 'intake', g: goal || '', ref });
   } catch (e) {}
 }
 function reportFailure(r) {
   if (r.ok || r.reason === 'not_configured' || r.reason === 'throttled' || r.reason === 'captcha') return;
-  try { navigator.sendBeacon?.('/lead-fail?' + new URLSearchParams({ r: r.reason, s: String(r.status ?? 0), f: 'intake', p: location.pathname })); } catch (e) {}
+  try { leadBeacon('lead-fail', { r: r.reason, s: String(r.status ?? 0), f: 'intake' }); } catch (e) {}
 }
 
 // a short, unique reference per enquiry (in the email, and quotable by the visitor): IB-YYMMDD-XXXXX

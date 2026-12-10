@@ -11,6 +11,7 @@
 #   location ^~ /models/      models as model/gltf-binary, cached a week (IDM download window, V2.1)
 #   location = /lead-ok       privacy-first conversion log            (V2.1)
 #   location = /lead-fail     lead delivery failure log               (V2.1)
+#   location = /hit           audience beacons, IP-free log format ib_metrics (V2.1.1; lead logs use it too)
 #   SEO region (V2.1.1)       real localized 404s, /en and /fr keep their slash, ONE URL form (no trailing
 #                             slash: /en/x/ -> /en/x), 21 legacy URLs -> their successor in one 301
 #   location /                no index.html fallback (was: every unknown URL answered 200 with the home stub)
@@ -66,7 +67,7 @@ BLOCKS = [
 """),
     ("location = /lead-ok", """    # V2.1: confirmed leads (form, intent, page, referring host; no personal data)
     location = /lead-ok {
-        access_log /var/log/nginx/innoviaburst-leads.log;
+        access_log /var/log/nginx/innoviaburst-leads.log ib_metrics;
         limit_except GET POST { deny all; }
         add_header Cache-Control "no-store" always;
         return 204;
@@ -74,7 +75,15 @@ BLOCKS = [
 """),
     ("location = /lead-fail", """    # V2.1: lead delivery failures (reason, status, form, page; no personal data)
     location = /lead-fail {
-        access_log /var/log/nginx/innoviaburst-lead-fail.log;
+        access_log /var/log/nginx/innoviaburst-lead-fail.log ib_metrics;
+        limit_except GET POST { deny all; }
+        add_header Cache-Control "no-store" always;
+        return 204;
+    }
+"""),
+    ("location = /hit", """    # V2.1.1: privacy-first audience beacons (event, page, language, device class, source; no IP, no user agent)
+    location = /hit {
+        access_log /var/log/nginx/innoviaburst-hits.log ib_metrics;
         limit_except GET POST { deny all; }
         add_header Cache-Control "no-store" always;
         return 204;
@@ -153,6 +162,22 @@ def root_location(b, e):
 
 norm = lambda t: [l.strip() for l in t.splitlines() if l.strip() and not l.strip().startswith("#")]
 
+# 0) file level (http context): the IP-free log format used by the measurement logs
+LOGFMT = """# BEGIN innoviaburst v2.1.1 log_format
+# Measurement logs: time and request only (no IP address, no user agent, no referrer). Rotated with nginx's logs.
+log_format ib_metrics escape=json '{"t":"$time_iso8601","m":"$request_method","u":"$request_uri"}';
+# END innoviaburst v2.1.1 log_format
+"""
+l0, l1 = text.find("# BEGIN innoviaburst v2.1.1 log_format"), text.find("# END innoviaburst v2.1.1 log_format")
+if l0 >= 0 and l1 > l0:
+    l1 = text.index("\n", l1) + 1
+    if norm(text[l0:l1]) == norm(LOGFMT): print("keep     log_format ib_metrics (already correct)")
+    else: text = text[:l0] + LOGFMT + text[l1:]; print("replace  log_format ib_metrics (outdated)")
+else:
+    first = re.search(r"(?m)^[ \t]*server\s*\{", text)
+    if not first: raise SystemExit("no server block: nothing changed")
+    text = text[:first.start()] + LOGFMT + "\n" + text[first.start():]; print("insert   log_format ib_metrics")
+
 # 1) the SEO region: replaced whole when present, else inserted above "location /"
 b, e = find_https()
 r0, r1 = text.find("# BEGIN innoviaburst v2.1.1 seo", b, e), text.find("# END innoviaburst v2.1.1 seo", b, e)
@@ -227,6 +252,7 @@ chk /fr/nope "404"
 chk /wp-login.php "404"
 chk /models/burst-1 "200"
 chk /lead-ok "204"
+chk "/hit?e=pageview&p=/en/" "204"
 chk /robots.txt "200"
 chk /sitemap.xml "200"
 chk /favicon.ico "200"

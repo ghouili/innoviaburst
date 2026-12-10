@@ -294,3 +294,27 @@ test("CAPTCHA-6 the React forms pass the check too (MVP landing page), with the 
   expect(p.reference).toMatch(/^IB-\d{6}-/);
   expect(p.lang_en).toBe("1");
 });
+
+// ---------------------------------------------------------------- V2.1.1: privacy-first analytics beacons
+test("METRICS-1 page view, form start and conversion beacons carry aggregate fields only", async ({ browser }) => {
+  const ctx = await context(browser);
+  const hits: string[] = [], conv: string[] = [];
+  await ctx.route(EMAILJS, ok);
+  await ctx.route("**/hit?*", (r) => { hits.push(r.request().url()); return r.fulfill({ status: 204 }); });
+  await ctx.route("**/lead-ok*", (r) => { conv.push(r.request().url()); return r.fulfill({ status: 204 }); });
+  const page = await ctx.newPage();
+  await page.setViewportSize({ width: 390, height: 800 });
+  await page.goto("/en/contact?utm_source=linkedin&utm_medium=social&utm_campaign=c1&goal=web");
+  await expect.poll(() => hits.length).toBeGreaterThan(0);
+  const pv = new URL(hits[0]).searchParams;
+  expect(Object.fromEntries(pv)).toMatchObject({ e: "pageview", l: "en", d: "mobile", s: "linkedin", m: "social", c: "c1", v: "1", k: "web" });
+  expect(pv.get("p")).toMatch(/^\/en\/contact\/?$/);
+  await fillIntake(page);
+  await expect.poll(() => hits.some((h) => new URL(h).searchParams.get("e") === "form_start")).toBe(true);
+  await page.locator("#submit").click();
+  await expect(page.locator("#done")).toBeVisible();
+  await expect.poll(() => conv.length).toBe(1);
+  expect(Object.fromEntries(new URL(conv[0]).searchParams)).toMatchObject({ f: "intake", s: "linkedin", d: "mobile", l: "en" });
+  // nothing the visitor typed, no email address, anywhere
+  for (const u of [...hits, ...conv]) expect(decodeURIComponent(u)).not.toMatch(/ada|example\.com|@/i);
+});
