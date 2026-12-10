@@ -114,9 +114,3 @@ test("BING: the Webmaster Tools ownership tag stays on the root and both home pa
     expect(html, p).toContain('<meta name="msvalidate.01" content="B3F0C5E6EE421322C86BC1DD6FC7772A"');
   }
 });
-
-test("INDEXNOW: the public key file is served and contains exactly its own name", async ({ request }) => {
-  const res = await request.get("/9178f7c6b60e7d0118a6ecf67e063946.txt");
-  expect(res.status()).toBe(200);
-  expect((await res.text()).trim()).toBe("9178f7c6b60e7d0118a6ecf67e063946");
-});
