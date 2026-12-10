@@ -1,17 +1,20 @@
 #!/usr/bin/env bash
-# V2.1 nginx changes for the InnoviaBurst VPS. Run as root (directly, or via the narrowly scoped sudo rule in
-# docs/v2.1/RELEASE_CHECKLIST.md). Install it root-owned and not writable by the deploy user.
+# InnoviaBurst nginx changes (V2.1 + V2.1.1 technical SEO). Runs as root (the deploy pipeline uses sudo -n).
 #
-#   apply-nginx-v2.1            # dry run: prints the diff, changes nothing
-#   apply-nginx-v2.1 --apply    # backup, rewrite, nginx -t (restores the backup on failure), reload, header check
+#   apply-nginx-v2.1.sh            # dry run: prints the diff, changes nothing
+#   apply-nginx-v2.1.sh --apply    # backup, rewrite, nginx -t (restore on failure), reload, origin smoke test
+#                                  # (restore + reload if ANY smoke check fails)
 #
-# In the HTTPS server block of the innoviaburst.com site, these three blocks are made exactly as below: a block
-# that is missing is inserted, a block that exists but differs (outdated) is replaced, an identical one is kept.
-#   location ^~ /models/   every model served as model/gltf-binary, cached a week. Fixes the IDM download window
-#                          (models were application/octet-stream, no-cache) and the per-visit model re-download.
-#   location = /lead-ok    privacy-first conversion log  (/var/log/nginx/innoviaburst-leads.log)
-#   location = /lead-fail  lead delivery failure log     (/var/log/nginx/innoviaburst-lead-fail.log)
-# Nothing else in the config is touched. Safe to run again.
+# Edits ONLY the server block that listens on 443 with "innoviaburst.com" as a whole server_name entry
+# (n8n.innoviaburst.com and every other site are never touched); refuses when there is none or more than one.
+# In that block it makes these exactly as below (insert when missing, replace when different, keep when equal):
+#   location ^~ /models/      models as model/gltf-binary, cached a week (IDM download window, V2.1)
+#   location = /lead-ok       privacy-first conversion log            (V2.1)
+#   location = /lead-fail     lead delivery failure log               (V2.1)
+#   SEO region (V2.1.1)       real localized 404s, /en and /fr keep their slash, ONE URL form (no trailing
+#                             slash: /en/x/ -> /en/x), 21 legacy URLs -> their successor in one 301
+#   location /                no index.html fallback (was: every unknown URL answered 200 with the home stub)
+# Safe to run again.
 set -euo pipefail
 APPLY=0; [[ "${1:-}" == "--apply" ]] && APPLY=1
 command -v python3 >/dev/null || { echo "python3 is required (deploy.sh already requires it)."; exit 1; }
@@ -35,7 +38,7 @@ def end(s, i):
 hits = 0
 for m in re.finditer(r"(?m)^\s*server\s*\{", t):
     b = t[m.end() - 1:end(t, m.end() - 1)]
-    if re.search(r"listen\s+[^;]*443", b) and any("innoviaburst.com" in m.split() for m in re.findall(r"server_name\s+([^;]*);", b)): hits += 1
+    if re.search(r"listen\s+[^;]*443", b) and any("innoviaburst.com" in x.split() for x in re.findall(r"server_name\s+([^;]*);", b)): hits += 1
 sys.exit(0 if hits else 1)
 PY
   then [[ -z "$CONF" ]] || { echo "innoviaburst.com HTTPS server blocks in more than one file ($CONF, $f). Nothing changed."; exit 1; }; CONF="$f"; fi
@@ -77,10 +80,44 @@ BLOCKS = [
         return 204;
     }
 """),
+    # V2.1.1: replaces the live SPA-style catch-all. Same Cache-Control header as before, nothing else changes.
+    ("location /", """    # V2.1.1: serve the exact pre-rendered page; unknown URLs get a REAL 404 (error_page in the SEO region)
+    location / {
+        add_header Cache-Control "no-cache" always;
+        try_files $uri $uri/index.html =404;
+    }
+"""),
 ]
 
+LEGACY = {  # must equal legacyRedirects() in scripts/site-content.mjs (checked in CI)
+    "/about": "/en/about", "/capabilities": "/en/capabilities", "/lab": "/en/lab", "/contact": "/en/contact",
+    "/work/sabboura": "/en/work/sabboura", "/automations": "/en/automations", "/resources": "/en/resources",
+    "/industries": "/en/industries", "/trust": "/en/trust", "/subprocessors": "/en/subprocessors",
+    "/privacy": "/en/privacy", "/cookies": "/en/cookies", "/terms": "/en/terms", "/works": "/en/works",
+    "/ai-ops-sprint": "/en/ai-ops-sprint", "/automation-build": "/en/automation-build", "/mvp-launch": "/en/mvp-launch",
+    "/work": "/en/works", "/work/professional-services-client-onboarding": "/en/works",
+    "/work/saas-support-ticket-triage": "/en/works", "/coming-soon": "/en/",
+}
+# the old Work index directories (no page of their own; they answered 403): successor /{en,fr}/works
+EXTRA = {"/en/work": "/en/works", "/fr/work": "/fr/works"}
+legacy = "".join(f"    location = {k} {{ return 301 {v}; }}\n" for k, v in {**LEGACY, **EXTRA}.items())
+slash = "".join(f"    location = {k}/ {{ return 301 {v}; }}\n" for k, v in {**LEGACY, **EXTRA}.items())
+REGION = f"""# BEGIN innoviaburst v2.1.1 seo
+    # Real localized 404 pages: the body is the en or fr 404 page, the status a true 404.
+    set $ib_404 /en/404/index.html;
+    if ($uri ~ ^/fr(/|$)) {{ set $ib_404 /fr/404/index.html; }}
+    error_page 404 $ib_404;
+    location = /en/404/index.html {{ internal; add_header Cache-Control "no-cache" always; add_header X-Robots-Tag "noindex" always; }}
+    location = /fr/404/index.html {{ internal; add_header Cache-Control "no-cache" always; add_header X-Robots-Tag "noindex" always; }}
+    # The locale homes keep their slash; every other page has none (canonicals, sitemap and links use that form).
+    location = /en {{ return 301 /en/$is_args$args; }}
+    location = /fr {{ return 301 /fr/$is_args$args; }}
+    location ~ ^/(en|fr)/(.+)/$ {{ return 301 /$1/$2$is_args$args; }}
+    # Legacy flat URLs (before the /en /fr split): one hop to their successor, with or without a final slash.
+{legacy}{slash}# END innoviaburst v2.1.1 seo
+"""
+
 def block_end(s, open_brace):
-    """index just after the brace that closes the one at open_brace (ignores braces in comments and quotes)"""
     depth, i, q = 0, open_brace, None
     while i < len(s):
         c = s[i]
@@ -95,47 +132,64 @@ def block_end(s, open_brace):
         i += 1
     raise SystemExit("unbalanced braces in the config: nothing changed")
 
-# THE innoviaburst.com HTTPS server block: "listen ...443" and "innoviaburst.com" as a whole server_name entry
-# (subdomains such as n8n.innoviaburst.com do not count), exactly one
 def find_https():
     found = []
     for m in re.finditer(r"(?m)^\s*server\s*\{", text):
         b = m.end() - 1; e = block_end(text, b); body = text[b:e]
-        if re.search(r"listen\s+[^;]*443", body) and any("innoviaburst.com" in m.split() for m in re.findall(r"server_name\s+([^;]*);", body)): found.append((b, e))
+        if re.search(r"listen\s+[^;]*443", body) and any("innoviaburst.com" in x.split() for x in re.findall(r"server_name\s+([^;]*);", body)):
+            found.append((b, e))
     if len(found) != 1: raise SystemExit(f"{len(found)} innoviaburst.com HTTPS server blocks in {src}: nothing changed")
     return found[0]
-https = find_https()
 
+def root_location(b, e):
+    """start of the 'location / {' line (exactly '/', not '/models/') inside the block, above its comments"""
+    m = re.search(r"(?m)^[ \t]*location\s+/\s*\{", text[b:e])
+    if not m: return None
+    at = b + m.start()
+    while True:
+        prev = text.rfind("\n", 0, at - 1)
+        if prev >= 0 and text[prev + 1:at].strip().startswith("#") and "END innoviaburst" not in text[prev + 1:at]: at = prev + 1
+        else: return at
+
+norm = lambda t: [l.strip() for l in t.splitlines() if l.strip() and not l.strip().startswith("#")]
+
+# 1) the SEO region: replaced whole when present, else inserted above "location /"
+b, e = find_https()
+r0, r1 = text.find("# BEGIN innoviaburst v2.1.1 seo", b, e), text.find("# END innoviaburst v2.1.1 seo", b, e)
+if r0 >= 0 and r1 > r0:
+    r1 = text.index("\n", r1) + 1
+    if norm(text[r0:r1]) == norm(REGION): print("keep     SEO region (already correct)")
+    else: text = text[:r0] + REGION + text[r1:]; print("replace  SEO region (outdated)")
+else:
+    at = root_location(b, e)
+    if at is None: raise SystemExit("no 'location / {' in the innoviaburst.com HTTPS block: nothing changed")
+    text = text[:at] + REGION + "\n" + text[at:]; print("insert   SEO region")
+
+# 2) the named location blocks
 for spec, body in BLOCKS:
-    b, e = https
+    b, e = find_https()
     inner = text[b:e]
-    m = re.search(r"(?m)^[ \t]*" + re.escape(spec).replace(r"\ ", r"\s+") + r"\s*\{", inner)
+    pat = r"(?m)^[ \t]*" + re.escape(spec).replace(r"\ ", r"\s+") + r"\s*\{"
+    m = re.search(pat, inner)
     if m:
-        start = b + m.start()
-        end = block_end(text, b + m.end() - 1)
-        # take a directly preceding V2.1 comment along, so a rerun does not stack comments
+        start = b + m.start(); end = block_end(text, b + m.end() - 1)
         pre = text.rfind("\n", 0, start)
-        while True:
-            prev = text.rfind("\n", 0, pre)
-            line = text[prev + 1:pre]
-            if line.strip().startswith("# V2.1") or (line.strip().startswith("#") and "IDM" in line): pre = prev
+        while True:  # take directly preceding V2.1 comments along, so reruns do not stack them
+            prev = text.rfind("\n", 0, pre); line = text[prev + 1:pre].strip()
+            if line.startswith("# V2.1") or (line.startswith("#") and "IDM" in line): pre = prev
             else: break
-        old = text[pre + 1:end].rstrip("\n") + "\n"
-        norm = lambda t: [l.strip() for l in t.splitlines() if l.strip() and not l.strip().startswith("#")]  # directives only
+        old = text[pre + 1:end]
         if norm(old) == norm(body): print(f"keep     {spec} (already correct)"); continue
         text = text[:pre + 1] + body.rstrip("\n") + text[end:]
         print(f"replace  {spec} (outdated)")
     else:
-        root = re.search(r"(?m)^[ \t]*location\s+/\s*\{", inner)
-        at = b + (root.start() if root else len(inner) - 1)
-        # go above the comment lines that belong to "location / {"
-        while True:
-            prev = text.rfind("\n", 0, at - 1)
-            if prev >= 0 and text[prev + 1:at].strip().startswith("#"): at = prev + 1
-            else: break
+        at = root_location(b, e)
+        if at is None: raise SystemExit(f"cannot place {spec}: nothing changed")
+        # named blocks go above the SEO region (which sits directly above 'location /')
+        rs = text.find("# BEGIN innoviaburst v2.1.1 seo", b, e)
+        at = rs if 0 <= rs < at else at
         text = text[:at] + body + "\n" + text[at:]
         print(f"insert   {spec}")
-    https = find_https()  # the block moved: find it again
 
 open(dst, "w", encoding="utf-8", newline="").write(text)
 PY
@@ -143,16 +197,41 @@ PY
 if cmp -s "$CONF" "$NEW"; then echo "Nothing to change."; exit 0; fi
 if [[ $APPLY -eq 0 ]]; then echo; echo "Dry run. Diff of what --apply would write:"; diff -u "$CONF" "$NEW" || true; exit 0; fi
 
-BACKUP="$CONF.bak-v2.1-$(date +%Y%m%d-%H%M%S)"
+BACKUP="$CONF.bak-v2.1.1-$(date +%Y%m%d-%H%M%S)"
 cp -p "$CONF" "$BACKUP"; echo "Backup: $BACKUP"
 cat "$NEW" > "$CONF"
-if nginx -t; then
-  systemctl reload nginx; echo "nginx reloaded."
-else
-  cp -p "$BACKUP" "$CONF"; echo "nginx -t FAILED: the backup was restored, nothing was reloaded."; exit 1
-fi
-echo; echo "Origin checks (bypassing Cloudflare):"
-for p in /models/burst-1 /models/burst-1.web.glb /lead-ok; do
-  curl -skI --resolve innoviaburst.com:443:127.0.0.1 "https://innoviaburst.com$p" | grep -iE "^HTTP|content-type|cache-control" | sed "s#^#  $p  #"
-done
+restore() { cp -p "$BACKUP" "$CONF"; nginx -t && systemctl reload nginx; echo "RESTORED the previous config and reloaded."; }
+if ! nginx -t; then cp -p "$BACKUP" "$CONF"; echo "nginx -t FAILED: the backup was restored, nothing was reloaded."; exit 1; fi
+systemctl reload nginx; echo "nginx reloaded."
+sleep 3  # new workers start asynchronously after a reload
+
+# Origin smoke test (bypasses Cloudflare). Any failure restores the backup.
+O=(-sk -o /dev/null -m 10 --resolve innoviaburst.com:443:127.0.0.1)
+fail=0
+chk() { local got; got=$(curl "${O[@]}" -w "%{http_code} %{redirect_url}" "https://innoviaburst.com$1" | sed 's#https://innoviaburst.com##'); got=${got% }
+  if [[ "$got" == "$2" ]]; then echo "  ok   $1 -> $got"; else echo "  FAIL $1 -> '$got' (expected '$2')"; fail=1; fi; }
+echo "Origin smoke test:"
+for u in $(curl -sk -m 10 --resolve innoviaburst.com:443:127.0.0.1 https://innoviaburst.com/sitemap.xml | grep -o '<loc>[^<]*</loc>' | sed 's#<loc>https://innoviaburst.com##;s#</loc>##'); do chk "$u" "200"; done
+chk /en/capabilities/ "301 /en/capabilities"
+chk /en "301 /en/"
+chk /fr "301 /fr/"
+chk /about "301 /en/about"
+chk /about/ "301 /en/about"
+chk /work "301 /en/works"
+chk /coming-soon "301 /en/"
+chk /en/work/ "301 /en/works"
+chk /en/work "301 /en/works"
+chk /fr/work "301 /fr/works"
+chk /en/does-not-exist "404"
+chk /fr/nope "404"
+chk /wp-login.php "404"
+chk /models/burst-1 "200"
+chk /lead-ok "204"
+chk /robots.txt "200"
+chk /sitemap.xml "200"
+chk /favicon.ico "200"
+chk / "200"
+if curl -sk -m 10 --resolve innoviaburst.com:443:127.0.0.1 "https://innoviaburst.com/fr/nope" 2>/dev/null | grep -q 'lang="fr"'; then echo "  ok   /fr/nope has the French 404 body"; else echo "  FAIL /fr/nope body is not French"; fail=1; fi
+if [[ $fail -ne 0 ]]; then echo "Smoke test FAILED."; restore; exit 1; fi
+echo "Smoke test passed."
 echo "Undo: cp -p '$BACKUP' '$CONF' && nginx -t && systemctl reload nginx"

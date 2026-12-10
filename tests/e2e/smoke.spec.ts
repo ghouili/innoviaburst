@@ -41,3 +41,27 @@ test("contact: one public address, contact@innoviaburst.com, on V2 and React pag
     expect(html, p).toContain("contact@innoviaburst.com");
   }
 });
+
+
+test("SEO: one URL form, real redirects (no chains), legacy URLs keep their meaning", async ({ request }) => {
+  const r = async (p: string) => { const res = await request.get(p, { maxRedirects: 0 }); return `${res.status()} ${res.headers()["location"] ?? ""}`.trim(); };
+  expect(await r("/en/capabilities")).toBe("200");
+  expect(await r("/en/capabilities/")).toBe("301 /en/capabilities");
+  expect(await r("/fr/contact/?goal=web")).toBe("301 /fr/contact?goal=web");
+  expect(await r("/en")).toBe("301 /en/");
+  expect(await r("/fr")).toBe("301 /fr/");
+  expect(await r("/about")).toBe("301 /en/about");
+  expect(await r("/about/")).toBe("301 /en/about");
+  expect(await r("/en/work")).toBe("301 /en/works");
+  expect(await r("/en/work/")).toBe("301 /en/works");
+  expect(await r("/en/does-not-exist")).toBe("404");
+});
+
+test("SEO: the server script redirects exactly the site's legacy URL map", async () => {
+  const fs = await import("node:fs");
+  const { legacyRedirects } = await import("../../scripts/site-content.mjs");
+  const script = fs.readFileSync("scripts/server/apply-nginx-v2.1.sh", "utf8");
+  const block = script.slice(script.indexOf("LEGACY = {"), script.indexOf("}", script.indexOf("LEGACY = {")) + 1);
+  const pairs = Object.fromEntries([...block.matchAll(/"([^"]+)":\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]));
+  expect(pairs).toEqual(legacyRedirects());
+});

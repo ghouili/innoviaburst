@@ -86,9 +86,14 @@ const server = http.createServer((req, res) => {
     return;
   }
 
-  // 1) exact-match 301 redirects (locale migration)
-  if (Object.prototype.hasOwnProperty.call(REDIRECTS, urlPath)) {
-    res.writeHead(301, { Location: REDIRECTS[urlPath] });
+  // 1) exact-match 301 redirects (locale migration), with or without a final slash, plus the old Work index
+  //    directories; then ONE URL form: /en and /fr keep their slash, every other page has none
+  //    (mirrors the "innoviaburst v2.1.1 seo" region of scripts/server/apply-nginx-v2.1.sh)
+  const legacy = REDIRECTS[urlPath] ?? REDIRECTS[urlPath.replace(/\/$/, "")] ?? { "/en/work": "/en/works", "/fr/work": "/fr/works" }[urlPath.replace(/\/$/, "")];
+  const qs = (req.url || "").includes("?") ? (req.url || "").slice((req.url || "").indexOf("?")) : "";
+  const to = legacy ?? (urlPath === "/en" || urlPath === "/fr" ? `${urlPath}/${qs}` : /^\/(en|fr)\/.+\/$/.test(urlPath) ? urlPath.replace(/\/$/, "") + qs : null);
+  if (to) {
+    res.writeHead(301, { Location: to });
     res.end();
     return;
   }
