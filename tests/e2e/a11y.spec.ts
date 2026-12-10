@@ -51,7 +51,9 @@ test("RM-2 a visible control pauses all ambient motion, and the choice persists"
   const page = await ctx.newPage();
   await page.goto("/en/?q=low");
   await stageReady(page);
-  await page.evaluate(() => { (window as any).__lab.stage().stepDown = () => false; });
+  // ?q=low is a forced tier, which the frame-time guard no longer steps down (CI run 48510324399 dropped to "soft",
+  // which has no idle motion, before the test could hold the guard off); checked below
+  await page.waitForLoadState("networkidle");
   const renders = () => page.evaluate(() => (window as any).__lab.stats().renders as number);
   await sleep(1500);
   const a0 = await renders(); await sleep(1500);
@@ -64,6 +66,8 @@ test("RM-2 a visible control pauses all ambient motion, and the choice persists"
   await expect(toggle).toHaveAttribute("aria-pressed", "true");
   // back to the hero (the same place as the measurement before), let the move settle, then measure
   await page.evaluate(() => (window as any).__lab.goto(0));
+  // late assets (textures) trigger a one-off redraw when they arrive: measure once nothing is loading
+  await page.waitForLoadState("networkidle");
   // wait for the chapter move to finish easing (on CI's software rendering this can take well over 4 s). With idle
   // motion still on, the drawing never stops, so this wait itself fails the test (control run: 45 renders in 3 s).
   await expect.poll(async () => { const a = await renders(); await sleep(1500); return (await renders()) - a; }, { timeout: 20_000, intervals: [0] }).toBe(0);

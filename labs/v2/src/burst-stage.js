@@ -108,6 +108,7 @@ export class BurstStage {
     this.gpu = probeGpu() || 'unknown';
     const software = SOFTWARE_GPU.test(this.gpu);
     let tier = TIERS.includes(quality) ? quality : software ? 'soft' : 'high';
+    this.forcedTier = TIERS.includes(quality); // ?q=high|low|soft (QA): the frame guard leaves a forced tier alone
     if (!TIERS.includes(quality)) { const s = savedTier(); if (s && TIERS.indexOf(s) > TIERS.indexOf(tier)) tier = s; } // a tier this session already stepped down to
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: tier !== 'soft', alpha: false, powerPreference: 'high-performance' });
     this.renderer.toneMapping = THREE.AgXToneMapping; this.renderer.toneMappingExposure = 1.2;
@@ -217,6 +218,7 @@ export class BurstStage {
   }
   // One step down the quality ladder, then smaller render scales. Returns false when there is nothing left to drop.
   stepDown() {
+    if (this.forcedTier) return false;
     const i = TIERS.indexOf(this.tier);
     if (i < TIERS.length - 1) { this.tier = TIERS[i + 1]; this.dpr = this.tier === 'soft' ? 0.75 : Math.min(this.dpr, 1); }
     else if (this.dpr > 0.5) { this.dpr = Math.max(0.5, +(this.dpr - 0.125).toFixed(3)); this.scaleSteps++; }
