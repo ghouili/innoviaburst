@@ -22,7 +22,8 @@ for (const loc of ["en", "fr"]) {
 }
 
 test("smoke: unknown pages return a real 404", async ({ request }) => {
-  for (const p of ["/en/this-does-not-exist/", "/fr/nope/", "/en/work/"]) expect((await request.get(p)).status(), p).toBe(404);
+  // /en/work/ was here: since V2.1.1 it is a 301 to /en/works (see the SEO test below), no longer a 404
+  for (const p of ["/en/this-does-not-exist/", "/fr/nope/", "/en/this-does-not-exist", "/wp-login.php"]) expect((await request.get(p)).status(), p).toBe(404);
 });
 
 test("IDM: nginx serves every /models/ file as model/gltf-binary, cached for a week", async () => {
