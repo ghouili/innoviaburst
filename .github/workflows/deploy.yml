@@ -7,6 +7,11 @@ on:
       - "v2.1/**"
   pull_request:
   workflow_dispatch:
+    inputs:
+      apply_nginx:
+        description: "Also apply the V2.1 nginx changes (scripts/server/apply-nginx-v2.1.sh); the dry run always runs"
+        type: boolean
+        default: false
 
 jobs:
   # ----------------------------
@@ -131,5 +136,6 @@ jobs:
             ENV_PAYLOAD_PATH='/tmp/innoviaburst.env' \
             PM2_APP='${{ vars.PM2_APP }}' \
             APP_PORT='${{ vars.APP_PORT }}' \
+            IB_APPLY_NGINX='${{ github.event_name == 'workflow_dispatch' && inputs.apply_nginx && '1' || '0' }}' \
             bash /tmp/deploy.sh \
           "

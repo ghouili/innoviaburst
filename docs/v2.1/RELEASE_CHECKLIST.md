@@ -36,32 +36,40 @@ node scripts/lead-delivery-test.mjs https://innoviaburst.com <your-reply-to-addr
 
 Manual alternative, no script: open `https://innoviaburst.com/en/contact?goal=consulting`, enter "V2.1 delivery test" as the name and your own address, send once, then make the same checks.
 
-## A3. Temporary, narrowly scoped server access (for the nginx change)
-**Who:** the existing deploy user (the `SSH_USERNAME` GitHub secret), never root.
-**What sudo allows:** exactly one root-owned script, `/usr/local/sbin/apply-nginx-v2.1`, and reading the two lead logs. Nothing else.
-**Key:** a dedicated release key, `innoviaburst-v2.1-release`, revoked after the release.
+## A3. nginx change through the existing deploy pipeline (no new SSH credentials)
+The GitHub deploy job already reaches the server as the deploy user, with its secrets kept inside GitHub. From V2.1
+on, every deploy run also does the following (`deploy.sh`, after the site is live; it can never fail or undo the
+deploy):
 
-1. **Confirm the server identity first.** On the VPS, run `ssh-keygen -lf /etc/ssh/ssh_host_ed25519_key.pub`. Tell Claude the host (`SSH_HOST`) and the fingerprint, so the connection can be checked against it.
-   - Note: `82.165.222.182`, in this workstation's SSH config, is **not** the InnoviaBurst origin. It returns 404 for `/en/`.
-2. **As root on the VPS, once:**
-   ```
-   DEPLOY_USER=<deploy user>          # the SSH_USERNAME the GitHub deploy uses
-   APP_DIR=<deploy path>              # the DEPLOY_PATH variable, e.g. /var/www/innoviaburst
-   # the script, straight from the repository (read it before installing: it is short)
-   git -c safe.directory='*' -C "$APP_DIR" fetch -q origin v2.1/phase1-stabilization
-   git -c safe.directory='*' -C "$APP_DIR" show FETCH_HEAD:scripts/server/apply-nginx-v2.1.sh > /tmp/apply-nginx-v2.1.sh
-   less /tmp/apply-nginx-v2.1.sh
-   install -o root -g root -m 0755 /tmp/apply-nginx-v2.1.sh /usr/local/sbin/apply-nginx-v2.1
-   cat > /etc/sudoers.d/innoviaburst-v21 <<EOF
-   $DEPLOY_USER ALL=(root) NOPASSWD: /usr/local/sbin/apply-nginx-v2.1, /usr/local/sbin/apply-nginx-v2.1 --apply, /usr/bin/tail -n 20 /var/log/nginx/innoviaburst-leads.log, /usr/bin/tail -n 20 /var/log/nginx/innoviaburst-lead-fail.log
-   EOF
-   chmod 0440 /etc/sudoers.d/innoviaburst-v21 && visudo -cf /etc/sudoers.d/innoviaburst-v21
-   echo 'ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAICUzaUKhtOpUAuq+HwFTS7EOw+KKFofVceZI12C1jG6C innoviaburst-v2.1-release (Claude Code, 2026-12-10)' >> "$(getent passwd "$DEPLOY_USER" | cut -d: -f6)/.ssh/authorized_keys"
-   ```
-3. **Revoke after the release** (Claude does steps i and ii if it still has access, then confirms; you can also run all three yourself):
-   1. `sudo rm -f /etc/sudoers.d/innoviaburst-v21 /usr/local/sbin/apply-nginx-v2.1`. Removing the sudoers file needs root, so this step is yours.
-   2. `sed -i '/innoviaburst-v2.1-release/d' ~/.ssh/authorized_keys`, as the deploy user.
-   3. On the workstation, delete `~/.ssh/innoviaburst_vps_ed25519` and its `.pub`.
+1. Runs `scripts/server/apply-nginx-v2.1.sh` in **dry-run** mode against the live config and prints the diff in the
+   Actions log.
+   - It targets exactly the `innoviaburst.com` HTTPS server block (`listen 443` + `server_name … innoviaburst.com`).
+   - It refuses when there is none, or more than one, across the enabled configs.
+2. Logs `this deploy can apply it without a password: yes|NO`. It does not print the username, the host or any
+   secret.
+3. Applies only when asked: run the **Deploy InnoviaBurst (Production)** workflow manually on `production`, with
+   **apply_nginx** ticked (`gh workflow run deploy.yml --ref production -f apply_nginx=true`).
+   - It runs the script from the deployed checkout, which is the approved commit.
+   - It backs up the config, restores the backup if `nginx -t` fails, then reloads.
+
+**If the log says NO** (the deploy user has no passwordless sudo), this is the shortest safe admin procedure. It runs
+once, as root, on the server, with the script from the deployed checkout pinned to the approved commit and copied to
+a root-only temporary folder:
+```
+APP_DIR=<deploy path>                                   # the DEPLOY_PATH variable
+git -c safe.directory='*' -C "$APP_DIR" rev-parse HEAD  # must equal the approved merge commit
+D=$(mktemp -d) && chmod 700 "$D"
+install -m 0600 "$APP_DIR/scripts/server/apply-nginx-v2.1.sh" "$D/apply.sh"
+sha256sum "$D/apply.sh"                                 # must equal the SHA-256 in docs/v2.1/PROGRESS.md
+less "$D/apply.sh"                                      # review
+bash "$D/apply.sh"                                      # dry run: review the diff
+bash "$D/apply.sh" --apply && rm -rf "$D"
+```
+**Server identity:** `82.165.222.182`, from this workstation's SSH config, is **not** the InnoviaBurst origin. With
+SNI `innoviaburst.com` it serves a Plesk default certificate (`*.plesk.page`) and returns 404 for `/en/`. The real
+origin is only known to the deploy job (`SSH_HOST` secret), which is why the pipeline is used. The temporary key
+created on this workstation was never installed anywhere. Delete it with
+`rm ~/.ssh/innoviaburst_vps_ed25519 ~/.ssh/innoviaburst_vps_ed25519.pub`.
 
 ## B. Deployment
 - [ ] **CI:** green on the pull request's latest commit.
@@ -69,9 +77,8 @@ Manual alternative, no script: open `https://innoviaburst.com/en/contact?goal=co
 - [ ] **A1 done.**
 - [ ] **Merge:** merge the pull request into `production`. GitHub Actions runs the tests, then `deploy.sh`; the deploy is skipped if the tests fail.
 - [ ] **Deploy run:** the Actions run for the merge commit shows `test: success`, `deploy: success`.
-- [ ] **nginx on the VPS** (deploy.sh does not install nginx config): `sudo /usr/local/sbin/apply-nginx-v2.1` (dry run; review the diff), then `--apply`.
+- [ ] **nginx (A3):** review the dry-run diff in the deploy log, then run the workflow manually with **apply_nginx** (or the admin procedure if the log says NO).
   - The script inserts missing blocks, corrects outdated ones, keeps correct ones, backs up, and restores the backup if `nginx -t` fails.
-  - It can run **before** the merge.
   - Check: `curl -sI https://innoviaburst.com/models/burst-1.web.glb` shows `model/gltf-binary`. After the deploy, `/models/burst-1` should show the same, and `/lead-ok` should return `204`.
 
 ## C. Post-deploy checks (about 10 minutes)
@@ -105,7 +112,8 @@ Use it if a post-deploy check fails in a way that matters to visitors.
    ```
    The deploy workflow tests and redeploys the previous site, in about the same time as a normal deploy.
 2. **The two nginx locations can stay.** They only log; the previous site never calls them.
-3. **Emergency fallback:** if the V2 build itself is the problem and a revert is not possible, run the deploy with `IB_SKIP_V2=1`. This ships the React pages without the V2 layer, as documented in `deploy.sh`.
-4. **Reference:** `legacy/production-before-v2.1` holds the exact previous production commit (`0495bb8`).
+3. **Fastest server-side rollback**, which needs shell access on the server: `IB_ROLLBACK_PREV=1 bash deploy.sh` swaps the previous build (`dist.prev`) back in without a rebuild. The next pushed deploy replaces it again.
+4. **Emergency fallback:** if the V2 build itself is the problem and a revert is not possible, run the deploy with `IB_SKIP_V2=1`. This ships the React pages without the V2 layer, as documented in `deploy.sh`.
+5. **Reference:** `legacy/production-before-v2.1` holds the exact previous production commit (`0495bb8`).
 
 After a rollback, nothing else needs undoing. No data migration, URL change or third-party setting depends on V2.1.

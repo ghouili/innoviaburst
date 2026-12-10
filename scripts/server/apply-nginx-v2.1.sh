@@ -16,9 +16,31 @@ set -euo pipefail
 APPLY=0; [[ "${1:-}" == "--apply" ]] && APPLY=1
 command -v python3 >/dev/null || { echo "python3 is required (deploy.sh already requires it)."; exit 1; }
 
-CONF=$(grep -lE "server_name[^;]*innoviaburst\.com" /etc/nginx/sites-enabled/* /etc/nginx/conf.d/*.conf 2>/dev/null | head -1 || true)
-[[ -n "$CONF" ]] || { echo "No nginx config with server_name innoviaburst.com found."; exit 1; }
-CONF=$(readlink -f "$CONF")
+# the file holding THE innoviaburst.com HTTPS server block (exactly one, across every enabled config)
+CANDIDATES=$(grep -lE "server_name[^;]*innoviaburst\.com" /etc/nginx/sites-enabled/* /etc/nginx/conf.d/*.conf 2>/dev/null | xargs -r -n1 readlink -f | sort -u || true)
+[[ -n "$CANDIDATES" ]] || { echo "No nginx config with server_name innoviaburst.com found. Nothing changed."; exit 1; }
+CONF=""
+for f in $CANDIDATES; do
+  if python3 - "$f" <<'PY'
+import re, sys
+t = open(sys.argv[1], encoding="utf-8").read()
+def end(s, i):
+    d = 0
+    for j in range(i, len(s)):
+        if s[j] == "{": d += 1
+        elif s[j] == "}":
+            d -= 1
+            if d == 0: return j + 1
+    return len(s)
+hits = 0
+for m in re.finditer(r"(?m)^\s*server\s*\{", t):
+    b = t[m.end() - 1:end(t, m.end() - 1)]
+    if re.search(r"listen\s+[^;]*443", b) and re.search(r"server_name[^;]*\binnoviaburst\.com\b", b): hits += 1
+sys.exit(0 if hits else 1)
+PY
+  then [[ -z "$CONF" ]] || { echo "innoviaburst.com HTTPS server blocks in more than one file ($CONF, $f). Nothing changed."; exit 1; }; CONF="$f"; fi
+done
+[[ -n "$CONF" ]] || { echo "No HTTPS (listen 443) server block for innoviaburst.com found. Nothing changed."; exit 1; }
 echo "Site config: $CONF"
 NEW=$(mktemp); trap 'rm -f "$NEW"' EXIT
 
@@ -73,12 +95,15 @@ def block_end(s, open_brace):
         i += 1
     raise SystemExit("unbalanced braces in the config: nothing changed")
 
-# the HTTPS server block: the "server {" whose body has "listen 443"
-https = None
-for m in re.finditer(r"(?m)^\s*server\s*\{", text):
-    b = m.end() - 1; e = block_end(text, b)
-    if re.search(r"listen\s+[^;]*443", text[b:e]): https = (b, e); break
-if not https: raise SystemExit("no 'listen 443' server block found: nothing changed")
+# THE innoviaburst.com HTTPS server block: "listen ...443" and "server_name ... innoviaburst.com" (exactly one)
+def find_https():
+    found = []
+    for m in re.finditer(r"(?m)^\s*server\s*\{", text):
+        b = m.end() - 1; e = block_end(text, b); body = text[b:e]
+        if re.search(r"listen\s+[^;]*443", body) and re.search(r"server_name[^;]*\binnoviaburst\.com\b", body): found.append((b, e))
+    if len(found) != 1: raise SystemExit(f"{len(found)} innoviaburst.com HTTPS server blocks in {src}: nothing changed")
+    return found[0]
+https = find_https()
 
 for spec, body in BLOCKS:
     b, e = https
@@ -109,10 +134,7 @@ for spec, body in BLOCKS:
             else: break
         text = text[:at] + body + "\n" + text[at:]
         print(f"insert   {spec}")
-    # the HTTPS block moved: find it again
-    for mm in re.finditer(r"(?m)^\s*server\s*\{", text):
-        bb = mm.end() - 1; ee = block_end(text, bb)
-        if re.search(r"listen\s+[^;]*443", text[bb:ee]): https = (bb, ee); break
+    https = find_https()  # the block moved: find it again
 
 open(dst, "w", encoding="utf-8", newline="").write(text)
 PY
