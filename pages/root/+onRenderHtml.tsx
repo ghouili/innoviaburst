@@ -23,6 +23,8 @@ const onRenderHtml: OnRenderHtmlAsync = async (pageContext) => {
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>InnoviaBurst</title>
+    <!-- Bing Webmaster Tools ownership: keep permanently -->
+    <meta name="msvalidate.01" content="B3F0C5E6EE421322C86BC1DD6FC7772A" />
     <!-- No-JS fallback: browsers without JS land on the default locale after 1s. -->
     <meta http-equiv="refresh" content="1; url=/en/" />
     <link rel="alternate" hreflang="en" href="https://innoviaburst.com/en/" />

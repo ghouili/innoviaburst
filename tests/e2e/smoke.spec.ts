@@ -107,3 +107,10 @@ test("ROBOTS: search and answer engines allowed, training crawlers disallowed", 
   expect(txt).not.toMatch(/Claude-Web/i);
   expect(txt).toMatch(/^Sitemap: https:\/\/innoviaburst\.com\/sitemap\.xml$/m);
 });
+
+test("BING: the Webmaster Tools ownership tag stays on the root and both home pages", async ({ request }) => {
+  for (const p of ["/", "/en/", "/fr/"]) {
+    const html = await (await request.get(p)).text();
+    expect(html, p).toContain('<meta name="msvalidate.01" content="B3F0C5E6EE421322C86BC1DD6FC7772A"');
+  }
+});
