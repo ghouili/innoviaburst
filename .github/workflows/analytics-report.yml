@@ -28,6 +28,8 @@ jobs:
       DAYS: ${{ inputs.days || '7' }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: production # the report script lives on production; scheduled runs start from the default branch
       - uses: actions/setup-node@v4
         with:
           node-version: 20
