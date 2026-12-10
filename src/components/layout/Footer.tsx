@@ -177,7 +177,7 @@ export function Footer({ onBookingClick }: FooterProps = {}) {
 
         {/* Identity row: wordmark, positioning, location, social */}
         <div className="flex flex-wrap items-baseline gap-x-8 gap-y-2 border-t border-border pt-5 font-mono text-xs text-muted-foreground">
-          <BurstWordmark className="[&_span]:!text-base [&_svg]:!h-5 [&_svg]:!w-5 self-center" />
+          <BurstWordmark className="!h-7 self-center" />
           <span className="text-foreground">{t("footer.positioning")}</span>
           <span>{t("footer.location")}</span>
           <span className="flex gap-5 lg:ml-auto">

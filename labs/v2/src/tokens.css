@@ -54,6 +54,7 @@
 /* ---- semantic tokens by theme (Phase 1.5: the page follows the user's theme) ---- */
 :root[data-theme="dark"],
 .tone-dark {
+  --logo-neutral: #f4f2ed;          /* A1 logo, brand ivory */
   --bg: var(--c-graphite);
   --bg-raised: var(--c-graphite-2);
   --ink: var(--c-ivory);              /* 16.72:1 */
@@ -68,6 +69,7 @@
 }
 :root[data-theme="light"],
 .tone-light {
+  --logo-neutral: #111214;          /* A1 logo, brand graphite */
   --bg: var(--c-ivory);
   --bg-raised: var(--c-ivory-2);
   --ink: var(--c-graphite);           /* 16.72:1 */

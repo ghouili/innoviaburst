@@ -76,6 +76,7 @@
   [data-theme="light"] {
     /* native controls, scrollbars and autofill follow the theme */
     color-scheme: light;
+    --logo-neutral: #111214; /* A1 logo, brand graphite (BurstWordmark) */
     /* V2 design system (labs/v2/src/tokens.css): graphite, ivory, vermilion, titanium.
        Every shadcn token maps onto it, so all React pages follow. Light is the default;
        [data-theme="dark"] (shared with the V2 pages through the ib-theme key) flips it. */
@@ -161,6 +162,7 @@
   .dark,
   [data-theme="dark"] {
     color-scheme: dark;
+    --logo-neutral: #f4f2ed; /* A1 logo, brand ivory */
     --background: 225 11% 7%;
     --foreground: 45 25% 93.7%;
     --card: 228 9% 11%;

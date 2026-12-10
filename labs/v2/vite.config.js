@@ -13,6 +13,7 @@ const runPython = (script) => {
   if (!PYTHON) throw new Error('Python 3.8+ is required to generate the French pages (tried python3, python, py -3).');
   execFileSync(PYTHON, [...(PYTHON === 'py' ? ['-3'] : []), script], { stdio: 'inherit', env: { ...process.env, PYTHONUTF8: '1' } });
 };
+import { replaceTokens as brandLogo } from '../../scripts/brand/logo.mjs';
 const part = (n, fr) => { try { return readFileSync(resolve(dir, 'partials', `${n}${fr ? '.fr' : ''}.html`), 'utf8'); } catch { return readFileSync(resolve(dir, 'partials', n + '.html'), 'utf8'); } };
 const en = { main: 'index.html', work: 'work/index.html', sabboura: 'work/sabboura/index.html', capabilities: 'capabilities/index.html', lab: 'lab/index.html', about: 'about/index.html', contact: 'contact/index.html' };
 const pages = { ...en, ...Object.fromEntries(Object.entries(en).map(([k, v]) => ['fr_' + k, 'fr/' + v])) };
@@ -62,7 +63,8 @@ export default defineConfig({
       if (INTEGRATED) html = html.replace(/<span>(?:V2 prototype · not production|Prototype V2 · hors production)<\/span>\n?/g, '').replace(/ \((?:V2 prototype|prototype V2)\)/g, '');
       // integrated pages lose the lab's noindex above; the 404 gets it back
       if (is404 && !/<meta name="robots"/.test(html)) html = html.replace('</head>', '<meta name="robots" content="noindex" />\n</head>');
-      return html;
+      // the A1 logo, from the approved vectors (scripts/brand/logo.mjs)
+      return brandLogo(html);
     },
   }],
 });

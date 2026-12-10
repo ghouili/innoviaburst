@@ -66,3 +66,27 @@ test("SEO: the server script redirects exactly the site's legacy URL map", async
   const pairs = Object.fromEntries([...block.matchAll(/"([^"]+)":\s*"([^"]+)"/g)].map((m) => [m[1], m[2]]));
   expect(pairs).toEqual(legacyRedirects());
 });
+
+test("BRAND: the A1 logo everywhere, from the approved vectors, themed, no duplicate ids", async ({ page, request }) => {
+  const { lockupSvg } = await import("../../scripts/brand/logo.mjs");
+  const fs = await import("node:fs");
+  const json = JSON.parse(fs.readFileSync("src/components/layout/brand-logo.json", "utf8"));
+  const expected = [...lockupSvg().matchAll(/ d="([^"]+)"/g)].map((m) => m[1]);
+  expect(json.lockup.paths.map((p: { d: string }) => p.d), "React copy is generated from the same source").toEqual(expected);
+  for (const p of ["/en/capabilities", "/fr/contact", "/en/privacy"]) {
+    const html = await (await request.get(p)).text();
+    expect(html, p).not.toContain("M53.45 33.44"); // the old six-ray mark
+    expect(html, p).not.toMatch(/innovia<b>BURST|id="Blade-/);
+  }
+  for (const theme of ["dark", "light"] as const) {
+    await page.addInitScript((t) => { try { localStorage.setItem("ib-theme", t); } catch {} }, theme);
+    for (const p of ["/en/capabilities", "/en/privacy"]) {
+      await page.goto(p);
+      const logo = page.locator("header svg").filter({ has: page.locator('path[fill="#ff5733"]') }).first();
+      await expect(logo).toBeVisible();
+      const neutral = await logo.locator('path[fill="currentColor"]').first().evaluate((n) => getComputedStyle(n).fill);
+      expect(neutral, `${p} ${theme}`).toBe(theme === "dark" ? "rgb(244, 242, 237)" : "rgb(17, 18, 20)");
+      expect((await logo.boundingBox())!.height).toBeCloseTo(32, 0);
+    }
+  }
+});

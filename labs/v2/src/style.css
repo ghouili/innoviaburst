@@ -48,10 +48,9 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 .site-header.scrolled { background-color: color-mix(in srgb, var(--bg) 96%, transparent); }
 /* 96% not 100%: a fully opaque fixed header made Chrome's occlusion culling skip a strip of the WebGL canvas on mobile */
 .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; }
-.brand-symbol { width: 26px; height: 26px; }
-.brand-symbol path { fill: var(--c-vermilion); stroke: var(--c-vermilion); stroke-width: 4; stroke-linejoin: round; }
-.brand-word { font: 500 21px/1 var(--font-display); letter-spacing: -0.03em; }
-.brand-word b { font-weight: 700; }
+/* A1 logo (scripts/brand/logo.mjs): the accent blade is fixed vermilion, the rest follows --logo-neutral */
+.brand-logo, .brand-sym { display: block; color: var(--logo-neutral, var(--ink)); }
+.brand .brand-logo { height: 32px; width: auto; }
 .nav { display: flex; gap: var(--s-6); margin-left: auto; font: 500 14px/1 var(--font-body); }
 .nav a { text-decoration: none; color: var(--ink); opacity: 0.86; padding: 6px 0; border-bottom: 1px solid transparent; }
 .nav a:hover { opacity: 1; border-bottom-color: var(--accent); }
@@ -149,7 +148,7 @@ body::before { content: ""; position: fixed; inset: 0; z-index: 0; pointer-event
 /* impact + footer */
 .footer .wrap, #impact .wrap { justify-content: center; }
 .foot { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-7); align-items: baseline; margin-top: var(--s-9); padding-top: var(--s-5); border-top: 1px solid var(--line-strong); font: 400 12px/1.4 var(--font-mono); color: var(--ink-muted); width: 100%; }
-.foot .brand-word { color: var(--ink); font-size: 16px; }
+.foot .brand-logo { height: 28px; width: auto; align-self: center; }
 
 /* ---------------------------------------------------------------- menu sheet */
 .menu-sheet { position: fixed; inset: 72px 0 0 0; z-index: 19; display: flex; flex-direction: column; justify-content: space-between; padding: var(--s-7) var(--gutter) var(--s-8); background: var(--bg); }
@@ -187,7 +186,7 @@ html:not(.js) :is(.menu, .theme-toggle, .nav-dd, .cookie-open, .stage-hint, .js-
 /* ---------------------------------------------------------------- mobile < 768: own composition (board: headline, sculpture, CTA, rail) */
 @media (max-width: 767px) {
   .site-header { height: 60px; gap: var(--s-3); }
-  .brand-word { font-size: 19px; }
+  .brand .brand-logo { height: 28px; }
   .wrap { justify-content: flex-start; padding: calc(60px + 24px) var(--gutter) 96px; }
   .wrap.sticky { position: relative; height: auto; }
   .grid { display: block; }
@@ -218,7 +217,6 @@ html:not(.js) :is(.menu, .theme-toggle, .nav-dd, .cookie-open, .stage-hint, .js-
 @media (max-width: 359px) {
   :root { --gutter: 16px; }
   .rail a { font-size: 11px; }
-  .brand-word { font-size: 17px; }
 }
 /* reduced motion: nothing plays by itself and nothing slides; short fades and colour changes stay */
 @media (prefers-reduced-motion: reduce) {
@@ -266,8 +264,6 @@ html:not(.js) :is(.menu, .theme-toggle, .nav-dd, .cookie-open, .stage-hint, .js-
 .foot .legal { display: flex; flex-wrap: wrap; gap: var(--s-4); } .foot .legal a { color: var(--ink-muted); text-decoration: none; } .foot .legal a:hover { color: var(--accent-text); }
 
 /* ================================================================ trust + polish pass (shared by home and inner pages) */
-/* wordmark: a hair of space so "innovia" and "BURST" never touch */
-.brand-word b { margin-left: 0.05em; }
 
 /* header: solid by default once scrolled; where the browser can blur, the page behind is frosted instead of ghosting through */
 .site-header { border-bottom: 1px solid transparent; transition: background-color var(--dur-2), border-color var(--dur-2); }
