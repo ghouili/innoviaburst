@@ -49,6 +49,16 @@ ran before the re-anchor had happened on CI's slower renderer. The product re-an
 test now waits for the real condition, `|top| <= 2`, with the same 8 s limit. Not re-run locally (no browser or
 server started, by request); verified by the next CI run.
 
+## RM-2 on slow CI runs (48510324399, 48512971733)
+
+The pause-motion test failed its precondition on some runs: no idle-motion frame was seen in 1.5 s before the
+pause. Two causes, both of the environment: (1) the frame-time guard stepped the forced `?q=low` tier down to
+"soft", which has no idle motion; a forced tier is now left alone (QA-only parameter); (2) on a CI CPU renderer a
+single "low" frame can take over a second, so the test now waits up to 15 s to *observe* idle motion. It also
+waits for network idle before measuring, because a late texture causes a one-off redraw. The requirements are
+unchanged: idle motion before the pause, exactly zero renders for 3 s while paused, tier still "low", choice
+persisted.
+
 ## How to run
 
 ```

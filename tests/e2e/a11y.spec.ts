@@ -55,9 +55,10 @@ test("RM-2 a visible control pauses all ambient motion, and the choice persists"
   // which has no idle motion, before the test could hold the guard off); checked below
   await page.waitForLoadState("networkidle");
   const renders = () => page.evaluate(() => (window as any).__lab.stats().renders as number);
-  await sleep(1500);
-  const a0 = await renders(); await sleep(1500);
-  expect(await renders(), "idle motion should be drawing before the pause").toBeGreaterThan(a0);
+  // the "low" tier on a CI CPU renderer can take over a second per frame (run 48512971733): give it time to show
+  // a frame of idle motion rather than assuming one lands within 1.5 s
+  const a0 = await renders();
+  await expect.poll(renders, { timeout: 15_000, message: "idle motion should be drawing before the pause" }).toBeGreaterThan(a0);
   // keyboard: the footer toggle is a real button
   const toggle = page.locator("button.motion-toggle").first();
   await expect(toggle).toHaveAttribute("aria-pressed", "false");
