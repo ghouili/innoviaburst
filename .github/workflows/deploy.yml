@@ -90,6 +90,10 @@ jobs:
           retention-days: 14
 
   deploy:
+    # one production deploy at a time: a newer run waits instead of failing on the server lock (deploy.sh flock)
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
     needs: test
     # deploys only the production branch (or a manual run); other branches and pull requests are tested only
     if: github.ref == 'refs/heads/production' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
