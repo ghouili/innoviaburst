@@ -358,4 +358,15 @@ if [[ -f "$NGX" ]]; then
   fi
 fi
 
+#############################################
+# INDEXNOW (V2.1.1): announce only the pages that changed in this deploy
+#############################################
+# Compares the new build with dist.prev (sitemap URLs whose HTML differs, new or removed URLs) and POSTs that list to
+# api.indexnow.org with the public key file. First deploy or no change: nothing is sent. It can never fail the deploy.
+# Disable with IB_INDEXNOW=0.
+if [[ "${IB_INDEXNOW:-1}" == "1" && -f "$APP_DIR/scripts/indexnow.mjs" && -n "${SWAPPED:-}" ]]; then
+  log "IndexNow: pages changed by this deploy"
+  timeout 60 node "$APP_DIR/scripts/indexnow.mjs" --prev "$PREV_DIR$SUB" --live "$LIVE_DIR$SUB" || log "WARNING: IndexNow step did not complete (the deploy is unaffected)."
+fi
+
 log "Deployment completed successfully 🎉"
