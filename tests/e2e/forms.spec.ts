@@ -163,3 +163,14 @@ test("FORM-6 the React MVP landing-page form fails visibly with an email fallbac
   await form.locator("button[type=submit]").click();
   await expect(page.locator('[role=alert] a[href^="mailto:"]').first()).toBeVisible();
 });
+
+test("FORM-11 the email subject fits the template's 70-character limit, even with a long name", async ({ browser }) => {
+  let body = "";
+  const { page } = await intake(browser, (r) => { body = r.request().postData() || ""; return ok(r); });
+  await fillIntake(page, { name: "Anne-Marie Dupont-Lefebvre de la Tour d'Auvergne, Directrice des Opérations" });
+  await page.locator("#submit").click();
+  await expect(page.locator("#done")).toBeVisible();
+  const subject = JSON.parse(body).template_params.subject as string;
+  expect(subject.length).toBeLessThanOrEqual(70);
+  expect(subject.startsWith("New scope request: Anne-Marie")).toBe(true);
+});

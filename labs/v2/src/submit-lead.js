@@ -46,7 +46,8 @@ async function send({ name, email, rows }) {
   try {
     const { default: emailjs } = await import('@emailjs/browser');
     const who = plain(name || email);
-    const params = { subject: t('New scope request: ') + who, from_name: who, reply_to: email, lead_type: 'request', message: buildMessage(rows) };
+    // the EmailJS template's subject field holds at most 70 characters (Free plan): a long name is cut, not refused
+    const params = { subject: (t('New scope request: ') + who).slice(0, 70), from_name: who, reply_to: email, lead_type: 'request', message: buildMessage(rows) };
     const timeout = new Promise((_, rej) => { timer = setTimeout(() => rej({ timeout: true }), SEND_TIMEOUT_MS); });
     const res = await Promise.race([emailjs.send(SERVICE_ID, TEMPLATE_ID, params, { publicKey: PUBLIC_KEY }), timeout]);
     if (res.status === 200) { markSent(); return { ok: true }; }

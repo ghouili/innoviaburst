@@ -188,7 +188,8 @@ async function send(payload: LeadPayload): Promise<LeadResult> {
    * inbox answer the person who filled the form.
    */
   const params = {
-    subject: `New ${TYPE_LABEL[payload.type]}: ${plain(payload.name || payload.email)}`,
+    // the EmailJS template's subject field holds at most 70 characters (Free plan): a long name is cut, not refused
+    subject: `New ${TYPE_LABEL[payload.type]}: ${plain(payload.name || payload.email)}`.slice(0, 70),
     from_name: plain(payload.name || payload.email),
     reply_to: payload.email,
     lead_type: payload.type,
