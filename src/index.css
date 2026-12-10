@@ -74,6 +74,8 @@
 @layer base {
   :root,
   [data-theme="light"] {
+    /* native controls, scrollbars and autofill follow the theme */
+    color-scheme: light;
     /* V2 design system (labs/v2/src/tokens.css): graphite, ivory, vermilion, titanium.
        Every shadcn token maps onto it, so all React pages follow. Light is the default;
        [data-theme="dark"] (shared with the V2 pages through the ib-theme key) flips it. */
@@ -158,6 +160,7 @@
 
   .dark,
   [data-theme="dark"] {
+    color-scheme: dark;
     --background: 225 11% 7%;
     --foreground: 45 25% 93.7%;
     --card: 228 9% 11%;

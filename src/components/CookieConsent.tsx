@@ -260,19 +260,21 @@ export function CookieConsent() {
         ref={panelRef}
         tabIndex={-1}
         className={`w-full border-t border-input bg-background focus:outline-none ${
-          showPreferences ? "flex max-h-[min(85dvh,calc(100dvh-1rem))] flex-col" : ""
+          showPreferences ? "flex max-h-[min(85dvh,calc(100dvh-1rem))] flex-col" : "max-h-[100dvh] overflow-y-auto"
         }`}
       >
         <div className={`w-full px-4 sm:px-6 lg:px-8 ${showPreferences ? "min-h-0 flex-1 overflow-y-auto py-4" : "py-2 md:py-4"}`}>
           {/* Main banner. Phones get one compact bar: a single line of copy and
               the three choices on one row. */}
-          <div className="flex flex-col gap-2 md:flex-row md:items-start md:justify-between md:gap-5">
-            <div className="flex items-start gap-4">
+          {/* Side by side only from xl: below that the (longer) French labels squeezed the copy, into a
+              78px column on a landscape phone and to about 233px at 1024 (Linux font metrics). */}
+          <div className="flex flex-col gap-2 md:gap-3 xl:flex-row xl:items-start xl:justify-between xl:gap-5">
+            <div className="flex min-w-0 items-start gap-4">
               <div className="hidden shrink-0 border border-input p-3 md:block" aria-hidden="true">
                 <Cookie className="h-6 w-6 text-foreground" />
               </div>
 
-              <div className="flex-1 md:space-y-2">
+              <div className="min-w-0 flex-1 md:space-y-2">
                 <h2
                   id="cookie-banner-title"
                   className={`text-lg font-bold text-foreground ${showPreferences ? "" : "sr-only md:not-sr-only"}`}
@@ -291,11 +293,11 @@ export function CookieConsent() {
 
             {/* Three choices of equal weight */}
             {!showPreferences && (
-              <div className="flex w-full flex-row gap-2 md:w-auto md:shrink-0 md:gap-3">
-                <Button variant="hero" size="default" onClick={handleAcceptAll} className="min-h-[44px] flex-1 whitespace-nowrap px-3 text-sm md:px-4">
+              <div className="flex w-full flex-row flex-wrap gap-2 md:gap-3 xl:w-auto xl:shrink-0 xl:flex-nowrap">
+                <Button variant="hero" size="default" onClick={handleAcceptAll} className="min-h-[44px] flex-1 whitespace-nowrap xl:flex-none px-3 text-sm md:px-4">
                   {t("cookies.actions.acceptAll")}
                 </Button>
-                <Button variant="outline" size="default" onClick={handleRejectNonEssential} className="min-h-[44px] flex-1 whitespace-nowrap px-3 text-sm md:px-4">
+                <Button variant="outline" size="default" onClick={handleRejectNonEssential} className="min-h-[44px] flex-1 whitespace-nowrap xl:flex-none px-3 text-sm md:px-4">
                   <span className="md:hidden">{t("cookies.actions.rejectShort")}</span>
                   <span className="hidden md:inline">{t("cookies.actions.reject")}</span>
                 </Button>
@@ -309,7 +311,7 @@ export function CookieConsent() {
                     setView("prefs");
                   }}
                   aria-label={t("cookies.actions.manage")}
-                  className="min-h-[44px] min-w-[44px] gap-2 whitespace-nowrap px-3 md:flex-1 md:px-4"
+                  className="min-h-[44px] min-w-[44px] gap-2 whitespace-nowrap px-3 md:flex-1 md:px-4 xl:flex-none"
                 >
                   <Settings2 className="h-4 w-4" aria-hidden="true" />
                   <span className="hidden md:inline">{t("cookies.actions.manage")}</span>

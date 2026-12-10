@@ -3,7 +3,7 @@ import { t } from './i18n.js';
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+import { osReduced as reduced, motionPaused } from './chrome.js';
 const visible = new Map();
 const watch = (el, key) => new IntersectionObserver(([e]) => visible.set(key, e.isIntersecting), { rootMargin: '80px' }).observe(el);
 
@@ -15,7 +15,7 @@ function kinetic() {
   let renderer;
   // CPU renderers (Windows Basic Render Driver, SwiftShader, llvmpipe): smaller buffer, no antialiasing, and frames only when something moved
   let soft = false; try { const c = document.createElement('canvas'), g = c.getContext('webgl2') || c.getContext('webgl'), d = g && g.getExtension('WEBGL_debug_renderer_info'); soft = !!d && /Basic Render Driver|SwiftShader|llvmpipe|Software|WARP/i.test(g.getParameter(d.UNMASKED_RENDERER_WEBGL)); g?.getExtension('WEBGL_lose_context')?.loseContext(); } catch (e) {}
-  const calm = reduced || soft; let lastKey = '', still = 0;
+  const calm = () => reduced || soft || motionPaused(); let lastKey = '', still = 0;
   try { renderer = new THREE.WebGLRenderer({ canvas, antialias: !soft, alpha: true, powerPreference: 'high-performance' }); }
   catch (e) { host.classList.add('no-gl'); return; }
   canvas.addEventListener('webglcontextlost', (e) => { e.preventDefault(); host.classList.add('no-gl'); }); canvas.addEventListener('webglcontextrestored', () => host.classList.remove('no-gl'));
@@ -65,10 +65,10 @@ function kinetic() {
   renderer.setAnimationLoop(() => {
     const dt = Math.min(0.05, clock.getDelta());
     if (visible.get('k') === false || document.hidden) return;
-    if (!drag) { vel *= Math.exp(-dt * 3); if (Math.abs(vel) < 1e-4) vel = 0; yaw += vel + (calm ? 0 : dt * P.speed * 0.6); }
-    group.rotation.set(pitch, yaw, Math.sin(clock.elapsedTime * 0.3) * (calm ? 0 : 0.06));
+    if (!drag) { vel *= Math.exp(-dt * 3); if (Math.abs(vel) < 1e-4) vel = 0; yaw += vel + (calm() ? 0 : dt * P.speed * 0.6); }
+    group.rotation.set(pitch, yaw, Math.sin(clock.elapsedTime * 0.3) * (calm() ? 0 : 0.06));
     // nothing plays by itself here: skip the draw until the object, its settings, the size or the theme change
-    if (calm) { const k = `${pitch.toFixed(4)}|${yaw.toFixed(4)}|${canvas.width}x${canvas.height}|${document.documentElement.dataset.theme}|${JSON.stringify(P)}|${renderer.info.memory.geometries}`; if (k === lastKey && ++still > 20) return; if (k !== lastKey) still = 0; lastKey = k; }
+    if (calm()) { const k = `${pitch.toFixed(4)}|${yaw.toFixed(4)}|${canvas.width}x${canvas.height}|${document.documentElement.dataset.theme}|${JSON.stringify(P)}|${renderer.info.memory.geometries}`; if (k === lastKey && ++still > 20) return; if (k !== lastKey) still = 0; lastKey = k; }
     renderer.render(scene, cam);
   });
   if (new URLSearchParams(location.search).has('debug') || /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)) window.__labKinetic = { renderer }; // QA hook: local or ?debug only
@@ -140,7 +140,7 @@ function material() {
   const loop = () => {
     requestAnimationFrame(loop); if (visible.get('m') === false || document.hidden) return;
     S.mx += (S.tx - S.mx) * 0.08;
-    gl.uniform2f(U.res, canvas.width, canvas.height); gl.uniform2f(U.mouse, S.mx, 0.5); gl.uniform1f(U.t, reduced ? 0 : (performance.now() - t0) / 1000);
+    gl.uniform2f(U.res, canvas.width, canvas.height); gl.uniform2f(U.mouse, S.mx, 0.5); gl.uniform1f(U.t, reduced || motionPaused() ? 0 : (performance.now() - t0) / 1000);
     gl.uniform1f(U.holes, S.holes); gl.uniform1f(U.brush, S.brush); gl.uniform1f(U.energy, S.energy); gl.uniform1f(U.light, document.documentElement.dataset.theme === 'light' ? 1 : 0);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
   };

@@ -55,7 +55,15 @@
     "about": "À propos",
     "startProject": "Démarrer un projet",
     "primaryLabel": "Navigation principale",
-    "homeLabel": "InnoviaBurst, accueil"
+    "homeLabel": "InnoviaBurst, accueil",
+    "pathConsulting": "Conseil et cadrage",
+    "pathWeb": "Plateformes web",
+    "pathMobile": "Applications mobiles",
+    "pathIntegration": "Intégration et automatisation",
+    "byNeed": "Par besoin",
+    "fixedScope": "Périmètre fixe",
+    "toLight": "Passer au thème clair",
+    "toDark": "Passer au thème sombre"
   },
   "common": {
     "learnMore": "En savoir plus",
@@ -290,7 +298,7 @@
     },
     "toast": {
       "errorTitle": "Une erreur s'est produite",
-      "errorDesc": "Veuillez réessayer ou nous écrire à hello@innoviaburst.com"
+      "errorDesc": "Veuillez réessayer ou nous écrire à contact@innoviaburst.com"
     },
     "whatNext": {
       "title": "Et ensuite ?",
@@ -417,7 +425,7 @@
     },
     "toast": {
       "errorTitle": "Une erreur s'est produite",
-      "errorDesc": "Veuillez réessayer ou nous écrire à hello@innoviaburst.com"
+      "errorDesc": "Veuillez réessayer ou nous écrire à contact@innoviaburst.com"
     },
     "titles": {
       "mvp": "Demander le périmètre de votre MVP",
@@ -2568,7 +2576,7 @@
       },
       "contact": {
         "title": "Contact",
-        "body": "Une question sur notre politique relative aux cookies ? Écrivez-nous à hello@innoviaburst.com"
+        "body": "Une question sur notre politique relative aux cookies ? Écrivez-nous à contact@innoviaburst.com"
       },
       "consent": {
         "title": "Consentement",
@@ -2583,7 +2591,7 @@
       "whoWeAre": {
         "title": "1. Qui sommes-nous",
         "body": "InnoviaBurst SUARL (« nous », « notre », « nos ») est une société immatriculée en Tunisie (matricule fiscal 1985775/A/M/000), dont le siège social est situé Rue Habib Thameur, Résidence Haj Dahman, Étage 1, Jendouba Sud 8100, Tunisie. Nous sommes le responsable du traitement des données personnelles collectées via ce site et nos services.",
-        "contact": "Contact : hello@innoviaburst.com"
+        "contact": "Contact : contact@innoviaburst.com"
       },
       "whatWeCollect": {
         "title": "2. Les données que nous collectons",
@@ -2656,7 +2664,7 @@
           "Vous opposer au traitement",
           "Retirer votre consentement"
         ],
-        "exercise": "Écrivez-nous à hello@innoviaburst.com pour exercer ces droits."
+        "exercise": "Écrivez-nous à contact@innoviaburst.com pour exercer ces droits."
       },
       "transfers": {
         "title": "8. Transferts internationaux",
@@ -2721,7 +2729,7 @@
       },
       "contact": {
         "title": "10. Contact",
-        "body": "Une question ? Écrivez-nous à hello@innoviaburst.com"
+        "body": "Une question ? Écrivez-nous à contact@innoviaburst.com"
       }
     }
   },
@@ -2950,5 +2958,8 @@
     "lpAutomation": "Automatisation par IA",
     "lpMvp": "MVP",
     "comingSoon": "Bientôt disponible"
+  },
+  "leadFailure": {
+    "message": "L'envoi n'a pas abouti. Vous pouvez envoyer la même demande par e-mail :"
   }
 }

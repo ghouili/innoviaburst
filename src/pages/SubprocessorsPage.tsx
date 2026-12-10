@@ -117,7 +117,7 @@ export default function SubprocessorsPage() {
                 </p>
                 {/* An email request, like the Trust Pack buttons. Not the call form. */}
                 <Button variant="outline" size="sm" asChild>
-                  <a href={`mailto:hello@innoviaburst.com?subject=${encodeURIComponent(t("subprocessorsPage.fullList.mailSubject"))}`}>
+                  <a href={`mailto:contact@innoviaburst.com?subject=${encodeURIComponent(t("subprocessorsPage.fullList.mailSubject"))}`}>
                     {t("subprocessorsPage.fullList.cta")}
                     <ArrowRight className="w-4 h-4 ml-2" aria-hidden="true" />
                   </a>

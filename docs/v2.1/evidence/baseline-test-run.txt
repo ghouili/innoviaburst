@@ -1,0 +1,2706 @@
+
+Running 95 tests using 2 workers
+
+  x   2 tests\e2e\a11y.spec.ts:9:5 › axe WCAG 2.2 AA: en light (15.4s)
+  ok  1 tests\e2e\a11y.spec.ts:9:5 › axe WCAG 2.2 AA: en dark (20.0s)
+  x   4 tests\e2e\a11y.spec.ts:9:5 › axe WCAG 2.2 AA: fr dark (16.0s)
+  x   5 tests\e2e\a11y.spec.ts:23:1 › A11Y-4 home: every element sits in a landmark and the footer is a contentinfo landmark (5.8s)
+  ok  3 tests\e2e\a11y.spec.ts:9:5 › axe WCAG 2.2 AA: fr light (33.4s)
+  x   6 tests\e2e\a11y.spec.ts:33:1 › RM-1 reduced motion: the page never moves by itself after the visitor stops scrolling (4.4s)
+  x   8 tests\e2e\a11y.spec.ts:61:1 › A11Y-1 the hidden story rail cannot take keyboard focus (4.1s)
+  x   9 tests\e2e\a11y.spec.ts:71:1 › A11Y-3 hovering or tabbing through the product parts does not spam screen readers (8.3s)
+  x   7 tests\e2e\a11y.spec.ts:43:1 › RM-2 a visible control pauses all ambient motion, and the choice persists (20.8s)
+  x  10 tests\e2e\a11y.spec.ts:89:1 › A11Y-2 focusing a list still fading in shows it immediately (498ms)
+  x  11 tests\e2e\content.spec.ts:10:3 › MSG-1 en: the first screen names the services (1.7s)
+  x  13 tests\e2e\content.spec.ts:39:3 › PATH en: Services navigation lists the pathways on V2 and React pages (2.4s)
+  x  14 tests\e2e\content.spec.ts:48:3 › MSG-5 en: structured data describes each pathway as a Service (104ms)
+  x  15 tests\e2e\content.spec.ts:10:3 › MSG-1 fr: the first screen names the services (1.7s)
+  x  12 tests\e2e\content.spec.ts:23:3 › PATH en: home offers a pathway for each buyer intent, each landing on a real section (15.9s)
+  x  17 tests\e2e\content.spec.ts:39:3 › PATH fr: Services navigation lists the pathways on V2 and React pages (1.5s)
+  x  18 tests\e2e\content.spec.ts:48:3 › MSG-5 fr: structured data describes each pathway as a Service (104ms)
+  x  16 tests\e2e\content.spec.ts:23:3 › PATH fr: home offers a pathway for each buyer intent, each landing on a real section (15.5s)
+  ok 20 tests\e2e\forms.spec.ts:34:1 › FORM baseline: a complete brief is sent once and confirmed (1.5s)
+  x  21 tests\e2e\forms.spec.ts:43:1 › FORM-2 a send that hangs gives up within 16 s and offers email (17.5s)
+  x  22 tests\e2e\forms.spec.ts:53:1 › FORM-1 every failed send is reported to our own server (no third party) (16.4s)
+  x  23 tests\e2e\forms.spec.ts:65:1 › FORM-1 a second send right after a successful one is not sent again (18.2s)
+  x  24 tests\e2e\forms.spec.ts:77:1 › FORM-3 focus is never lost: Review focuses Send, a failure focuses the email fallback (1.4s)
+  x  25 tests\e2e\forms.spec.ts:86:1 › FORM-4 a malformed ?goal= does not break the form; known goals are preselected (16.6s)
+  x  19 tests\e2e\content.spec.ts:59:1 › PATH contact offers every intent, and pathway CTAs preselect it (1.5m)
+  x  27 tests\e2e\forms.spec.ts:112:1 › FORM-8 names cannot inject markup into the email subject (1.5s)
+  x  26 tests\e2e\forms.spec.ts:98:1 › FORM-7/8 fields are bounded and malformed emails are refused (15.2s)
+  x  29 tests\e2e\forms.spec.ts:132:1 › FORM-10 French leads arrive with a French subject (1.9s)
+  x  28 tests\e2e\forms.spec.ts:123:1 › FORM-9 submitting the review step programmatically never fakes a success (16.9s)
+  x  31 tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (1440x900) (5.1s)
+  x  30 tests\e2e\forms.spec.ts:141:1 › FORM-6 the React MVP landing-page form fails visibly with an email fallback (16.4s)
+  x  32 tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (1280x650) (4.8s)
+  x  34 tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (390x844) (4.2s)
+  x  33 tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (1024x768) (4.5s)
+  x  36 tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 844x390 en: the sculpture stays below the header and on screen (3.5s)
+  x  35 tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (320x568) (5.8s)
+  x  37 tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 844x390 fr: the sculpture stays below the header and on screen (2.9s)
+  x  38 tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 932x430 en: the sculpture stays below the header and on screen (3.0s)
+  x  39 tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 932x430 fr: the sculpture stays below the header and on screen (3.2s)
+  x  40 tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (768x1024) (1.5s)
+  x  42 tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (844x390) (1.4s)
+  x  41 tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (834x1194) (1.6s)
+  ok 44 tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (390x844) (1.8s)
+  x  43 tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (1024x768) (1.8s)
+  x  45 tests\e2e\layout.spec.ts:63:3 › LAY-5 the first-visit stage hint is never under the cookie card (1440x900) (4.2s)
+  x  46 tests\e2e\layout.spec.ts:63:3 › LAY-5 the first-visit stage hint is never under the cookie card (1024x768) (4.9s)
+  x  47 tests\e2e\layout.spec.ts:63:3 › LAY-5 the first-visit stage hint is never under the cookie card (390x844) (4.2s)
+  x  48 tests\e2e\layout.spec.ts:82:5 › LAY-6/7 en pages keep every element inside the viewport at 320px (3.6s)
+  x  49 tests\e2e\layout.spec.ts:82:5 › LAY-6/7 en pages keep every element inside the viewport at 390px (4.6s)
+  x  50 tests\e2e\layout.spec.ts:82:5 › LAY-6/7 en pages keep every element inside the viewport at 768px (4.8s)
+  x  52 tests\e2e\layout.spec.ts:82:5 › LAY-6/7 fr pages keep every element inside the viewport at 320px (535ms)
+  ok 51 tests\e2e\layout.spec.ts:82:5 › LAY-6/7 en pages keep every element inside the viewport at 1024px (3.7s)
+  x  53 tests\e2e\layout.spec.ts:82:5 › LAY-6/7 fr pages keep every element inside the viewport at 390px (6.6s)
+  x  54 tests\e2e\layout.spec.ts:82:5 › LAY-6/7 fr pages keep every element inside the viewport at 768px (8.6s)
+  ok 55 tests\e2e\layout.spec.ts:82:5 › LAY-6/7 fr pages keep every element inside the viewport at 1024px (4.0s)
+  x  56 tests\e2e\layout.spec.ts:95:1 › LAY-7 home: hero facts fit their cells in French at 320px (494ms)
+  x  57 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/: all text visible without JavaScript (390ms)
+  x  58 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/works/: all text visible without JavaScript (265ms)
+  x  59 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/work/sabboura/: all text visible without JavaScript (209ms)
+  x  60 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/capabilities/: all text visible without JavaScript (205ms)
+  x  61 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/lab/: all text visible without JavaScript (190ms)
+  x  62 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/about/: all text visible without JavaScript (200ms)
+  x  63 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/contact/: all text visible without JavaScript (170ms)
+  x  64 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/: all text visible without JavaScript (232ms)
+  x  66 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/work/sabboura/: all text visible without JavaScript (238ms)
+  x  65 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/works/: all text visible without JavaScript (247ms)
+  x  68 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/lab/: all text visible without JavaScript (213ms)
+  x  67 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/capabilities/: all text visible without JavaScript (249ms)
+  x  70 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/contact/: all text visible without JavaScript (163ms)
+  x  69 tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/about/: all text visible without JavaScript (184ms)
+  x  72 tests\e2e\nojs.spec.ts:34:3 › NOJS-1 /en/contact/: content appears when the JavaScript bundle fails to load (4.1s)
+  x  71 tests\e2e\nojs.spec.ts:34:3 › NOJS-1 /en/: content appears when the JavaScript bundle fails to load (4.2s)
+  x  74 tests\e2e\nojs.spec.ts:44:1 › NOJS-4 / WGL-4: the hero poster has a real image without JavaScript (243ms)
+  x  73 tests\e2e\nojs.spec.ts:34:3 › NOJS-1 /fr/works/: content appears when the JavaScript bundle fails to load (4.1s)
+  x  75 tests\e2e\nojs.spec.ts:57:1 › NOJS-5: the six system parts are in the HTML (15.2s)
+  x  76 tests\e2e\nojs.spec.ts:66:1 › NOJS-3: phones without JavaScript still get a usable primary navigation (15.2s)
+  x  78 tests\e2e\nojs.spec.ts:91:1 › NOJS-2: email addresses are excluded from Cloudflare's JavaScript-only obfuscation (148ms)
+  ok 79 tests\e2e\smoke.spec.ts:7:3 › smoke en: V2 and key React pages load cleanly with SEO head intact (6.1s)
+  ok 80 tests\e2e\smoke.spec.ts:7:3 › smoke fr: V2 and key React pages load cleanly with SEO head intact (5.5s)
+  ok 81 tests\e2e\smoke.spec.ts:24:1 › smoke: unknown pages return a real 404 (84ms)
+  x  77 tests\e2e\nojs.spec.ts:80:1 › NOJS-2 / FORM-5: contact without JavaScript offers email and never puts personal data in the URL (15.2s)
+  x  82 tests\e2e\stage.spec.ts:15:3 › WGL-1 reload on #spark keeps the chapter state and its copy (8.8s)
+  x  84 tests\e2e\stage.spec.ts:15:3 › WGL-1 reload on #impact keeps the chapter state and its copy (9.4s)
+  ok 83 tests\e2e\stage.spec.ts:15:3 › WGL-1 reload on #product keeps the chapter state and its copy (20.8s)
+  x  86 tests\e2e\stage.spec.ts:63:1 › WGL-3 without WebGL the hero poster stays in the hero (2.9s)
+  x  85 tests\e2e\stage.spec.ts:37:1 › WGL-2 context loss hides the blueprint, and the stage recovers on restore (5.4s)
+  x  88 tests\e2e\stage.spec.ts:88:3 › WGL-6 Product is fully assembled when its chapter is reached (1024) (6.4s)
+  x  87 tests\e2e\stage.spec.ts:88:3 › WGL-6 Product is fully assembled when its chapter is reached (1440) (7.5s)
+  x  89 tests\e2e\stage.spec.ts:102:1 › THM-3 light theme starts on the light backdrop (no grey wash) (2.1s)
+  x  91 tests\e2e\theme.spec.ts:8:3 › THM-1/2 React pages declare color-scheme and theme-color, and the toggle reports its state (dark) (210ms)
+  ok 92 tests\e2e\theme.spec.ts:22:3 › THM-4 V2 pages use the saved theme for theme-color before any bundle runs (dark) (199ms)
+  x  93 tests\e2e\theme.spec.ts:8:3 › THM-1/2 React pages declare color-scheme and theme-color, and the toggle reports its state (light) (165ms)
+  x  90 tests\e2e\stage.spec.ts:110:1 › NOJS-6 a slow model never hides hero copy that is already on screen (10.9s)
+  x  95 tests\e2e\theme.spec.ts:31:1 › THM-5 V2 and React pages resolve the same theme from the OS preference (642ms)
+  x  94 tests\e2e\theme.spec.ts:22:3 › THM-4 V2 pages use the saved theme for theme-color before any bundle runs (light) (15.4s)
+
+
+  1) tests\e2e\a11y.spec.ts:9:5 › axe WCAG 2.2 AA: en light ────────────────────────────────────────
+
+    Error: en/lab/
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast (12)",
+    + ]
+
+      15 |         await sleep(300);
+      16 |         const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+    > 17 |         expect(r.violations.map((v) => `${v.id} (${v.nodes.length})`), `${loc}${p}`).toEqual([]);
+         |                                                                                      ^
+      18 |       }
+      19 |     });
+      20 |   }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\a11y.spec.ts:17:86
+
+    Error Context: test-results\a11y-axe-WCAG-2-2-AA-en-light\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\a11y-axe-WCAG-2-2-AA-en-light\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\a11y-axe-WCAG-2-2-AA-en-light\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  2) tests\e2e\a11y.spec.ts:9:5 › axe WCAG 2.2 AA: fr dark ─────────────────────────────────────────
+
+    Error: fr/lab/
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "color-contrast (30)",
+    + ]
+
+      15 |         await sleep(300);
+      16 |         const r = await new AxeBuilder({ page }).withTags(TAGS).analyze();
+    > 17 |         expect(r.violations.map((v) => `${v.id} (${v.nodes.length})`), `${loc}${p}`).toEqual([]);
+         |                                                                                      ^
+      18 |       }
+      19 |     });
+      20 |   }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\a11y.spec.ts:17:86
+
+    Error Context: test-results\a11y-axe-WCAG-2-2-AA-fr-dark\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\a11y-axe-WCAG-2-2-AA-fr-dark\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\a11y-axe-WCAG-2-2-AA-fr-dark\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  3) tests\e2e\a11y.spec.ts:23:1 › A11Y-4 home: every element sits in a landmark and the footer is a contentinfo landmark 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "region",
+    + ]
+
+      26 |     await page.goto(`/${loc}/`);
+      27 |     const r = await new AxeBuilder({ page }).withRules(["region", "landmark-one-main", "landmark-contentinfo-is-top-level"]).analyze();
+    > 28 |     expect(r.violations.map((v) => v.id)).toEqual([]);
+         |                                           ^
+      29 |     await expect(page.locator("body > footer, footer:not(main footer)")).toHaveCount(1);
+      30 |   }
+      31 | });
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\a11y.spec.ts:28:43
+
+    Error Context: test-results\a11y-A11Y-4-home-every-ele-638c6-r-is-a-contentinfo-landmark\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\a11y-A11Y-4-home-every-ele-638c6-r-is-a-contentinfo-landmark\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\a11y-A11Y-4-home-every-ele-638c6-r-is-a-contentinfo-landmark\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  4) tests\e2e\a11y.spec.ts:33:1 › RM-1 reduced motion: the page never moves by itself after the visitor stops scrolling 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1530
+    Received: 1800
+
+      38 |   const y = await page.evaluate(() => { const y = document.getElementById("system")!.offsetTop - 270; scrollTo(0, y); return y; });
+      39 |   await sleep(2000);
+    > 40 |   expect(await page.evaluate(() => scrollY)).toBe(y);
+         |                                              ^
+      41 | });
+      42 |
+      43 | test("RM-2 a visible control pauses all ambient motion, and the choice persists", async ({ browser }) => {
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\a11y.spec.ts:40:46
+
+    Error Context: test-results\a11y-RM-1-reduced-motion-t-7aaf1-the-visitor-stops-scrolling\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\a11y-RM-1-reduced-motion-t-7aaf1-the-visitor-stops-scrolling\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\a11y-RM-1-reduced-motion-t-7aaf1-the-visitor-stops-scrolling\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  5) tests\e2e\a11y.spec.ts:43:1 › RM-2 a visible control pauses all ambient motion, and the choice persists 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator: locator('button.motion-toggle').first()
+    Expected: "false"
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveAttribute" locator('button.motion-toggle').first() with timeout 15000ms
+      - waiting for locator('button.motion-toggle').first()
+
+
+      47 |   await stageReady(page);
+      48 |   const toggle = page.locator("button.motion-toggle").first();
+    > 49 |   await expect(toggle).toHaveAttribute("aria-pressed", "false");
+         |                        ^
+      50 |   await toggle.click();
+      51 |   await expect(toggle).toHaveAttribute("aria-pressed", "true");
+      52 |   await sleep(800);
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\a11y.spec.ts:49:24
+
+    Error Context: test-results\a11y-RM-2-a-visible-contro-40474-ion-and-the-choice-persists\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\a11y-RM-2-a-visible-contro-40474-ion-and-the-choice-persists\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\a11y-RM-2-a-visible-contro-40474-ion-and-the-choice-persists\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  6) tests\e2e\a11y.spec.ts:61:1 › A11Y-1 the hidden story rail cannot take keyboard focus ─────────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 4
+
+      66 |   await expect(page.locator("html")).toHaveClass(/rail-hidden/);
+      67 |   const focusable = await page.locator(".rail a").evaluateAll((as) => as.filter((a) => { (a as HTMLElement).focus(); return document.activeElement === a; }).length);
+    > 68 |   expect(focusable).toBe(0);
+         |                     ^
+      69 | });
+      70 |
+      71 | test("A11Y-3 hovering or tabbing through the product parts does not spam screen readers", async ({ browser }) => {
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\a11y.spec.ts:68:21
+
+    Error Context: test-results\a11y-A11Y-1-the-hidden-story-rail-cannot-take-keyboard-focus\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\a11y-A11Y-1-the-hidden-story-rail-cannot-take-keyboard-focus\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\a11y-A11Y-1-the-hidden-story-rail-cannot-take-keyboard-focus\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  7) tests\e2e\a11y.spec.ts:71:1 › A11Y-3 hovering or tabbing through the product parts does not spam screen readers 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 10
+
+      81 |   for (const b of await page.locator("#prod-list button").all()) { await b.hover(); await b.focus(); await sleep(150); }
+      82 |   await page.mouse.move(1000, 400); await page.mouse.move(1100, 500); await sleep(300);
+    > 83 |   expect(await page.evaluate(() => (window as any).__liveChanges)).toBe(0);
+         |                                                                    ^
+      84 |   // a click is a deliberate choice and may be announced
+      85 |   await page.locator("#prod-list button").first().click();
+      86 |   await expect(page.locator("#prod-list button").first()).toHaveAttribute("aria-pressed", "true");
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\a11y.spec.ts:83:68
+
+    Error Context: test-results\a11y-A11Y-3-hovering-or-ta-cc8f4-oes-not-spam-screen-readers\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\a11y-A11Y-3-hovering-or-ta-cc8f4-oes-not-spam-screen-readers\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\a11y-A11Y-3-hovering-or-ta-cc8f4-oes-not-spam-screen-readers\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  8) tests\e2e\a11y.spec.ts:89:1 › A11Y-2 focusing a list still fading in shows it immediately ─────
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      93 |   await first.focus();
+      94 |   await sleep(250);
+    > 95 |   expect(await first.evaluate((el) => +getComputedStyle(el.closest("[data-reveal]")!).opacity)).toBe(1);
+         |                                                                                                 ^
+      96 | });
+      97 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\a11y.spec.ts:95:97
+
+    Error Context: test-results\a11y-A11Y-2-focusing-a-lis-51362-ing-in-shows-it-immediately\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\a11y-A11Y-2-focusing-a-lis-51362-ing-in-shows-it-immediately\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\a11y-A11Y-2-focusing-a-lis-51362-ing-in-shows-it-immediately\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  9) tests\e2e\content.spec.ts:10:3 › MSG-1 en: the first screen names the services ────────────────
+
+    Error: 1440px
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "web"
+    Received string:    "ai / product / engineering ideas intoimpact. we design and build digital products that move businesses forward."
+
+      17 |         return out.join(" ").toLowerCase();
+      18 |       });
+    > 19 |       for (const word of loc === "en" ? ["web", "mobile", "integration"] : ["web", "mobile", "intégration"]) expect(firstScreen, `${w}px`).toContain(word);
+         |                                                                                                                                            ^
+      20 |     }
+      21 |   });
+      22 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\content.spec.ts:19:140
+
+    Error Context: test-results\content-MSG-1-en-the-first-screen-names-the-services\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\content-MSG-1-en-the-first-screen-names-the-services\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\content-MSG-1-en-the-first-screen-names-the-services\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  10) tests\e2e\content.spec.ts:23:3 › PATH en: home offers a pathway for each buyer intent, each landing on a real section 
+
+    Error: consulting
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.band-offers a[href="/en/capabilities/#consulting"]')
+    Expected: 1
+    Received: 0
+    Timeout:  15000ms
+
+    Call log:
+      - consulting locator('.band-offers a[href="/en/capabilities/#consulting"]') with timeout 15000ms
+      - waiting for locator('.band-offers a[href="/en/capabilities/#consulting"]')
+        31 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      26 |     for (const p of PATHWAYS) {
+      27 |       const link = page.locator(`.band-offers a[href="/${loc}/capabilities/#${p}"]`);
+    > 28 |       await expect(link, p).toHaveCount(1);
+         |                             ^
+      29 |     }
+      30 |     await page.goto(`/${loc}/capabilities/`);
+      31 |     for (const p of PATHWAYS) {
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\content.spec.ts:28:29
+
+    Error Context: test-results\content-PATH-en-home-offer-93ceb-h-landing-on-a-real-section\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\content-PATH-en-home-offer-93ceb-h-landing-on-a-real-section\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\content-PATH-en-home-offer-93ceb-h-landing-on-a-real-section\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  11) tests\e2e\content.spec.ts:39:3 › PATH en: Services navigation lists the pathways on V2 and React pages 
+
+    Error: /en/ consulting
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      42 |       await page.goto(path);
+      43 |       const hrefs = await page.locator("header a[href*='/capabilities/#'], header a[href*='/capabilities#']").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    > 44 |       for (const p of PATHWAYS) expect(hrefs.some((h) => h!.endsWith(`#${p}`)), `${path} ${p}`).toBe(true);
+         |                                                                                                 ^
+      45 |     }
+      46 |   });
+      47 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\content.spec.ts:44:97
+
+    Error Context: test-results\content-PATH-en-Services-n-d2bb6-hways-on-V2-and-React-pages\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\content-PATH-en-Services-n-d2bb6-hways-on-V2-and-React-pages\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\content-PATH-en-Services-n-d2bb6-hways-on-V2-and-React-pages\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  12) tests\e2e\content.spec.ts:48:3 › MSG-5 en: structured data describes each pathway as a Service 
+
+    Error: consulting
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "/capabilities/#consulting"
+    Received string:    "[{\"@context\":\"https://schema.org\",\"@type\":[\"Organization\",\"ProfessionalService\"],\"@id\":\"https://innoviaburst.com/#organization\",\"name\":\"InnoviaBurst\",\"legalName\":\"InnoviaBurst SUARL\",\"url\":\"https://innoviaburst.com\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://innoviaburst.com/logo.png\"},\"image\":\"https://innoviaburst.com/og.jpg\",\"description\":\"InnoviaBurst is a founder-led software and AI studio in Tunis. We build web platforms, mobile apps, workflow automation and AI products for teams in Europe and Africa.\",\"email\":\"hello@innoviaburst.com\",\"foundingDate\":\"2023\",\"founder\":{\"@id\":\"https://innoviaburst.com/about#founder\"},\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Rue Habib Thameur, Résidence Haj Dahman, Étage 1\",\"addressLocality\":\"Jendouba Sud\",\"addressRegion\":\"Jendouba\",\"postalCode\":\"8100\",\"addressCountry\":\"TN\"},\"taxID\":\"1985775/A/M/000\",\"location\":{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"63 Avenue Habib Bourguiba\",\"addressLocality\":\"Tunis\",\"addressRegion\":\"Tunis\",\"addressCountry\":\"TN\"}},\"areaServed\":[{\"@type\":\"Place\",\"name\":\"European Union\"},{\"@type\":\"Country\",\"name\":\"Tunisia\"},{\"@type\":\"Place\",\"name\":\"Africa\"}],\"serviceType\":[\"Workflow automation\",\"AI copilots\",\"MVP development\",\"Team training\"],\"knowsAbout\":[\"Workflow automation\",\"AI copilots\",\"Retrieval-augmented generation\",\"AI agents\",\"MVP development\",\"Software development\",\"Corporate AI training\",\"AI governance\",\"EU AI Act compliance\",\"GDPR\"],\"sameAs\":[\"https://www.linkedin.com/company/innoviaburst\",\"https://www.facebook.com/profile.php?id=61553603638951\",\"https://www.instagram.com/innoviaburst/\"],\"contactPoint\":{\"@type\":\"ContactPoint\",\"email\":\"hello@innoviaburst.com\",\"contactType\":\"sales\",\"areaServed\":[\"EU\",\"TN\",\"Africa\"],\"availableLanguage\":[\"en\",\"fr\"]}},{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://innoviaburst.com/#website\",\"url\":\"https://innoviaburst.com\",\"name\":\"InnoviaBurst\",\"publisher\":{\"@id\":\"https://innoviaburst.com/#organization\"},\"inLanguage\":\"en\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Home\",\"item\":\"https://innoviaburst.com/en/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Capabilities\",\"item\":\"https://innoviaburst.com/en/capabilities\"}]}]"
+
+      50 |     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      51 |     const flat = JSON.stringify(blocks);
+    > 52 |     for (const p of PATHWAYS) expect(flat, p).toContain(`/capabilities/#${p}`);
+         |                                               ^
+      53 |     const services = blocks.flatMap((b) => (b["@graph"] || [b])).filter((n: any) => n["@type"] === "Service");
+      54 |     expect(services.length).toBeGreaterThanOrEqual(4);
+      55 |     for (const s of services) expect(s.provider, s.name).toBeTruthy();
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\content.spec.ts:52:47
+
+    Error Context: test-results\content-MSG-5-en-structure-d2f15-s-each-pathway-as-a-Service\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\content-MSG-5-en-structure-d2f15-s-each-pathway-as-a-Service\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\content-MSG-5-en-structure-d2f15-s-each-pathway-as-a-Service\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  13) tests\e2e\content.spec.ts:10:3 › MSG-1 fr: the first screen names the services ───────────────
+
+    Error: 1440px
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "web"
+    Received string:    "ia / produit / ingénierie des idées àl'impact. nous concevons et développons des produits numériques qui font avancer les entreprises."
+
+      17 |         return out.join(" ").toLowerCase();
+      18 |       });
+    > 19 |       for (const word of loc === "en" ? ["web", "mobile", "integration"] : ["web", "mobile", "intégration"]) expect(firstScreen, `${w}px`).toContain(word);
+         |                                                                                                                                            ^
+      20 |     }
+      21 |   });
+      22 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\content.spec.ts:19:140
+
+    Error Context: test-results\content-MSG-1-fr-the-first-screen-names-the-services\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\content-MSG-1-fr-the-first-screen-names-the-services\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\content-MSG-1-fr-the-first-screen-names-the-services\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  14) tests\e2e\content.spec.ts:23:3 › PATH fr: home offers a pathway for each buyer intent, each landing on a real section 
+
+    Error: consulting
+
+    expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('.band-offers a[href="/fr/capabilities/#consulting"]')
+    Expected: 1
+    Received: 0
+    Timeout:  15000ms
+
+    Call log:
+      - consulting locator('.band-offers a[href="/fr/capabilities/#consulting"]') with timeout 15000ms
+      - waiting for locator('.band-offers a[href="/fr/capabilities/#consulting"]')
+        30 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      26 |     for (const p of PATHWAYS) {
+      27 |       const link = page.locator(`.band-offers a[href="/${loc}/capabilities/#${p}"]`);
+    > 28 |       await expect(link, p).toHaveCount(1);
+         |                             ^
+      29 |     }
+      30 |     await page.goto(`/${loc}/capabilities/`);
+      31 |     for (const p of PATHWAYS) {
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\content.spec.ts:28:29
+
+    Error Context: test-results\content-PATH-fr-home-offer-58837-h-landing-on-a-real-section\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\content-PATH-fr-home-offer-58837-h-landing-on-a-real-section\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\content-PATH-fr-home-offer-58837-h-landing-on-a-real-section\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  15) tests\e2e\content.spec.ts:39:3 › PATH fr: Services navigation lists the pathways on V2 and React pages 
+
+    Error: /fr/ consulting
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      42 |       await page.goto(path);
+      43 |       const hrefs = await page.locator("header a[href*='/capabilities/#'], header a[href*='/capabilities#']").evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    > 44 |       for (const p of PATHWAYS) expect(hrefs.some((h) => h!.endsWith(`#${p}`)), `${path} ${p}`).toBe(true);
+         |                                                                                                 ^
+      45 |     }
+      46 |   });
+      47 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\content.spec.ts:44:97
+
+    Error Context: test-results\content-PATH-fr-Services-n-ca1a1-hways-on-V2-and-React-pages\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\content-PATH-fr-Services-n-ca1a1-hways-on-V2-and-React-pages\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\content-PATH-fr-Services-n-ca1a1-hways-on-V2-and-React-pages\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  16) tests\e2e\content.spec.ts:48:3 › MSG-5 fr: structured data describes each pathway as a Service 
+
+    Error: consulting
+
+    expect(received).toContain(expected) // indexOf
+
+    Expected substring: "/capabilities/#consulting"
+    Received string:    "[{\"@context\":\"https://schema.org\",\"@type\":[\"Organization\",\"ProfessionalService\"],\"@id\":\"https://innoviaburst.com/#organization\",\"name\":\"InnoviaBurst\",\"legalName\":\"InnoviaBurst SUARL\",\"url\":\"https://innoviaburst.com\",\"logo\":{\"@type\":\"ImageObject\",\"url\":\"https://innoviaburst.com/logo.png\"},\"image\":\"https://innoviaburst.com/og.jpg\",\"description\":\"InnoviaBurst est un studio de logiciel et d'IA dirigé par son fondateur, à Tunis. Nous créons des plateformes web, des applications mobiles, des automatisations de flux de travail et des produits d'IA pour des équipes en Europe et en Afrique.\",\"email\":\"hello@innoviaburst.com\",\"foundingDate\":\"2023\",\"founder\":{\"@id\":\"https://innoviaburst.com/about#founder\"},\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"Rue Habib Thameur, Résidence Haj Dahman, Étage 1\",\"addressLocality\":\"Jendouba Sud\",\"addressRegion\":\"Jendouba\",\"postalCode\":\"8100\",\"addressCountry\":\"TN\"},\"taxID\":\"1985775/A/M/000\",\"location\":{\"@type\":\"Place\",\"address\":{\"@type\":\"PostalAddress\",\"streetAddress\":\"63 Avenue Habib Bourguiba\",\"addressLocality\":\"Tunis\",\"addressRegion\":\"Tunis\",\"addressCountry\":\"TN\"}},\"areaServed\":[{\"@type\":\"Place\",\"name\":\"European Union\"},{\"@type\":\"Country\",\"name\":\"Tunisia\"},{\"@type\":\"Place\",\"name\":\"Africa\"}],\"serviceType\":[\"Workflow automation\",\"AI copilots\",\"MVP development\",\"Team training\"],\"knowsAbout\":[\"Workflow automation\",\"AI copilots\",\"Retrieval-augmented generation\",\"AI agents\",\"MVP development\",\"Software development\",\"Corporate AI training\",\"AI governance\",\"EU AI Act compliance\",\"GDPR\"],\"sameAs\":[\"https://www.linkedin.com/company/innoviaburst\",\"https://www.facebook.com/profile.php?id=61553603638951\",\"https://www.instagram.com/innoviaburst/\"],\"contactPoint\":{\"@type\":\"ContactPoint\",\"email\":\"hello@innoviaburst.com\",\"contactType\":\"sales\",\"areaServed\":[\"EU\",\"TN\",\"Africa\"],\"availableLanguage\":[\"en\",\"fr\"]}},{\"@context\":\"https://schema.org\",\"@type\":\"WebSite\",\"@id\":\"https://innoviaburst.com/#website\",\"url\":\"https://innoviaburst.com\",\"name\":\"InnoviaBurst\",\"publisher\":{\"@id\":\"https://innoviaburst.com/#organization\"},\"inLanguage\":\"fr\"},{\"@context\":\"https://schema.org\",\"@type\":\"BreadcrumbList\",\"itemListElement\":[{\"@type\":\"ListItem\",\"position\":1,\"name\":\"Accueil\",\"item\":\"https://innoviaburst.com/fr/\"},{\"@type\":\"ListItem\",\"position\":2,\"name\":\"Expertises\",\"item\":\"https://innoviaburst.com/fr/capabilities\"}]}]"
+
+      50 |     const blocks = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
+      51 |     const flat = JSON.stringify(blocks);
+    > 52 |     for (const p of PATHWAYS) expect(flat, p).toContain(`/capabilities/#${p}`);
+         |                                               ^
+      53 |     const services = blocks.flatMap((b) => (b["@graph"] || [b])).filter((n: any) => n["@type"] === "Service");
+      54 |     expect(services.length).toBeGreaterThanOrEqual(4);
+      55 |     for (const s of services) expect(s.provider, s.name).toBeTruthy();
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\content.spec.ts:52:47
+
+    Error Context: test-results\content-MSG-5-fr-structure-78efd-s-each-pathway-as-a-Service\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\content-MSG-5-fr-structure-78efd-s-each-pathway-as-a-Service\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\content-MSG-5-fr-structure-78efd-s-each-pathway-as-a-Service\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  17) tests\e2e\content.spec.ts:59:1 › PATH contact offers every intent, and pathway CTAs preselect it 
+
+    Test timeout of 90000ms exceeded.
+
+    Error: locator.click: Test ended.
+    Call log:
+      - waiting for locator('#mobile a[href*=\'/contact/?goal=\']').first()
+
+
+      60 |   const page = await (await context(browser)).newPage();
+      61 |   await page.goto("/en/capabilities/");
+    > 62 |   await page.locator("#mobile a[href*='/contact/?goal=']").first().click();
+         |                                                                    ^
+      63 |   await expect(page.locator("input[name=goal][data-key=mobile]")).toBeChecked();
+      64 |   for (const k of ["consulting", "web", "mobile", "integrate", "automate", "product", "other"]) await expect(page.locator(`input[name=goal][data-key=${k}]`)).toHaveCount(1);
+      65 | });
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\content.spec.ts:62:68
+
+    Error Context: test-results\content-PATH-contact-offer-5c722-d-pathway-CTAs-preselect-it\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\content-PATH-contact-offer-5c722-d-pathway-CTAs-preselect-it\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\content-PATH-contact-offer-5c722-d-pathway-CTAs-preselect-it\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  18) tests\e2e\forms.spec.ts:43:1 › FORM-2 a send that hangs gives up within 16 s and offers email 
+
+    Error: expect(locator).not.toBeEmpty() failed
+
+    Locator:  locator('#err')
+    Expected: not empty
+    Received: empty
+    Timeout:  16000ms
+
+    Call log:
+      - Expect "not toBeEmpty" locator('#err') with timeout 16000ms
+      - waiting for locator('#err')
+        36 × locator resolved to <p id="err" class="err" role="alert"></p>
+           - unexpected value "empty"
+
+
+      46 |   const t0 = Date.now();
+      47 |   await page.locator("#submit").click();
+    > 48 |   await expect(page.locator("#err")).not.toBeEmpty({ timeout: 16_000 });
+         |                                          ^
+      49 |   expect(Date.now() - t0).toBeLessThan(16_500);
+      50 |   await expect(page.locator("#send")).toBeVisible();
+      51 | });
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\forms.spec.ts:48:42
+
+    Error Context: test-results\forms-FORM-2-a-send-that-h-6c837-ithin-16-s-and-offers-email\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\forms-FORM-2-a-send-that-h-6c837-ithin-16-s-and-offers-email\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\forms-FORM-2-a-send-that-h-6c837-ithin-16-s-and-offers-email\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  19) tests\e2e\forms.spec.ts:53:1 › FORM-1 every failed send is reported to our own server (no third party) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+    Call Log:
+    - Timeout 15000ms exceeded while waiting on the predicate
+
+      56 |   await page.locator("#submit").click();
+      57 |   await expect(page.locator("#err")).not.toBeEmpty();
+    > 58 |   await expect.poll(() => beacons.length).toBe(1);
+         |                                           ^
+      59 |   expect(beacons[0]).toMatch(/\/lead-fail\?/);
+      60 |   expect(new URL(beacons[0]).searchParams.get("s")).toBe("500");
+      61 |   // the beacon carries no personal data
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\forms.spec.ts:58:43
+
+    Error Context: test-results\forms-FORM-1-every-failed--59690--own-server-no-third-party-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\forms-FORM-1-every-failed--59690--own-server-no-third-party-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\forms-FORM-1-every-failed--59690--own-server-no-third-party-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  20) tests\e2e\forms.spec.ts:65:1 › FORM-1 a second send right after a successful one is not sent again 
+
+    Error: expect(locator).not.toBeEmpty() failed
+
+    Locator:  locator('#err')
+    Expected: not empty
+    Received: empty
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "not toBeEmpty" locator('#err') with timeout 15000ms
+      - waiting for locator('#err')
+        34 × locator resolved to <p id="err" class="err" role="alert"></p>
+           - unexpected value "empty"
+
+
+      71 |   await fillIntake(page, { email: "ada2@example.com" });
+      72 |   await page.locator("#submit").click();
+    > 73 |   await expect(page.locator("#err")).not.toBeEmpty();
+         |                                          ^
+      74 |   expect(calls).toHaveLength(1);
+      75 | });
+      76 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\forms.spec.ts:73:42
+
+    Error Context: test-results\forms-FORM-1-a-second-send-cc97d-ssful-one-is-not-sent-again\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\forms-FORM-1-a-second-send-cc97d-ssful-one-is-not-sent-again\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\forms-FORM-1-a-second-send-cc97d-ssful-one-is-not-sent-again\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  21) tests\e2e\forms.spec.ts:77:1 › FORM-3 focus is never lost: Review focuses Send, a failure focuses the email fallback 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "submit"
+    Received: ""
+
+      78 |   const { page } = await intake(browser, (r) => r.fulfill({ status: 500, body: "x", headers: { "access-control-allow-origin": "*" } }));
+      79 |   await fillIntake(page);
+    > 80 |   expect(await page.evaluate(() => document.activeElement?.id)).toBe("submit");
+         |                                                                 ^
+      81 |   await page.locator("#submit").click();
+      82 |   await expect(page.locator("#err")).not.toBeEmpty();
+      83 |   expect(await page.evaluate(() => document.activeElement?.id)).toBe("send");
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\forms.spec.ts:80:65
+
+    Error Context: test-results\forms-FORM-3-focus-is-neve-d5b1f--focuses-the-email-fallback\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\forms-FORM-3-focus-is-neve-d5b1f--focuses-the-email-fallback\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\forms-FORM-3-focus-is-neve-d5b1f--focuses-the-email-fallback\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  22) tests\e2e\forms.spec.ts:86:1 › FORM-4 a malformed ?goal= does not break the form; known goals are preselected 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('textarea[name=idea]')
+    Expected: visible
+    Received: hidden
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('textarea[name=idea]') with timeout 15000ms
+      - waiting for locator('textarea[name=idea]')
+        33 × locator resolved to <textarea name="idea" maxlength="1200" placeholder="A few lines is plenty. Who uses it, and what changes for them?"></textarea>
+           - unexpected value "hidden"
+
+
+      88 |   await page.locator("input[name=goal]").first().check();
+      89 |   await page.locator("#next").click();
+    > 90 |   await expect(page.locator("textarea[name=idea]")).toBeVisible();
+         |                                                     ^
+      91 |   expect(errors).toEqual([]);
+      92 |   for (const g of ["automate", "product", "web", "mobile", "integrate", "consulting"]) {
+      93 |     await page.goto(`/fr/contact/?goal=${g}`);
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\forms.spec.ts:90:53
+
+    Error Context: test-results\forms-FORM-4-a-malformed-g-6c2b7-known-goals-are-preselected\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\forms-FORM-4-a-malformed-g-6c2b7-known-goals-are-preselected\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\forms-FORM-4-a-malformed-g-6c2b7-known-goals-are-preselected\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  23) tests\e2e\forms.spec.ts:98:1 › FORM-7/8 fields are bounded and malformed emails are refused ──
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('input[name=name]')
+    Expected: "120"
+    Received: ""
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('input[name=name]') with timeout 15000ms
+      - waiting for locator('input[name=name]')
+        34 × locator resolved to <input name="name" required="" autocomplete="name"/>
+           - unexpected value "null"
+
+
+       99 |   const { page, calls } = await intake(browser, ok);
+      100 |   for (const [n, max] of [["name", 120], ["email", 254], ["company", 120]] as const) {
+    > 101 |     await expect(page.locator(`input[name=${n}]`)).toHaveAttribute("maxlength", String(max));
+          |                                                    ^
+      102 |   }
+      103 |   for (const bad of ["a@b..c", "<x>@y.z", "a@b.c,d", "a b@c.de"]) {
+      104 |     await page.goto("/en/contact/");
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\forms.spec.ts:101:52
+
+    Error Context: test-results\forms-FORM-7-8-fields-are--27672-alformed-emails-are-refused\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\forms-FORM-7-8-fields-are--27672-alformed-emails-are-refused\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\forms-FORM-7-8-fields-are--27672-alformed-emails-are-refused\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  24) tests\e2e\forms.spec.ts:112:1 › FORM-8 names cannot inject markup into the email subject ─────
+
+    Error: expect(received).not.toMatch(expected)
+
+    Expected pattern: not /[<>]/
+    Received string:      "New scope request: <b>Bold</b><img src=x onerror=alert(1)>"
+
+      117 |   await expect(page.locator("#done")).toBeVisible();
+      118 |   const params = JSON.parse(body).template_params;
+    > 119 |   expect(params.subject).not.toMatch(/[<>]/);
+          |                              ^
+      120 |   expect(params.from_name).not.toMatch(/[<>]/);
+      121 | });
+      122 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\forms.spec.ts:119:30
+
+    Error Context: test-results\forms-FORM-8-names-cannot--a5b82-rkup-into-the-email-subject\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\forms-FORM-8-names-cannot--a5b82-rkup-into-the-email-subject\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\forms-FORM-8-names-cannot--a5b82-rkup-into-the-email-subject\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  25) tests\e2e\forms.spec.ts:123:1 › FORM-9 submitting the review step programmatically never fakes a success 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('#done')
+    Expected: hidden
+    Received: visible
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('#done') with timeout 15000ms
+      - waiting for locator('#done')
+        34 × locator resolved to <div id="done" data-step="5" tabindex="-1">…</div>
+           - unexpected value "visible"
+
+
+      126 |   await page.evaluate(() => (document.getElementById("intake") as HTMLFormElement).requestSubmit());
+      127 |   await sleep(500);
+    > 128 |   await expect(page.locator("#done")).toBeHidden();
+          |                                       ^
+      129 |   expect(calls).toHaveLength(0);
+      130 | });
+      131 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\forms.spec.ts:128:39
+
+    Error Context: test-results\forms-FORM-9-submitting-th-27f47-cally-never-fakes-a-success\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\forms-FORM-9-submitting-th-27f47-cally-never-fakes-a-success\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\forms-FORM-9-submitting-th-27f47-cally-never-fakes-a-success\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  26) tests\e2e\forms.spec.ts:132:1 › FORM-10 French leads arrive with a French subject ────────────
+
+    Error: expect(received).toMatch(expected)
+
+    Expected pattern: /^Nouvelle demande/
+    Received string:  "New scope request: Ada"
+
+      136 |   await page.locator("#submit").click();
+      137 |   await expect(page.locator("#done")).toBeVisible();
+    > 138 |   expect(JSON.parse(body).template_params.subject).toMatch(/^Nouvelle demande/);
+          |                                                    ^
+      139 | });
+      140 |
+      141 | test("FORM-6 the React MVP landing-page form fails visibly with an email fallback", async ({ browser }) => {
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\forms.spec.ts:138:52
+
+    Error Context: test-results\forms-FORM-10-French-leads-arrive-with-a-French-subject\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\forms-FORM-10-French-leads-arrive-with-a-French-subject\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\forms-FORM-10-French-leads-arrive-with-a-French-subject\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  27) tests\e2e\forms.spec.ts:141:1 › FORM-6 the React MVP landing-page form fails visibly with an email fallback 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[role=alert] a[href^="mailto:"]').first()
+    Expected: visible
+    Timeout: 15000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[role=alert] a[href^="mailto:"]').first() with timeout 15000ms
+      - waiting for locator('[role=alert] a[href^="mailto:"]').first()
+
+
+      152 |   }
+      153 |   await form.locator("button[type=submit]").click();
+    > 154 |   await expect(page.locator('[role=alert] a[href^="mailto:"]').first()).toBeVisible();
+          |                                                                         ^
+      155 | });
+      156 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\forms.spec.ts:154:73
+
+    Error Context: test-results\forms-FORM-6-the-React-MVP-29bd8-ibly-with-an-email-fallback\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\forms-FORM-6-the-React-MVP-29bd8-ibly-with-an-email-fallback\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\forms-FORM-6-the-React-MVP-29bd8-ibly-with-an-email-fallback\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  28) tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (1440x900) 
+
+    Error: scroll 0.15vh
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "FIG. 00 / The Burst (12%)",
+    +   "Shortest engagement (36%)",
+    +   "10 business days (27%)",
+    + ]
+
+      17 |       await sleep(900);
+      18 |       const hits = await textOnObject(page, ".hero :is(.facts dt, .facts dd, .cta-row a, .fig-label, h1 .line, .lede, .eyebrow)");
+    > 19 |       expect(hits, `scroll ${f}vh`).toEqual([]);
+         |                                     ^
+      20 |     }
+      21 |   });
+      22 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:19:37
+
+    Error Context: test-results\layout-LAY-3-4-hero-copy-s-0c418--leaving-the-hero-1440x900-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-3-4-hero-copy-s-0c418--leaving-the-hero-1440x900-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-3-4-hero-copy-s-0c418--leaving-the-hero-1440x900-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  29) tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (1280x650) 
+
+    Error: scroll 0.15vh
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 7
+
+    - Array []
+    + Array [
+    +   "FIG. 00 / The Burst (34%)",
+    +   "Shortest engagement (36%)",
+    +   "10 business days (31%)",
+    +   "Languages (58%)",
+    +   "FR · EN · AR (25%)",
+    + ]
+
+      17 |       await sleep(900);
+      18 |       const hits = await textOnObject(page, ".hero :is(.facts dt, .facts dd, .cta-row a, .fig-label, h1 .line, .lede, .eyebrow)");
+    > 19 |       expect(hits, `scroll ${f}vh`).toEqual([]);
+         |                                     ^
+      20 |     }
+      21 |   });
+      22 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:19:37
+
+    Error Context: test-results\layout-LAY-3-4-hero-copy-s-c82b0--leaving-the-hero-1280x650-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-3-4-hero-copy-s-c82b0--leaving-the-hero-1280x650-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-3-4-hero-copy-s-c82b0--leaving-the-hero-1280x650-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  30) tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (1024x768) 
+
+    Error: scroll 0.15vh
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "FIG. 00 / The Burst (22%)",
+    +   "Shortest engagement (22%)",
+    +   "10 business days (15%)",
+    + ]
+
+      17 |       await sleep(900);
+      18 |       const hits = await textOnObject(page, ".hero :is(.facts dt, .facts dd, .cta-row a, .fig-label, h1 .line, .lede, .eyebrow)");
+    > 19 |       expect(hits, `scroll ${f}vh`).toEqual([]);
+         |                                     ^
+      20 |     }
+      21 |   });
+      22 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:19:37
+
+    Error Context: test-results\layout-LAY-3-4-hero-copy-s-2d13a--leaving-the-hero-1024x768-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-3-4-hero-copy-s-2d13a--leaving-the-hero-1024x768-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-3-4-hero-copy-s-2d13a--leaving-the-hero-1024x768-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  31) tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (390x844) 
+
+    Error: scroll 0.15vh
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Explore our work → (9%)",
+    + ]
+
+      17 |       await sleep(900);
+      18 |       const hits = await textOnObject(page, ".hero :is(.facts dt, .facts dd, .cta-row a, .fig-label, h1 .line, .lede, .eyebrow)");
+    > 19 |       expect(hits, `scroll ${f}vh`).toEqual([]);
+         |                                     ^
+      20 |     }
+      21 |   });
+      22 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:19:37
+
+    Error Context: test-results\layout-LAY-3-4-hero-copy-s-5a372-e-leaving-the-hero-390x844-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-3-4-hero-copy-s-5a372-e-leaving-the-hero-390x844-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-3-4-hero-copy-s-5a372-e-leaving-the-hero-390x844-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  32) tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (320x568) 
+
+    Error: scroll 0.25vh
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Explore our work → (15%)",
+    + ]
+
+      17 |       await sleep(900);
+      18 |       const hits = await textOnObject(page, ".hero :is(.facts dt, .facts dd, .cta-row a, .fig-label, h1 .line, .lede, .eyebrow)");
+    > 19 |       expect(hits, `scroll ${f}vh`).toEqual([]);
+         |                                     ^
+      20 |     }
+      21 |   });
+      22 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:19:37
+
+    Error Context: test-results\layout-LAY-3-4-hero-copy-s-2f2c6-e-leaving-the-hero-320x568-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-3-4-hero-copy-s-2f2c6-e-leaving-the-hero-320x568-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-3-4-hero-copy-s-2f2c6-e-leaving-the-hero-320x568-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  33) tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 844x390 en: the sculpture stays below the header and on screen 
+
+    Error: chapter 0: sculpture drawn under the header
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 70
+    Received:    18
+
+      35 |         const top = await objectTop(page);
+      36 |         expect(top, `chapter ${c}: sculpture not visible`).not.toBeNull();
+    > 37 |         expect(top!, `chapter ${c}: sculpture drawn under the header`).toBeGreaterThanOrEqual(header - 2);
+         |                                                                        ^
+      38 |       }
+      39 |     });
+      40 |   }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:37:72
+
+    Error Context: test-results\layout-LAY-1-landscape-844-91d0e-ow-the-header-and-on-screen\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-1-landscape-844-91d0e-ow-the-header-and-on-screen\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-1-landscape-844-91d0e-ow-the-header-and-on-screen\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  34) tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 844x390 fr: the sculpture stays below the header and on screen 
+
+    Error: chapter 0: sculpture drawn under the header
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 70
+    Received:    18
+
+      35 |         const top = await objectTop(page);
+      36 |         expect(top, `chapter ${c}: sculpture not visible`).not.toBeNull();
+    > 37 |         expect(top!, `chapter ${c}: sculpture drawn under the header`).toBeGreaterThanOrEqual(header - 2);
+         |                                                                        ^
+      38 |       }
+      39 |     });
+      40 |   }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:37:72
+
+    Error Context: test-results\layout-LAY-1-landscape-844-8e57a-ow-the-header-and-on-screen\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-1-landscape-844-8e57a-ow-the-header-and-on-screen\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-1-landscape-844-8e57a-ow-the-header-and-on-screen\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  35) tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 932x430 en: the sculpture stays below the header and on screen 
+
+    Error: chapter 0: sculpture drawn under the header
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 70
+    Received:    19
+
+      35 |         const top = await objectTop(page);
+      36 |         expect(top, `chapter ${c}: sculpture not visible`).not.toBeNull();
+    > 37 |         expect(top!, `chapter ${c}: sculpture drawn under the header`).toBeGreaterThanOrEqual(header - 2);
+         |                                                                        ^
+      38 |       }
+      39 |     });
+      40 |   }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:37:72
+
+    Error Context: test-results\layout-LAY-1-landscape-932-b05fb-ow-the-header-and-on-screen\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-1-landscape-932-b05fb-ow-the-header-and-on-screen\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-1-landscape-932-b05fb-ow-the-header-and-on-screen\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  36) tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 932x430 fr: the sculpture stays below the header and on screen 
+
+    Error: chapter 0: sculpture drawn under the header
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 70
+    Received:    19
+
+      35 |         const top = await objectTop(page);
+      36 |         expect(top, `chapter ${c}: sculpture not visible`).not.toBeNull();
+    > 37 |         expect(top!, `chapter ${c}: sculpture drawn under the header`).toBeGreaterThanOrEqual(header - 2);
+         |                                                                        ^
+      38 |       }
+      39 |     });
+      40 |   }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:37:72
+
+    Error Context: test-results\layout-LAY-1-landscape-932-5af42-ow-the-header-and-on-screen\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-1-landscape-932-5af42-ow-the-header-and-on-screen\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-1-landscape-932-5af42-ow-the-header-and-on-screen\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  37) tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (768x1024) 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 240
+    Received:    78.234375
+
+      51 |     expect(r.top).toBeGreaterThanOrEqual(0);
+      52 |     expect(r.h).toBeLessThanOrEqual(r.vh * 0.75);
+    > 53 |     expect(r.desc).toBeGreaterThanOrEqual(Math.min(240, w - 64));
+         |                    ^
+      54 |     for (const b of await c.locator("button").all()) {
+      55 |       await b.scrollIntoViewIfNeeded();
+      56 |       await expect(b).toBeInViewport({ ratio: 1 });
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:53:20
+
+    Error Context: test-results\layout-LAY-2-React-cookie--c3319--usable-in-French-768x1024-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-2-React-cookie--c3319--usable-in-French-768x1024-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-2-React-cookie--c3319--usable-in-French-768x1024-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  38) tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (834x1194) 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 240
+    Received:    78.234375
+
+      51 |     expect(r.top).toBeGreaterThanOrEqual(0);
+      52 |     expect(r.h).toBeLessThanOrEqual(r.vh * 0.75);
+    > 53 |     expect(r.desc).toBeGreaterThanOrEqual(Math.min(240, w - 64));
+         |                    ^
+      54 |     for (const b of await c.locator("button").all()) {
+      55 |       await b.scrollIntoViewIfNeeded();
+      56 |       await expect(b).toBeInViewport({ ratio: 1 });
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:53:20
+
+    Error Context: test-results\layout-LAY-2-React-cookie--ec882--usable-in-French-834x1194-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-2-React-cookie--ec882--usable-in-French-834x1194-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-2-React-cookie--ec882--usable-in-French-834x1194-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  39) tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (844x390) 
+
+    Error: expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0
+    Received:    -83
+
+      49 |     await expect(c).toBeVisible();
+      50 |     const r = await c.evaluate((el) => ({ top: el.getBoundingClientRect().top, h: el.getBoundingClientRect().height, desc: el.querySelector("#cookie-banner-desc")!.getBoundingClientRect().width, vh: innerHeight }));
+    > 51 |     expect(r.top).toBeGreaterThanOrEqual(0);
+         |                   ^
+      52 |     expect(r.h).toBeLessThanOrEqual(r.vh * 0.75);
+      53 |     expect(r.desc).toBeGreaterThanOrEqual(Math.min(240, w - 64));
+      54 |     for (const b of await c.locator("button").all()) {
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:51:19
+
+    Error Context: test-results\layout-LAY-2-React-cookie--148b2-s-usable-in-French-844x390-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-2-React-cookie--148b2-s-usable-in-French-844x390-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-2-React-cookie--148b2-s-usable-in-French-844x390-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  40) tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (1024x768) 
+
+    Error: button label overflows
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      55 |       await b.scrollIntoViewIfNeeded();
+      56 |       await expect(b).toBeInViewport({ ratio: 1 });
+    > 57 |       expect(await b.evaluate((el) => el.scrollWidth <= el.clientWidth + 1), "button label overflows").toBe(true);
+         |                                                                                                        ^
+      58 |     }
+      59 |   });
+      60 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:57:104
+
+    Error Context: test-results\layout-LAY-2-React-cookie--26c53--usable-in-French-1024x768-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-2-React-cookie--26c53--usable-in-French-1024x768-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-2-React-cookie--26c53--usable-in-French-1024x768-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  41) tests\e2e\layout.spec.ts:63:3 › LAY-5 the first-visit stage hint is never under the cookie card (1440x900) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      72 |         return { on, hint: hint.getBoundingClientRect().toJSON(), card: card && (card as HTMLElement).offsetHeight ? card.getBoundingClientRect().toJSON() : null };
+      73 |       });
+    > 74 |       if (r.on && r.card) expect(rects(r.hint, r.card)).toBe(false);
+         |                                                         ^
+      75 |       await sleep(700);
+      76 |     }
+      77 |   });
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:74:57
+
+    Error Context: test-results\layout-LAY-5-the-first-vis-eba6e-r-the-cookie-card-1440x900-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-5-the-first-vis-eba6e-r-the-cookie-card-1440x900-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-5-the-first-vis-eba6e-r-the-cookie-card-1440x900-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  42) tests\e2e\layout.spec.ts:63:3 › LAY-5 the first-visit stage hint is never under the cookie card (1024x768) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      72 |         return { on, hint: hint.getBoundingClientRect().toJSON(), card: card && (card as HTMLElement).offsetHeight ? card.getBoundingClientRect().toJSON() : null };
+      73 |       });
+    > 74 |       if (r.on && r.card) expect(rects(r.hint, r.card)).toBe(false);
+         |                                                         ^
+      75 |       await sleep(700);
+      76 |     }
+      77 |   });
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:74:57
+
+    Error Context: test-results\layout-LAY-5-the-first-vis-007c3-r-the-cookie-card-1024x768-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-5-the-first-vis-007c3-r-the-cookie-card-1024x768-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-5-the-first-vis-007c3-r-the-cookie-card-1024x768-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  43) tests\e2e\layout.spec.ts:63:3 › LAY-5 the first-visit stage hint is never under the cookie card (390x844) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      72 |         return { on, hint: hint.getBoundingClientRect().toJSON(), card: card && (card as HTMLElement).offsetHeight ? card.getBoundingClientRect().toJSON() : null };
+      73 |       });
+    > 74 |       if (r.on && r.card) expect(rects(r.hint, r.card)).toBe(false);
+         |                                                         ^
+      75 |       await sleep(700);
+      76 |     }
+      77 |   });
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:74:57
+
+    Error Context: test-results\layout-LAY-5-the-first-vis-9e2b7-er-the-cookie-card-390x844-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-5-the-first-vis-9e2b7-er-the-cookie-card-390x844-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-5-the-first-vis-9e2b7-er-the-cookie-card-390x844-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  44) tests\e2e\layout.spec.ts:82:5 › LAY-6/7 en pages keep every element inside the viewport at 320px 
+
+    Error: en/training/
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 11
+
+    - Array []
+    + Array [
+    +   "div.items-center [20..889]",
+    +   "button.justify-center [114..339]",
+    +   "span.whitespace-nowrap [171..324]",
+    +   "button.justify-center [347..600]",
+    +   "span.inline-flex [362..394]",
+    +   "span.whitespace-nowrap [404..585]",
+    +   "button.justify-center [608..889]",
+    +   "span.inline-flex [623..655]",
+    +   "span.whitespace-nowrap [665..874]",
+    + ]
+
+      87 |         await page.evaluate(() => document.querySelectorAll("[data-reveal]").forEach((e) => e.classList.add("in")));
+      88 |         await sleep(200);
+    > 89 |         expect(await offEdge(page), `${loc}${p}`).toEqual([]);
+         |                                                   ^
+      90 |       }
+      91 |     });
+      92 |   }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:89:51
+
+    Error Context: test-results\layout-LAY-6-7-en-pages-ke-eaf04-nside-the-viewport-at-320px\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-6-7-en-pages-ke-eaf04-nside-the-viewport-at-320px\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-6-7-en-pages-ke-eaf04-nside-the-viewport-at-320px\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  45) tests\e2e\layout.spec.ts:82:5 › LAY-6/7 en pages keep every element inside the viewport at 390px 
+
+    Error: en/training/
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   "div.items-center [20..889]",
+    +   "button.justify-center [347..600]",
+    +   "span.inline-flex [362..394]",
+    +   "span.whitespace-nowrap [404..585]",
+    +   "button.justify-center [608..889]",
+    +   "span.inline-flex [623..655]",
+    +   "span.whitespace-nowrap [665..874]",
+    + ]
+
+      87 |         await page.evaluate(() => document.querySelectorAll("[data-reveal]").forEach((e) => e.classList.add("in")));
+      88 |         await sleep(200);
+    > 89 |         expect(await offEdge(page), `${loc}${p}`).toEqual([]);
+         |                                                   ^
+      90 |       }
+      91 |     });
+      92 |   }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:89:51
+
+    Error Context: test-results\layout-LAY-6-7-en-pages-ke-fa9cf-nside-the-viewport-at-390px\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-6-7-en-pages-ke-fa9cf-nside-the-viewport-at-390px\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-6-7-en-pages-ke-fa9cf-nside-the-viewport-at-390px\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  46) tests\e2e\layout.spec.ts:82:5 › LAY-6/7 en pages keep every element inside the viewport at 768px 
+
+    Error: en/training/
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "div.items-center [32..902]",
+    +   "button.justify-center [621..902]",
+    +   "span.whitespace-nowrap [678..887]",
+    + ]
+
+      87 |         await page.evaluate(() => document.querySelectorAll("[data-reveal]").forEach((e) => e.classList.add("in")));
+      88 |         await sleep(200);
+    > 89 |         expect(await offEdge(page), `${loc}${p}`).toEqual([]);
+         |                                                   ^
+      90 |       }
+      91 |     });
+      92 |   }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:89:51
+
+    Error Context: test-results\layout-LAY-6-7-en-pages-ke-d5ab4-nside-the-viewport-at-768px\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-6-7-en-pages-ke-d5ab4-nside-the-viewport-at-768px\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-6-7-en-pages-ke-d5ab4-nside-the-viewport-at-768px\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  47) tests\e2e\layout.spec.ts:82:5 › LAY-6/7 fr pages keep every element inside the viewport at 320px 
+
+    Error: fr/works/
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "span. [243..325]",
+    + ]
+
+      87 |         await page.evaluate(() => document.querySelectorAll("[data-reveal]").forEach((e) => e.classList.add("in")));
+      88 |         await sleep(200);
+    > 89 |         expect(await offEdge(page), `${loc}${p}`).toEqual([]);
+         |                                                   ^
+      90 |       }
+      91 |     });
+      92 |   }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:89:51
+
+    Error Context: test-results\layout-LAY-6-7-fr-pages-ke-82bf9-nside-the-viewport-at-320px\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-6-7-fr-pages-ke-82bf9-nside-the-viewport-at-320px\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-6-7-fr-pages-ke-82bf9-nside-the-viewport-at-320px\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  48) tests\e2e\layout.spec.ts:82:5 › LAY-6/7 fr pages keep every element inside the viewport at 390px 
+
+    Error: fr/training/
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 9
+
+    - Array []
+    + Array [
+    +   "div.items-center [20..951]",
+    +   "button.justify-center [353..639]",
+    +   "span.inline-flex [368..400]",
+    +   "span.whitespace-nowrap [410..624]",
+    +   "button.justify-center [647..951]",
+    +   "span.inline-flex [662..694]",
+    +   "span.whitespace-nowrap [704..936]",
+    + ]
+
+      87 |         await page.evaluate(() => document.querySelectorAll("[data-reveal]").forEach((e) => e.classList.add("in")));
+      88 |         await sleep(200);
+    > 89 |         expect(await offEdge(page), `${loc}${p}`).toEqual([]);
+         |                                                   ^
+      90 |       }
+      91 |     });
+      92 |   }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:89:51
+
+    Error Context: test-results\layout-LAY-6-7-fr-pages-ke-1eef3-nside-the-viewport-at-390px\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-6-7-fr-pages-ke-1eef3-nside-the-viewport-at-390px\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-6-7-fr-pages-ke-1eef3-nside-the-viewport-at-390px\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  49) tests\e2e\layout.spec.ts:82:5 › LAY-6/7 fr pages keep every element inside the viewport at 768px 
+
+    Error: fr/training/
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 5
+
+    - Array []
+    + Array [
+    +   "div.items-center [32..963]",
+    +   "button.justify-center [659..963]",
+    +   "span.whitespace-nowrap [716..948]",
+    + ]
+
+      87 |         await page.evaluate(() => document.querySelectorAll("[data-reveal]").forEach((e) => e.classList.add("in")));
+      88 |         await sleep(200);
+    > 89 |         expect(await offEdge(page), `${loc}${p}`).toEqual([]);
+         |                                                   ^
+      90 |       }
+      91 |     });
+      92 |   }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:89:51
+
+    Error Context: test-results\layout-LAY-6-7-fr-pages-ke-3298a-nside-the-viewport-at-768px\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-6-7-fr-pages-ke-3298a-nside-the-viewport-at-768px\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-6-7-fr-pages-ke-3298a-nside-the-viewport-at-768px\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  50) tests\e2e\layout.spec.ts:95:1 › LAY-7 home: hero facts fit their cells in French at 320px ────
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 3
+
+    - Array []
+    + Array [
+    +   "Mission la plus courte",
+    + ]
+
+       98 |   await page.goto("/fr/");
+       99 |   const spill = await page.evaluate(() => Array.from(document.querySelectorAll(".facts dt, .facts dd")).filter((e) => e.scrollWidth > (e as HTMLElement).clientWidth + 1 || e.getBoundingClientRect().right > innerWidth).map((e) => e.textContent));
+    > 100 |   expect(spill).toEqual([]);
+          |                 ^
+      101 | });
+      102 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\layout.spec.ts:100:17
+
+    Error Context: test-results\layout-LAY-7-home-hero-fac-6ced4-ir-cells-in-French-at-320px\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\layout-LAY-7-home-hero-fac-6ced4-ir-cells-in-French-at-320px\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\layout-LAY-7-home-hero-fac-6ced4-ir-cells-in-French-at-320px\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  51) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/: all text visible without JavaScript ────────────────
+
+    Error: 3124/3840 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 81.4
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-en-all-text-visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-en-all-text-visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-en-all-text-visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  52) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/works/: all text visible without JavaScript ──────────
+
+    Error: 2143/2569 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 83.4
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-en-works-all-text-visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-en-works-all-text-visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-en-works-all-text-visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  53) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/work/sabboura/: all text visible without JavaScript ──
+
+    Error: 1203/1960 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 61.4
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-en-work-sabbou-e6166--visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-en-work-sabbou-e6166--visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-en-work-sabbou-e6166--visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  54) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/capabilities/: all text visible without JavaScript ───
+
+    Error: 1379/1861 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 74.1
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-en-capabilitie-2066c--visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-en-capabilitie-2066c--visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-en-capabilitie-2066c--visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  55) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/lab/: all text visible without JavaScript ────────────
+
+    Error: 805/989 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 81.4
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-en-lab-all-text-visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-en-lab-all-text-visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-en-lab-all-text-visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  56) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/about/: all text visible without JavaScript ──────────
+
+    Error: 778/1372 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 56.7
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-en-about-all-text-visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-en-about-all-text-visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-en-about-all-text-visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  57) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/contact/: all text visible without JavaScript ────────
+
+    Error: 149/149 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 100
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-en-contact-all-text-visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-en-contact-all-text-visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-en-contact-all-text-visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  58) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/: all text visible without JavaScript ────────────────
+
+    Error: 3758/4550 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 82.6
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-fr-all-text-visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-fr-all-text-visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-fr-all-text-visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  59) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/works/: all text visible without JavaScript ──────────
+
+    Error: 2495/3013 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 82.8
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-fr-works-all-text-visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-fr-works-all-text-visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-fr-works-all-text-visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  60) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/work/sabboura/: all text visible without JavaScript ──
+
+    Error: 1306/2145 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 60.9
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-fr-work-sabbou-65da0--visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-fr-work-sabbou-65da0--visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-fr-work-sabbou-65da0--visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  61) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/capabilities/: all text visible without JavaScript ───
+
+    Error: 1625/2179 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 74.6
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-fr-capabilitie-6a406--visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-fr-capabilitie-6a406--visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-fr-capabilitie-6a406--visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  62) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/lab/: all text visible without JavaScript ────────────
+
+    Error: 870/1081 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 80.5
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-fr-lab-all-text-visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-fr-lab-all-text-visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-fr-lab-all-text-visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  63) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/about/: all text visible without JavaScript ──────────
+
+    Error: 950/1636 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 58.1
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-fr-about-all-text-visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-fr-about-all-text-visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-fr-about-all-text-visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  64) tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/contact/: all text visible without JavaScript ────────
+
+    Error: 183/183 characters hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 100
+
+      26 |       const r = await page.evaluate(hiddenText);
+      27 |       expect(r.total).toBeGreaterThan(50);
+    > 28 |       expect(r.pct, `${r.hidden}/${r.total} characters hidden`).toBe(0);
+         |                                                                 ^
+      29 |     });
+      30 |   }
+      31 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:28:65
+
+    Error Context: test-results\nojs-NOJS-1-fr-contact-all-text-visible-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-fr-contact-all-text-visible-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-fr-contact-all-text-visible-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  65) tests\e2e\nojs.spec.ts:34:3 › NOJS-1 /en/: content appears when the JavaScript bundle fails to load 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 81.4
+
+    Call Log:
+    - Timeout 4000ms exceeded while waiting on the predicate
+
+      38 |     await page.goto(p);
+      39 |     // the failsafe reveal may wait a moment for a slow bundle, but never longer than 3 s
+    > 40 |     await expect.poll(() => page.evaluate(hiddenText).then((r) => r.pct), { timeout: 4000 }).toBe(0);
+         |                                                                                              ^
+      41 |   });
+      42 | }
+      43 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:40:94
+
+    Error Context: test-results\nojs-NOJS-1-en-content-app-b1db7-Script-bundle-fails-to-load\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-en-content-app-b1db7-Script-bundle-fails-to-load\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-en-content-app-b1db7-Script-bundle-fails-to-load\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  66) tests\e2e\nojs.spec.ts:34:3 › NOJS-1 /en/contact/: content appears when the JavaScript bundle fails to load 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 100
+
+    Call Log:
+    - Timeout 4000ms exceeded while waiting on the predicate
+
+      38 |     await page.goto(p);
+      39 |     // the failsafe reveal may wait a moment for a slow bundle, but never longer than 3 s
+    > 40 |     await expect.poll(() => page.evaluate(hiddenText).then((r) => r.pct), { timeout: 4000 }).toBe(0);
+         |                                                                                              ^
+      41 |   });
+      42 | }
+      43 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:40:94
+
+    Error Context: test-results\nojs-NOJS-1-en-contact-con-633b6-Script-bundle-fails-to-load\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-en-contact-con-633b6-Script-bundle-fails-to-load\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-en-contact-con-633b6-Script-bundle-fails-to-load\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  67) tests\e2e\nojs.spec.ts:34:3 › NOJS-1 /fr/works/: content appears when the JavaScript bundle fails to load 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 82.8
+
+    Call Log:
+    - Timeout 4000ms exceeded while waiting on the predicate
+
+      38 |     await page.goto(p);
+      39 |     // the failsafe reveal may wait a moment for a slow bundle, but never longer than 3 s
+    > 40 |     await expect.poll(() => page.evaluate(hiddenText).then((r) => r.pct), { timeout: 4000 }).toBe(0);
+         |                                                                                              ^
+      41 |   });
+      42 | }
+      43 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:40:94
+
+    Error Context: test-results\nojs-NOJS-1-fr-works-conte-f8958-Script-bundle-fails-to-load\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-1-fr-works-conte-f8958-Script-bundle-fails-to-load\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-1-fr-works-conte-f8958-Script-bundle-fails-to-load\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  68) tests\e2e\nojs.spec.ts:44:1 › NOJS-4 / WGL-4: the hero poster has a real image without JavaScript 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      49 |     const img = page.locator(".poster img[src]");
+      50 |     await expect(img).toHaveJSProperty("complete", true);
+    > 51 |     expect(await img.evaluate((i: HTMLImageElement) => i.naturalWidth)).toBeGreaterThan(0);
+         |                                                                         ^
+      52 |     expect(await img.evaluate((i: HTMLImageElement) => i.currentSrc)).toContain(`hero-${theme}`);
+      53 |     await ctx.close();
+      54 |   }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:51:73
+
+    Error Context: test-results\nojs-NOJS-4-WGL-4-the-hero-16287-al-image-without-JavaScript\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-4-WGL-4-the-hero-16287-al-image-without-JavaScript\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-4-WGL-4-the-hero-16287-al-image-without-JavaScript\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  69) tests\e2e\nojs.spec.ts:57:1 › NOJS-5: the six system parts are in the HTML ───────────────────
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('#parts-list li')
+    Expected: 6
+    Received: 0
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('#parts-list li') with timeout 15000ms
+      - waiting for locator('#parts-list li')
+        34 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      60 |     const page = await ctx.newPage();
+      61 |     await page.goto(`/${loc}/`);
+    > 62 |     await expect(page.locator("#parts-list li")).toHaveCount(6);
+         |                                                  ^
+      63 |   }
+      64 | });
+      65 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:62:50
+
+    Error Context: test-results\nojs-NOJS-5-the-six-system-parts-are-in-the-HTML\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-5-the-six-system-parts-are-in-the-HTML\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-5-the-six-system-parts-are-in-the-HTML\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  70) tests\e2e\nojs.spec.ts:66:1 › NOJS-3: phones without JavaScript still get a usable primary navigation 
+
+    Error: expect(locator).toBeHidden() failed
+
+    Locator:  locator('.site-header .menu')
+    Expected: hidden
+    Received: visible
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toBeHidden" locator('.site-header .menu') with timeout 15000ms
+      - waiting for locator('.site-header .menu')
+        34 × locator resolved to <button class="menu" type="button" aria-expanded="false" aria-label="Open menu" aria-controls="menu-sheet">…</button>
+           - unexpected value "visible"
+
+
+      70 |     await page.goto(p);
+      71 |     // controls that only JavaScript can operate are not offered
+    > 72 |     await expect(page.locator(".site-header .menu")).toBeHidden();
+         |                                                      ^
+      73 |     await expect(page.locator(".site-header .theme-toggle")).toBeHidden();
+      74 |     // and the main sections are reachable by plain links
+      75 |     const visibleNavLinks = await page.locator(".site-header nav a").evaluateAll((as) => as.filter((a) => (a as HTMLElement).checkVisibility()).length);
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:72:54
+
+    Error Context: test-results\nojs-NOJS-3-phones-without-257a4-a-usable-primary-navigation\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-3-phones-without-257a4-a-usable-primary-navigation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-3-phones-without-257a4-a-usable-primary-navigation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  71) tests\e2e\nojs.spec.ts:80:1 › NOJS-2 / FORM-5: contact without JavaScript offers email and never puts personal data in the URL 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator:  locator('main a[href^="mailto:hello@innoviaburst.com"]').first()
+    Expected: visible
+    Received: hidden
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toBeVisible" locator('main a[href^="mailto:hello@innoviaburst.com"]').first() with timeout 15000ms
+      - waiting for locator('main a[href^="mailto:hello@innoviaburst.com"]').first()
+        34 × locator resolved to <a id="send" hidden="" class="btn btn-primary" href="mailto:hello@innoviaburst.com">…</a>
+           - unexpected value "hidden"
+
+
+      83 |   await page.goto("/en/contact/");
+      84 |   await expect(page.locator("h1")).toBeVisible();
+    > 85 |   await expect(page.locator('main a[href^="mailto:hello@innoviaburst.com"]').first()).toBeVisible();
+         |                                                                                       ^
+      86 |   // the multi-step controls need JavaScript and are not shown without it
+      87 |   await expect(page.locator("#next")).toBeHidden();
+      88 |   expect(page.url()).not.toContain("email=");
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:85:87
+
+    Error Context: test-results\nojs-NOJS-2-FORM-5-contact-ed8dd-ts-personal-data-in-the-URL\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-2-FORM-5-contact-ed8dd-ts-personal-data-in-the-URL\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-2-FORM-5-contact-ed8dd-ts-personal-data-in-the-URL\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  72) tests\e2e\nojs.spec.ts:91:1 › NOJS-2: email addresses are excluded from Cloudflare's JavaScript-only obfuscation 
+
+    Error: /en/: mailto links outside email_off
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+       96 |     // every mailto must sit inside an <!--email_off--> ... <!--/email_off--> block
+       97 |     const outside = html.replace(/<!--email_off-->[\s\S]*?<!--\/email_off-->/g, "").match(/href="mailto:/g) || [];
+    >  98 |     expect(outside.length, `${p}: mailto links outside email_off`).toBe(0);
+          |                                                                    ^
+       99 |   }
+      100 | });
+      101 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\nojs.spec.ts:98:68
+
+    Error Context: test-results\nojs-NOJS-2-email-addresse-c80f0-JavaScript-only-obfuscation\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\nojs-NOJS-2-email-addresse-c80f0-JavaScript-only-obfuscation\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\nojs-NOJS-2-email-addresse-c80f0-JavaScript-only-obfuscation\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  73) tests\e2e\stage.spec.ts:15:3 › WGL-1 reload on #spark keeps the chapter state and its copy ───
+
+    Error: reload 0: stage chapter
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      29 |         return { e, ch: Math.round((window as any).__lab.layout().chapter), copyIn: +getComputedStyle(sec).getPropertyValue("--in") || 1 };
+      30 |       }, expectedChapter.toString());
+    > 31 |       expect(r.ch, `reload ${run}: stage chapter`).toBe(r.e);
+         |                                                    ^
+      32 |       expect(r.copyIn, `reload ${run}: chapter copy visible`).toBeGreaterThan(0.9);
+      33 |     }
+      34 |   });
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\stage.spec.ts:31:52
+
+    Error Context: test-results\stage-WGL-1-reload-on-spar-a515e--chapter-state-and-its-copy\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\stage-WGL-1-reload-on-spar-a515e--chapter-state-and-its-copy\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\stage-WGL-1-reload-on-spar-a515e--chapter-state-and-its-copy\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  74) tests\e2e\stage.spec.ts:15:3 › WGL-1 reload on #impact keeps the chapter state and its copy ──
+
+    Error: reload 0: stage chapter
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 4
+    Received: 0
+
+      29 |         return { e, ch: Math.round((window as any).__lab.layout().chapter), copyIn: +getComputedStyle(sec).getPropertyValue("--in") || 1 };
+      30 |       }, expectedChapter.toString());
+    > 31 |       expect(r.ch, `reload ${run}: stage chapter`).toBe(r.e);
+         |                                                    ^
+      32 |       expect(r.copyIn, `reload ${run}: chapter copy visible`).toBeGreaterThan(0.9);
+      33 |     }
+      34 |   });
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\stage.spec.ts:31:52
+
+    Error Context: test-results\stage-WGL-1-reload-on-impa-e3093--chapter-state-and-its-copy\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\stage-WGL-1-reload-on-impa-e3093--chapter-state-and-its-copy\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\stage-WGL-1-reload-on-impa-e3093--chapter-state-and-its-copy\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  75) tests\e2e\stage.spec.ts:37:1 › WGL-2 context loss hides the blueprint, and the stage recovers on restore 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 3
+    + Received  + 3
+
+      Object {
+    -   "callouts": 0,
+    -   "hint": false,
+    -   "leaders": 0,
+    +   "callouts": 6,
+    +   "hint": true,
+    +   "leaders": 6,
+      }
+
+      50 |     hint: document.getElementById("stage-hint")!.classList.contains("on"),
+      51 |   }));
+    > 52 |   expect(lost).toEqual({ callouts: 0, leaders: 0, hint: false });
+         |                ^
+      53 |   const r0 = await page.evaluate(() => (window as any).__lab.stats().renders);
+      54 |   await page.evaluate(() => (window as any).__lose.restoreContext());
+      55 |   await sleep(2500);
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\stage.spec.ts:52:16
+
+    Error Context: test-results\stage-WGL-2-context-loss-h-9f621-e-stage-recovers-on-restore\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\stage-WGL-2-context-loss-h-9f621-e-stage-recovers-on-restore\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\stage-WGL-2-context-loss-h-9f621-e-stage-recovers-on-restore\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  76) tests\e2e\stage.spec.ts:63:1 › WGL-3 without WebGL the hero poster stays in the hero ─────────
+
+    Error: #spark: hero poster still behind the chapter (opacity 1)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      79 |       return { op: +getComputedStyle(document.querySelector(".poster")!).opacity, onScreen: r.bottom > 80 && r.top < innerHeight - 80 };
+      80 |     });
+    > 81 |     expect(o.op > 0.05 && o.onScreen, `#${id}: hero poster still behind the chapter (opacity ${o.op})`).toBe(false);
+         |                                                                                                         ^
+      82 |   }
+      83 |   // no interaction hint or annotations for a sculpture that is not there
+      84 |   await expect(page.locator("#stage-hint")).not.toHaveClass(/\bon\b/);
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\stage.spec.ts:81:105
+
+    Error Context: test-results\stage-WGL-3-without-WebGL-the-hero-poster-stays-in-the-hero\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\stage-WGL-3-without-WebGL-the-hero-poster-stays-in-the-hero\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\stage-WGL-3-without-WebGL-the-hero-poster-stays-in-the-hero\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  77) tests\e2e\stage.spec.ts:88:3 › WGL-6 Product is fully assembled when its chapter is reached (1440) 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0.95
+    Received:   0.5993485729555209
+
+       95 |     await sleep(3000);
+       96 |     const s = await page.evaluate(() => ({ build: (window as any).__lab.stage().cur.build, callouts: document.querySelectorAll("#annotations .callout.on").length }));
+    >  97 |     expect(s.build).toBeGreaterThan(0.95);
+          |                     ^
+       98 |     expect(s.callouts).toBeGreaterThanOrEqual(3);
+       99 |   });
+      100 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\stage.spec.ts:97:21
+
+    Error Context: test-results\stage-WGL-6-Product-is-ful-25922-ts-chapter-is-reached-1440-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\stage-WGL-6-Product-is-ful-25922-ts-chapter-is-reached-1440-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\stage-WGL-6-Product-is-ful-25922-ts-chapter-is-reached-1440-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  78) tests\e2e\stage.spec.ts:88:3 › WGL-6 Product is fully assembled when its chapter is reached (1024) 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0.95
+    Received:   0.5868809831792658
+
+       95 |     await sleep(3000);
+       96 |     const s = await page.evaluate(() => ({ build: (window as any).__lab.stage().cur.build, callouts: document.querySelectorAll("#annotations .callout.on").length }));
+    >  97 |     expect(s.build).toBeGreaterThan(0.95);
+          |                     ^
+       98 |     expect(s.callouts).toBeGreaterThanOrEqual(3);
+       99 |   });
+      100 | }
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\stage.spec.ts:97:21
+
+    Error Context: test-results\stage-WGL-6-Product-is-ful-cd8d9-ts-chapter-is-reached-1024-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\stage-WGL-6-Product-is-ful-cd8d9-ts-chapter-is-reached-1024-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\stage-WGL-6-Product-is-ful-cd8d9-ts-chapter-is-reached-1024-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  79) tests\e2e\stage.spec.ts:102:1 › THM-3 light theme starts on the light backdrop (no grey wash) 
+
+    Error: expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0.98
+    Received:   0.6033892667099612
+
+      105 |   await page.goto("/en/");
+      106 |   await page.waitForFunction(() => document.documentElement.classList.contains("stage-ready"), null, { timeout: 60_000 });
+    > 107 |   expect(await page.evaluate(() => (window as any).__lab.stage().toneCur)).toBeGreaterThan(0.98);
+          |                                                                            ^
+      108 | });
+      109 |
+      110 | test("NOJS-6 a slow model never hides hero copy that is already on screen", async ({ browser }) => {
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\stage.spec.ts:107:76
+
+    Error Context: test-results\stage-THM-3-light-theme-st-f26af-ight-backdrop-no-grey-wash-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\stage-THM-3-light-theme-st-f26af-ight-backdrop-no-grey-wash-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\stage-THM-3-light-theme-st-f26af-ight-backdrop-no-grey-wash-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  80) tests\e2e\stage.spec.ts:110:1 › NOJS-6 a slow model never hides hero copy that is already on screen 
+
+    Error: 0.86,0.86,0.86,0.86,0.86,0.86,0.86,0.86,0.86,0,0,0,0,0,0,0.3559,0.8027,0.8597,0.86,0.86,0.86,0.86,0.86,0.86
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0.9
+    Received:   0
+
+      121 |     await sleep(350);
+      122 |   }
+    > 123 |   expect(Math.min(...samples), samples.join(",")).toBeGreaterThan(0.9);
+          |                                                   ^
+      124 | });
+      125 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\stage.spec.ts:123:51
+
+    Error Context: test-results\stage-NOJS-6-a-slow-model--09b48-y-that-is-already-on-screen\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\stage-NOJS-6-a-slow-model--09b48-y-that-is-already-on-screen\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\stage-NOJS-6-a-slow-model--09b48-y-that-is-already-on-screen\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  81) tests\e2e\theme.spec.ts:8:3 › THM-1/2 React pages declare color-scheme and theme-color, and the toggle reports its state (dark) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "dark"
+    Received: "normal"
+
+      10 |     const page = await ctx.newPage();
+      11 |     await page.goto("/en/ai-ops-sprint/");
+    > 12 |     expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe(t);
+         |                                                                                               ^
+      13 |     await expect(page.locator("meta[name=theme-color]")).toHaveAttribute("content", THEME_COLOR[t]);
+      14 |     const toggle = page.locator("header button[aria-pressed]").first();
+      15 |     await expect(toggle).toHaveAttribute("aria-pressed", String(t === "light"));
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\theme.spec.ts:12:95
+
+    Error Context: test-results\theme-THM-1-2-React-pages--d56fb-gle-reports-its-state-dark-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\theme-THM-1-2-React-pages--d56fb-gle-reports-its-state-dark-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\theme-THM-1-2-React-pages--d56fb-gle-reports-its-state-dark-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  82) tests\e2e\theme.spec.ts:8:3 › THM-1/2 React pages declare color-scheme and theme-color, and the toggle reports its state (light) 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "light"
+    Received: "normal"
+
+      10 |     const page = await ctx.newPage();
+      11 |     await page.goto("/en/ai-ops-sprint/");
+    > 12 |     expect(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme)).toBe(t);
+         |                                                                                               ^
+      13 |     await expect(page.locator("meta[name=theme-color]")).toHaveAttribute("content", THEME_COLOR[t]);
+      14 |     const toggle = page.locator("header button[aria-pressed]").first();
+      15 |     await expect(toggle).toHaveAttribute("aria-pressed", String(t === "light"));
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\theme.spec.ts:12:95
+
+    Error Context: test-results\theme-THM-1-2-React-pages--044ef-le-reports-its-state-light-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\theme-THM-1-2-React-pages--044ef-le-reports-its-state-light-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\theme-THM-1-2-React-pages--044ef-le-reports-its-state-light-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  83) tests\e2e\theme.spec.ts:22:3 › THM-4 V2 pages use the saved theme for theme-color before any bundle runs (light) 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('meta[name=theme-color]')
+    Expected: "#f3f1eb"
+    Received: "#101114"
+    Timeout:  15000ms
+
+    Call log:
+      - Expect "toHaveAttribute" locator('meta[name=theme-color]') with timeout 15000ms
+      - waiting for locator('meta[name=theme-color]')
+        33 × locator resolved to <meta content="#101114" name="theme-color"/>
+           - unexpected value "#101114"
+
+
+      25 |     const page = await ctx.newPage();
+      26 |     await page.goto("/en/about/");
+    > 27 |     await expect(page.locator("meta[name=theme-color]")).toHaveAttribute("content", THEME_COLOR[t]);
+         |                                                          ^
+      28 |   });
+      29 | }
+      30 |
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\theme.spec.ts:27:58
+
+    Error Context: test-results\theme-THM-4-V2-pages-use-t-c4b00-fore-any-bundle-runs-light-\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\theme-THM-4-V2-pages-use-t-c4b00-fore-any-bundle-runs-light-\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\theme-THM-4-V2-pages-use-t-c4b00-fore-any-bundle-runs-light-\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  84) tests\e2e\theme.spec.ts:31:1 › THM-5 V2 and React pages resolve the same theme from the OS preference 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 1
+
+      Array [
+        "dark",
+    -   "dark",
+    +   "light",
+      ]
+
+      37 |     await page.goto("/en/ai-ops-sprint/");
+      38 |     const react = await page.evaluate(() => (document.documentElement.classList.contains("dark") ? "dark" : "light"));
+    > 39 |     expect([v2, react]).toEqual([scheme, scheme]);
+         |                         ^
+      40 |     await ctx.close();
+      41 |   }
+      42 | });
+        at D:\InnoviaBurst\DEV\final version\v2.1\tests\e2e\theme.spec.ts:39:25
+
+    Error Context: test-results\theme-THM-5-V2-and-React-p-a61d6-heme-from-the-OS-preference\error-context.md
+
+    attachment #2: trace (application/zip) ─────────────────────────────────────────────────────────
+    test-results\theme-THM-5-V2-and-React-p-a61d6-heme-from-the-OS-preference\trace.zip
+    Usage:
+
+        npx playwright show-trace test-results\theme-THM-5-V2-and-React-p-a61d6-heme-from-the-OS-preference\trace.zip
+
+    ────────────────────────────────────────────────────────────────────────────────────────────────
+
+  84 failed
+    tests\e2e\a11y.spec.ts:9:5 › axe WCAG 2.2 AA: en light ─────────────────────────────────────────
+    tests\e2e\a11y.spec.ts:9:5 › axe WCAG 2.2 AA: fr dark ──────────────────────────────────────────
+    tests\e2e\a11y.spec.ts:23:1 › A11Y-4 home: every element sits in a landmark and the footer is a contentinfo landmark 
+    tests\e2e\a11y.spec.ts:33:1 › RM-1 reduced motion: the page never moves by itself after the visitor stops scrolling 
+    tests\e2e\a11y.spec.ts:43:1 › RM-2 a visible control pauses all ambient motion, and the choice persists 
+    tests\e2e\a11y.spec.ts:61:1 › A11Y-1 the hidden story rail cannot take keyboard focus ──────────
+    tests\e2e\a11y.spec.ts:71:1 › A11Y-3 hovering or tabbing through the product parts does not spam screen readers 
+    tests\e2e\a11y.spec.ts:89:1 › A11Y-2 focusing a list still fading in shows it immediately ──────
+    tests\e2e\content.spec.ts:10:3 › MSG-1 en: the first screen names the services ─────────────────
+    tests\e2e\content.spec.ts:23:3 › PATH en: home offers a pathway for each buyer intent, each landing on a real section 
+    tests\e2e\content.spec.ts:39:3 › PATH en: Services navigation lists the pathways on V2 and React pages 
+    tests\e2e\content.spec.ts:48:3 › MSG-5 en: structured data describes each pathway as a Service ─
+    tests\e2e\content.spec.ts:10:3 › MSG-1 fr: the first screen names the services ─────────────────
+    tests\e2e\content.spec.ts:23:3 › PATH fr: home offers a pathway for each buyer intent, each landing on a real section 
+    tests\e2e\content.spec.ts:39:3 › PATH fr: Services navigation lists the pathways on V2 and React pages 
+    tests\e2e\content.spec.ts:48:3 › MSG-5 fr: structured data describes each pathway as a Service ─
+    tests\e2e\content.spec.ts:59:1 › PATH contact offers every intent, and pathway CTAs preselect it 
+    tests\e2e\forms.spec.ts:43:1 › FORM-2 a send that hangs gives up within 16 s and offers email ──
+    tests\e2e\forms.spec.ts:53:1 › FORM-1 every failed send is reported to our own server (no third party) 
+    tests\e2e\forms.spec.ts:65:1 › FORM-1 a second send right after a successful one is not sent again 
+    tests\e2e\forms.spec.ts:77:1 › FORM-3 focus is never lost: Review focuses Send, a failure focuses the email fallback 
+    tests\e2e\forms.spec.ts:86:1 › FORM-4 a malformed ?goal= does not break the form; known goals are preselected 
+    tests\e2e\forms.spec.ts:98:1 › FORM-7/8 fields are bounded and malformed emails are refused ────
+    tests\e2e\forms.spec.ts:112:1 › FORM-8 names cannot inject markup into the email subject ───────
+    tests\e2e\forms.spec.ts:123:1 › FORM-9 submitting the review step programmatically never fakes a success 
+    tests\e2e\forms.spec.ts:132:1 › FORM-10 French leads arrive with a French subject ──────────────
+    tests\e2e\forms.spec.ts:141:1 › FORM-6 the React MVP landing-page form fails visibly with an email fallback 
+    tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (1440x900) 
+    tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (1280x650) 
+    tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (1024x768) 
+    tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (390x844) 
+    tests\e2e\layout.spec.ts:10:3 › LAY-3/4 hero copy, statistics and CTAs never sit on the sculpture while leaving the hero (320x568) 
+    tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 844x390 en: the sculpture stays below the header and on screen 
+    tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 844x390 fr: the sculpture stays below the header and on screen 
+    tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 932x430 en: the sculpture stays below the header and on screen 
+    tests\e2e\layout.spec.ts:26:5 › LAY-1 landscape 932x430 fr: the sculpture stays below the header and on screen 
+    tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (768x1024) 
+    tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (834x1194) 
+    tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (844x390) 
+    tests\e2e\layout.spec.ts:44:3 › LAY-2 React cookie banner fits and stays usable in French (1024x768) 
+    tests\e2e\layout.spec.ts:63:3 › LAY-5 the first-visit stage hint is never under the cookie card (1440x900) 
+    tests\e2e\layout.spec.ts:63:3 › LAY-5 the first-visit stage hint is never under the cookie card (1024x768) 
+    tests\e2e\layout.spec.ts:63:3 › LAY-5 the first-visit stage hint is never under the cookie card (390x844) 
+    tests\e2e\layout.spec.ts:82:5 › LAY-6/7 en pages keep every element inside the viewport at 320px 
+    tests\e2e\layout.spec.ts:82:5 › LAY-6/7 en pages keep every element inside the viewport at 390px 
+    tests\e2e\layout.spec.ts:82:5 › LAY-6/7 en pages keep every element inside the viewport at 768px 
+    tests\e2e\layout.spec.ts:82:5 › LAY-6/7 fr pages keep every element inside the viewport at 320px 
+    tests\e2e\layout.spec.ts:82:5 › LAY-6/7 fr pages keep every element inside the viewport at 390px 
+    tests\e2e\layout.spec.ts:82:5 › LAY-6/7 fr pages keep every element inside the viewport at 768px 
+    tests\e2e\layout.spec.ts:95:1 › LAY-7 home: hero facts fit their cells in French at 320px ──────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/: all text visible without JavaScript ──────────────────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/works/: all text visible without JavaScript ────────────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/work/sabboura/: all text visible without JavaScript ────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/capabilities/: all text visible without JavaScript ─────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/lab/: all text visible without JavaScript ──────────────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/about/: all text visible without JavaScript ────────────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 en/contact/: all text visible without JavaScript ──────────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/: all text visible without JavaScript ──────────────────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/works/: all text visible without JavaScript ────────────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/work/sabboura/: all text visible without JavaScript ────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/capabilities/: all text visible without JavaScript ─────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/lab/: all text visible without JavaScript ──────────────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/about/: all text visible without JavaScript ────────────
+    tests\e2e\nojs.spec.ts:22:5 › NOJS-1 fr/contact/: all text visible without JavaScript ──────────
+    tests\e2e\nojs.spec.ts:34:3 › NOJS-1 /en/: content appears when the JavaScript bundle fails to load 
+    tests\e2e\nojs.spec.ts:34:3 › NOJS-1 /en/contact/: content appears when the JavaScript bundle fails to load 
+    tests\e2e\nojs.spec.ts:34:3 › NOJS-1 /fr/works/: content appears when the JavaScript bundle fails to load 
+    tests\e2e\nojs.spec.ts:44:1 › NOJS-4 / WGL-4: the hero poster has a real image without JavaScript 
+    tests\e2e\nojs.spec.ts:57:1 › NOJS-5: the six system parts are in the HTML ─────────────────────
+    tests\e2e\nojs.spec.ts:66:1 › NOJS-3: phones without JavaScript still get a usable primary navigation 
+    tests\e2e\nojs.spec.ts:80:1 › NOJS-2 / FORM-5: contact without JavaScript offers email and never puts personal data in the URL 
+    tests\e2e\nojs.spec.ts:91:1 › NOJS-2: email addresses are excluded from Cloudflare's JavaScript-only obfuscation 
+    tests\e2e\stage.spec.ts:15:3 › WGL-1 reload on #spark keeps the chapter state and its copy ─────
+    tests\e2e\stage.spec.ts:15:3 › WGL-1 reload on #impact keeps the chapter state and its copy ────
+    tests\e2e\stage.spec.ts:37:1 › WGL-2 context loss hides the blueprint, and the stage recovers on restore 
+    tests\e2e\stage.spec.ts:63:1 › WGL-3 without WebGL the hero poster stays in the hero ───────────
+    tests\e2e\stage.spec.ts:88:3 › WGL-6 Product is fully assembled when its chapter is reached (1440) 
+    tests\e2e\stage.spec.ts:88:3 › WGL-6 Product is fully assembled when its chapter is reached (1024) 
+    tests\e2e\stage.spec.ts:102:1 › THM-3 light theme starts on the light backdrop (no grey wash) ──
+    tests\e2e\stage.spec.ts:110:1 › NOJS-6 a slow model never hides hero copy that is already on screen 
+    tests\e2e\theme.spec.ts:8:3 › THM-1/2 React pages declare color-scheme and theme-color, and the toggle reports its state (dark) 
+    tests\e2e\theme.spec.ts:8:3 › THM-1/2 React pages declare color-scheme and theme-color, and the toggle reports its state (light) 
+    tests\e2e\theme.spec.ts:22:3 › THM-4 V2 pages use the saved theme for theme-color before any bundle runs (light) 
+    tests\e2e\theme.spec.ts:31:1 › THM-5 V2 and React pages resolve the same theme from the OS preference 
+  11 passed (6.5m)
+exit=1

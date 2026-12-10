@@ -1,0 +1,8 @@
+
+> vite_react_shadcn_ts@0.0.0 qa:consent
+> node scripts/qa-consent.mjs
+
+
+===== PHASE 11 CONSENT =====
+{"bannerShown":true,"fbBeforeConsent":0,"fbAfterAccept":2}
+VERDICT: PASS ✅ (no FB pre-consent; loads on accept)

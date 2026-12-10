@@ -1,0 +1,299 @@
+{
+  "home-hero-1440-dark-en": {
+    "what": "MSG-1 first screen, desktop",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:12.610Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:28.173Z"
+    }
+  },
+  "home-hero-1440-light-fr": {
+    "what": "MSG-1 first screen, French, light",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:14.433Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:30.489Z"
+    }
+  },
+  "home-hero-390-dark-en": {
+    "what": "MSG-1 first screen, phone",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:15.922Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:32.417Z"
+    }
+  },
+  "home-hero-768x1024-dark-fr": {
+    "what": "MSG-1 first screen, tablet, French",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:17.567Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:34.289Z"
+    }
+  },
+  "home-services-768x1024-light-en": {
+    "what": "PATH home services band, tablet",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:21.294Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:38.176Z"
+    }
+  },
+  "capabilities-what-768x1024-dark-en": {
+    "what": "PATH capabilities practices, tablet",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:22.651Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:39.865Z"
+    }
+  },
+  "footer-motion-1440-dark-en": {
+    "what": "RM-2 footer with the Pause motion control",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:23.814Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:41.357Z"
+    }
+  },
+  "home-services-1440-dark-en": {
+    "what": "PATH home services band",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:37:15.450Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:44.499Z"
+    }
+  },
+  "home-services-390-light-fr": {
+    "what": "PATH home services band, phone, French",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:30.457Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:47.376Z"
+    }
+  },
+  "capabilities-what-1440-dark-en": {
+    "what": "PATH capabilities practices",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:31.826Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:49.166Z"
+    }
+  },
+  "capabilities-what-390-light-fr": {
+    "what": "PATH capabilities practices, phone, French",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:33.102Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:50.611Z"
+    }
+  },
+  "nav-services-1440-dark-en": {
+    "what": "PATH Services menu",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:33.809Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:51.657Z"
+    }
+  },
+  "contact-goal-1440-dark-en": {
+    "what": "PATH contact intents",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:34.894Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:52.991Z"
+    }
+  },
+  "contact-goal-390-light-fr": {
+    "what": "PATH contact intents, phone, French",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:35.974Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:54.325Z"
+    }
+  },
+  "nojs-home-1440-en": {
+    "what": "NOJS-1/4 home without JavaScript (full page)",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:38.273Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:56.482Z"
+    }
+  },
+  "nojs-contact-1440-en": {
+    "what": "NOJS-2 contact without JavaScript",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:38.914Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:57.262Z"
+    }
+  },
+  "nojs-nav-390-en": {
+    "what": "NOJS-3 phone navigation without JavaScript",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:39.599Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:35:58.263Z"
+    }
+  },
+  "landscape-hero-844x390-en": {
+    "what": "LAY-1 landscape phone, hero",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:37:17.507Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:36:00.598Z"
+    }
+  },
+  "landscape-system-844x390-fr": {
+    "what": "LAY-1 landscape phone, System",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:37:19.540Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:36:02.781Z"
+    }
+  },
+  "cookie-banner-844x390-fr": {
+    "what": "LAY-2 React cookie banner, landscape phone, French",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:45.360Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:36:04.828Z"
+    }
+  },
+  "cookie-banner-768x1024-fr": {
+    "what": "LAY-2 React cookie banner, tablet, French",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:47.064Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:36:06.819Z"
+    }
+  },
+  "hero-exit-1440-dark-en": {
+    "what": "LAY-3 statistics while leaving the hero",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:49.447Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:36:09.483Z"
+    }
+  },
+  "hero-exit-390-dark-en": {
+    "what": "LAY-4 CTAs while leaving the hero, phone",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:51.247Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:36:11.472Z"
+    }
+  },
+  "nowebgl-system-1440-dark-en": {
+    "what": "WGL-3 System chapter without WebGL",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:54.632Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:36:15.109Z"
+    }
+  },
+  "context-lost-system-1440-dark-en": {
+    "what": "WGL-2 WebGL context lost on System",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:34:59.233Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:36:19.855Z"
+    }
+  },
+  "product-landing-1440-dark-en": {
+    "what": "WGL-6 Product chapter reached from the story rail",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:35:04.550Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:36:25.391Z"
+    }
+  },
+  "capabilities-demo-390-fr": {
+    "what": "LAY-6 capabilities demo section, phone",
+    "after": {
+      "base": "http://localhost:5055",
+      "at": "2026-12-09T12:35:06.553Z"
+    },
+    "before": {
+      "base": "https://innoviaburst.com",
+      "at": "2026-12-09T12:36:27.625Z"
+    }
+  }
+}

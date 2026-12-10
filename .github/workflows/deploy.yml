@@ -4,34 +4,76 @@ on:
   push:
     branches:
       - production
+      - "v2.1/**"
+  pull_request:
   workflow_dispatch:
+    inputs:
+      apply_nginx:
+        description: "Also apply the V2.1 nginx changes (scripts/server/apply-nginx-v2.1.sh); the dry run always runs"
+        type: boolean
+        default: false
 
 jobs:
   # ----------------------------
-  # OPTIONAL: tests (commented)
-  # Uncomment if you actually have tests configured.
+  # Tests (V2.1). Every push and pull request is built and tested; production deploys only
+  # after the tests pass. Free: GitHub-hosted runner, Playwright's Chromium, no paid service.
+  # WebGL runs on SwiftShader (software), so the 3D stage is tested without a GPU.
   # ----------------------------
-  # test:
-  #   runs-on: ubuntu-latest
-  #   steps:
-  #     - name: Checkout code
-  #       uses: actions/checkout@v4
-  #
-  #     - name: Setup Node.js
-  #       uses: actions/setup-node@v4
-  #       with:
-  #         node-version: 20
-  #         cache: npm
-  #
-  #     - name: Install dependencies
-  #       run: npm ci
-  #
-  #     - name: Run unit tests
-  #       run: npm test
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0 # the sitemap dates each page from its git history
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: |
+          npm ci --no-audit --no-fund
+          npm ci --prefix labs/v2 --no-audit --no-fund
+
+      - name: Lint and type-check
+        run: |
+          npm run lint
+          npx tsc -p tsconfig.app.json --noEmit
+
+      - name: Build (production mode)
+        run: npm run build
+
+      - name: Static checks (dist, titles, structured data)
+        run: |
+          npm run check:dist
+          npm run qa:static
+          npm run qa:titles
+          npm run verify:jsonld
+
+      - name: Install Chromium for Playwright
+        run: npx playwright install --with-deps chromium
+
+      - name: End-to-end tests
+        run: npm run test:e2e
+        env:
+          CI: "1"
+
+      - name: Upload the test report
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-report
+          path: playwright-report/
+          retention-days: 14
 
   deploy:
-    # If you enable tests above, uncomment this:
-    # needs: test
+    needs: test
+    # deploys only the production branch (or a manual run); other branches and pull requests are tested only
+    if: github.ref == 'refs/heads/production' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch')
 
     runs-on: ubuntu-latest
     environment: deploy
@@ -94,5 +136,6 @@ jobs:
             ENV_PAYLOAD_PATH='/tmp/innoviaburst.env' \
             PM2_APP='${{ vars.PM2_APP }}' \
             APP_PORT='${{ vars.APP_PORT }}' \
+            IB_APPLY_NGINX='${{ github.event_name == 'workflow_dispatch' && inputs.apply_nginx && '1' || '0' }}' \
             bash /tmp/deploy.sh \
           "

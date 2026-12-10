@@ -15,14 +15,18 @@
       <p class="crumb"><b>Démarrer un projet</b> /</p>
       <h1 class="display xl" style="font-size:clamp(3rem,1.4rem + 6vw,7.2rem)" id="intake-title">Que construit‑on<br />ensemble <i>?</i></h1>
       <form id="intake" novalidate aria-labelledby="intake-title" style="margin-top:var(--s-8)">
-        <div class="progress" aria-hidden="true"><span id="step-n">1/4</span><span class="bars"><span class="on"></span><span></span><span></span><span></span></span></div>
+        <p class="nojs-note">Ce formulaire a besoin de JavaScript, qui est désactivé ou ne s'est pas chargé. Écrivez-nous à <!--email_off--><a href="mailto:contact@innoviaburst.com">contact@innoviaburst.com</a><!--/email_off--> avec votre objectif, quelques lignes sur l'idée et votre calendrier : nous répondons sous 48 heures.</p>
+        <div class="progress js-only" aria-hidden="true"><span id="step-n">1/4</span><span class="bars"><span class="on"></span><span></span><span></span><span></span></span></div>
         <p class="sr-only" id="step-live" aria-live="polite">Étape 1 sur 4</p>
 
-        <fieldset data-step="0">
+        <fieldset data-step="0" class="js-only">
           <legend><b>01</b> / Votre objectif</legend>
-          <label class="opt"><input type="radio" name="goal" value="Automatiser un workflow" data-key="automate" /> Automatiser un workflow</label>
-          <label class="opt"><input type="radio" name="goal" value="Lancer un produit numérique" data-key="product" /> Lancer un produit numérique</label>
-          <label class="opt"><input type="radio" name="goal" value="Créer une expérience web" data-key="web" /> Créer une expérience web</label>
+          <label class="opt"><input type="radio" name="goal" value="Obtenir un avis ou un périmètre clair" data-key="consulting" /> Obtenir un avis ou un périmètre clair</label>
+          <label class="opt"><input type="radio" name="goal" value="Créer une expérience web" data-key="web" /> Créer un site ou une plateforme web</label>
+          <label class="opt"><input type="radio" name="goal" value="Créer une application mobile" data-key="mobile" /> Créer une application mobile</label>
+          <label class="opt"><input type="radio" name="goal" value="Connecter nos outils et nos systèmes" data-key="integrate" /> Connecter nos outils et nos systèmes</label>
+          <label class="opt"><input type="radio" name="goal" value="Automatiser un workflow" data-key="automate" /> Automatiser un processus avec l'IA</label>
+          <label class="opt"><input type="radio" name="goal" value="Lancer un produit numérique" data-key="product" /> Lancer un nouveau produit numérique</label>
           <label class="opt"><input type="radio" name="goal" value="Autre chose" data-key="other" /> Autre chose</label>
         </fieldset>
 
@@ -40,9 +44,9 @@
 
         <fieldset data-step="3" hidden>
           <legend><b>04</b> / Comment vous joindre</legend>
-          <label class="field"><span>Nom</span><input name="name" autocomplete="name" required /></label>
-          <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" required /></label>
-          <label class="field"><span>Entreprise</span><input name="company" autocomplete="organization" /><small>Facultatif.</small></label>
+          <label class="field"><span>Nom</span><input name="name" autocomplete="name" maxlength="120" required /></label>
+          <label class="field"><span>E-mail</span><input name="email" type="email" autocomplete="email" maxlength="254" required /></label>
+          <label class="field"><span>Entreprise</span><input name="company" autocomplete="organization" maxlength="120" /><small>Facultatif.</small></label>
           <p class="note">Nous utilisons ces informations uniquement pour vous répondre sur ce projet.</p>
         </fieldset>
 
@@ -62,10 +66,10 @@
         <p class="err" id="err" role="alert"></p>
         <div class="form-nav">
           <button class="btn btn-ghost" type="button" id="back" hidden>← Retour</button>
-          <button class="btn btn-primary" type="submit" id="next">Suivant <span aria-hidden="true">→</span></button>
+          <button class="btn btn-primary js-only" type="submit" id="next">Suivant <span aria-hidden="true">→</span></button>
           <button class="btn btn-primary" type="button" id="submit" hidden>Envoyer le brief <span aria-hidden="true">→</span></button>
-          <a class="btn btn-primary" id="send" href="mailto:hello@innoviaburst.com" hidden>Envoyer par e-mail <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-link" href="mailto:hello@innoviaburst.com">Vous préférez l'e-mail ? <span aria-hidden="true">→</span></a>
+          <!--email_off--><a class="btn btn-primary" id="send" href="mailto:contact@innoviaburst.com" hidden>Envoyer par e-mail <span aria-hidden="true">↗</span></a>
+          <a class="btn btn-link" href="mailto:contact@innoviaburst.com">Vous préférez l'e-mail ? <span aria-hidden="true">→</span></a><!--/email_off-->
         </div>
       </form>
     </div>

@@ -1,0 +1,10 @@
+free memory before: 4228 MB
+
+Running 3 tests using 1 worker
+
+  ok 1 tests\e2e\smoke.spec.ts:7:3 › smoke en: V2 and key React pages load cleanly with SEO head intact (6.5s)
+  ok 2 tests\e2e\smoke.spec.ts:7:3 › smoke fr: V2 and key React pages load cleanly with SEO head intact (4.6s)
+  ok 3 tests\e2e\smoke.spec.ts:24:1 › smoke: unknown pages return a real 404 (46ms)
+
+  3 passed (12.4s)
+exit=0; free memory after: 4249 MB

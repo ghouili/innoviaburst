@@ -336,4 +336,26 @@ rm -rf "$STAGE_DIR"
 #############################################
 reload_pm2 "$SERVE_DIR"
 
+#############################################
+# NGINX (V2.1): dry run on every deploy, apply only when asked
+#############################################
+# The site is already live at this point: nothing below can fail or undo the deploy.
+# scripts/server/apply-nginx-v2.1.sh comes from this checkout (the deployed commit). It edits only the
+# innoviaburst.com HTTPS server block, backs up first and restores the backup if `nginx -t` fails.
+# Apply with the "apply_nginx" option of a manual run of the deploy workflow (IB_APPLY_NGINX=1).
+NGX="$APP_DIR/scripts/server/apply-nginx-v2.1.sh"
+if [[ -f "$NGX" ]]; then
+  log "nginx (V2.1): dry run against the live config"
+  bash "$NGX" || log "WARNING: nginx dry run did not complete (nginx untouched)."
+  if [[ $EUID -eq 0 ]]; then NGX_CAN=root; elif sudo -n true 2>/dev/null; then NGX_CAN=sudo; else NGX_CAN=no; fi
+  log "nginx (V2.1): this deploy can apply it without a password: $([[ $NGX_CAN == no ]] && echo NO || echo yes)"
+  if [[ "${IB_APPLY_NGINX:-0}" == "1" ]]; then
+    case "$NGX_CAN" in
+      root) bash "$NGX" --apply || log "WARNING: nginx apply failed (the script restores its backup when nginx -t fails)." ;;
+      sudo) sudo -n bash "$NGX" --apply || log "WARNING: nginx apply failed (the script restores its backup when nginx -t fails)." ;;
+      *) log "nginx (V2.1): NOT applied. An administrator must run once: sudo bash $NGX --apply" ;;
+    esac
+  fi
+fi
+
 log "Deployment completed successfully 🎉"

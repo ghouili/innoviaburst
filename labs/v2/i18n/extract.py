@@ -16,8 +16,8 @@ class P(HTMLParser):
         if d and not s.skip and re.search('[A-Za-z]{2}', d): s.out.append(d)
 seen = []
 for f in FILES:
-    p = P(); p.feed(open(f).read())
+    p = P(); p.feed(open(f, encoding='utf-8').read())
     for x in p.out:
         if x not in seen: seen.append(x)
-json.dump(seen, open('i18n/strings.en.json', 'w'), indent=1, ensure_ascii=False)
+json.dump(seen, open('i18n/strings.en.json', 'w', encoding='utf-8'), indent=1, ensure_ascii=False)
 print(len(seen))

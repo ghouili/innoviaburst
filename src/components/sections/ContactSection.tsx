@@ -47,7 +47,7 @@ export function ContactSection({ onBookingClick }: ContactSectionProps) {
               asChild
               className="w-full sm:w-auto min-h-[48px] sm:min-h-[52px] text-sm sm:text-base px-5 sm:px-8"
             >
-              <a href="mailto:hello@innoviaburst.com">
+              <a href="mailto:contact@innoviaburst.com">
                 <Mail className="w-4 h-4 mr-2" />
                 {t("contact.emailCta", "Email us directly")}
               </a>

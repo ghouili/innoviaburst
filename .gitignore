@@ -34,3 +34,6 @@ reports/seo-verification.*
 vite.config.ts.timestamp-*
 qa-unify/
 labs/v2/i18n/.fr.lock
+docs/v2.1/baseline/
+test-results/
+playwright-report/

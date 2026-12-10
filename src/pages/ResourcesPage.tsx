@@ -69,7 +69,7 @@ type Resource = {
 };
 
 /** Resources are sent by email on request: there is no download behind a card. */
-const RESOURCE_EMAIL = "hello@innoviaburst.com";
+const RESOURCE_EMAIL = "contact@innoviaburst.com";
 const mailto = (subject: string) => `mailto:${RESOURCE_EMAIL}?subject=${encodeURIComponent(subject)}`;
 
 const categoryKeys: CategoryKey[] = ["all", "roi", "ai", "crm", "ops", "compliance"];

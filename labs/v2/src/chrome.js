@@ -1,10 +1,19 @@
 import { t } from './i18n.js';
 import './shared.css';
+// tells the inline head script that the page script is running, so html.js (reveal animations) can stay
+window.__ibBoot = 1;
 import { initConsent } from './consent.js';
 // Shared page chrome: theme toggle (circular view-transition reveal), mobile menu sheet, header state.
 // The home page passes its own theme handler so the 3D stage can follow the change.
 const root = document.documentElement;
-const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// One motion preference for every page: the OS setting, ?reduced (QA), or the visitor's own "Pause motion"
+// choice (footer), which persists. Paused stops ambient motion (idle sway, pulses, shader time); scrolling and
+// the visitor's own interactions still work.
+const MOTION_KEY = 'ib-motion';
+export const osReduced = matchMedia('(prefers-reduced-motion: reduce)').matches || new URLSearchParams(location.search).has('reduced');
+try { if (localStorage.getItem(MOTION_KEY) === 'paused') document.documentElement.dataset.motion = 'paused'; } catch (e) {}
+export const motionPaused = () => document.documentElement.dataset.motion === 'paused';
+const reduced = osReduced;
 const listeners = new Set();
 
 export const onThemeChange = (fn) => listeners.add(fn);
@@ -84,6 +93,17 @@ export function initChrome({ themeHandler } = {}) {
   const header = document.querySelector('.site-header');
   const onScroll = () => header && header.classList.toggle('scrolled', scrollY > 8);
   addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+  // Pause motion (WCAG 2.2.2): a real toggle button, state in aria-pressed, the same on every page
+  const toggles = [...document.querySelectorAll('.motion-toggle')];
+  const syncMotion = () => toggles.forEach((b) => b.setAttribute('aria-pressed', String(motionPaused())));
+  toggles.forEach((b) => b.addEventListener('click', () => {
+    const paused = !motionPaused();
+    if (paused) root.dataset.motion = 'paused'; else delete root.dataset.motion;
+    try { localStorage.setItem(MOTION_KEY, paused ? 'paused' : 'on'); } catch (e) {}
+    syncMotion(); dispatchEvent(new CustomEvent('ib-motion', { detail: { paused } }));
+  }));
+  syncMotion();
 
   // reveal-on-scroll for page sections (under reduced motion it stays, as a short fade with no movement)
   const items = document.querySelectorAll('[data-reveal]');

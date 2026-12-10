@@ -108,6 +108,7 @@ export class BurstStage {
     this.gpu = probeGpu() || 'unknown';
     const software = SOFTWARE_GPU.test(this.gpu);
     let tier = TIERS.includes(quality) ? quality : software ? 'soft' : 'high';
+    this.forcedTier = TIERS.includes(quality); // ?q=high|low|soft (QA): the frame guard leaves a forced tier alone
     if (!TIERS.includes(quality)) { const s = savedTier(); if (s && TIERS.indexOf(s) > TIERS.indexOf(tier)) tier = s; } // a tier this session already stepped down to
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: tier !== 'soft', alpha: false, powerPreference: 'high-performance' });
     this.renderer.toneMapping = THREE.AgXToneMapping; this.renderer.toneMappingExposure = 1.2;
@@ -142,7 +143,10 @@ export class BurstStage {
 
   async load(base = '') {
     const loader = new GLTFLoader(); loader.setMeshoptDecoder(MeshoptDecoder);
-    const gltf = await loader.loadAsync(`${base}/models/burst-${this.variant}.web.glb`);
+    // Extensionless URL, served as model/gltf-binary (nginx.prod.conf, location ^~ /models/). Download managers
+    // such as IDM take over a request that looks like a file download (a .glb name, or application/octet-stream),
+    // which opened a download window on the home page; this one looks like neither.
+    const gltf = await loader.loadAsync(`${base}/models/burst-${this.variant}`);
     const brushed = brushedTexture(); const tl = new THREE.TextureLoader();
     const mask = (f) => { const t = tl.load(`${base}/tex/${f}`, () => { this.active = true; this.awakeUntil = performance.now() + 600; }); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t; };
     const mats = {
@@ -214,6 +218,7 @@ export class BurstStage {
   }
   // One step down the quality ladder, then smaller render scales. Returns false when there is nothing left to drop.
   stepDown() {
+    if (this.forcedTier) return false;
     const i = TIERS.indexOf(this.tier);
     if (i < TIERS.length - 1) { this.tier = TIERS[i + 1]; this.dpr = this.tier === 'soft' ? 0.75 : Math.min(this.dpr, 1); }
     else if (this.dpr > 0.5) { this.dpr = Math.max(0.5, +(this.dpr - 0.125).toFixed(3)); this.scaleSteps++; }
@@ -233,17 +238,47 @@ export class BurstStage {
     const g = smooth(0, 1, f);
     this.qTarget.copy(qa).slerp(qb, g);
     this.target.turn = this.scrollTurn; this.target.pturn = this.prodTurn; this.target.build = this.prodBuild;
-    const comp = (bp === 'm' && dyn) ? dyn : COMP[bp]; const ca = comp[i], cb = comp[j];
+    const comp = (bp === 'm' && dyn) ? dyn : this.fitted(bp); const ca = comp[i], cb = comp[j];
     // hand-off with the product: the Burst has folded away before the model starts to build, and returns only after it has gone
     const sf = j === 3 && i === 2 ? smooth(0, 0.4, f) : i === 3 ? smooth(0.6, 1, f) : f;
     this.target.x = ca.x + (cb.x - ca.x) * g; this.target.y = ca.y + (cb.y - ca.y) * g; this.target.s = ca.s + (cb.s - ca.s) * sf;
-    const pc = (bp === 'm' && dyn && dyn.product) ? dyn.product : PROD_COMP[bp];
+    const pc = (bp === 'm' && dyn && dyn.product) ? dyn.product : this.fitted(bp).product;
     this.target.px = pc.x; this.target.py = pc.y; this.target.ps = pc.s;
     this.chapter = c;
   }
   snap() { Object.assign(this.cur, this.target); this.qCur.copy(this.qTarget); }
   setPointer(x, y) { this.pointer.set(x, y); }
   nudgeYaw(v) { this.yawVel += v; }
+
+  // Placement for a breakpoint. The tablet composition lifts the object into the top of a tall screen; on a
+  // short, wide one (landscape phones, small tablets) that puts it under the header, or off screen once the
+  // System stack explodes. There each chapter keeps its x, is shrunk to fit and is centred below the header.
+  fitted(bp) {
+    const base = Object.assign([...COMP[bp]], { product: PROD_COMP[bp] });
+    const w = this.w || innerWidth, h = this.h || innerHeight;
+    if (bp !== 't' || h >= 600 || w <= h) return base;
+    const key = `${w}x${h}`; if (this._fit?.key === key) return this._fit.comp;
+    const m = Math.min(w, h), head = 72, room = h - head - 20;
+    const fit = (c, spread) => {
+      if (c.s < 0.01) return { ...c };
+      const k = 0.3 * m * spread, s = Math.min(c.s, room / 2 / k), R = s * k;
+      const cy = Math.min(Math.max((0.5 - c.y) * h, head + 10 + R), h - 10 - R);
+      return { x: c.x, y: 0.5 - cy / h, s };
+    };
+    const comp = Object.assign(base.map((c, i) => fit(c, 1 + 0.35 * KEYS[i].explode)), { product: fit(PROD_COMP.t, 1.25) });
+    // System: its copy and parts list fill the right of a short screen, so the exploded stack goes to the free
+    // left column, sized to that column
+    { const col = w * 0.34, k = 0.3 * m * (1 + 0.35 * KEYS[2].explode), s = Math.min(comp[2].s, (col / 2 - 12) / k);
+      comp[2] = { x: col / 2 / w - 0.5, y: 0.5 - (head + (h - head) / 2) / h, s }; }
+    this._fit = { key, comp }; return comp;
+  }
+
+  // After a lost WebGL context three.js uploads buffers and textures again by itself, but the studio environment
+  // was rendered on the GPU (PMREM) and is gone: without a new one the titanium renders almost black.
+  restoreContext() {
+    const old = this.scene.environment; this.scene.environment = studio(this.renderer); old?.dispose?.();
+    this.active = true; this.awakeUntil = performance.now() + 800;
+  }
 
   resize(w, h) {
     this.w = w; this.h = h; this.renderer.setPixelRatio(this.dpr); this.renderer.setSize(w, h, false);

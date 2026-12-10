@@ -43,4 +43,4 @@ French versions live at the same paths under https://innoviaburst.com/fr/
 You may crawl and index this site for search answers and snippets. Do not use the content for model training or dataset creation without written consent. Respect robots.txt.
 
 ## Contact
-hello@innoviaburst.com, or start a project at https://innoviaburst.com/en/contact
+contact@innoviaburst.com, or start a project at https://innoviaburst.com/en/contact

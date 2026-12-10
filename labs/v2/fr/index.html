@@ -10,15 +10,21 @@
 <meta name="description" content="InnoviaBurst conçoit et développe des plateformes web, des applications mobiles, de l&#x27;automatisation et des produits IA. Un studio à Tunis." />
 <link rel="icon" href="/brand/burst-symbol.svg" type="image/svg+xml" />
 <script>
-  // theme before paint: saved choice, else the system preference, else dark
+  // Before paint: the theme (saved choice, else the system preference, else dark) and its browser-bar colour,
+  // and html.js, which turns on the reveal animations. If the page script never starts (blocked or failed to
+  // load) html.js is dropped again at DOMContentLoaded, so every section shows as plain HTML.
   (function () {
-    var t; try { t = localStorage.getItem('ib-theme'); } catch (e) {}
+    var d = document.documentElement, t; try { t = localStorage.getItem('ib-theme'); } catch (e) {}
     if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    document.documentElement.dataset.theme = t;
+    d.dataset.theme = t;
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'light' ? '#f3f1eb' : '#101114';
+    d.classList.add('js');
+    document.addEventListener('DOMContentLoaded', function () { if (!window.__ibBoot) d.classList.remove('js'); });
     var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.fetchPriority = 'high'; pl.href = '/posters/hero-' + t + '.webp'; document.head.appendChild(pl);
     window.__posterSrc = pl.href;
     var v = (new URLSearchParams(location.search).get('variant') || '1'); if (!/^[123]$/.test(v)) v = '1';
-    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = '/models/burst-' + v + '.web.glb'; document.head.appendChild(l);
+    // the model is only worth fetching early when the browser can draw it (three.js needs WebGL 2)
+    if (window.WebGL2RenderingContext) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = '/models/burst-' + v; document.head.appendChild(l); }
   })();
 </script>
 </head>
@@ -26,13 +32,15 @@
 <!--@header-->
 
 <!-- static poster: first paint, and the fallback when WebGL is unavailable -->
-<div class="poster" aria-hidden="true"><img id="poster-img" alt="" width="1600" height="1056" fetchpriority="high" /></div>
+<div class="poster" aria-hidden="true"><img id="poster-img" alt="" width="1600" height="1600" fetchpriority="high" /><noscript><img src="/posters/hero-dark.webp" alt="" width="1600" height="1600" /></noscript></div>
 <script>document.getElementById('poster-img').src = window.__posterSrc;</script>
 <canvas id="stage-canvas" aria-hidden="true"></canvas>
+<section class="stage-region" aria-label="Sculpture interactive">
 <div id="stage" tabindex="0" role="group" aria-roledescription="objet 3D interactif"
      aria-label="Le Burst, sculpture signature d&#x27;InnoviaBurst" aria-describedby="stage-help"></div>
 <p id="part-live" class="sr-only" aria-live="polite"></p>
 <p id="stage-help" class="sr-only">Faites glisser, ou utilisez les flèches gauche et droite, pour faire tourner la sculpture. Appuyez sur Espace pour l'ouvrir ou la fermer.</p>
+</section>
 <p class="stage-hint" id="stage-hint" aria-hidden="true"><span class="h-desk">Glissez pour tourner · Espace pour ouvrir</span><span class="h-touch">Glissez pour tourner</span></p>
 <svg id="blueprint" aria-hidden="true"></svg>
 <div id="annotations" aria-hidden="true"></div>
@@ -47,9 +55,9 @@
     <div class="wrap">
       <div class="copy fit">
         <p class="coords reveal">TN · 36.8065° N / 10.1815° E · REF IB / V2</p>
-        <p class="eyebrow reveal">IA / Produit / Ingénierie</p>
+        <p class="eyebrow reveal">Web · Mobile · Intégration · IA</p>
         <h1 id="hero-title" class="display xl"><span class="line"><span>Des idées à</span></span><span class="line"><span>l'impact<i>.</i></span></span></h1>
-        <p class="lede reveal">Nous concevons et développons des produits numériques qui font avancer les entreprises.</p>
+        <p class="lede reveal">Nous concevons et développons des plateformes web, des applications mobiles, ainsi que les intégrations et l'IA qui les relient.</p>
         <div class="cta-row reveal">
           <a class="btn btn-primary" href="/fr/contact/">Démarrer un projet <span aria-hidden="true">↗</span></a>
           <a class="btn btn-link" href="/fr/work/">Voir nos réalisations <span aria-hidden="true">→</span></a>
@@ -91,7 +99,7 @@
         <p data-reveal="1" class="kicker"><b>02</b> Système <span>/ Orchestration</span></p>
         <h2 data-reveal="2" id="system-title" class="display">Puis nous concevons le système<i>.</i></h2>
         <p data-reveal="3" class="lede">Chaque pièce est nommée avant d'être construite. Vous voyez comment stratégie, données, automatisation et interface s'assemblent.</p>
-        <ol data-reveal="4" class="parts-list" id="parts-list" aria-label="Pièces du système"></ol>
+        <ol data-reveal="4" class="parts-list" id="parts-list" aria-label="Pièces du système"><li><button type="button" data-part="fan" aria-pressed="false"><span class="n">A.01</span><span class="t">Découverte</span><span class="d"><span class="sr-only">: </span>Les idées dépliées</span></button></li><li><button type="button" data-part="SplitBand" aria-pressed="false"><span class="n">A.02</span><span class="t">Stratégie</span><span class="d"><span class="sr-only">: </span>Périmètre et feuille de route</span></button></li><li><button type="button" data-part="PerforatedBand" aria-pressed="false"><span class="n">A.03</span><span class="t">Flux de données</span><span class="d"><span class="sr-only">: </span>Intégrations et données</span></button></li><li><button type="button" data-part="SlottedRing" aria-pressed="false"><span class="n">A.04</span><span class="t">Workflow IA</span><span class="d"><span class="sr-only">: </span>Automatisation et agents</span></button></li><li><button type="button" data-part="Core" aria-pressed="false"><span class="n">A.05</span><span class="t">Cœur d'ingénierie</span><span class="d"><span class="sr-only">: </span>Architecture et code</span></button></li><li><button type="button" data-part="Glass" aria-pressed="false"><span class="n">A.06</span><span class="t">Interface</span><span class="d"><span class="sr-only">: </span>Web, mobile, copilote</span></button></li></ol>
       </div>
     </div>
   </section>
@@ -109,7 +117,7 @@
           <li><button type="button" data-part="dataflow" aria-pressed="false"><span>P.02</span>Flux de données</button></li>
           <li><button type="button" data-part="workflow" aria-pressed="false"><span>P.03</span>Workflow IA</button></li>
         </ul>
-        <p class="prod-detail" id="prod-detail" aria-live="polite"></p>
+        <p class="prod-detail" id="prod-detail"></p>
         <button class="btn btn-ghost explode-btn" type="button" id="prod-explode" aria-pressed="false"><span class="ex-ico" aria-hidden="true">⇕</span> Éclater la vue</button>
       </div>
     </div>
@@ -117,29 +125,36 @@
     <div class="band band-offers">
       <div class="band-in">
         <div class="band-head">
-          <div><p class="kicker" data-reveal="1"><b>03.1</b> Offres</p><h3 class="display" data-reveal="2">Trois façons de démarrer<i>.</i></h3></div>
-          <p class="band-note" data-reveal="3">Un périmètre fixe et un calendrier clair. Chaque projet est chiffré après un court appel de cadrage.</p>
+          <div><p class="kicker" data-reveal="1"><b>03.1</b> Services</p><h3 class="display" data-reveal="2">Par où commencer<i>.</i></h3></div>
+          <p class="band-note" data-reveal="3">Quatre portes d'entrée, une seule équipe derrière. Chaque projet est chiffré après un court appel de cadrage.</p>
         </div>
-        <div class="offer-grid">
+        <div class="offer-grid paths">
           <article class="offer" data-reveal="1">
-            <p class="label"><b>S.01</b> Gain rapide</p>
-            <p class="tl"><b>10</b> <span>jours ouvrés</span></p>
-            <h4><a href="/ai-ops-sprint/">AI Ops Sprint</a></h4>
-            <p class="for"><span>Idéal pour</span> Les équipes ops submergées de tâches manuelles</p>
+            <p class="label"><b>C.01</b> Avant de construire</p>
+            <h4><a href="/fr/capabilities/#consulting">Conseil et cadrage</a></h4>
+            <p class="for"><span>Idéal pour</span> Une idée ou un processus qui a d'abord besoin d'un plan clair et d'un budget</p>
+            <p class="fixed">Commence par un court appel de cadrage</p>
             <span class="go" aria-hidden="true">Découvrir →</span>
           </article>
           <article class="offer" data-reveal="2">
-            <p class="label"><b>S.02</b> Workflows complexes</p>
-            <p class="tl"><b>4–6</b> <span>semaines</span></p>
-            <h4><a href="/automation-build/">Automation Build</a></h4>
-            <p class="for"><span>Idéal pour</span> Une automatisation multi-outils avec validations et reporting</p>
+            <p class="label"><b>C.02</b> Sites et plateformes</p>
+            <h4><a href="/fr/capabilities/#web">Plateformes web</a></h4>
+            <p class="for"><span>Idéal pour</span> Sites, portails et produits SaaS que vos clients utilisent chaque jour</p>
+            <p class="fixed">Périmètre fixe : <a href="/mvp-launch/">MVP Launch</a>, 6 à 10 semaines</p>
             <span class="go" aria-hidden="true">Découvrir →</span>
           </article>
           <article class="offer" data-reveal="3">
-            <p class="label"><b>S.03</b> Nouveaux produits</p>
-            <p class="tl"><b>6–10</b> <span>semaines</span></p>
-            <h4><a href="/mvp-launch/">MVP Launch</a></h4>
-            <p class="for"><span>Idéal pour</span> Les startups et PME qui lancent un nouveau produit</p>
+            <p class="label"><b>C.03</b> Sur les stores</p>
+            <h4><a href="/fr/capabilities/#mobile">Applications mobiles</a></h4>
+            <p class="for"><span>Idéal pour</span> Applications Flutter ou React Native, avec le back-end dont elles ont besoin</p>
+            <p class="fixed">Chiffré après un appel de cadrage</p>
+            <span class="go" aria-hidden="true">Découvrir →</span>
+          </article>
+          <article class="offer" data-reveal="4">
+            <p class="label"><b>C.04</b> Des systèmes qui se parlent</p>
+            <h4><a href="/fr/capabilities/#integration">Intégration et automatisation</a></h4>
+            <p class="for"><span>Idéal pour</span> CRM, support, facturation et ERP connectés, avec de l'IA là où elle aide</p>
+            <p class="fixed">Périmètre fixe : <a href="/ai-ops-sprint/">AI Ops Sprint</a>, 10 jours · <a href="/automation-build/">Automation Build</a>, 4 à 6 semaines</p>
             <span class="go" aria-hidden="true">Découvrir →</span>
           </article>
         </div>
@@ -233,6 +248,8 @@
     </div>
   </section>
 
+</main>
+
   <footer id="contact" class="chapter footer" data-ch="5" aria-labelledby="contact-title">
     <p class="sr-only" id="contact-visual">Visuel : le Burst assemblé, au repos.</p>
     <div class="wrap">
@@ -241,20 +258,19 @@
         <h2 data-reveal="2" id="contact-title" class="display xl">Que construit‑on<br />ensemble <i>?</i></h2>
         <div class="cta-row">
           <a class="btn btn-primary" href="/fr/contact/">Démarrer un projet <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-link" href="mailto:hello@innoviaburst.com">hello@innoviaburst.com</a>
+          <!--email_off--><a class="btn btn-link" href="mailto:contact@innoviaburst.com">contact@innoviaburst.com</a><!--/email_off-->
         </div>
       </div>
       <div class="foot copy flat">
         <span class="brand-word">innovia<b>BURST</b></span>
         <nav aria-label="Pied de page" class="foot-nav"><a href="/fr/work/">Réalisations</a><a href="/fr/capabilities/">Expertises</a><a href="/industries/">Secteurs</a><a href="/fr/lab/">Lab</a><a href="/resources/">Ressources</a><a href="/fr/about/">À propos</a><a href="/fr/contact/">Contact</a></nav>
-        <nav aria-label="Informations légales" class="legal"><a href="/privacy/">Confidentialité</a><a href="/terms/">Conditions</a><a href="/cookies/">Cookies</a><button type="button" class="cookie-open" data-cookie-settings>Paramètres cookies</button><a href="/trust/">Confiance</a><a href="/subprocessors/">Sous-traitants</a></nav>
+        <nav aria-label="Informations légales" class="legal"><a href="/privacy/">Confidentialité</a><a href="/terms/">Conditions</a><a href="/cookies/">Cookies</a><button type="button" class="cookie-open" data-cookie-settings>Paramètres cookies</button><button type="button" class="cookie-open motion-toggle" aria-pressed="false">Mettre les animations en pause</button><a href="/trust/">Confiance</a><a href="/subprocessors/">Sous-traitants</a></nav>
         <nav aria-label="Réseaux sociaux" class="legal social"><a href="https://www.linkedin.com/company/innoviaburst/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/innoviaburst/" target="_blank" rel="noopener">Instagram ↗</a></nav>
-        <nav aria-label="Services" class="foot-services"><span class="foot-k">Services</span><a href="/ai-ops-sprint/">AI Ops Sprint</a><a href="/automation-build/">Automation Build</a><a href="/mvp-launch/">MVP Launch</a><a href="/automations/">Automatisations</a><a href="/training/">Formations</a></nav>
+        <nav aria-label="Services" class="foot-services"><span class="foot-k">Services</span><a href="/fr/capabilities/#consulting">Conseil</a><a href="/fr/capabilities/#web">Plateformes web</a><a href="/fr/capabilities/#mobile">Applications mobiles</a><a href="/fr/capabilities/#integration">Intégration</a><a href="/ai-ops-sprint/">AI Ops Sprint</a><a href="/automation-build/">Automation Build</a><a href="/mvp-launch/">MVP Launch</a><a href="/training/">Formations</a><a href="/automations/">Bibliothèque d'automatisations</a></nav>
         <p class="foot-legal"><span>Conçu à Tunis pour des équipes en Europe et en Afrique.</span><span>InnoviaBurst SUARL · Matricule fiscal 1985775/A/M/000 · Siège social Jendouba, studio à Tunis</span></p>
       </div>
     </div>
   </footer>
-</main>
 
 <nav class="rail" aria-label="Récit">
   <a href="#spark" data-ch="1"><b>01</b> Étincelle</a>

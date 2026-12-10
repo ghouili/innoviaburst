@@ -16,6 +16,10 @@ import { BurstWordmark } from "@/components/layout/BurstWordmark";
 interface NavChild {
   labelKey: string;
   href: string;
+  /** Mono code shown before the label in the dropdown (C.01 pathways, S.01 fixed-scope offers). */
+  code?: string;
+  /** First item of a group in the Services dropdown: a group label is shown above it. */
+  groupKey?: string;
 }
 
 interface NavItem {
@@ -32,12 +36,17 @@ interface NavItem {
  * Capabilities, Lab, About and Contact are V2 documents, so <SiteLink> loads
  * them as real pages; the Services children are pages of this React app.
  */
+// Services, as on the V2 header: the four pathways by need (sections of the Capabilities page), then the
+// fixed-scope offers. The Automations template library moved to the footer: it is a resource, not a service.
 const serviceLinks: NavChild[] = [
-  { labelKey: "nav.aiOpsSprint", href: "/ai-ops-sprint" },
-  { labelKey: "nav.automationBuild", href: "/automation-build" },
-  { labelKey: "nav.mvpLaunch", href: "/mvp-launch" },
-  { labelKey: "nav.automations", href: "/automations" },
-  { labelKey: "nav.training", href: "/training" },
+  { labelKey: "nav.pathConsulting", href: "/capabilities#consulting", code: "C.01", groupKey: "nav.byNeed" },
+  { labelKey: "nav.pathWeb", href: "/capabilities#web", code: "C.02" },
+  { labelKey: "nav.pathMobile", href: "/capabilities#mobile", code: "C.03" },
+  { labelKey: "nav.pathIntegration", href: "/capabilities#integration", code: "C.04" },
+  { labelKey: "nav.aiOpsSprint", href: "/ai-ops-sprint", code: "S.01", groupKey: "nav.fixedScope" },
+  { labelKey: "nav.automationBuild", href: "/automation-build", code: "S.02" },
+  { labelKey: "nav.mvpLaunch", href: "/mvp-launch", code: "S.03" },
+  { labelKey: "nav.training", href: "/training", code: "S.04" },
 ];
 
 const navItems: NavItem[] = [
@@ -54,11 +63,15 @@ const primaryLinks: NavChild[] = navItems
   .filter((item) => item.href)
   .map((item) => ({ labelKey: item.labelKey, href: item.href! }));
 
+/** Browser-bar colour per theme, the same values as the V2 pages (labs/v2/src/chrome.js). */
+const THEME_COLOR = { dark: "#101114", light: "#f3f1eb" } as const;
+type Theme = keyof typeof THEME_COLOR;
+
 /** Theme shared with the V2 pages: data-theme on <html>, persisted as ib-theme. */
-function toggleTheme() {
+function applyTheme(next: Theme) {
   const root = document.documentElement;
-  const next = root.dataset.theme === "dark" ? "light" : "dark";
   root.dataset.theme = next;
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", THEME_COLOR[next]);
   try { localStorage.setItem("ib-theme", next); } catch { /* storage blocked */ }
 }
 
@@ -75,6 +88,16 @@ export function Navbar(_props: NavbarProps = {}) {
   const { t } = useTranslation();
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  // read after mount: the inline head script set data-theme before React, and the server render cannot know it
+  const [theme, setTheme] = useState<Theme>("dark");
+  useEffect(() => {
+    setTheme(document.documentElement.dataset.theme === "light" ? "light" : "dark");
+  }, []);
+  const toggleTheme = () => {
+    const next: Theme = theme === "dark" ? "light" : "dark";
+    applyTheme(next);
+    setTheme(next);
+  };
   const location = useLocation();
   const mobileMenuRef = useRef<HTMLDivElement>(null);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
@@ -234,9 +257,17 @@ export function Navbar(_props: NavbarProps = {}) {
                       />
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" sideOffset={14} className="min-w-[14.5rem] border-input bg-background p-0 py-1.5 shadow-none">
-                      {item.children.map((child, i) => {
+                      {item.children.map((child) => {
                         const childActive = isActive(child.href);
-                        return (
+                        return [
+                          child.groupKey && (
+                            <p
+                              key={child.groupKey}
+                              className="mx-4 mb-1 mt-2.5 border-input font-mono text-[11px] font-medium uppercase tracking-[0.08em] text-muted-foreground [&:not(:first-child)]:border-t [&:not(:first-child)]:pt-3"
+                            >
+                              {t(child.groupKey)}
+                            </p>
+                          ),
                           <DropdownMenuItem key={child.href} asChild>
                             <Link
                               to={child.href}
@@ -246,12 +277,12 @@ export function Navbar(_props: NavbarProps = {}) {
                               }`}
                             >
                               <span className="font-mono text-[11px] font-medium tracking-[0.06em] text-muted-foreground" aria-hidden="true">
-                                S.{String(i + 1).padStart(2, "0")}
+                                {child.code}
                               </span>
                               {t(child.labelKey)}
                             </Link>
-                          </DropdownMenuItem>
-                        );
+                          </DropdownMenuItem>,
+                        ];
                       })}
                     </DropdownMenuContent>
                   </DropdownMenu>
@@ -278,7 +309,9 @@ export function Navbar(_props: NavbarProps = {}) {
           <button
             type="button"
             onClick={toggleTheme}
-            aria-label={t("nav.toggleTheme", "Switch light or dark theme")}
+            // same contract as the V2 toggle: pressed = light theme on, and the label says what a press does
+            aria-pressed={theme === "light"}
+            aria-label={theme === "dark" ? t("nav.toLight", "Switch to light theme") : t("nav.toDark", "Switch to dark theme")}
             className={squareButton}
           >
             <svg viewBox="0 0 24 24" aria-hidden="true" className="h-[18px] w-[18px]" fill="none" stroke="currentColor" strokeWidth={1.6} strokeLinecap="square">

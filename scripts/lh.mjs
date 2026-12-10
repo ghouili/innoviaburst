@@ -75,4 +75,5 @@ console.log("\n===== LIGHTHOUSE MOBILE (lab) =====");
 for (const r of rows) console.log(`${r.path.padEnd(22)} Perf ${r.perf}  LCP ${r.LCP_s}s  CLS ${r.CLS}  FCP ${r.FCP_s}s  TBT ${r.TBT_ms}ms  SI ${r.SI_s}s`);
 const gate = rows.every((r) => r.perf >= 85 && r.LCP_s < 2.5 && r.CLS < 0.1);
 console.log("GATE (Perf>=85, LCP<2.5s, CLS<0.1):", gate ? "PASS ✅" : "REVIEW ❌");
+// Report only, see qa-lh.mjs.
 process.exit(0);

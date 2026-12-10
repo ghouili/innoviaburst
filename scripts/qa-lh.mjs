@@ -24,4 +24,6 @@ for (const r of rows) console.log(`${r.path.padEnd(22)} Perf ${r.Perf}  SEO ${r.
 const pass = rows.every((r) => r.Perf >= 90 && r.SEO >= 90 && r.BP >= 90 && r.A11y >= 90);
 const seo100 = rows.every((r) => r.SEO === 100);
 console.log(`\nGATE (all >=90): ${pass ? "PASS ✅" : "REVIEW ❌"} | SEO=100 target: ${seo100 ? "MET ✅" : "not all 100"}`);
+// Report only: the home page renders WebGL, and its TBT varies 2x between runs under software rendering,
+// so a hard score gate would fail at random. LCP/CLS/byte budgets are gated in tests/e2e instead.
 process.exit(0);

@@ -1,0 +1,29 @@
+free memory before: 4260 MB
+
+Running 22 tests using 1 worker
+
+  ok  1 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 en/: all text visible without JavaScript (219ms)
+  ok  2 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 en/works/: all text visible without JavaScript (138ms)
+  ok  3 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 en/work/sabboura/: all text visible without JavaScript (128ms)
+  ok  4 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 en/capabilities/: all text visible without JavaScript (213ms)
+  ok  5 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 en/lab/: all text visible without JavaScript (138ms)
+  ok  6 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 en/about/: all text visible without JavaScript (188ms)
+  ok  7 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 en/contact/: all text visible without JavaScript (125ms)
+  ok  8 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 fr/: all text visible without JavaScript (280ms)
+  ok  9 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 fr/works/: all text visible without JavaScript (190ms)
+  ok 10 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 fr/work/sabboura/: all text visible without JavaScript (246ms)
+  ok 11 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 fr/capabilities/: all text visible without JavaScript (279ms)
+  ok 12 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 fr/lab/: all text visible without JavaScript (207ms)
+  ok 13 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 fr/about/: all text visible without JavaScript (247ms)
+  ok 14 tests\e2e\nojs.spec.ts:24:5 › NOJS-1 fr/contact/: all text visible without JavaScript (145ms)
+  ok 15 tests\e2e\nojs.spec.ts:36:3 › NOJS-1 /en/: content appears when the JavaScript bundle fails to load (306ms)
+  ok 16 tests\e2e\nojs.spec.ts:36:3 › NOJS-1 /en/contact/: content appears when the JavaScript bundle fails to load (203ms)
+  ok 17 tests\e2e\nojs.spec.ts:36:3 › NOJS-1 /fr/works/: content appears when the JavaScript bundle fails to load (734ms)
+  ok 18 tests\e2e\nojs.spec.ts:46:1 › NOJS-4 / WGL-4: the hero poster has a real image without JavaScript (795ms)
+  ok 19 tests\e2e\nojs.spec.ts:61:1 › NOJS-5: the six system parts are in the HTML (664ms)
+  ok 20 tests\e2e\nojs.spec.ts:70:1 › NOJS-3: phones without JavaScript still get a usable primary navigation (530ms)
+  ok 21 tests\e2e\nojs.spec.ts:84:1 › NOJS-2 / FORM-5: contact without JavaScript offers email and never puts personal data in the URL (191ms)
+  ok 22 tests\e2e\nojs.spec.ts:95:1 › NOJS-2: email addresses are excluded from Cloudflare's JavaScript-only obfuscation (77ms)
+
+  22 passed (11.5s)
+exit=0; free memory after: 4535 MB

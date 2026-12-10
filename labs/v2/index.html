@@ -9,15 +9,21 @@
 <meta name="description" content="InnoviaBurst designs and builds web platforms, mobile apps, automation and AI products. A founder-led studio in Tunis for teams in Europe and Africa." />
 <link rel="icon" href="/brand/burst-symbol.svg" type="image/svg+xml" />
 <script>
-  // theme before paint: saved choice, else the system preference, else dark
+  // Before paint: the theme (saved choice, else the system preference, else dark) and its browser-bar colour,
+  // and html.js, which turns on the reveal animations. If the page script never starts (blocked or failed to
+  // load) html.js is dropped again at DOMContentLoaded, so every section shows as plain HTML.
   (function () {
-    var t; try { t = localStorage.getItem('ib-theme'); } catch (e) {}
+    var d = document.documentElement, t; try { t = localStorage.getItem('ib-theme'); } catch (e) {}
     if (t !== 'light' && t !== 'dark') t = window.matchMedia && matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark';
-    document.documentElement.dataset.theme = t;
+    d.dataset.theme = t;
+    var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t === 'light' ? '#f3f1eb' : '#101114';
+    d.classList.add('js');
+    document.addEventListener('DOMContentLoaded', function () { if (!window.__ibBoot) d.classList.remove('js'); });
     var pl = document.createElement('link'); pl.rel = 'preload'; pl.as = 'image'; pl.fetchPriority = 'high'; pl.href = '/posters/hero-' + t + '.webp'; document.head.appendChild(pl);
     window.__posterSrc = pl.href;
     var v = (new URLSearchParams(location.search).get('variant') || '1'); if (!/^[123]$/.test(v)) v = '1';
-    var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = '/models/burst-' + v + '.web.glb'; document.head.appendChild(l);
+    // the model is only worth fetching early when the browser can draw it (three.js needs WebGL 2)
+    if (window.WebGL2RenderingContext) { var l = document.createElement('link'); l.rel = 'preload'; l.as = 'fetch'; l.crossOrigin = 'anonymous'; l.href = '/models/burst-' + v; document.head.appendChild(l); }
   })();
 </script>
 </head>
@@ -25,13 +31,15 @@
 <!--@header-->
 
 <!-- static poster: first paint, and the fallback when WebGL is unavailable -->
-<div class="poster" aria-hidden="true"><img id="poster-img" alt="" width="1600" height="1056" fetchpriority="high" /></div>
+<div class="poster" aria-hidden="true"><img id="poster-img" alt="" width="1600" height="1600" fetchpriority="high" /><noscript><img src="/posters/hero-dark.webp" alt="" width="1600" height="1600" /></noscript></div>
 <script>document.getElementById('poster-img').src = window.__posterSrc;</script>
 <canvas id="stage-canvas" aria-hidden="true"></canvas>
+<section class="stage-region" aria-label="Interactive sculpture">
 <div id="stage" tabindex="0" role="group" aria-roledescription="interactive 3D object"
      aria-label="The Burst, InnoviaBurst signature sculpture" aria-describedby="stage-help"></div>
 <p id="part-live" class="sr-only" aria-live="polite"></p>
 <p id="stage-help" class="sr-only">Drag, or use the left and right arrow keys, to turn the sculpture. Press Space to open or close it.</p>
+</section>
 <p class="stage-hint" id="stage-hint" aria-hidden="true"><span class="h-desk">Drag to turn · Space to open</span><span class="h-touch">Drag to turn</span></p>
 <svg id="blueprint" aria-hidden="true"></svg>
 <div id="annotations" aria-hidden="true"></div>
@@ -46,9 +54,9 @@
     <div class="wrap">
       <div class="copy fit">
         <p class="coords reveal">TN · 36.8065° N / 10.1815° E · REF IB / V2</p>
-        <p class="eyebrow reveal">AI / Product / Engineering</p>
+        <p class="eyebrow reveal">Web · Mobile · Integration · AI</p>
         <h1 id="hero-title" class="display xl"><span class="line"><span>Ideas into</span></span><span class="line"><span>impact<i>.</i></span></span></h1>
-        <p class="lede reveal">We design and build digital products that move businesses forward.</p>
+        <p class="lede reveal">We design and build web platforms, mobile apps, and the integrations and AI that connect them.</p>
         <div class="cta-row reveal">
           <a class="btn btn-primary" href="/contact/">Start a project <span aria-hidden="true">↗</span></a>
           <a class="btn btn-link" href="/work/">Explore our work <span aria-hidden="true">→</span></a>
@@ -90,7 +98,7 @@
         <p data-reveal="1" class="kicker"><b>02</b> System <span>/ Orchestration</span></p>
         <h2 data-reveal="2" id="system-title" class="display">Then we engineer the system<i>.</i></h2>
         <p data-reveal="3" class="lede">Every part is named before it is built, so you can see how strategy, data, automation and interface fit together.</p>
-        <ol data-reveal="4" class="parts-list" id="parts-list" aria-label="Parts of the system"></ol>
+        <ol data-reveal="4" class="parts-list" id="parts-list" aria-label="Parts of the system"><li><button type="button" data-part="fan" aria-pressed="false"><span class="n">A.01</span><span class="t">Discovery</span><span class="d"><span class="sr-only">: </span>Ideas unfolded</span></button></li><li><button type="button" data-part="SplitBand" aria-pressed="false"><span class="n">A.02</span><span class="t">Strategy</span><span class="d"><span class="sr-only">: </span>Scope and roadmap</span></button></li><li><button type="button" data-part="PerforatedBand" aria-pressed="false"><span class="n">A.03</span><span class="t">Data flow</span><span class="d"><span class="sr-only">: </span>Integrations and data</span></button></li><li><button type="button" data-part="SlottedRing" aria-pressed="false"><span class="n">A.04</span><span class="t">AI workflow</span><span class="d"><span class="sr-only">: </span>Automation and agents</span></button></li><li><button type="button" data-part="Core" aria-pressed="false"><span class="n">A.05</span><span class="t">Engineering core</span><span class="d"><span class="sr-only">: </span>Architecture and code</span></button></li><li><button type="button" data-part="Glass" aria-pressed="false"><span class="n">A.06</span><span class="t">Interface</span><span class="d"><span class="sr-only">: </span>Web, mobile, copilot</span></button></li></ol>
       </div>
     </div>
   </section>
@@ -108,7 +116,7 @@
           <li><button type="button" data-part="dataflow" aria-pressed="false"><span>P.02</span>Data flow</button></li>
           <li><button type="button" data-part="workflow" aria-pressed="false"><span>P.03</span>AI workflow</button></li>
         </ul>
-        <p class="prod-detail" id="prod-detail" aria-live="polite"></p>
+        <p class="prod-detail" id="prod-detail"></p>
         <button class="btn btn-ghost explode-btn" type="button" id="prod-explode" aria-pressed="false"><span class="ex-ico" aria-hidden="true">⇕</span> Explode the view</button>
       </div>
     </div>
@@ -116,29 +124,36 @@
     <div class="band band-offers">
       <div class="band-in">
         <div class="band-head">
-          <div><p class="kicker" data-reveal="1"><b>03.1</b> Offers</p><h3 class="display" data-reveal="2">Three ways to start<i>.</i></h3></div>
-          <p class="band-note" data-reveal="3">Fixed scope and a clear timeline. Every project is quoted after a short scoping call.</p>
+          <div><p class="kicker" data-reveal="1"><b>03.1</b> Services</p><h3 class="display" data-reveal="2">Where to start<i>.</i></h3></div>
+          <p class="band-note" data-reveal="3">Four ways in, one team behind all of them. Every project is quoted after a short scoping call.</p>
         </div>
-        <div class="offer-grid">
+        <div class="offer-grid paths">
           <article class="offer" data-reveal="1">
-            <p class="label"><b>S.01</b> Quick win</p>
-            <p class="tl"><b>10</b> <span>business days</span></p>
-            <h4><a href="/ai-ops-sprint/">AI Ops Sprint</a></h4>
-            <p class="for"><span>Best for</span> Ops teams drowning in manual tasks</p>
+            <p class="label"><b>C.01</b> Before you build</p>
+            <h4><a href="/capabilities/#consulting">Consulting &amp; scoping</a></h4>
+            <p class="for"><span>Best for</span> An idea or a process that needs a clear plan and a budget first</p>
+            <p class="fixed">Starts with a short scoping call</p>
             <span class="go" aria-hidden="true">Explore →</span>
           </article>
           <article class="offer" data-reveal="2">
-            <p class="label"><b>S.02</b> Complex workflows</p>
-            <p class="tl"><b>4–6</b> <span>weeks</span></p>
-            <h4><a href="/automation-build/">Automation Build</a></h4>
-            <p class="for"><span>Best for</span> Cross-tool automation with approvals and reporting</p>
+            <p class="label"><b>C.02</b> Sites and platforms</p>
+            <h4><a href="/capabilities/#web">Web platforms</a></h4>
+            <p class="for"><span>Best for</span> Websites, portals and SaaS products your customers use every day</p>
+            <p class="fixed">Fixed scope: <a href="/mvp-launch/">MVP Launch</a>, 6–10 weeks</p>
             <span class="go" aria-hidden="true">Explore →</span>
           </article>
           <article class="offer" data-reveal="3">
-            <p class="label"><b>S.03</b> New products</p>
-            <p class="tl"><b>6–10</b> <span>weeks</span></p>
-            <h4><a href="/mvp-launch/">MVP Launch</a></h4>
-            <p class="for"><span>Best for</span> Startups and SMEs launching a new product</p>
+            <p class="label"><b>C.03</b> App stores</p>
+            <h4><a href="/capabilities/#mobile">Mobile apps</a></h4>
+            <p class="for"><span>Best for</span> Apps in Flutter or React Native, with the back end they need</p>
+            <p class="fixed">Quoted after a scoping call</p>
+            <span class="go" aria-hidden="true">Explore →</span>
+          </article>
+          <article class="offer" data-reveal="4">
+            <p class="label"><b>C.04</b> Systems that talk</p>
+            <h4><a href="/capabilities/#integration">Integration &amp; automation</a></h4>
+            <p class="for"><span>Best for</span> CRM, helpdesk, invoicing and ERP connected, with AI where it helps</p>
+            <p class="fixed">Fixed scope: <a href="/ai-ops-sprint/">AI Ops Sprint</a>, 10 days · <a href="/automation-build/">Automation Build</a>, 4–6 weeks</p>
             <span class="go" aria-hidden="true">Explore →</span>
           </article>
         </div>
@@ -232,6 +247,8 @@
     </div>
   </section>
 
+</main>
+
   <footer id="contact" class="chapter footer" data-ch="5" aria-labelledby="contact-title">
     <p class="sr-only" id="contact-visual">Visual: the assembled Burst at rest.</p>
     <div class="wrap">
@@ -240,20 +257,19 @@
         <h2 data-reveal="2" id="contact-title" class="display xl">What shall<br />we build<i>?</i></h2>
         <div class="cta-row">
           <a class="btn btn-primary" href="/contact/">Start a project <span aria-hidden="true">↗</span></a>
-          <a class="btn btn-link" href="mailto:hello@innoviaburst.com">hello@innoviaburst.com</a>
+          <!--email_off--><a class="btn btn-link" href="mailto:contact@innoviaburst.com">contact@innoviaburst.com</a><!--/email_off-->
         </div>
       </div>
       <div class="foot copy flat">
         <span class="brand-word">innovia<b>BURST</b></span>
         <nav aria-label="Footer" class="foot-nav"><a href="/work/">Work</a><a href="/capabilities/">Capabilities</a><a href="/industries/">Industries</a><a href="/lab/">Lab</a><a href="/resources/">Resources</a><a href="/about/">About</a><a href="/contact/">Contact</a></nav>
-        <nav aria-label="Legal" class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cookies/">Cookies</a><button type="button" class="cookie-open" data-cookie-settings>Cookie settings</button><a href="/trust/">Trust</a><a href="/subprocessors/">Sub-processors</a></nav>
+        <nav aria-label="Legal" class="legal"><a href="/privacy/">Privacy</a><a href="/terms/">Terms</a><a href="/cookies/">Cookies</a><button type="button" class="cookie-open" data-cookie-settings>Cookie settings</button><button type="button" class="cookie-open motion-toggle" aria-pressed="false">Pause motion</button><a href="/trust/">Trust</a><a href="/subprocessors/">Sub-processors</a></nav>
         <nav aria-label="Social" class="legal social"><a href="https://www.linkedin.com/company/innoviaburst/" target="_blank" rel="noopener">LinkedIn ↗</a><a href="https://www.instagram.com/innoviaburst/" target="_blank" rel="noopener">Instagram ↗</a></nav>
-        <nav aria-label="Services" class="foot-services"><span class="foot-k">Services</span><a href="/ai-ops-sprint/">AI Ops Sprint</a><a href="/automation-build/">Automation Build</a><a href="/mvp-launch/">MVP Launch</a><a href="/automations/">Automations</a><a href="/training/">Training</a></nav>
+        <nav aria-label="Services" class="foot-services"><span class="foot-k">Services</span><a href="/capabilities/#consulting">Consulting</a><a href="/capabilities/#web">Web platforms</a><a href="/capabilities/#mobile">Mobile apps</a><a href="/capabilities/#integration">Integration</a><a href="/ai-ops-sprint/">AI Ops Sprint</a><a href="/automation-build/">Automation Build</a><a href="/mvp-launch/">MVP Launch</a><a href="/training/">Training</a><a href="/automations/">Automation library</a></nav>
         <p class="foot-legal"><span>Built in Tunis for teams in Europe and Africa.</span><span>InnoviaBurst SUARL · Tax ID 1985775/A/M/000 · Registered office Jendouba, studio in Tunis</span></p>
       </div>
     </div>
   </footer>
-</main>
 
 <nav class="rail" aria-label="Story">
   <a href="#spark" data-ch="1"><b>01</b> Spark</a>
