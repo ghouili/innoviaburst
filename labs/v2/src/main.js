@@ -59,8 +59,9 @@ let bandRuns = [], maxScroll = 1, rulerLen = 0, labelMinX = 12; // bandRuns: doc
 const rulerEl = document.querySelector('.ruler'), rulerMark = document.getElementById('ruler-mark'), sheetTag = document.getElementById('sheet-tag');
 const bandAt = (docY) => { for (const r of bandRuns) if (docY >= r[0] && docY <= r[1]) return true; return false; };
 const breakpoint = () => (innerWidth >= 1280 ? 'd' : innerWidth >= 1024 ? 'l' : innerWidth >= 768 ? 't' : 'm');
+let measured = false;
 function measure() {
-  bp = breakpoint(); const vh = innerHeight;
+  const prevBp = bp; bp = breakpoint(); const vh = innerHeight;
   { const g = Math.min(64, Math.max(20, innerWidth * 0.042)); labelMinX = Math.max(g, (innerWidth - 1440) / 2 + g) + 24; } // callout labels stay clear of the left ruler: content edge + 24px
   anchors = sections.map((s, i) => (i === 0 ? 0 : Math.max(0, s.offsetTop - vh * 0.38)));
   snapPts = sections.map((x, i) => [i === 0 ? 0 : x.offsetTop, x.classList.contains('tall') || !!x.querySelector('.pin')]); // a chapter's rest position is its own top edge
@@ -91,6 +92,10 @@ function measure() {
     dyn.product = { x: -0.02, y: dyn[3].y, s: dyn[3].s * 0.85 };
     dyn[3] = { x: 0.62, y: dyn[3].y + 0.3, s: 0.001 }; // mobile product: the burst steps aside
   }
+  // WGL-7: crossing a breakpoint (rotating a tablet, resizing a window) changes every section's height; land back on
+  // the start of the chapter that was on screen instead of wherever the old scroll offset now falls
+  if (measured && prevBp !== bp && override == null && !nav.busy) { const c = Math.round(chapter); if (c > 0 && sections[c]) requestAnimationFrame(() => navTo(sections[c], { instant: true, focus: false })); }
+  measured = true;
 }
 // The mapping is linear: the stage damps it, a second ease here only hid the start of every move.
 // seg keeps the raw position inside the current chapter (index, 0..1 through it, hold share, 0..1 through its move)
@@ -119,7 +124,7 @@ if (webgl) import('./burst-stage.js').then(({ BurstStage }) => {
     // a hung model request should not leave the poster up forever: give it 25 s, then try once more
     const timeout = new Promise((_, rej) => setTimeout(() => rej(new Error('stage load timed out')), 25000));
     Promise.race([stage.load(), timeout]).then(() => { measure(); frame(true); requestAnimationFrame(() => root.classList.add('stage-ready')); setTimeout(() => root.classList.add('stage-live'), 900); startIntro(); })
-      .catch((e) => { console.error(e); if (attempt === 0 && !stage.ready) { stage = new BurstStage(cvEl, { variant, reduced, quality: params.get('q') }); stage.setTheme(root.dataset.theme); stageFit = null; attachFit(); setTimeout(() => boot(1), 1200); } else if (!stage.ready) root.classList.add('no-webgl', 'stage-failed'); });
+      .catch((e) => { console.error(e); if (attempt === 0 && !stage.ready) { try { stage.renderer.dispose(); stage.renderer.forceContextLoss(); } catch (err) {} stage = new BurstStage(cvEl, { variant, reduced, quality: params.get('q') }); stage.setTheme(root.dataset.theme); stageFit = null; attachFit(); setTimeout(() => boot(1), 1200); } else if (!stage.ready) root.classList.add('no-webgl', 'stage-failed'); });
   };
   boot(0);
   attachFit();
@@ -485,7 +490,8 @@ if (!reduced && 'IntersectionObserver' in window) {
 requestAnimationFrame(loop); landOnHash(); document.fonts?.ready.then(() => { measure(); if (!landed) landOnHash(); });
 addEventListener('load', () => { if (!landed) { landOnHash(); setTimeout(() => { if (!landed) landOnHash(); }, 300); } }); // after the browser's own jump to the anchor
 // a deploy can remove the chunk an open tab is about to load: reload once to pick up the new build
-addEventListener('vite:preloadError', () => { try { if (sessionStorage.getItem('ib-reloaded')) return; sessionStorage.setItem('ib-reloaded', '1'); } catch (e) { return; } location.reload(); });
+// (at most once every 5 minutes, so a later deploy can reload again, and a chunk that stays missing cannot loop)
+addEventListener('vite:preloadError', () => { try { if (Date.now() - (+sessionStorage.getItem('ib-reloaded') || 0) < 300000) return; sessionStorage.setItem('ib-reloaded', String(Date.now())); } catch (e) { return; } location.reload(); });
 
 // ------------------------------------------------------------------ hooks for automated capture
 const lab = {

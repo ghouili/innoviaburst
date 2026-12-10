@@ -328,3 +328,10 @@ html:not(.js) :is(.menu, .theme-toggle, .nav-dd, .cookie-open, .stage-hint, .js-
 /* first-visit hint: keyboard wording only where there is a keyboard */
 .stage-hint .h-touch { display: none; }
 @media (hover: none), (pointer: coarse), (max-width: 767px) { .stage-hint .h-desk { display: none; } .stage-hint .h-touch { display: inline; } }
+
+/* home: focusing something near the bottom scrolls it clear of the fixed story rail (WCAG 2.4.12) */
+html:has(body[data-page="home"]) { scroll-padding-bottom: 72px; }
+/* touch screens: footer links and buttons are 44px targets */
+@media (pointer: coarse) {
+  :is(.foot, .foot-row) :is(nav a, .legal a, .legal button) { display: inline-flex; align-items: center; min-height: 44px; }
+}

@@ -99,3 +99,27 @@ test("LAY-7 home: hero facts fit their cells in French at 320px", async ({ brows
   const spill = await page.evaluate(() => Array.from(document.querySelectorAll(".facts dt, .facts dd")).filter((e) => e.scrollWidth > (e as HTMLElement).clientWidth + 1 || e.getBoundingClientRect().right > innerWidth).map((e) => e.textContent));
   expect(spill).toEqual([]);
 });
+
+test("WGL-7 crossing a breakpoint mid-page keeps the visitor on the same chapter", async ({ browser }) => {
+  const ctx = await context(browser, { viewport: { width: 1440, height: 900 } });
+  const page = await ctx.newPage();
+  await page.goto("/en/");
+  await stageReady(page);
+  await chapter(page, 2);
+  await page.evaluate(() => (window as any).__lab.release());
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect.poll(() => page.evaluate(() => Math.round(document.getElementById("system")!.getBoundingClientRect().top)), { timeout: 8000 }).toBeGreaterThanOrEqual(-2);
+  expect(await page.evaluate(() => Math.abs(document.getElementById("system")!.getBoundingClientRect().top))).toBeLessThanOrEqual(2);
+  await expect.poll(() => page.evaluate(() => Math.round((window as any).__lab.layout().chapter)), { timeout: 8000 }).toBe(2);
+});
+
+test("LAY-8 footer links and buttons are 44px tap targets on touch screens", async ({ browser }) => {
+  const ctx = await context(browser, { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  const page = await ctx.newPage();
+  for (const p of ["/en/", "/fr/about/"]) {
+    await page.goto(p);
+    const small = await page.evaluate(() => Array.from(document.querySelectorAll(":is(.foot, .foot-row) :is(nav a, .legal a, .legal button)"))
+      .filter((e) => (e as HTMLElement).offsetParent && e.getBoundingClientRect().height < 44).map((e) => `${(e.textContent || "").trim()} ${Math.round(e.getBoundingClientRect().height)}`));
+    expect(small, p).toEqual([]);
+  }
+});

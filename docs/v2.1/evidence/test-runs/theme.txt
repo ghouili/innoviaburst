@@ -1,12 +1,12 @@
-free memory before: 4156 MB
+free memory before: 4367 MB
 
 Running 5 tests using 1 worker
 
-  ok 1 tests\e2e\theme.spec.ts:8:3 › THM-1/2 React pages declare color-scheme and theme-color, and the toggle reports its state (dark) (355ms)
-  ok 2 tests\e2e\theme.spec.ts:22:3 › THM-4 V2 pages use the saved theme for theme-color before any bundle runs (dark) (173ms)
-  ok 3 tests\e2e\theme.spec.ts:8:3 › THM-1/2 React pages declare color-scheme and theme-color, and the toggle reports its state (light) (407ms)
-  ok 4 tests\e2e\theme.spec.ts:22:3 › THM-4 V2 pages use the saved theme for theme-color before any bundle runs (light) (250ms)
-  ok 5 tests\e2e\theme.spec.ts:31:1 › THM-5 V2 and React pages resolve the same theme from the OS preference (1.8s)
+  ok 1 tests\e2e\theme.spec.ts:8:3 › THM-1/2 React pages declare color-scheme and theme-color, and the toggle reports its state (dark) (702ms)
+  ok 2 tests\e2e\theme.spec.ts:22:3 › THM-4 V2 pages use the saved theme for theme-color before any bundle runs (dark) (181ms)
+  ok 3 tests\e2e\theme.spec.ts:8:3 › THM-1/2 React pages declare color-scheme and theme-color, and the toggle reports its state (light) (362ms)
+  ok 4 tests\e2e\theme.spec.ts:22:3 › THM-4 V2 pages use the saved theme for theme-color before any bundle runs (light) (211ms)
+  ok 5 tests\e2e\theme.spec.ts:31:1 › THM-5 V2 and React pages resolve the same theme from the OS preference (2.2s)
 
-  5 passed (4.1s)
-exit=0; free memory after: 4165 MB
+  5 passed (4.9s)
+exit=0; free memory after: 4324 MB

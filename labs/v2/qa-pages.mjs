@@ -1,6 +1,8 @@
 // Inner pages QA: full-page screenshots per width and theme, console errors, horizontal overflow.
 import { chromium } from 'playwright';
-const URL = process.env.URL || 'http://localhost:4175';
+const URL = (process.env.URL || 'http://localhost:4175').replace(/\/$/, '');
+// against the production build (URL ending in /en or /fr) the Work index lives at /works/
+const onProd = /\/(en|fr)\/?$/.test(URL), route = (pg) => (onProd && pg === 'work' ? 'works' : pg);
 const OUT = process.env.OUT || 'qa-pages';
 const pages = (process.env.PAGES || 'work,work/sabboura,capabilities,lab,about,contact').split(',');
 const widths = (process.env.WIDTHS || '1440,390').split(',').map(Number);
@@ -15,7 +17,7 @@ for (const w of widths) for (const theme of themes) {
     const p = await ctx.newPage(); const errs = [];
     p.on('console', (m) => { if (m.type() === 'error') errs.push(m.text()); });
     p.on('pageerror', (e) => errs.push('pageerror ' + e.message));
-    await p.goto(`${URL}/${pg}/`, { waitUntil: 'networkidle' });
+    await p.goto(`${URL}/${route(pg)}/`, { waitUntil: 'networkidle' });
     await p.evaluate(() => document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('in')));
     await p.waitForTimeout(900);
     const of = await p.evaluate(() => document.documentElement.scrollWidth - innerWidth);

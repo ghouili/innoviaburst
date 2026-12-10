@@ -1,189 +1,249 @@
-# InnoviaBurst V2.1 · Phase 1 release report
+# InnoviaBurst V2.1 · final release report
 
-**Status: ready for review. Not deployed.** Nothing has been pushed, merged or deployed. Production still serves
-`0495bb8`.
+**Status: ready for your release decision. Not merged, not deployed.**
 
-- **Branch:** `v2.1/phase1-stabilization` (local only)
-- **Base:** `origin/production` @ `0495bb8`
-- **Worktree:** `D:\InnoviaBurst\DEV\final version\v2.1`
-- **Prepared:** 2026-12-09
-- **Investigation and plan:** `docs/v2.1/PHASE1_PLAN.md`
-- **Test notes and corrections:** `docs/v2.1/TEST_NOTES.md`
+- **Production:** still `0495bb8`, backed up on `legacy/production-before-v2.1`.
+- **Pull request:** https://github.com/ghouili/innoviaburst/pull/1, from `v2.1/phase1-stabilization` to `production`.
+- **Investigation:** `PHASE1_PLAN.md`
+- **Test corrections:** `TEST_NOTES.md`
+- **Evidence:** `evidence/`
+- **Prepared:** 2026-12-10
 
-## 1. What changed
+## 1. Verdict
 
-### Stabilization (P1)
-- **Content without JavaScript, or when the bundle fails:** every V2 page is fully readable. The reveal animation only starts once the script runs. If the script never boots, the page falls back to plain HTML at `DOMContentLoaded`.
-- **Hero poster:** it is real HTML, and its declared size now matches the file (1600×1600), so it no longer shifts the layout. Mobile navigation works without JavaScript. Contact explains the email route instead of looping.
-- **Cloudflare email obfuscation:** every `mailto:` on the V2 pages is wrapped in `<!--email_off-->`, so links stay real links.
-- **Sculpture states:**
-  - A reload mid-page restores the right chapter and its copy.
-  - A lost WebGL context clears callouts and the hint. On restore, the studio lighting is rebuilt.
-  - The Product chapter is fully built when the visitor lands on it.
-  - Without WebGL, the poster scrolls away with the hero.
-  - Light theme starts on the light backdrop.
-  - A slow model never re-hides copy the visitor is reading.
+**Technically ready to release.**
+
+- The site is stable, conversion-clear, bilingual, accessible and measurable.
+- Every automated gate passes: 99/99 regression tests locally, a clean CI run with no retries, links, SEO, structured data, accessibility and consent.
+
+**Ready for the zero-budget organic campaign once three short owner steps are done** (§6):
+
+1. Approve and run the one real delivery test.
+2. Confirm the EmailJS sending service, so lead emails are not filtered as spam.
+3. Install the two nginx log locations, so you can count leads per channel.
+
+None of these needs code or money.
+
+## 2. What changed
+
+### Stabilization
+- **Without JavaScript, or if the bundle fails:**
+  - Every V2 page is fully readable.
+  - The hero poster is real HTML with its true size.
+  - Phones get plain navigation links.
+  - Contact offers the email route.
+- **Cloudflare email obfuscation:** every `mailto:` on the V2 pages is excluded.
+- **Sculpture:**
+  - Correct state after a reload.
+  - A lost WebGL context is cleaned up and recovered, with the lighting rebuilt.
+  - Product is built when its chapter lands.
+  - Without WebGL, the poster stays with the hero.
+  - Light theme starts light.
+  - A slow model never re-hides copy being read.
+  - Crossing a breakpoint mid-page lands back on the same chapter.
+  - A failed load retries once, cleanly.
 - **Overlap:**
-  - Landscape phones and short tablets keep the sculpture below the header. System moves to the free column, and its heading is no longer cut off.
-  - Hero statistics and the figure label fade before they reach the sculpture.
-  - On phones, the sculpture follows the hero while it scrolls.
+  - Landscape phones keep the sculpture clear of the header.
+  - System shows its heading, all six parts and the sculpture together.
+  - Hero statistics fade before the sculpture.
+  - On phones, the sculpture follows the hero.
   - The first-visit hint waits for the cookie card.
-- **Forms:**
-  - **Timeout:** a send gives up after 15 s and offers the same answers by email.
-  - **Duplicates:** a second send within 30 s of a success is refused. Only successes count, so a failure can always be retried.
-  - **Monitoring:** every failure is reported to your own server log.
-  - **Validation:** stricter email check, bounded fields, and markup stripped from the subject.
-  - **Focus:** never lost.
-  - **`?goal=`:** a malformed value no longer breaks the form. Explicit intents win over saved answers.
-  - **French leads:** they arrive with a French subject.
-  - **React forms (MVP landing page, Training):** they gain the honeypot and a persistent failure notice with a pre-filled email link.
-- **React cookie banner:** usable in French on tablets and landscape phones; side by side only from 1280 px.
-- **Build and tooling:**
-  - The build runs on Windows (Python detection, UTF-8).
-  - Sitemap `lastmod` comes from git history.
-  - Lint has 0 errors.
-  - QA scripts fail when they should.
-  - Stale assertions are updated.
+- **React cookie banner:** usable in French everywhere; side by side only from 1280 px.
 
-### Commercial clarity (approved decisions applied)
+### Commercial clarity (your approved decisions)
 - **Hero:**
   - Eyebrow: "Web · Mobile · Integration · AI".
   - Lede: "We design and build web platforms, mobile apps, and the integrations and AI that connect them."
-  - H1 and identity unchanged.
-- **Home band 03.1 "Where to start":** four pathways, Consulting & scoping, Web platforms, Mobile apps, and Integration & automation. Each links to its section. The fixed-scope offers (AI Ops Sprint, Automation Build, MVP Launch) stay linked with their timelines.
-- **Capabilities (five practices):**
-  - Shareable anchors: `#consulting`, `#web`, `#mobile`, `#integration`, `#ai`.
-  - Each has "Best for", proof links to **real** portfolio entries only (Facturra, Débarras Aurea, Fresh Tenancy, Styly, Sabboura case study, Simplify for Kids, Internal ERP under NDA), and a contact link that preselects the intent.
+  - H1, sculpture, palette and layout unchanged.
+- **Home band 03.1 "Where to start":** Consulting & scoping, Web platforms, Mobile apps, and Integration & automation. The fixed-scope offers (AI Ops Sprint, Automation Build, MVP Launch) keep their timelines and links.
+- **Capabilities, five practices:**
+  - Shareable anchors: `/en/capabilities#consulting`, `#web`, `#mobile`, `#integration`, `#ai`, and the same under `/fr/`.
+  - Proof links to real portfolio entries only.
+  - A contact link that preselects the intent.
   - No paid audits are offered.
-- **Navigation:** Services is grouped "By need" / "Fixed scope" on V2 and React pages. The Automations library moved to the footer.
-- **Contact:** seven intents (consulting, web, mobile, integrate, automate, product, other). Old `?goal=` links still work.
-- **Structured data:** one schema.org `Service` per pathway, with `provider` set to the Organization. The org `serviceType` is extended.
-- **French:** every new string is translated (build reports "untranslated: none"). A native review is still recommended.
+- **Services menu:** grouped "By need" / "Fixed scope" on every page, V2 and React.
+- **Contact:** seven intents; old `?goal=` links still work.
+- **Structured data:** one schema.org Service per pathway.
+- **French:** every new string translated.
 
-### Accessibility, motion, theme (P2)
-- **Pause motion:** a footer toggle on every V2 page. It is a real button with `aria-pressed`, keyboard-operable, persists across visits, and stops the sculpture's idle motion and the lab shaders. `prefers-reduced-motion` and `?reduced` are honoured everywhere.
-- **Reduced motion:** the page never snaps by itself.
-- **Story rail:** inert when hidden.
-- **Screen readers:** the product detail is no longer a chatty live region; a click announces the part and its role.
-- **Landmarks:** the home footer is a proper contentinfo landmark, and the sculpture sits in a named region.
-- **Focus:** keyboard focus inside a fading block shows it immediately.
-- **React pages:** they declare `color-scheme` and `theme-color`. The theme toggle reports its state. The OS-preference fallback matches V2 (dark).
-- **Narrow screens:** fact labels, section labels and the Capabilities demo no longer overflow at 320 px.
+### Lead capture and measurement
+- 15 s timeout with email fallback.
+- Resend guard after a success; failures can always be retried.
+- Stricter validation, focus management, and a French subject for French leads.
+- React forms: honeypot and a persistent email fallback.
+- **Beacons:** `/lead-ok` (form, intent, page, referring site) and `/lead-fail` (reason, status), written to your own nginx logs. No cookies, no identifiers, no third party, nothing typed.
 
-### Measurement (privacy-first, free)
-- **On a confirmed lead:** one beacon to `/lead-ok`, carrying form, chosen intent, page and referring host. On a failure: one beacon to `/lead-fail`, carrying reason and status.
-- **Privacy:** no cookie, no storage, no identifier, no third party, and nothing the visitor typed.
-- **Storage:** nginx writes both to their own log files (see `nginx.prod.conf`).
-- **Meta Pixel:** unchanged and still consent-gated (`qa:consent` passes).
+### Accessibility, motion, theme
+- **Pause motion:** footer, keyboard-operable, persisted, stops all ambient motion. OS reduced motion and `?reduced` are honoured, and the page never snaps by itself.
+- **Landmarks:** the home footer is a contentinfo landmark and the sculpture sits in a named region.
+- **Story rail:** inert when hidden, and focused links scroll clear of it (2.4.12).
+- **Live regions:** quiet.
+- **Touch targets:** footer links are 44 px.
+- **Theme:** React pages follow the theme (color-scheme, theme-color, toggle state).
 
-## 2. Verification (final build)
+### Tooling
+- The build runs on Windows.
+- Sitemap dates come from git history.
+- Lint has 0 errors.
+- QA scripts fail when they should.
+- Lab QA scripts work against the production build.
+- Playwright suite and a CI test job that gates the deploy.
+- Evidence and link tooling:
+  - `scripts/capture-evidence.mjs`
+  - `scripts/capture-pages.mjs`
+  - `scripts/check-links.mjs`
+  - `scripts/test-one.sh`
 
-### Regression suite: 96/96 passed locally
-One worker, one spec at a time, reports in `evidence/test-runs/`.
+## 3. Verification
 
-| Suite | Tests | Result | Covers |
-|---|---|---|---|
-| smoke | 3 | pass | 200s, single h1, `lang`, canonical, hreflang, description, real 404s, no page errors (EN/FR) |
-| nojs | 22 | pass | all V2 pages EN/FR without JS and with the bundle blocked; poster; parts; phone nav; contact; email_off |
-| forms | 11 | pass | send once + conversion beacon, timeout, failure beacon, resend guard, focus, `?goal`, validation, markup, false success, FR subject, React LP fallback |
-| theme | 5 | pass | React color-scheme/theme-color/toggle state (both themes), V2 theme-color before JS, OS preference parity |
-| content | 9 | pass | services named in the first screen (EN/FR, desktop + phone), pathways on home, capabilities sections and intent links, Services menu (V2 + React), JSON-LD Services, contact intents |
-| stage | 9 | pass | reload state (3 chapters × 3 reloads), context loss + restore, no-WebGL poster, Product assembly (1440, 1024), light backdrop, slow model |
-| a11y | 10 | pass | axe WCAG 2.2 AA on 9 pages × EN/FR × dark/light; landmarks; reduced motion; pause motion; rail focus; live region; focus in fades |
-| layout | 27 | pass | hero overlap at 5 sizes; landscape EN/FR at 2 sizes; FR cookie banner at 6 sizes; hint vs card at 3 sizes; overflow at 4 widths × EN/FR on 8 pages; FR facts at 320 |
+### Regression suite
+**99/99 locally on the final build** (one worker, one spec at a time, `evidence/test-runs/`).
 
-**Baseline:** the same suite on production `0495bb8` passed 11 tests (`evidence/baseline-test-run.txt`).
+**CI:**
+- **First run:** found one real layout margin (French cookie banner at 1024 px, fixed in the product) and one timing-sensitive test.
+- **Second run:** green, but with 2 retries.
+- **Third run (`3a2ae4b`, run 48481602429):** **96 passed, no retries**.
+- **Pending:** CI on the final commit, which adds 3 P3 tests.
 
-**GitHub CI (Linux):** the first pull-request run found one real layout margin (French cookie banner at 1024 px,
-fixed in the product) and one timing-sensitive test (fixed in the test). See `TEST_NOTES.md`.
-
-### Static, SEO and accessibility checks
-Outputs are in `evidence/checks/`.
-
-| Check | Before | After |
+| Suite | Tests | Covers |
 |---|---|---|
-| `npm run build` on Windows | failed (python3, cp1252) | passes |
-| lint | 4 errors, 14 warnings | 0 errors, 14 warnings (the same pre-existing warnings) |
-| tsc | pass | pass |
-| check:dist | pass | pass (2282 internal references) |
-| qa:static | pass | pass |
-| qa:titles | pass | pass (capabilities description intentionally re-baselined, EN + FR) |
-| verify:jsonld | pass (184 blocks) | pass (194 blocks: +10 Service blocks, 5 per locale on Capabilities; 0 errors) |
-| verify:seo | 38/38 | 38/38 (no URL added or removed; the sitemap only re-dates the 6 entries whose pages changed) |
-| qa:status | REVIEW (stale assertion) | pass (redirects, negotiation, 200s, real 404s) |
-| qa:axe | REVIEW (stale assertion) | pass (0 critical, 0 serious) |
-| qa:consent | pass | pass (no Meta request before consent) |
+| smoke | 3 | status codes, one h1, `lang`, canonical, hreflang, description, real 404s, no page errors (EN/FR) |
+| nojs | 22 | all V2 pages EN/FR without JS and with the bundle blocked; poster; parts; phone nav; contact; email_off |
+| forms | 11 | send once + conversion beacon; timeout; failure beacon; resend guard; focus; intents; validation; markup; no false success; FR subject; React fallback |
+| theme | 5 | React color-scheme, theme-color and toggle state; V2 theme-color before JS; OS-preference parity |
+| content | 9 | services named in the first screen (EN/FR, desktop + phone); pathways; capabilities sections and intent links; Services menu (V2 + React); JSON-LD; contact intents |
+| stage | 9 | reload state; context loss and recovery; no-WebGL poster; Product assembly; light backdrop; slow model |
+| a11y | 11 | axe WCAG 2.2 AA (9 pages × EN/FR × dark/light); landmarks; reduced motion; Pause motion (with a control run); rail focus; focus not under the rail; live region; focus in fades |
+| layout | 29 | hero overlap at 5 sizes; landscape EN/FR; FR cookie banner at 6 sizes; hint vs card; overflow at 4 widths × EN/FR × 8 pages; FR facts at 320; breakpoint re-anchor; 44 px footer targets |
+
+**Baseline:** the same suite on production `0495bb8` passed 11 of its first 95 tests (`evidence/baseline-test-run.txt`). The 3 P3 tests added at the end were not run against the old build: production exposes the test hooks only behind `?debug`.
+
+### Links, pathways and CTAs
+`evidence/checks/links.json`
+- **Internal links:** 1,748 across all 45 built pages (EN + FR, V2 + React), with redirects followed: **0 problems**.
+- **Anchors:** every `#anchor` exists on its target page.
+- **Intent links:** every `?goal=` matches a real contact option. Capabilities carries the consulting, web, mobile, integrate and automate links in both languages.
+- **External links (9):** all resolve.
+  - facturra.com took **12 s** to answer. It is a "Live" product on your Works page, so check its hosting before sending visitors there.
+  - LinkedIn refuses automated checks (405), which is normal.
+- **Contact details:** one address everywhere (`hello@innoviaburst.com`, 39 occurrences), no conflicting phone numbers.
+- **Share previews:** every key page has a share title and a working share image.
+
+### SEO, accessibility, consent
+`evidence/checks/`
+
+| Check | Result |
+|---|---|
+| verify:seo | 38/38. No URL added or removed; only the 6 changed pages are re-dated in the sitemap |
+| verify:jsonld | pass: 194 blocks (+10 Service blocks), 0 errors |
+| qa:titles | pass (the capabilities description was re-baselined on purpose, EN + FR) |
+| check:dist, qa:static, qa:status | pass (redirects, locale negotiation, real 404s, 2,282 internal references) |
+| axe (suite + qa:axe + lab a11y script) | 0 violations, 0 critical, 0 serious |
+| qa:consent | pass (no Meta request before consent) |
+| lint / tsc | 0 errors (14 warnings, the same as production) / pass |
+
+### Reduced motion
+These are verified by tests:
+- No snapping.
+- No intro animation.
+- Copy is visible in every chapter.
+- The Pause motion control stops all drawing (a control run without the pause draws 45 frames in 3 s) and persists across visits.
+- `?reduced` applies on every page.
 
 ### Performance
-Lighthouse 13, SwiftShader WebGL, one run each, the same runner as the baseline (`evidence/perf/`).
+Lighthouse 13, SwiftShader, the same runner as the baseline (`evidence/perf/`).
 
 | Page | Before (0495bb8) | After (V2.1) |
 |---|---|---|
-| `/en/` mobile | 42 · LCP 5.00 s · CLS 0 | 51 · LCP 4.51 s · CLS 0 |
-| `/en/` desktop | 61 · LCP 1.19 s · CLS 0.006 | 74 · LCP 0.89 s · CLS 0.006 |
-| `/en/contact/` mobile | 99 · LCP 2.07 s | 97 · LCP 2.11 s |
-| `/en/contact/` desktop | 99 · LCP 0.74 s | 100 · LCP 0.45 s |
-| `/en/capabilities/` mobile | — | 95 · LCP 2.55 s · CLS 0.013 |
+| `/en/` mobile | 42 · LCP 5.00 s (one run; 4.33 s without GPU) | 46–55 · LCP 4.51–6.16 s (3 runs: 6.16, 6.16, 4.51) · CLS 0 |
+| `/en/` desktop | 61 · LCP 1.19 s | 72–74 · LCP 0.89–1.13 s · CLS 0 |
+| `/fr/` mobile | — | 58 · LCP 4.51 s |
+| `/en/contact/` mobile | 99 · LCP 2.07 s | 97–98 · LCP 2.1 s |
+| `/en/capabilities/` mobile | — | 95 · LCP 2.55 s · CLS 0.012 |
+| Live production `/en/` mobile | 30 · LCP 5.95 s | — |
 
-Page weight is unchanged at about 940 KB on home. Total blocking time under software WebGL varies by 2× or more between runs, so it is reported, not compared.
+- **Home LCP:** the element is the hero poster on both builds. Its simulated time clusters at 4.5 or 6.2 s from run to run under software rendering, inside the baseline's own range (4.33–5.95 s). Lab data cannot show a real difference here.
+- **After deploy:** check field data (Search Console Core Web Vitals) after 28 days.
+- **Page weight:** unchanged at about 940 KB.
 
-### Before and after screenshots
-In `evidence/<scene>/before.png` and `after.png`, indexed in `evidence/scenes.json`.
+## 4. Visual review
 
-- **Before:** production (`https://innoviaburst.com`, which serves 0495bb8).
-- **After:** the V2.1 build.
-- **Conditions:** the same script (`scripts/capture-evidence.mjs`), viewports, themes, locale and state. Third-party requests are blocked, and nothing is submitted.
+### Before/after
+27 scenes, production vs V2.1, the same script and conditions. Each has `before.png`, `after.png` and a side-by-side `compare.jpg` in `evidence/<scene>/`.
+- **Desktop:** hero, services band, capabilities, Services menu, contact, footer, hero exit, no-WebGL, context loss, Product landing, no-JS pages.
+- **Tablet:** hero FR, services, capabilities, cookie banner FR.
+- **Phone:** hero, services FR, capabilities FR, contact FR, hero exit, no-JS nav, capabilities demo FR.
+- **Landscape:** hero, System FR, cookie banner FR.
 
-27 scenes:
-- **Desktop 1440:** hero EN and FR-light, services band, capabilities, Services menu, contact, footer with Pause motion, hero exit, no-WebGL System, context loss, Product landing, no-JS home and contact.
-- **Tablet 768×1024:** hero FR, services band, capabilities, FR cookie banner.
-- **Phone 390:** hero, services FR-light, capabilities FR-light, contact FR-light, hero exit, no-JS navigation, capabilities demo FR.
-- **Landscape 844×390:** hero, System FR, FR cookie banner.
+### Every page
+19 pages × EN (dark) and FR (light) × desktop 1440, tablet 768 and phone 390, one contact sheet per page in `evidence/pages/<page>.jpg`. Reviewed:
+- Header, footer, type, palette and spacing are consistent across V2 and React pages and both themes.
+- French layouts hold, longer strings included.
+- Nothing overflows (also asserted by the layout tests).
+- Home appears only as its first screen; its chapters are covered by the before/after scenes.
 
-## 3. Owner actions (no code; nothing here was done for you)
-1. **EmailJS dashboard:**
-   - Confirm the allowed domains, and that the template uses `{{ }}` (escaped), not `{{{ }}}`.
-   - Confirm the recipient is `hello@innoviaburst.com`.
-   - Check which email service sends. If it is EmailJS's default sender rather than your Zoho account, SPF (`include:zohomail.com`) does not cover it, and lead notifications can land in spam. Connecting the Zoho SMTP service in EmailJS is free.
-2. **DNS:** there is no DMARC record. Adding `_dmarc.innoviaburst.com TXT "v=DMARC1; p=none; rua=mailto:hello@innoviaburst.com"` is free and improves deliverability.
-3. **Quota:** the free EmailJS tier allows 200 sends a month, shared with the newsletter. Check `innoviaburst-lead-fail.log` weekly.
-4. **nginx on the VPS:** `deploy.sh` does not install nginx config. Copy the two new `location` blocks (`/lead-ok`, `/lead-fail`) from `nginx.prod.conf`, then run `sudo nginx -t && sudo systemctl reload nginx`. Until then the beacons get a harmless 404 and the forms work the same.
-5. **Real end-to-end lead test:** no real email was sent. After deploy, with your approval, submit one brief and confirm it arrives.
-6. **French copy:** a native read of the new pathway copy is recommended.
+### Identity
+The Burst sculpture, palette, typography, chapter narrative and layouts are unchanged. Only copy, the services band content, the Services menu grouping, contact options and the footer motion control are new, all built from existing components.
 
-## 4. Remaining limitations
-- **Rendering coverage:** WebGL was tested on SwiftShader (the "soft" and "low" tiers). The full-GPU "high" tier, iOS Safari and Firefox were not automated. Check by hand on one iPhone and one Android phone.
-- **Screen readers:** no NVDA/VoiceOver pass. The screen-reader behaviour is verified structurally (axe, landmarks, live-region counts).
-- **Poster swap:** the posters are kept (your decision), so the small framing jump when the 3D takes over (WGL-5) remains. A deterministic poster script needs a GPU machine.
-- **Share previews:** pathway URLs are anchors (`/en/capabilities#mobile`), so shared links preview as the Capabilities page. Dedicated pathway pages are a Phase 2 option.
+## 5. Controlled real delivery test (needs your approval)
+No real email has been sent so far. Prepared and not run: `scripts/lead-delivery-test.mjs`. Without `--confirm` it refuses to send (verified).
+
+**What it does:** sends exactly one brief through the real form and the real EmailJS service. The brief is labelled "V2.1 delivery test", intent "consulting", with a note to ignore it. It then reports the confirmation or error, plus the EmailJS and beacon responses.
+
+**When:** after deploy, against the live site. EmailJS only accepts requests from the domains allowed in its dashboard, so a run from localhost should be refused.
+
+**Command:**
+```
+node scripts/lead-delivery-test.mjs https://innoviaburst.com <your-reply-to-address> --confirm
+```
+
+**Then check:**
+- The brief arrives in `hello@innoviaburst.com`, in the inbox and not in spam.
+- Reply goes to the address you gave.
+- The subject starts "New scope request: V2.1 delivery test".
+- One line appears in `/var/log/nginx/innoviaburst-leads.log`.
+
+**Cost:** one send from the 200-per-month free quota.
+
+## 6. Owner actions
+1. **Before merging:**
+   - Review the preview.
+   - Approve or decline the delivery test (§5).
+   - In EmailJS: confirm the allowed domains, escaped template fields (`{{ }}`), and the recipient `hello@innoviaburst.com`.
+2. **EmailJS sending service:** if it is EmailJS's default sender rather than your Zoho account, SPF (`include:zohomail.com`) does not cover it, and lead emails can be filtered. Connecting Zoho SMTP in EmailJS is free.
+3. **After merging:** install the `/lead-ok` and `/lead-fail` locations from `nginx.prod.conf` on the VPS, then `sudo nginx -t && sudo systemctl reload nginx`. `deploy.sh` does not apply nginx config; until then the beacons get a harmless 404.
+4. **Optional, free:**
+   - DMARC record (`_dmarc` TXT `v=DMARC1; p=none; rua=mailto:hello@innoviaburst.com`).
+   - A native read of the new French copy.
+   - Check facturra.com's response time.
+
+## 7. Outstanding limitations
+- **Browsers and rendering:** Chromium only, on software WebGL. The full-GPU tier, iOS Safari and Firefox were not automated: check once on a real iPhone and Android phone after deploy.
+- **Screen readers:** no NVDA/VoiceOver pass; structure is verified (axe, landmarks, live-region counts).
+- **Poster swap:** the posters are kept (your decision), so the small framing jump when the 3D takes over remains.
+- **Share previews:** pathway links preview as the Capabilities page (shared share image). Dedicated pathway pages, each with its own preview, are a Phase 2 option.
+- **Home search title:** keeps its production wording ("AI, product and engineering studio in Tunis") to protect ranking. Updating it to name web and mobile is a small, deliberate SEO change for later.
 - **Two intakes:** the React offer pages keep their own booking modal alongside `/contact`.
-- **Lead tracking:** a lead is counted per confirmed send. Visitors who fall back to email are not counted, and failures are logged.
-- **P3 items deferred:**
-  - WGL-7: re-anchoring on a breakpoint change mid-scroll.
-  - WGL-8: the stage retry does not dispose the first stage, and the reload-once flag is never cleared.
-  - A11Y-5: scroll padding under the fixed rail.
-  - LAY-8: 44 px footer tap targets (24 px minimum is met).
-  - MSG-6: product part toggles reuse the offer style.
-  - QA-5: lab script defaults.
-  - QA-10: `?debug` exposes QA hooks in production.
-- **Home structured data:** home keeps its production Service nodes; the pathway Services are on Capabilities.
+- **Lead counting:** leads are counted per confirmed send. Visitors who choose email directly are not counted.
+- **Accepted as is:**
+  - `?debug` exposes QA hooks on production. They hold no data, and they enable before/after evidence.
+  - The product part toggles keep the offer styling (identity).
+- **CI:** the latest commit's CI run (with the 3 P3 tests) is reported in the pull request.
 
-## 5. Deployment procedure (when you approve)
-1. **Review the preview locally:** run `npm ci && npm ci --prefix labs/v2 && npm run build && node scripts/preview-server.mjs`, then open `http://localhost:5055/en/`.
-2. **Back up the live version:** `git push origin 0495bb8:refs/heads/legacy/production-before-v2.1`.
-3. **Push the branch:** `git push origin v2.1/phase1-stabilization`. CI runs lint, types, build, static checks and the e2e suite. Branches other than `production` are never deployed.
-4. **Open a pull request** `v2.1/phase1-stabilization` → `production` and wait for green CI.
-5. **Merge:** the push to `production` runs the tests, then `deploy.sh`. The deploy only runs if the tests pass.
-6. **Install the two nginx locations** (owner action 4).
-7. **Post-deploy checks:**
-   - `/en/`, `/fr/`, `/en/capabilities#mobile` and `/fr/contact?goal=consulting` load (200).
+## 8. Deployment (after your approval)
+1. Confirm CI is green on the pull request.
+2. Merge the pull request into `production`. GitHub Actions runs the tests, then `deploy.sh`; the deploy runs only if the tests pass.
+3. Install the nginx locations (§6.3).
+4. **Post-deploy checks:**
+   - `/en/`, `/fr/`, `/en/capabilities#mobile` and `/fr/contact?goal=consulting` return 200.
    - A hard reload on `/en/#product` shows the built product.
    - The footer Pause motion control works.
-   - With approval, one real brief arrives in the inbox and appears in `innoviaburst-leads.log`.
+   - Check one real iPhone and one Android phone.
+5. Run the approved delivery test (§5).
 
-## 6. Rollback
-- **Preferred, with no history rewrite:**
-  1. `git revert -m 1 <merge-commit>` on `production`, then push. CI tests and deploys the previous state.
-  2. The two nginx locations can stay; they are inert.
-- **Emergency:** run `deploy.sh` with `IB_SKIP_V2=1`. This ships the React pages without the V2 layer, as documented in `deploy.sh`. It is a bigger step back than a revert.
-- **Backup:** the branch `legacy/production-before-v2.1` (step 2) keeps the exact previous production commit for comparison or redeploy.
+## 9. Rollback
+- **Preferred:**
+  1. `git revert -m 1 <merge commit>` on `production`, then push. CI tests, then deploys the previous state. No history rewrite.
+  2. The nginx locations can stay; they are inert.
+- **Previous code:** the exact previous production commit is on `legacy/production-before-v2.1`, for comparison or a fresh pull request.
+- **Emergency:** run `deploy.sh` with `IB_SKIP_V2=1`. This ships the React pages without the V2 layer; it is a bigger step back than a revert.

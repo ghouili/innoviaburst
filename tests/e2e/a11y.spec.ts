@@ -112,3 +112,21 @@ test("A11Y-2 focusing a list still fading in shows it immediately", async ({ bro
   await sleep(250);
   expect(await first.evaluate((el) => +getComputedStyle(el.closest("[data-reveal]")!).opacity)).toBe(1);
 });
+
+test("A11Y-5 a focused link near the bottom of home is never under the story rail", async ({ browser }) => {
+  const page = await (await context(browser)).newPage();
+  await page.goto("/en/");
+  await stageReady(page);
+  const links = page.locator(".band-work a");
+  for (let i = 0; i < Math.min(4, await links.count()); i++) {
+    await links.nth(i).focus();
+    await sleep(400);
+    const covered = await links.nth(i).evaluate((a) => {
+      const rail = document.querySelector(".rail");
+      if (!rail || document.documentElement.classList.contains("rail-hidden") || +getComputedStyle(rail).opacity < 0.05) return 0;
+      const r = a.getBoundingClientRect(), q = rail.getBoundingClientRect();
+      return Math.max(0, Math.min(r.bottom, q.bottom) - Math.max(r.top, q.top));
+    });
+    expect(covered, `link ${i}`).toBe(0);
+  }
+});
