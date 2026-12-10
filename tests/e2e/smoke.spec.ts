@@ -90,3 +90,20 @@ test("BRAND: the A1 logo everywhere, from the approved vectors, themed, no dupli
     }
   }
 });
+
+test("ROBOTS: search and answer engines allowed, training crawlers disallowed", async ({ request }) => {
+  const txt = await (await request.get("/robots.txt")).text();
+  // group -> rule, per RFC 9309 (consecutive User-agent lines share the rules that follow)
+  const rule: Record<string, string> = {};
+  let agents: string[] = [], inRules = false;
+  for (const raw of txt.split(/\r?\n/)) {
+    const line = raw.replace(/#.*/, "").trim(); if (!line) continue;
+    const [k, ...v] = line.split(":"); const val = v.join(":").trim(); const key = k.trim().toLowerCase();
+    if (key === "user-agent") { if (inRules) { agents = []; inRules = false; } agents.push(val.toLowerCase()); }
+    else if (key === "allow" || key === "disallow") { inRules = true; for (const a of agents) rule[a] ??= `${key} ${val}`; }
+  }
+  for (const a of ["googlebot", "bingbot", "applebot", "oai-searchbot", "chatgpt-user", "claude-searchbot", "claude-user", "perplexitybot", "perplexity-user", "*"]) expect(rule[a], a).toBe("allow /");
+  for (const a of ["gptbot", "claudebot", "google-extended", "applebot-extended", "ccbot", "bytespider", "meta-externalagent"]) expect(rule[a], a).toBe("disallow /");
+  expect(txt).not.toMatch(/Claude-Web/i);
+  expect(txt).toMatch(/^Sitemap: https:\/\/innoviaburst\.com\/sitemap\.xml$/m);
+});

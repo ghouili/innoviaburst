@@ -1,31 +1,59 @@
-User-agent: Googlebot
-Allow: /
+# robots.txt for https://innoviaburst.com
+# Policy (reviewed 2026-12-10, docs/v2.1.1/AI-CRAWLER-POLICY.md): search engines, AI search and answer engines,
+# and user-initiated AI fetchers are welcome. Use of this site's content for AI model training or dataset
+# creation is not permitted without written consent. See https://innoviaburst.com/llms.txt
+#
+# A crawler obeys only the most specific group that names it: a future private-path Disallow must be added to
+# EVERY Allow group below, not only to *.
 
-User-agent: Bingbot
-Allow: /
-
-User-agent: Twitterbot
-Allow: /
-
-User-agent: facebookexternalhit
-Allow: /
-
+# Default: other crawlers may crawl.
 User-agent: *
 Allow: /
 
-# AI crawlers
-User-agent: GPTBot
-Allow: /
+# AI-training preference token (AIPREF draft); not a crawl rule.
+User-agent: __usage_ai-training
+Disallow: /
 
+# Search engines, AI search / answer engines and user-initiated fetchers.
+User-agent: Googlebot
+User-agent: Bingbot
+User-agent: Applebot
+User-agent: DuckDuckBot
+User-agent: DuckAssistBot
 User-agent: OAI-SearchBot
-Allow: /
-
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
 User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Amzn-SearchBot
+User-agent: Amzn-User
+User-agent: meta-webindexer
+User-agent: meta-externalfetcher
+User-agent: MistralAI-Index
+User-agent: MistralAI-User
 Allow: /
 
-User-agent: Claude-Web
+# Link previews when pages are shared.
+User-agent: facebookexternalhit
+User-agent: Twitterbot
+User-agent: LinkedInBot
 Allow: /
 
-# AI usage note: content may be indexed for search/snippets; please do not use for model training without permission. See /llms.txt.
+# AI model training: not permitted. Google-Extended and Applebot-Extended are control tokens only: blocking them
+# does not affect Google Search, AI Overviews or Apple search.
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: FacebookBot
+User-agent: Amazonbot
+User-agent: Bytespider
+User-agent: MistralAI-Training
+User-agent: cohere-training-data-crawler
+User-agent: cohere-ai
+Disallow: /
 
 Sitemap: https://innoviaburst.com/sitemap.xml
