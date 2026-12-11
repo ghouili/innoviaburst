@@ -27,7 +27,7 @@
   "/en/work/sabboura": {
     "title": "Sabboura case study · InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/work/sabboura",
-    "description": "Sabboura: a voice-first AI tutor for bac maths and physics that explains, draws and animates as it teaches. Designed and engineered by InnoviaBurst."
+    "description": "Sabboura: an AI-powered educational platform. Designed and engineered by InnoviaBurst."
   },
   "/en/automations": {
     "title": "AI workflow automation examples for SMEs | InnoviaBurst",
@@ -92,7 +92,7 @@
   "/en/works": {
     "title": "Work · InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/works",
-    "description": "Ten projects by InnoviaBurst: six products we run ourselves, plus websites and internal systems delivered for clients. Status and stack for each."
+    "description": "Selected work by InnoviaBurst: products, client websites and client systems. Status and stack for each."
   },
   "/en/ai-ops-sprint": {
     "title": "AI Ops Sprint, live in 10 business days | InnoviaBurst",
@@ -137,7 +137,7 @@
   "/fr/work/sabboura": {
     "title": "Étude de cas Sabboura · InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/work/sabboura",
-    "description": "Sabboura : un tuteur IA vocal pour les maths et la physique du bac, qui explique, dessine et anime pendant qu&#x27;il enseigne. Conçu et développé par InnoviaBurst."
+    "description": "Sabboura : une plateforme éducative propulsée par l&#x27;IA. Conçue et développée par InnoviaBurst."
   },
   "/fr/automations": {
     "title": "Exemples d&#x27;automatisation de workflows pour PME | InnoviaBurst",
@@ -202,7 +202,7 @@
   "/fr/works": {
     "title": "Réalisations · InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/works",
-    "description": "Dix projets InnoviaBurst : six produits que nous exploitons nous-mêmes, plus des sites web et des systèmes internes livrés à des clients."
+    "description": "Une sélection de réalisations d&#x27;InnoviaBurst : produits, sites clients et systèmes clients. Statut et stack pour chacun."
   },
   "/fr/ai-ops-sprint": {
     "title": "AI Ops Sprint, en service en 10 jours ouvrés | InnoviaBurst",
