@@ -6,7 +6,7 @@
  *   node scripts/capture-evidence.mjs before https://innoviaburst.com     # production (the baseline)
  *   node scripts/capture-evidence.mjs after  http://localhost:5055        # the V2.1 build
  *
- * Output: docs/v2.1/evidence/<scene>/<before|after>.png and an index in docs/v2.1/evidence/scenes.json.
+ * Output: .internal/evidence/<scene>/<before|after>.png and an index in .internal/evidence/scenes.json.
  * WebGL runs on SwiftShader (software), so the sculpture is drawn at the "soft" quality tier.
  * ?debug enables the page's QA hooks (window.__lab) on production too; nothing is submitted anywhere:
  * every request to a third-party host is blocked.
@@ -21,7 +21,7 @@ if (!/^(before|after)$/.test(label || "") || !base) {
   process.exit(2);
 }
 const only = process.argv[4] ? new RegExp(process.argv[4]) : null;
-const OUT = path.resolve("docs/v2.1/evidence");
+const OUT = path.resolve(".internal/evidence");
 const host = new URL(base).host;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const CONSENT = JSON.stringify({ preferences: { necessary: true, analytics: false, marketing: false, functional: false }, timestamp: new Date().toISOString(), version: "1.0" });

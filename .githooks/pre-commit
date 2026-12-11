@@ -1,0 +1,4 @@
+#!/bin/sh
+# This repository is PUBLIC. Block internal documents before they are committed.
+# Enable once per clone:  git config core.hooksPath .githooks
+exec node scripts/check-confidential.mjs --staged

@@ -37,3 +37,11 @@ labs/v2/i18n/.fr.lock
 docs/v2.1/baseline/
 test-results/
 playwright-report/
+
+# PUBLIC repository: internal documents (pricing, strategy, audits, progress, runbooks, evidence) live in the
+# owner's private workspace, never here. Enforced by scripts/check-confidential.mjs (CI + .githooks/pre-commit).
+docs/
+reports/
+.internal/
+INTERNAL/
+*.internal.*

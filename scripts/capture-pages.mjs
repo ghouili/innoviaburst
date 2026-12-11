@@ -3,13 +3,13 @@
  * Visual consistency sheets: every sitemap page, EN (dark) and FR (light), at desktop 1440, tablet 768 and phone 390.
  * One page at a time, one browser, so it stays light on memory. Full-page shots go to a scratch folder; one
  * contact sheet per page (rows EN/FR, columns desktop/tablet/phone, full height scaled down) is written to
- * docs/v2.1/evidence/pages/<page>.jpg.
+ * .internal/evidence/pages/<page>.jpg.
  *
  *   node scripts/capture-pages.mjs <base-url> <scratch-dir> [page-filter]
  *
  * Reveal animations are completed and transitions switched off, so the sheets show the settled page. The home page
  * is a scroll story with a fixed 3D stage: its sheet shows the first screen; its chapters are covered by the
- * before/after scenes in docs/v2.1/evidence/<scene>/.
+ * before/after scenes in .internal/evidence/<scene>/.
  */
 import { chromium } from "@playwright/test";
 import sharp from "sharp";
@@ -21,7 +21,7 @@ if (!base || !scratch) { console.error("usage: node scripts/capture-pages.mjs <b
 const PAGES = ["", "about", "capabilities", "lab", "contact", "work/sabboura", "works", "automations", "resources", "industries", "training", "trust", "subprocessors", "privacy", "cookies", "terms", "ai-ops-sprint", "automation-build", "mvp-launch"];
 const SIZES = [[1440, 900], [768, 1024], [390, 844]];
 const LOCALES = [["en", "dark"], ["fr", "light"]];
-const OUT = path.resolve("docs/v2.1/evidence/pages");
+const OUT = path.resolve(".internal/evidence/pages");
 fs.mkdirSync(OUT, { recursive: true }); fs.mkdirSync(scratch, { recursive: true });
 const CONSENT = JSON.stringify({ preferences: { necessary: true, analytics: false, marketing: false, functional: false }, timestamp: new Date().toISOString(), version: "1.0" });
 const host = new URL(base).host;

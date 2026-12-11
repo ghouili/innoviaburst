@@ -1,7 +1,7 @@
 /**
  * Website enquiry -> HubSpot (Free) sync logic, V2.1.1. Runs inside n8n (paste into a Code node, or import as a
  * module) and in tests with a mocked fetch. No credential lives here: the caller passes the token from an n8n
- * credential. Design and rules: docs/v2.1.1/CRM-INTEGRATION-SPEC.md.
+ * credential. Design and rules: integrations/crm/README.md.
  *
  *   parseIbMeta(emailText)        -> fields from the "--- ib-meta v1 ---" block of the T01 email
  *   normalizeLead(fields)         -> validated lead (or { error })
