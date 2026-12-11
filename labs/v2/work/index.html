@@ -23,99 +23,85 @@
       </div>
     </div>
     <div class="container hero-tabs">
-      <nav class="tabs" aria-label="Project groups"><a href="#products"><b>01–06</b> Own products</a><a href="#websites"><b>07–08</b> Client websites</a><a href="#nda"><b>09–10</b> Under NDA</a></nav>
+      <nav class="tabs" aria-label="Project groups"><a href="#products"><b>01–04</b> Own products</a><a href="#other"><b>05</b> Other products</a><a href="#websites"><b>06–07</b> Client websites</a><a href="#nda"><b>08–09</b> Under NDA</a></nav>
     </div>
   </section>
 
   <section id="projects" class="section" aria-labelledby="projects-title">
     <div class="container">
       <p class="sec-top label"><b>01</b><span>Project index</span><i aria-hidden="true"></i><span>Selected work</span></p>
-      <div class="sec-head"><h2 id="projects-title">Selected work<i>.</i></h2><p>Products, client websites and client systems, some under NDA. Status and stack are listed for each.</p></div>
+      <div class="sec-head"><h2 id="projects-title">Selected work<i>.</i></h2><p>Products, client websites and client systems, some under NDA. Every image is a design preview, a mockup or an illustration, and is labelled as such.</p></div>
 
-      <div id="products" class="grp"><h3>Products</h3><span class="label">01–06</span></div>
+      <div id="products" class="grp"><h3>Own products</h3><span class="label">01–04</span></div>
       <div id="facturra" class="proj" data-reveal>
-        <div class="meta"><p class="spec-n"><b>01</b><span>FinTech / E-invoicing, France</span><em class="kind own">Own product</em></p><h4>Facturra</h4><p>Factur-X invoicing for French freelancers and small firms. It generates EN 16931 invoices (PDF/A-3 with embedded XML); connection to an approved e-invoicing platform is planned.</p>
+        <div class="meta"><p class="spec-n"><b>01</b><span>FinTech / E-invoicing, France</span><em class="kind own">Own product</em></p><h4>Facturra</h4><p>Factur-X invoicing for French freelancers and small firms: quotes, invoices and EN 16931 Factur-X files.</p><p>The public site is a product preview: an interactive demo on synthetic data. Sign-ups and official transmission through an approved platform (PA/PPF) are not open yet.</p>
           <ul class="tags" aria-label="Stack"><li>Next.js</li><li>PostgreSQL</li><li>Factur-X</li></ul>
-          <div class="links"><span class="status">In development</span><a class="go" href="https://facturra.com" target="_blank" rel="noopener">Visit facturra.com ↗</a></div></div>
-        <div class="shot"><div class="mock" role="img" aria-label="Facturra invoices screen with a list of invoices and their status">
-          <div class="side"><span class="logo">Facturra</span><span class="on">Invoices</span><span>Clients</span><span>Products</span></div>
-          <div class="body">
-            <div class="bar">Invoices <span class="pill">New invoice</span></div>
-            <table><thead><tr><th>Invoice</th><th>Client</th><th>Status</th></tr></thead>
-            <tbody><tr><td>INV-1042</td><td>Atlas Trading</td><td><span class="ok">Paid</span></td></tr><tr><td>INV-1041</td><td>Medina Studio</td><td><span class="due">Due in 5 days</span></td></tr><tr><td>INV-1040</td><td>Nord Logistics</td><td><span class="ok">Paid</span></td></tr></tbody></table>
-          </div>
-        </div><p class="note">Design illustration, not a screenshot.</p></div>
+          <div class="links"><span class="status">Public product preview</span><a class="go" href="https://facturra.com" target="_blank" rel="noopener">Visit facturra.com ↗</a></div></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/facturra-v2-design-preview-1600.webp" srcset="/images/portfolio/facturra-v2-design-preview-800.webp 800w, /images/portfolio/facturra-v2-design-preview-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Facturra V2 design preview: the invoicing home page, with an invoice being edited next to its PDF preview" /></div><figcaption class="note">Facturra V2 design preview. The live site is a separate public product preview.</figcaption></figure>
       </div>
-      <div id="sabboura" class="proj" data-reveal>
-        <div class="meta"><p class="spec-n"><b>02</b><span>EdTech / AI, Tunisia</span><em class="kind own">Own product</em></p><h4>Sabboura</h4><p>An AI-powered educational platform.</p>
+      <div id="sabboura" class="proj flip" data-reveal>
+        <div class="meta"><p class="spec-n"><b>02</b><span>EdTech / AI, Tunisia</span><em class="kind own">Own product</em></p><h4>Sabboura</h4><p>An AI-powered educational platform for the Tunisian 3e and 4e année programme. Lesson by lesson, an AI tutor explains aloud and draws on the board, in French, Arabic or English. Students ask questions by voice, in writing or with a photo of their exercise.</p><p>Also built: Hikayet Tounes, narrated stories from Tunisian history, opened by scanning a card. In demo, not yet public.</p>
           <ul class="tags" aria-label="Stack"><li>Next.js</li><li>Flutter</li><li>Node.js</li><li>MongoDB</li></ul>
           <div class="links"><span class="status">In production</span><a class="go" href="/work/sabboura/">Read the case study →</a><a class="go" href="https://sabboura.tn" target="_blank" rel="noopener">Visit sabboura.tn ↗</a></div></div>
-        <div class="shot"><div class="mock learn" role="img" aria-label="Sabboura lesson screen: Derivatives, lesson 4, showing a parabola and its tangent">
-          <div class="side"><span class="logo">Sabboura</span><span class="on">Learn</span><span>Practice</span><span>Progress</span></div>
-          <div class="body">
-            <div class="lesson"><div><h4>Derivatives</h4><p>Lesson 4</p></div><div class="lesson-fig"><svg class="curve" viewBox="0 0 74 74" aria-hidden="true"><path class="ax" d="M6 62 H70 M37 6 V68"/><path d="M11 10 Q37 114 63 10"/><path class="tan" d="M40 70 L66 14"/><path class="dot" d="M52 41 h4 v4 h-4z"/></svg><div class="fx"><span>f(x) = x²</span><span>f′(x) = 2x</span></div></div></div>
-            <div class="lesson dim"><div><h4 style="font-size:18px">Practice</h4><p>Find f′(3)</p></div><div class="frac" style="font-size:18px">→</div></div>
-          </div>
-        </div><p class="note">Design illustration, not a screenshot.</p></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/sabboura-1600.webp" srcset="/images/portfolio/sabboura-800.webp 800w, /images/portfolio/sabboura-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Sabboura home page mockup: lessons for 3e and 4e année in French, Arabic or English, with a history lesson drawn on a chalkboard" /></div><figcaption class="note">Mockup based on the public home page, not a screenshot.</figcaption></figure>
       </div>
-      <article id="simplify" class="spec" data-reveal>
-        <p class="spec-n"><b>03</b><span>EdTech / AI, Tunisia</span><em class="kind own">Own product</em></p>
-        <h4>Simplify for Kids</h4>
-        <div class="spec-d"><p>Turns a child's school lesson into a narrated story, a quiz and a parent report, in French, Arabic and English, for ages 6 to 12.</p><ul class="tags" aria-label="Stack"><li>Next.js</li><li>Flutter</li><li>Node.js</li><li>MongoDB</li></ul></div>
-        <div class="spec-s"><span class="status off">Closed beta</span></div>
-      </article>
-      <article id="tnajem" class="spec" data-reveal>
-        <p class="spec-n"><b>04</b><span>Tutoring marketplace, Tunisia</span><em class="kind own">Own product</em></p>
-        <h4>Tnajem</h4>
-        <div class="spec-d"><p>Verified tutors run live video classes and students book seats, with contact kept in the app.</p><ul class="tags" aria-label="Stack"><li>Next.js</li><li>Fastify</li><li>PostgreSQL</li><li>live video</li></ul></div>
-        <div class="spec-s"><span class="status">Public pilot (18+)</span><a class="go" href="https://tnajem.com" target="_blank" rel="noopener">Visit tnajem.com ↗</a></div>
-      </article>
-      <article id="styly" class="spec" data-reveal>
-        <p class="spec-n"><b>05</b><span>Marketplace, mobile</span></p>
-        <h4>Styly</h4>
-        <div class="spec-d"><p>A marketplace app where brands reach their clients.</p><ul class="tags" aria-label="Stack"><li>React Native</li><li>Node.js</li><li>MongoDB</li></ul></div>
-        <div class="spec-s"><span class="status">Live on the App Store and Google Play</span><a class="go" href="https://styly.tn" target="_blank" rel="noopener">Visit styly.tn ↗</a></div>
-      </article>
-      <article id="fresh-tenancy" class="spec" data-reveal>
-        <p class="spec-n"><b>06</b><span>PropTech, UK</span><em class="kind own">Own product</em></p>
-        <h4>Fresh Tenancy</h4>
-        <div class="spec-d"><p>A property and tenancy management platform.</p><ul class="tags" aria-label="Stack"><li>React</li><li>Node.js</li><li>MongoDB</li></ul></div>
-        <div class="spec-s"></div>
-      </article>
+      <div id="tnajem" class="proj" data-reveal>
+        <div class="meta"><p class="spec-n"><b>03</b><span>Tutoring marketplace, Tunisia</span><em class="kind own">Own product</em></p><h4>Tnajem</h4><p>Verified tutors run live video classes and students book seats, with contact kept in the app.</p>
+          <ul class="tags" aria-label="Stack"><li>Next.js</li><li>Fastify</li><li>PostgreSQL</li><li>live video</li></ul>
+          <div class="links"><span class="status">Public pilot (18+)</span><a class="go" href="https://tnajem.com" target="_blank" rel="noopener">Visit tnajem.com ↗</a></div></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/tnajem-1600.webp" srcset="/images/portfolio/tnajem-800.webp 800w, /images/portfolio/tnajem-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Tnajem home page mockup: find a verified tutor online, from primary school to the bac; pilot reserved for ages 18 and over" /></div><figcaption class="note">Mockup based on the public pilot home page, not a screenshot.</figcaption></figure>
+      </div>
+      <div id="simplify" class="proj flip" data-reveal>
+        <div class="meta"><p class="spec-n"><b>04</b><span>EdTech / AI, Tunisia</span><em class="kind own">Own product</em></p><h4>Simplify for Kids</h4><p>Turns a child's school lesson into a narrated story, a quiz and a parent report, in French, Arabic and English, for ages 6 to 12.</p>
+          <ul class="tags" aria-label="Stack"><li>Next.js</li><li>Flutter</li><li>Node.js</li><li>MongoDB</li></ul>
+          <div class="links"><span class="status off">Closed beta</span></div></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/simplify-for-kids-1600.webp" srcset="/images/portfolio/simplify-for-kids-800.webp 800w, /images/portfolio/simplify-for-kids-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Simplify for Kids home page mockup: a child's evening lesson turned into a story told by a cartoon narrator" /></div><figcaption class="note">Mockup based on the beta home page, not a screenshot.</figcaption></figure>
+      </div>
 
-      <div id="websites" class="grp"><h3>Client websites</h3><span class="label">07–08</span></div>
-      <article id="client-site-paris" class="spec" data-reveal>
-        <p class="spec-n"><b>07</b><span>Local services, Île-de-France</span><em class="kind">Client project</em></p>
-        <h4>Local services website</h4>
-        <div class="spec-d"><p>A two-minute quote funnel and SEO-built site for a Paris clearance business.</p><ul class="tags" aria-label="Stack"><li>Next.js</li></ul></div>
-        <div class="spec-s"><span class="status">Delivered</span></div>
-      </article>
-      <div id="client-site-tunisia" class="proj" data-reveal>
-        <div class="meta"><p class="spec-n"><b>08</b><span>Environmental services, Tunisia</span><em class="kind">Client project</em></p><h4>Corporate website</h4><p>A multi-page corporate site for an environmental services firm.</p>
+      <div id="other" class="grp"><h3>Other products</h3><span class="label">05</span></div>
+      <div id="styly" class="proj" data-reveal>
+        <div class="meta"><p class="spec-n"><b>05</b><span>Marketplace, mobile</span></p><h4>Styly</h4><p>A marketplace app where brands reach their clients.</p>
+          <ul class="tags" aria-label="Stack"><li>React Native</li><li>Node.js</li><li>MongoDB</li></ul>
+          <div class="links"><span class="status">Live on the App Store and Google Play</span><a class="go" href="https://styly.tn" target="_blank" rel="noopener">Visit styly.tn ↗</a></div></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/styly-1600.webp" srcset="/images/portfolio/styly-800.webp 800w, /images/portfolio/styly-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Styly website and mobile app mockup: a fashion discovery app with recommended outfits" /></div><figcaption class="note">Mockup based on the public website and app, not a screenshot.</figcaption></figure>
+      </div>
+
+      <div id="websites" class="grp"><h3>Client websites</h3><span class="label">06–07</span></div>
+      <div id="client-site-paris" class="proj flip" data-reveal>
+        <div class="meta"><p class="spec-n"><b>06</b><span>Local services, Île-de-France</span><em class="kind">Client project</em></p><h4>Local services website</h4><p>A two-minute quote funnel and SEO-built site for a Paris clearance business.</p>
+          <ul class="tags" aria-label="Stack"><li>Next.js</li></ul>
           <div class="links"><span class="status">Delivered</span></div></div>
-        <div class="shot"><div class="mock site" role="img" aria-label="Environmental services corporate website, home page wireframe (illustration)">
+        <figure class="shot"><div class="mock site quote" role="img" aria-label="Local services website, home page wireframe (illustration)">
+          <div class="top">Local services <em>Services · Quote · Contact</em></div>
+          <div class="hero-b"><b>Clearance and moving, quote in two minutes.</b>
+            <span class="q-steps" aria-hidden="true"><i>1 · Rooms</i><i>2 · Volume</i><i>3 · Quote</i></span>
+          </div>
+        </div><figcaption class="note">Wireframe illustration. The client's name is withheld until publication is approved.</figcaption></figure>
+      </div>
+      <div id="client-site-tunisia" class="proj" data-reveal>
+        <div class="meta"><p class="spec-n"><b>07</b><span>Environmental services, Tunisia</span><em class="kind">Client project</em></p><h4>Corporate website</h4><p>A multi-page corporate site for an environmental services firm.</p>
+          <div class="links"><span class="status">Delivered</span></div></div>
+        <figure class="shot"><div class="mock site" role="img" aria-label="Environmental services corporate website, home page wireframe (illustration)">
           <div class="top">Environmental services <em>About · Services · Contact</em></div>
           <div class="hero-b"><b>Environmental services, built to last.</b>
-            <svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C80 70 140 96 210 78 C280 60 330 88 400 70 L400 140 L0 140Z" fill="color-mix(in srgb, var(--c-titanium) 40%, transparent)"/><path d="M0 126 C90 100 170 120 250 104 C320 92 360 110 400 100 L400 140 L0 140Z" fill="color-mix(in srgb, var(--c-titanium) 62%, transparent)"/>
+            <svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C80 70 140 96 210 78 C280 60 330 88 400 70 L400 140 L0 140Z" fill="color-mix(in srgb, var(--c-titanium) 40%, transparent)"/><path d="M0 126 C90 100 170 120 250 104 C320 92 360 110 400 100 L400 140 L0 140Z" fill="color-mix(in srgb, var(--c-titanium) 62%, transparent)"/>
             <g stroke="var(--ink)" stroke-width="1.4" fill="none" opacity=".7"><path d="M300 80 V36 M300 36 l-14 -12 M300 36 l17 -4 M300 36 l-3 18"/><path d="M340 88 V50 M340 50 l-11 -10 M340 50 l14 -3 M340 50 l-2 14"/></g></svg>
           </div>
-        </div><p class="note">Design illustration, not a screenshot.</p></div>
+        </div><figcaption class="note">Wireframe illustration. The client's name is withheld until publication is approved.</figcaption></figure>
       </div>
 
-      <div id="nda" class="grp"><h3>Under NDA</h3><span class="label">09–10</span></div>
-      <article id="erp" class="spec" data-reveal>
-        <p class="spec-n"><b>09</b><span>Manufacturing</span><em class="kind">Client project</em></p>
-        <h4>Internal ERP</h4>
-        <div class="spec-d"><p>Inventory, production scheduling, procurement and role-based dashboards for a mid-size industrial group.</p></div>
-        <div class="spec-s"><span class="status off">Under NDA</span></div>
-      </article>
-      <article id="lms" class="spec" data-reveal>
-        <p class="spec-n"><b>10</b><span>EdTech, MENA</span><em class="kind">Client project</em></p>
-        <h4>White-label LMS</h4>
-        <div class="spec-d"><p>A multi-tenant learning platform with SCORM content, progress tracking and automatic certificates.</p></div>
-        <div class="spec-s"><span class="status off">Under NDA</span></div>
-      </article>
-      <p class="note" style="margin-top:var(--s-6)">Client names for projects under NDA are withheld.</p>
+      <div id="nda" class="grp"><h3>Under NDA</h3><span class="label">08–09</span></div>
+      <div id="erp" class="proj flip" data-reveal>
+        <div class="meta"><p class="spec-n"><b>08</b><span>Manufacturing</span><em class="kind">Client project</em></p><h4>Internal ERP</h4><p>Inventory, production scheduling, procurement and role-based dashboards for a mid-size industrial group.</p>
+          <div class="links"><span class="status off">Under NDA</span></div></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/nda-erp-illustration-1600.webp" srcset="/images/portfolio/nda-erp-illustration-800.webp 800w, /images/portfolio/nda-erp-illustration-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Abstract illustration of an industrial inventory flow: machined metal parts in stacked crates, linked from workshop to pallet" /></div><figcaption class="note">Illustration · Under NDA. No client system is shown.</figcaption></figure>
+      </div>
+      <div id="lms" class="proj" data-reveal>
+        <div class="meta"><p class="spec-n"><b>09</b><span>EdTech, MENA</span><em class="kind">Client project</em></p><h4>White-label LMS</h4><p>A multi-tenant learning platform with SCORM content, progress tracking and automatic certificates.</p>
+          <div class="links"><span class="status off">Under NDA</span></div></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/nda-lms-illustration-1600.webp" srcset="/images/portfolio/nda-lms-illustration-800.webp 800w, /images/portfolio/nda-lms-illustration-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Abstract illustration of a learning platform: stacked course cards and a certificate badge" /></div><figcaption class="note">Illustration · Under NDA. No client system is shown.</figcaption></figure>
+      </div>
+      <p class="note" style="margin-top:var(--s-6)">Client names are withheld for projects under NDA and until a client approves publication.</p>
     </div>
   </section>
 </main>
