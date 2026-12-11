@@ -495,3 +495,34 @@ a.go::after { content: ""; position: absolute; left: 0; right: 0; top: 50%; heig
 
 /* very narrow phones: a section label row ("Index des projets ... 10 projets") wraps instead of overflowing */
 @media (max-width: 359px) { .sec-top { flex-wrap: wrap; row-gap: 6px; } }
+
+/* ---------------------------------------------------------------- work portfolio (P2): one case layout, labelled images */
+.tabs:has(> a:nth-child(4)) { grid-template-columns: repeat(4, 1fr); }
+.proj { row-gap: var(--s-5); }
+.proj.flip .meta { grid-column: 9 / span 4; grid-row: 1; }
+.proj.flip .shot { grid-column: 1 / span 7; grid-row: 1; }
+.proj .meta p + p { margin-top: var(--s-4); }
+.proj .shot { margin: 0; }
+.proj .shot .frame { position: relative; aspect-ratio: 1600 / 1001; overflow: hidden; border: 1px solid var(--line-strong); background: var(--bg-raised);
+  transform: perspective(1400px) rotateY(-6deg) rotateX(2deg); transition: transform 600ms var(--ease-out); }
+.proj.flip .shot .frame { transform: perspective(1400px) rotateY(6deg) rotateX(2deg); }
+.proj .shot .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.proj:hover .shot .frame, .proj:focus-within .shot .frame { transform: none; }
+.proj.flip .shot .mock { transform: perspective(1400px) rotateY(6deg) rotateX(2deg); }
+.proj .shot figcaption { margin: var(--s-4) 0 0; }
+.mock.site.quote .hero-b { min-height: 190px; }
+.mock.site .q-steps { position: relative; z-index: 1; display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+.mock.site .q-steps i { font: 500 11px/1 var(--font-mono); font-style: normal; letter-spacing: 0.04em; padding: 7px 9px; border: 1px solid var(--line-strong); color: var(--ink-muted); }
+.mock.site .q-steps i:last-child { background: var(--c-vermilion); border-color: var(--c-vermilion); color: var(--c-graphite); }
+@media (max-width: 1023px) {
+  .proj.flip .meta, .proj.flip .shot { grid-column: 1 / -1; grid-row: auto; }
+  .tabs:has(> a:nth-child(4)) { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+  .proj .shot .frame, .proj.flip .shot .frame, .proj.flip .shot .mock { transform: none; }
+  .tabs:has(> a:nth-child(4)) { grid-template-columns: 1fr; }
+}
+@media (prefers-reduced-motion: reduce) { .proj .shot .frame, .proj.flip .shot .mock { transform: none; transition: none; } }
+.cs-shot { margin: 0; }
+.cs-shot .frame { position: relative; aspect-ratio: 1600 / 1001; overflow: hidden; border: 1px solid var(--line-strong); background: var(--bg-raised); }
+.cs-shot .frame img { display: block; width: 100%; height: 100%; object-fit: cover; }

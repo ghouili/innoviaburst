@@ -120,6 +120,23 @@ const pathwayLd = (loc) => PATHWAYS[loc].map(([id, name, description]) => `<scri
   "@context": "https://schema.org", "@type": "Service", "@id": `${SITE}/${loc}/capabilities#${id}`, url: `${SITE}/${loc}/capabilities#${id}`,
   name, description, serviceType: name, provider: { "@id": `${SITE}/#organization` }, areaServed: ["Europe", "Africa"], inLanguage: loc,
 })}</script>`);
+// The Work index (/works) as a CollectionPage: the projects in page order, each with its anchor and, where one is
+// published, its labelled image. Names only: descriptions and status live on the page (labs/v2/work/index.html).
+const PORTFOLIO = [
+  ["facturra", "Facturra", "facturra-v2-design-preview"], ["sabboura", "Sabboura", "sabboura"], ["tnajem", "Tnajem", "tnajem"],
+  ["simplify", "Simplify for Kids", "simplify-for-kids"], ["styly", "Styly", "styly"],
+  ["client-site-paris", { en: "Local services website", fr: "Site de services locaux" }],
+  ["client-site-tunisia", { en: "Corporate website", fr: "Site institutionnel" }],
+  ["erp", { en: "Internal ERP", fr: "ERP interne" }, "nda-erp-illustration"], ["lms", { en: "White-label LMS", fr: "LMS en marque blanche" }, "nda-lms-illustration"],
+];
+const portfolioLd = (loc) => `<script type="application/ld+json">${JSON.stringify({
+  "@context": "https://schema.org", "@type": "CollectionPage", "@id": `${SITE}/${loc}/works#collection`, url: `${SITE}/${loc}/works`,
+  name: NAMES[loc]["works/"], inLanguage: loc, isPartOf: { "@id": `${SITE}/#website` }, publisher: { "@id": `${SITE}/#organization` },
+  mainEntity: { "@type": "ItemList", itemListElement: PORTFOLIO.map(([id, name, img], i) => ({
+    "@type": "ListItem", position: i + 1, url: `${SITE}/${loc}/works#${id}`,
+    item: { "@type": "CreativeWork", name: typeof name === "string" ? name : name[loc], url: `${SITE}/${loc}/works#${id}`, ...(img ? { image: `${SITE}/images/portfolio/${img}-1600.webp` } : {}) },
+  })) },
+})}</script>`;
 const ld = {}, meta = {};
 for (const loc of ["en", "fr"]) {
   const home = harvest(path.join(WEB, loc, "index.html"));
@@ -134,12 +151,15 @@ for (const loc of ["en", "fr"]) {
       const d = (old.match(/<meta[^>]*name=["']description["'][^>]*content=["']([^"']+)["']/i) || [])[1];
       if (t && !/not found|404|coming soon|bient[oô]t/i.test(t)) meta[loc + p] = { t, d };
     }
-    if (keep && ["", "works/", "about/"].includes(PAGES[p]) && !/coming[- ]soon|bient[oô]t/i.test(prev.join(" "))) { ld[loc + p] = prev; continue; }
+    if (keep && ["", "works/", "about/"].includes(PAGES[p]) && !/coming[- ]soon|bient[oô]t/i.test(prev.join(" "))) {
+      ld[loc + p] = PAGES[p] === "works/" ? [...prev.filter((b) => !/"CollectionPage"/.test(b)), portfolioLd(loc)] : prev;
+      continue;
+    }
     const crumbs = [{ name: NAMES[loc][""], url: `${SITE}/${loc}/` }];
     if (PAGES[p] === "work/sabboura/") crumbs.push({ name: NAMES[loc]["works/"], url: `${SITE}/${loc}/works` });
     if (PAGES[p]) crumbs.push({ name: NAMES[loc][PAGES[p]], url: `${SITE}/${loc}/${PAGES[p].replace(/\/$/, "")}` });
     const bc = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: c.url })) };
-    ld[loc + p] = [...org, `<script type="application/ld+json">${JSON.stringify(bc)}</script>`, ...(PAGES[p] === "capabilities/" ? pathwayLd(loc) : [])];
+    ld[loc + p] = [...org, `<script type="application/ld+json">${JSON.stringify(bc)}</script>`, ...(PAGES[p] === "capabilities/" ? pathwayLd(loc) : []), ...(PAGES[p] === "works/" ? [portfolioLd(loc)] : [])];
   }
 }
 

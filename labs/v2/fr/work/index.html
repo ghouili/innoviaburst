@@ -24,99 +24,86 @@
       </div>
     </div>
     <div class="container hero-tabs">
-      <nav class="tabs" aria-label="Groupes de projets"><a href="#products"><b>01–06</b> Produits maison</a><a href="#websites"><b>07–08</b> Sites web clients</a><a href="#nda"><b>09–10</b> Sous NDA</a></nav>
+      <nav class="tabs" aria-label="Groupes de projets"><a href="#products"><b>01–04</b> Produits maison</a><a href="#other"><b>05</b> Autres produits</a><a href="#websites"><b>06–07</b> Sites web clients</a><a href="#nda"><b>08–09</b> Sous NDA</a></nav>
     </div>
   </section>
 
   <section id="projects" class="section" aria-labelledby="projects-title">
     <div class="container">
       <p class="sec-top label"><b>01</b><span>Index des projets</span><i aria-hidden="true"></i><span>Sélection</span></p>
-      <div class="sec-head"><h2 id="projects-title">Sélection<i>.</i></h2><p>Des produits, des sites clients et des systèmes clients, certains sous NDA. Le statut et la stack sont indiqués pour chacun.</p></div>
+      <div class="sec-head"><h2 id="projects-title">Sélection<i>.</i></h2><p>Des produits, des sites clients et des systèmes clients, certains sous NDA. Chaque image est un aperçu de design, une maquette ou une illustration, et l'indique.</p></div>
 
-      <div id="products" class="grp"><h3>Produits</h3><span class="label">01–06</span></div>
+      <div id="products" class="grp"><h3>Produits maison</h3><span class="label">01–04</span></div>
       <div id="facturra" class="proj" data-reveal>
-        <div class="meta"><p class="spec-n"><b>01</b><span>FinTech / Facturation électronique, France</span><em class="kind own">Produit maison</em></p><h4>Facturra</h4><p>La facturation Factur-X pour les indépendants et petites entreprises françaises. Elle génère des factures EN 16931 (PDF/A-3 avec XML embarqué) ; le raccordement à une plateforme agréée est prévu.</p>
+        <div class="meta"><p class="spec-n"><b>01</b><span>FinTech / Facturation électronique, France</span><em class="kind own">Produit maison</em></p><h4>Facturra</h4><p>La facturation Factur-X pour les indépendants et petites entreprises françaises : devis, factures et fichiers Factur-X EN 16931.</p><p>Le site public est un aperçu produit : une démonstration interactive sur des données synthétiques. Les inscriptions et la transmission officielle via une plateforme agréée (PA/PPF) ne sont pas encore ouvertes.</p>
           <ul class="tags" aria-label="Technologies"><li>Next.js</li><li>PostgreSQL</li><li>Factur-X</li></ul>
-          <div class="links"><span class="status">En développement</span><a class="go" href="https://facturra.com" target="_blank" rel="noopener">Visiter facturra.com ↗</a></div></div>
-        <div class="shot"><div class="mock" role="img" aria-label="Écran Facturra avec une liste de factures et leur statut">
-          <div class="side"><span class="logo">Facturra</span><span class="on">Factures</span><span>Clients</span><span>Produits</span></div>
-          <div class="body">
-            <div class="bar">Factures <span class="pill">Nouvelle facture</span></div>
-            <table><thead><tr><th>Facture</th><th>Client</th><th>Statut</th></tr></thead>
-            <tbody><tr><td>INV-1042</td><td>Atlas Trading</td><td><span class="ok">Payée</span></td></tr><tr><td>INV-1041</td><td>Medina Studio</td><td><span class="due">Échéance dans 5 jours</span></td></tr><tr><td>INV-1040</td><td>Nord Logistics</td><td><span class="ok">Payée</span></td></tr></tbody></table>
-          </div>
-        </div><p class="note">Illustration de design, pas une capture d'écran.</p></div>
+          <div class="links"><span class="status">Aperçu produit public</span><a class="go" href="https://facturra.com" target="_blank" rel="noopener">Visiter facturra.com ↗</a></div></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/facturra-v2-design-preview-1600.webp" srcset="/images/portfolio/facturra-v2-design-preview-800.webp 800w, /images/portfolio/facturra-v2-design-preview-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Aperçu du design de Facturra V2 : la page d&#x27;accueil de facturation, avec une facture en cours d&#x27;édition à côté de son aperçu PDF" /></div><figcaption class="note">Aperçu du design de Facturra V2. Le site en ligne est un aperçu produit public distinct.</figcaption></figure>
       </div>
-      <div id="sabboura" class="proj" data-reveal>
-        <div class="meta"><p class="spec-n"><b>02</b><span>EdTech / IA, Tunisie</span><em class="kind own">Produit maison</em></p><h4>Sabboura</h4><p>Une plateforme éducative propulsée par l'IA.</p>
+      <div id="sabboura" class="proj flip" data-reveal>
+        <div class="meta"><p class="spec-n"><b>02</b><span>EdTech / IA, Tunisie</span><em class="kind own">Produit maison</em></p><h4>Sabboura</h4><p>Une plateforme éducative propulsée par l'IA pour le programme tunisien de 3e et 4e année. Leçon par leçon, une tutrice IA explique à voix haute et trace au tableau, en français, en arabe ou en anglais. Les élèves posent leurs questions à l'oral, à l'écrit ou en photographiant leur exercice.</p><p>Également développé : Hikayet Tounes, des histoires racontées de l'histoire tunisienne, ouvertes en scannant une carte. En démonstration, pas encore publique.</p>
           <ul class="tags" aria-label="Technologies"><li>Next.js</li><li>Flutter</li><li>Node.js</li><li>MongoDB</li></ul>
           <div class="links"><span class="status">En production</span><a class="go" href="/fr/work/sabboura/">Lire l'étude de cas →</a><a class="go" href="https://sabboura.tn" target="_blank" rel="noopener">Visiter sabboura.tn ↗</a></div></div>
-        <div class="shot"><div class="mock learn" role="img" aria-label="Écran de leçon Sabboura : Dérivées, leçon 4, une parabole et sa tangente">
-          <div class="side"><span class="logo">Sabboura</span><span class="on">Apprendre</span><span>S'exercer</span><span>Progrès</span></div>
-          <div class="body">
-            <div class="lesson"><div><h4>Dérivées</h4><p>Leçon 4</p></div><div class="lesson-fig"><svg class="curve" viewBox="0 0 74 74" aria-hidden="true"><path class="ax" d="M6 62 H70 M37 6 V68"/><path d="M11 10 Q37 114 63 10"/><path class="tan" d="M40 70 L66 14"/><path class="dot" d="M52 41 h4 v4 h-4z"/></svg><div class="fx"><span>f(x) = x²</span><span>f′(x) = 2x</span></div></div></div>
-            <div class="lesson dim"><div><h4 style="font-size:18px">S'exercer</h4><p>Calculer f′(3)</p></div><div class="frac" style="font-size:18px">→</div></div>
-          </div>
-        </div><p class="note">Illustration de design, pas une capture d'écran.</p></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/sabboura-1600.webp" srcset="/images/portfolio/sabboura-800.webp 800w, /images/portfolio/sabboura-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Maquette de la page d&#x27;accueil de Sabboura : les leçons de 3e et 4e année en français, en arabe ou en anglais, avec une leçon d&#x27;histoire tracée au tableau" /></div><figcaption class="note">Maquette basée sur la page d'accueil publique, pas une capture d'écran.</figcaption></figure>
       </div>
-      <article id="simplify" class="spec" data-reveal>
-        <p class="spec-n"><b>03</b><span>EdTech / IA, Tunisie</span><em class="kind own">Produit maison</em></p>
-        <h4>Simplify for Kids</h4>
-        <div class="spec-d"><p>Transforme la leçon d'un enfant en histoire racontée, en quiz et en bilan pour les parents, en français, arabe et anglais, pour les 6 à 12 ans.</p><ul class="tags" aria-label="Technologies"><li>Next.js</li><li>Flutter</li><li>Node.js</li><li>MongoDB</li></ul></div>
-        <div class="spec-s"><span class="status off">Bêta fermée</span></div>
-      </article>
-      <article id="tnajem" class="spec" data-reveal>
-        <p class="spec-n"><b>04</b><span>Marketplace de soutien scolaire, Tunisie</span><em class="kind own">Produit maison</em></p>
-        <h4>Tnajem</h4>
-        <div class="spec-d"><p>Des enseignants vérifiés animent des cours vidéo en direct et les élèves réservent leur place, les échanges restant dans l'application.</p><ul class="tags" aria-label="Technologies"><li>Next.js</li><li>Fastify</li><li>PostgreSQL</li><li>vidéo en direct</li></ul></div>
-        <div class="spec-s"><span class="status">Pilote public (18 ans et +)</span><a class="go" href="https://tnajem.com" target="_blank" rel="noopener">Visiter tnajem.com ↗</a></div>
-      </article>
-      <article id="styly" class="spec" data-reveal>
-        <p class="spec-n"><b>05</b><span>Marketplace, mobile</span></p>
-        <h4>Styly</h4>
-        <div class="spec-d"><p>Une application marketplace où les marques touchent leurs clients.</p><ul class="tags" aria-label="Technologies"><li>React Native</li><li>Node.js</li><li>MongoDB</li></ul></div>
-        <div class="spec-s"><span class="status">En ligne sur l'App Store et Google Play</span><a class="go" href="https://styly.tn" target="_blank" rel="noopener">Visiter styly.tn ↗</a></div>
-      </article>
-      <article id="fresh-tenancy" class="spec" data-reveal>
-        <p class="spec-n"><b>06</b><span>PropTech, Royaume-Uni</span><em class="kind own">Produit maison</em></p>
-        <h4>Fresh Tenancy</h4>
-        <div class="spec-d"><p>Une plateforme de gestion immobilière et locative.</p><ul class="tags" aria-label="Technologies"><li>React</li><li>Node.js</li><li>MongoDB</li></ul></div>
-        <div class="spec-s"></div>
-      </article>
+      <div id="tnajem" class="proj" data-reveal>
+        <div class="meta"><p class="spec-n"><b>03</b><span>Marketplace de soutien scolaire, Tunisie</span><em class="kind own">Produit maison</em></p><h4>Tnajem</h4><p>Des enseignants vérifiés animent des cours vidéo en direct et les élèves réservent leur place, les échanges restant dans l'application.</p>
+          <ul class="tags" aria-label="Technologies"><li>Next.js</li><li>Fastify</li><li>PostgreSQL</li><li>vidéo en direct</li></ul>
+          <div class="links"><span class="status">Pilote public (18 ans et +)</span><a class="go" href="https://tnajem.com" target="_blank" rel="noopener">Visiter tnajem.com ↗</a></div></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/tnajem-1600.webp" srcset="/images/portfolio/tnajem-800.webp 800w, /images/portfolio/tnajem-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Maquette de la page d&#x27;accueil de Tnajem : trouver un prof vérifié en ligne, du primaire au bac ; pilote réservé aux 18 ans et plus" /></div><figcaption class="note">Maquette basée sur la page d'accueil du pilote public, pas une capture d'écran.</figcaption></figure>
+      </div>
+      <div id="simplify" class="proj flip" data-reveal>
+        <div class="meta"><p class="spec-n"><b>04</b><span>EdTech / IA, Tunisie</span><em class="kind own">Produit maison</em></p><h4>Simplify for Kids</h4><p>Transforme la leçon d'un enfant en histoire racontée, en quiz et en bilan pour les parents, en français, arabe et anglais, pour les 6 à 12 ans.</p>
+          <ul class="tags" aria-label="Technologies"><li>Next.js</li><li>Flutter</li><li>Node.js</li><li>MongoDB</li></ul>
+          <div class="links"><span class="status off">Bêta fermée</span></div></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/simplify-for-kids-1600.webp" srcset="/images/portfolio/simplify-for-kids-800.webp 800w, /images/portfolio/simplify-for-kids-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Maquette de la page d&#x27;accueil de Simplify for Kids : la leçon du soir d&#x27;un enfant transformée en histoire racontée par un personnage dessiné" /></div><figcaption class="note">Maquette basée sur la page d'accueil de la bêta, pas une capture d'écran.</figcaption></figure>
+      </div>
 
-      <div id="websites" class="grp"><h3>Sites web clients</h3><span class="label">07–08</span></div>
-      <article id="client-site-paris" class="spec" data-reveal>
-        <p class="spec-n"><b>07</b><span>Services de proximité, Île-de-France</span><em class="kind">Projet client</em></p>
-        <h4>Site de services locaux</h4>
-        <div class="spec-d"><p>Un parcours de devis en deux minutes et un site pensé pour le SEO, pour une entreprise de débarras à Paris.</p><ul class="tags" aria-label="Technologies"><li>Next.js</li></ul></div>
-        <div class="spec-s"><span class="status">Livrés</span></div>
-      </article>
-      <div id="client-site-tunisia" class="proj" data-reveal>
-        <div class="meta"><p class="spec-n"><b>08</b><span>Services environnementaux, Tunisie</span><em class="kind">Projet client</em></p><h4>Site institutionnel</h4><p>Un site corporate multipage pour une entreprise de services environnementaux.</p>
+      <div id="other" class="grp"><h3>Autres produits</h3><span class="label">05</span></div>
+      <div id="styly" class="proj" data-reveal>
+        <div class="meta"><p class="spec-n"><b>05</b><span>Marketplace, mobile</span></p><h4>Styly</h4><p>Une application marketplace où les marques touchent leurs clients.</p>
+          <ul class="tags" aria-label="Technologies"><li>React Native</li><li>Node.js</li><li>MongoDB</li></ul>
+          <div class="links"><span class="status">En ligne sur l'App Store et Google Play</span><a class="go" href="https://styly.tn" target="_blank" rel="noopener">Visiter styly.tn ↗</a></div></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/styly-1600.webp" srcset="/images/portfolio/styly-800.webp 800w, /images/portfolio/styly-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Maquette du site et de l&#x27;application mobile Styly : une application de découverte de mode avec des tenues recommandées" /></div><figcaption class="note">Maquette basée sur le site et l'application publics, pas une capture d'écran.</figcaption></figure>
+      </div>
+
+      <div id="websites" class="grp"><h3>Sites web clients</h3><span class="label">06–07</span></div>
+      <div id="client-site-paris" class="proj flip" data-reveal>
+        <div class="meta"><p class="spec-n"><b>06</b><span>Services de proximité, Île-de-France</span><em class="kind">Projet client</em></p><h4>Site de services locaux</h4><p>Un parcours de devis en deux minutes et un site pensé pour le SEO, pour une entreprise de débarras à Paris.</p>
+          <ul class="tags" aria-label="Technologies"><li>Next.js</li></ul>
           <div class="links"><span class="status">Livrés</span></div></div>
-        <div class="shot"><div class="mock site" role="img" aria-label="Site institutionnel de services environnementaux, maquette de la page d&#x27;accueil (illustration)">
+        <figure class="shot"><div class="mock site quote" role="img" aria-label="Site de services locaux, maquette filaire de la page d&#x27;accueil (illustration)">
+          <div class="top">Services locaux <em>Services · Devis · Contact</em></div>
+          <div class="hero-b"><b>Débarras et déménagement, devis en deux minutes.</b>
+            <span class="q-steps" aria-hidden="true"><i>1 · Pièces</i><i>2 · Volume</i><i>3 · Devis</i></span>
+          </div>
+        </div><figcaption class="note">Illustration filaire. Le nom du client n'est pas communiqué tant que sa publication n'est pas approuvée.</figcaption></figure>
+      </div>
+      <div id="client-site-tunisia" class="proj" data-reveal>
+        <div class="meta"><p class="spec-n"><b>07</b><span>Services environnementaux, Tunisie</span><em class="kind">Projet client</em></p><h4>Site institutionnel</h4><p>Un site corporate multipage pour une entreprise de services environnementaux.</p>
+          <div class="links"><span class="status">Livrés</span></div></div>
+        <figure class="shot"><div class="mock site" role="img" aria-label="Site institutionnel de services environnementaux, maquette de la page d&#x27;accueil (illustration)">
           <div class="top">Services environnementaux <em>À propos · Services · Contact</em></div>
           <div class="hero-b"><b>Des services environnementaux, faits pour durer.</b>
             <svg viewBox="0 0 400 140" preserveAspectRatio="none" aria-hidden="true"><path d="M0 110 C80 70 140 96 210 78 C280 60 330 88 400 70 L400 140 L0 140Z" fill="color-mix(in srgb, var(--c-titanium) 40%, transparent)"/><path d="M0 126 C90 100 170 120 250 104 C320 92 360 110 400 100 L400 140 L0 140Z" fill="color-mix(in srgb, var(--c-titanium) 62%, transparent)"/>
+
             <g stroke="var(--ink)" stroke-width="1.4" fill="none" opacity=".7"><path d="M300 80 V36 M300 36 l-14 -12 M300 36 l17 -4 M300 36 l-3 18"/><path d="M340 88 V50 M340 50 l-11 -10 M340 50 l14 -3 M340 50 l-2 14"/></g></svg>
           </div>
-        </div><p class="note">Illustration de design, pas une capture d'écran.</p></div>
+        </div><figcaption class="note">Illustration filaire. Le nom du client n'est pas communiqué tant que sa publication n'est pas approuvée.</figcaption></figure>
       </div>
 
-      <div id="nda" class="grp"><h3>Sous NDA</h3><span class="label">09–10</span></div>
-      <article id="erp" class="spec" data-reveal>
-        <p class="spec-n"><b>09</b><span>Industrie</span><em class="kind">Projet client</em></p>
-        <h4>ERP interne</h4>
-        <div class="spec-d"><p>Stocks, planification de la production, achats et tableaux de bord par rôle pour un groupe industriel de taille moyenne.</p></div>
-        <div class="spec-s"><span class="status off">Sous NDA</span></div>
-      </article>
-      <article id="lms" class="spec" data-reveal>
-        <p class="spec-n"><b>10</b><span>EdTech, MENA</span><em class="kind">Projet client</em></p>
-        <h4>LMS en marque blanche</h4>
-        <div class="spec-d"><p>Une plateforme de formation multi-tenant avec contenus SCORM, suivi de progression et certificats automatiques.</p></div>
-        <div class="spec-s"><span class="status off">Sous NDA</span></div>
-      </article>
-      <p class="note" style="margin-top:var(--s-6)">Les noms des clients des projets sous NDA ne sont pas communiqués.</p>
+      <div id="nda" class="grp"><h3>Sous NDA</h3><span class="label">08–09</span></div>
+      <div id="erp" class="proj flip" data-reveal>
+        <div class="meta"><p class="spec-n"><b>08</b><span>Industrie</span><em class="kind">Projet client</em></p><h4>ERP interne</h4><p>Stocks, planification de la production, achats et tableaux de bord par rôle pour un groupe industriel de taille moyenne.</p>
+          <div class="links"><span class="status off">Sous NDA</span></div></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/nda-erp-illustration-1600.webp" srcset="/images/portfolio/nda-erp-illustration-800.webp 800w, /images/portfolio/nda-erp-illustration-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Illustration abstraite d&#x27;un flux de stock industriel : des pièces métalliques usinées dans des caisses empilées, de l&#x27;atelier à la palette" /></div><figcaption class="note">Illustration · Sous NDA. Aucun système client n'est montré.</figcaption></figure>
+      </div>
+      <div id="lms" class="proj" data-reveal>
+        <div class="meta"><p class="spec-n"><b>09</b><span>EdTech, MENA</span><em class="kind">Projet client</em></p><h4>LMS en marque blanche</h4><p>Une plateforme de formation multi-tenant avec contenus SCORM, suivi de progression et certificats automatiques.</p>
+          <div class="links"><span class="status off">Sous NDA</span></div></div>
+        <figure class="shot"><div class="frame"><img src="/images/portfolio/nda-lms-illustration-1600.webp" srcset="/images/portfolio/nda-lms-illustration-800.webp 800w, /images/portfolio/nda-lms-illustration-1600.webp 1600w" sizes="(min-width: 1024px) 56vw, 100vw" width="1600" height="1001" loading="lazy" decoding="async" alt="Illustration abstraite d&#x27;une plateforme de formation : des cartes de cours empilées et un badge de certificat" /></div><figcaption class="note">Illustration · Sous NDA. Aucun système client n'est montré.</figcaption></figure>
+      </div>
+      <p class="note" style="margin-top:var(--s-6)">Les noms des clients ne sont pas communiqués pour les projets sous NDA, ni tant qu'un client n'a pas approuvé leur publication.</p>
     </div>
   </section>
 </main>

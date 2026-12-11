@@ -15,8 +15,8 @@
 - The automation library and the example builds on the offer pages are examples, not client case studies. Delivered products and client projects are on the Work page.
 
 ## Proof: live products we built and run
-- Facturra, Factur-X e-invoicing for freelancers and small firms: https://facturra.com
-- Sabboura, a voice-first AI tutor that explains, draws and animates: https://sabboura.tn
+- Facturra, Factur-X invoicing for French freelancers and small firms (public product preview): https://facturra.com
+- Sabboura, an AI-powered educational platform for the Tunisian 3e and 4e année programme: https://sabboura.tn
 - Tnajem, a tutoring marketplace with live video classes (public pilot, 18+): https://tnajem.com
 
 ## Key pages
