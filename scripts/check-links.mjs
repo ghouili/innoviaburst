@@ -7,7 +7,7 @@
  * For every pre-rendered page in dist/client, every internal <a href> is requested (redirects followed, the final
  * status must be 200), every #anchor must exist on the target page, and every contact ?goal= must be one of the
  * intents the contact form offers. External links are listed, not requested. Exit code 1 on any problem.
- * Writes docs/v2.1/evidence/checks/links.json.
+ * Writes .internal/evidence/checks/links.json.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -65,8 +65,8 @@ for (const page of pages.sort()) {
 }
 
 const report = { base: BASE, pages: pages.length, internalLinksChecked: checked, problems, contactIntentLinks: ctas, external: Object.fromEntries([...external].sort()) };
-fs.mkdirSync("docs/v2.1/evidence/checks", { recursive: true });
-fs.writeFileSync("docs/v2.1/evidence/checks/links.json", JSON.stringify(report, null, 2) + "\n");
+fs.mkdirSync(".internal/evidence/checks", { recursive: true });
+fs.writeFileSync(".internal/evidence/checks/links.json", JSON.stringify(report, null, 2) + "\n");
 console.log(`pages ${pages.length} · internal links checked ${checked} · problems ${problems.length} · external links ${external.size}`);
 for (const p of problems.slice(0, 40)) console.log("  ✗", p);
 for (const c of ctas) console.log("  CTA", c);

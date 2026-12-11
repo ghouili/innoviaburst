@@ -28,6 +28,9 @@ jobs:
         with:
           fetch-depth: 0 # the sitemap dates each page from its git history
 
+      - name: Confidentiality guard (public repository)
+        run: node scripts/check-confidential.mjs
+
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
