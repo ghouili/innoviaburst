@@ -49,6 +49,21 @@
     "canonical": "https://innoviaburst.com/en/training",
     "description": "Hands-on AI, software development and automation training for teams in Europe and Africa. Workshops and cohorts, on-site or remote, in English or French."
   },
+  "/en/partners": {
+    "title": "White-label development for agencies | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/en/partners",
+    "description": "Web apps, mobile apps, integrations and AI features built under your agency&#x27;s brand, in your repository. Each piece of work is scoped in writing first."
+  },
+  "/en/technical-audit": {
+    "title": "Technical audit for software products | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/en/technical-audit",
+    "description": "An independent review of your code, security and infrastructure, with a ranked risk register and a remediation plan any team can follow."
+  },
+  "/en/automation-integration": {
+    "title": "Business automation and API integration | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/en/automation-integration",
+    "description": "Connect your CRM, helpdesk, invoicing and ERP with integrations that log, alert and retry. Find the right starting point for your automation project."
+  },
   "/en/trust": {
     "title": "Trust and compliance | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/trust",
@@ -143,6 +158,21 @@
     "title": "Formation IA et automatisation en équipe | InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/training",
     "description": "Formation pratique à l&#x27;IA, au développement et à l&#x27;automatisation pour les équipes en Europe et en Afrique. Ateliers et promotions, sur site ou à distance."
+  },
+  "/fr/partners": {
+    "title": "Développement en marque blanche | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/fr/partners",
+    "description": "Applications web et mobiles, intégrations et IA développées sous la marque de votre agence, dans votre dépôt. Chaque mission est cadrée par écrit."
+  },
+  "/fr/technical-audit": {
+    "title": "Audit technique de votre application | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/fr/technical-audit",
+    "description": "Une revue indépendante du code, de la sécurité et de l&#x27;infrastructure, avec un registre des risques classé et un plan d&#x27;action utilisable par toute équipe."
+  },
+  "/fr/automation-integration": {
+    "title": "Automatisation et intégration d&#x27;outils | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/fr/automation-integration",
+    "description": "Reliez CRM, support, facturation et ERP avec des intégrations qui journalisent, alertent et relancent. Trouvez le bon point de départ pour votre projet."
   },
   "/fr/trust": {
     "title": "Confiance et conformité | InnoviaBurst",
