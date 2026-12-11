@@ -41,6 +41,10 @@ export const flatRoutes = [
   { path: "/resources", source: "src/pages/ResourcesPage.tsx", changefreq: "weekly", priority: 0.85 },
   { path: "/industries", source: "src/pages/IndustriesPage.tsx", changefreq: "monthly", priority: 0.6 },
   { path: "/training", source: "src/pages/TrainingPage.tsx", changefreq: "monthly", priority: 0.7, newRoute: true },
+  // V2.2 service pages (unpriced, so not in `offers`): new URLs, no legacy flat 301.
+  { path: "/partners", source: "src/pages/ServicePage.tsx", changefreq: "monthly", priority: 0.7, newRoute: true },
+  { path: "/technical-audit", source: "src/pages/ServicePage.tsx", changefreq: "monthly", priority: 0.7, newRoute: true },
+  { path: "/automation-integration", source: "src/pages/ServicePage.tsx", changefreq: "monthly", priority: 0.75, newRoute: true },
   { path: "/trust", source: "src/pages/TrustPage.tsx", changefreq: "monthly", priority: 0.8 },
   { path: "/subprocessors", source: "src/pages/SubprocessorsPage.tsx", changefreq: "monthly", priority: 0.6 },
   { path: "/privacy", source: "src/pages/PrivacyPage.tsx", changefreq: "yearly", priority: 0.4 },

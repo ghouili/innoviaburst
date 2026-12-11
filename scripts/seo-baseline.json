@@ -27,7 +27,7 @@
   "/en/work/sabboura": {
     "title": "Sabboura case study · InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/work/sabboura",
-    "description": "Sabboura: a voice-first AI tutor for bac maths and physics that explains, draws and animates as it teaches. Designed and engineered by InnoviaBurst."
+    "description": "Sabboura: an AI-powered educational platform. Designed and engineered by InnoviaBurst."
   },
   "/en/automations": {
     "title": "AI workflow automation examples for SMEs | InnoviaBurst",
@@ -48,6 +48,21 @@
     "title": "AI and automation training for teams | InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/training",
     "description": "Hands-on AI, software development and automation training for teams in Europe and Africa. Workshops and cohorts, on-site or remote, in English or French."
+  },
+  "/en/partners": {
+    "title": "White-label development for agencies | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/en/partners",
+    "description": "Web apps, mobile apps, integrations and AI features built under your agency&#x27;s brand, in your repository. Each piece of work is scoped in writing first."
+  },
+  "/en/technical-audit": {
+    "title": "Technical audit for software products | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/en/technical-audit",
+    "description": "An independent review of your code, security and infrastructure, with a ranked risk register and a remediation plan any team can follow."
+  },
+  "/en/automation-integration": {
+    "title": "Business automation and API integration | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/en/automation-integration",
+    "description": "Connect your CRM, helpdesk, invoicing and ERP with integrations that log, alert and retry. Find the right starting point for your automation project."
   },
   "/en/trust": {
     "title": "Trust and compliance | InnoviaBurst",
@@ -77,7 +92,7 @@
   "/en/works": {
     "title": "Work · InnoviaBurst",
     "canonical": "https://innoviaburst.com/en/works",
-    "description": "Ten projects by InnoviaBurst: six products we run ourselves, plus websites and internal systems delivered for clients. Status and stack for each."
+    "description": "Selected work by InnoviaBurst: products, client websites and client systems. Status and stack for each."
   },
   "/en/ai-ops-sprint": {
     "title": "AI Ops Sprint, live in 10 business days | InnoviaBurst",
@@ -122,7 +137,7 @@
   "/fr/work/sabboura": {
     "title": "Étude de cas Sabboura · InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/work/sabboura",
-    "description": "Sabboura : un tuteur IA vocal pour les maths et la physique du bac, qui explique, dessine et anime pendant qu&#x27;il enseigne. Conçu et développé par InnoviaBurst."
+    "description": "Sabboura : une plateforme éducative propulsée par l&#x27;IA. Conçue et développée par InnoviaBurst."
   },
   "/fr/automations": {
     "title": "Exemples d&#x27;automatisation de workflows pour PME | InnoviaBurst",
@@ -143,6 +158,21 @@
     "title": "Formation IA et automatisation en équipe | InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/training",
     "description": "Formation pratique à l&#x27;IA, au développement et à l&#x27;automatisation pour les équipes en Europe et en Afrique. Ateliers et promotions, sur site ou à distance."
+  },
+  "/fr/partners": {
+    "title": "Développement en marque blanche | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/fr/partners",
+    "description": "Applications web et mobiles, intégrations et IA développées sous la marque de votre agence, dans votre dépôt. Chaque mission est cadrée par écrit."
+  },
+  "/fr/technical-audit": {
+    "title": "Audit technique de votre application | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/fr/technical-audit",
+    "description": "Une revue indépendante du code, de la sécurité et de l&#x27;infrastructure, avec un registre des risques classé et un plan d&#x27;action utilisable par toute équipe."
+  },
+  "/fr/automation-integration": {
+    "title": "Automatisation et intégration d&#x27;outils | InnoviaBurst",
+    "canonical": "https://innoviaburst.com/fr/automation-integration",
+    "description": "Reliez CRM, support, facturation et ERP avec des intégrations qui journalisent, alertent et relancent. Trouvez le bon point de départ pour votre projet."
   },
   "/fr/trust": {
     "title": "Confiance et conformité | InnoviaBurst",
@@ -172,7 +202,7 @@
   "/fr/works": {
     "title": "Réalisations · InnoviaBurst",
     "canonical": "https://innoviaburst.com/fr/works",
-    "description": "Dix projets InnoviaBurst : six produits que nous exploitons nous-mêmes, plus des sites web et des systèmes internes livrés à des clients."
+    "description": "Une sélection de réalisations d&#x27;InnoviaBurst : produits, sites clients et systèmes clients. Statut et stack pour chacun."
   },
   "/fr/ai-ops-sprint": {
     "title": "AI Ops Sprint, en service en 10 jours ouvrés | InnoviaBurst",

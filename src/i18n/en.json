@@ -62,6 +62,10 @@
     "pathIntegration": "Integration & automation",
     "byNeed": "By need",
     "fixedScope": "Fixed scope",
+    "engagements": "Engagements",
+    "technicalAudit": "Technical audit",
+    "automationIntegration": "Automation & integration",
+    "partners": "Agency partnerships",
     "toLight": "Switch to light theme",
     "toDark": "Switch to dark theme"
   },
@@ -851,7 +855,10 @@
       "cookies": "Cookie policy",
       "terms": "Terms of service",
       "accessibility": "Accessibility",
-      "about": "About"
+      "about": "About",
+      "partners": "Agency partnerships",
+      "technicalAudit": "Technical audit",
+      "automationIntegration": "Automation and integration"
     },
     "social": {
       "email": "Email us",
@@ -2859,7 +2866,7 @@
         "ip": "You own your IP"
       },
       "founderName": "Walid Ghouili",
-      "founderRole": "Founder & CTO, InnoviaBurst",
+      "founderRole": "Founder & Managing Director, InnoviaBurst",
       "rhythm": "Weekly demos: you see the work as it is built."
     }
   },
@@ -2977,5 +2984,442 @@
   },
   "leadFailure": {
     "message": "That did not go through. You can send the same request by email:"
+  },
+  "servicePages": {
+    "ui": {
+      "back": "Back to capabilities"
+    },
+    "partners": {
+      "seoTitle": "White-label development for agencies | InnoviaBurst",
+      "seoDescription": "Web apps, mobile apps, integrations and AI features built under your agency's brand, in your repository. Each piece of work is scoped in writing first.",
+      "name": "White-label development for agencies",
+      "eyebrow": "Agency partnerships",
+      "h1": "Your engineering team, under your brand",
+      "subheading": "White-label development for web, digital and marketing agencies",
+      "intro": "When a client asks for an app, an integration or an AI feature and your developers are booked, we build it for you: in your repository, with your tools, under your name.",
+      "trust": [
+        "NDA on request",
+        "Scope agreed in writing before work starts",
+        "Code and IP transfer to you on final payment"
+      ],
+      "ctaPrimary": "Send us a brief",
+      "scope": {
+        "included": [
+          {
+            "title": "Work in your repository.",
+            "body": "Built with your tools and conventions, delivered as pull requests you review."
+          },
+          {
+            "title": "A written estimate for each ticket.",
+            "body": "Scope, what is not included, effort and the quote, agreed before work starts."
+          },
+          {
+            "title": "Documentation at handover.",
+            "body": "So your team can maintain what we built."
+          },
+          {
+            "title": "One technical lead.",
+            "body": "Walid Ghouili leads every project."
+          },
+          {
+            "title": "Confidentiality.",
+            "body": "We sign an NDA and a DPA on request."
+          }
+        ],
+        "excluded": [
+          "Direct contact with your client, unless you ask for it",
+          "On-site work, unless agreed separately",
+          "Design, copywriting and branding, unless quoted separately"
+        ]
+      },
+      "overview": {
+        "label": "The problem",
+        "title": "More technical work than people",
+        "body": [
+          "A client asks for something technical, your developers are already booked, and hiring a senior developer takes months. The project is delayed, cut down or turned away.",
+          "We work as a second engineering team you can call on, one ticket or one project at a time. Your client keeps dealing with you."
+        ]
+      },
+      "audience": {
+        "label": "Audience",
+        "title": "Who it is for",
+        "items": [
+          "Web, digital and marketing agencies with more technical work than people",
+          "Agencies whose clients ask for things outside the team's stack: a mobile app, an API integration, an AI feature",
+          "Agencies that already work with freelancers and want a steadier backup with senior review"
+        ],
+        "note": "It is probably not a fit if you need someone on site every day, or if you want us to manage your client without you."
+      },
+      "capabilities": {
+        "label": "Services",
+        "title": "What we take on",
+        "items": [
+          "Web apps, portals and platforms",
+          "Mobile apps for Android and iOS, in Flutter or React Native",
+          "API and third-party integrations: CRM, payments, invoicing, booking",
+          "Workflow automation and AI features, with a person approving what matters",
+          "Maintenance batches: bugs, performance and security fixes"
+        ]
+      },
+      "process": {
+        "label": "Process",
+        "title": "How it works",
+        "steps": [
+          {
+            "title": "You send a ticket or a brief",
+            "body": "A short description, a screenshot or access to the repository is enough to start."
+          },
+          {
+            "title": "We send a written estimate",
+            "body": "Scope, what is not included, effort and the quote."
+          },
+          {
+            "title": "You approve, we build",
+            "body": "In your repository, with your tools and naming conventions."
+          },
+          {
+            "title": "You review",
+            "body": "Every change arrives as a pull request."
+          },
+          {
+            "title": "Handover",
+            "body": "Documentation for your team. Then the next ticket, whenever you have one."
+          }
+        ]
+      },
+      "faq": {
+        "label": "FAQ",
+        "title": "Frequently asked questions",
+        "items": [
+          {
+            "q": "Will our clients know we work with you?",
+            "a": "Only if you want them to. We work under your brand and in your tools, and you remain the contracting party with your client."
+          },
+          {
+            "q": "Who owns the code?",
+            "a": "You, or your client under your contract with them. On final payment, the source code and IP transfer to you in writing."
+          },
+          {
+            "q": "We already work with freelancers. Why add you?",
+            "a": "Keep them. We can step in when they are busy, add senior code review, and keep a project moving when someone leaves."
+          },
+          {
+            "q": "How is the work priced?",
+            "a": "Each ticket or project is quoted after a short call, and the quote is agreed in writing before work starts. There is no public price list."
+          },
+          {
+            "q": "What time zone do you work in?",
+            "a": "Our studio is in Tunis, on UTC+1 all year: the same time as Paris in winter, one hour behind in summer."
+          },
+          {
+            "q": "How do you handle personal data?",
+            "a": "We sign a DPA on request when we process personal data for you, use EU Standard Contractual Clauses where required, and follow least-privilege access. Details are on our Trust page."
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "Send us one ticket from your backlog",
+        "body": "Tell us what needs building and where the code lives. We come back with questions or a written estimate."
+      }
+    },
+    "technical-audit": {
+      "seoTitle": "Technical audit for software products | InnoviaBurst",
+      "seoDescription": "An independent review of your code, security and infrastructure, with a ranked risk register and a remediation plan any team can follow.",
+      "name": "Technical audit",
+      "eyebrow": "Independent review",
+      "h1": "Technical audit",
+      "subheading": "An independent review of your code, security and infrastructure",
+      "intro": "Find out what to keep, what to fix and what to rebuild before you spend more on your product.",
+      "trust": [
+        "Read-only access",
+        "NDA on request",
+        "The report is yours to use with any team"
+      ],
+      "ctaPrimary": "Request an audit",
+      "scope": {
+        "included": [
+          {
+            "title": "Architecture map.",
+            "body": "Components, data flows and third-party services on one page."
+          },
+          {
+            "title": "Code review.",
+            "body": "Structure, tests, duplication and the health of dependencies."
+          },
+          {
+            "title": "Security review.",
+            "body": "Authentication, secrets, input validation, vulnerable dependencies and common web risks."
+          },
+          {
+            "title": "Personal data review.",
+            "body": "Where personal data lives, where it is hosted and which processors touch it."
+          },
+          {
+            "title": "Infrastructure and cost review.",
+            "body": "Hosting, deployment, backups, monitoring and running costs."
+          },
+          {
+            "title": "Risk register.",
+            "body": "Every finding ranked by impact and effort, with the evidence behind it: a file, a screenshot or a measurement."
+          },
+          {
+            "title": "Remediation plan.",
+            "body": "The fixes in order, with estimates, written so any team can follow it."
+          },
+          {
+            "title": "Walkthrough call.",
+            "body": "We go through the findings with you and your team."
+          }
+        ],
+        "excluded": [
+          "More than one product per audit",
+          "Changes to your code: access is read-only",
+          "A certified penetration test",
+          "A legal opinion: we point out data-protection gaps, your lawyer or DPO decides",
+          "Fixes during the audit: they are a separate engagement, with us or any team you choose"
+        ]
+      },
+      "overview": {
+        "label": "The problem",
+        "title": "A product nobody can vouch for",
+        "body": [
+          "Many products were built by a freelancer, a previous agency or a team that has since left. The product mostly works, but nobody can say whether it is secure, whether it will hold more users, or why each change now takes so long.",
+          "Rebuild quotes vary widely, and without an independent view it is hard to compare them. The audit gives you that view, in writing."
+        ]
+      },
+      "audience": {
+        "label": "Audience",
+        "title": "Who it is for",
+        "items": [
+          "Founders preparing a fundraise who expect technical due diligence",
+          "Companies that inherited a codebase from a team that left",
+          "Teams whose delivery has slowed down without a clear reason",
+          "Buyers or investors who want an independent view before they commit",
+          "Anyone about to approve a rewrite who wants to know what is worth keeping"
+        ]
+      },
+      "process": {
+        "label": "Process",
+        "title": "How it works",
+        "steps": [
+          {
+            "title": "Intro call",
+            "body": "What triggered the audit, which decision it should support, and your deadline."
+          },
+          {
+            "title": "Written scope and fee",
+            "body": "Agreed in writing before we start. We sign an NDA if you need one."
+          },
+          {
+            "title": "Access",
+            "body": "Read-only access to the repository, and to hosting and staging where relevant."
+          },
+          {
+            "title": "Review",
+            "body": "We read the code, the infrastructure and the history, talk to the people who built it, and reproduce the problems that matter."
+          },
+          {
+            "title": "Report and walkthrough",
+            "body": "You receive the written report and we go through it together."
+          }
+        ]
+      },
+      "inputs": {
+        "label": "Your inputs",
+        "title": "What we need from you",
+        "items": [
+          "Read-only access to the code and, where possible, to hosting and a staging environment",
+          "Time with the person who knows the system best",
+          "Any existing documentation, even partial"
+        ]
+      },
+      "related": {
+        "label": "Ongoing leadership",
+        "title": "Need technical leadership over time, not a one-off review?",
+        "body": "An audit answers a specific question. If you need someone to own technical decisions with you over months, our founder Walid Ghouili works as a fractional CTO, through his own site.",
+        "linkLabel": "Fractional CTO at walidghouili.com",
+        "href": "https://walidghouili.com/"
+      },
+      "faq": {
+        "label": "FAQ",
+        "title": "Frequently asked questions",
+        "items": [
+          {
+            "q": "Why pay for an audit instead of asking for a rebuild quote?",
+            "a": "A quote without an audit is an estimate built on unknowns. The audit shows what is actually there, and the report is yours to use with any team."
+          },
+          {
+            "q": "Our developer says the code is fine. Why audit it?",
+            "a": "If the code is sound, the audit says so in writing, which is useful when investors or buyers ask."
+          },
+          {
+            "q": "Do you fix what you find?",
+            "a": "Not during the audit. Afterwards you can ask us, your own team or another provider. The plan is written so anyone can follow it."
+          },
+          {
+            "q": "Which stacks can you audit?",
+            "a": "Tell us your stack on the intro call. If we are not the right fit for it, we say so before anything is agreed."
+          },
+          {
+            "q": "Do you need write access to our systems?",
+            "a": "No. We work with read-only access and do not change your code. Project data is deleted or returned at the end of the project unless we agree otherwise."
+          },
+          {
+            "q": "How much does it cost?",
+            "a": "There is no public price list. The fee is agreed in writing, for a fixed scope, after the intro call."
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "Tell us what you need to decide",
+        "body": "A fundraise, a rebuild, an acquisition or something else: describe the decision and the product. We tell you whether an audit is the right step, or whether something smaller will do."
+      }
+    },
+    "automation-integration": {
+      "seoTitle": "Business automation and API integration | InnoviaBurst",
+      "seoDescription": "Connect your CRM, helpdesk, invoicing and ERP with integrations that log, alert and retry. Find the right starting point for your automation project.",
+      "name": "Business automation and integration",
+      "eyebrow": "Business automation",
+      "h1": "Automation and integration",
+      "subheading": "API integrations and workflow automation for the tools you already use",
+      "intro": "Your tools should share data without anyone retyping it. We connect your CRM, helpdesk, invoicing and ERP, and automate the steps in between, with logging, alerts and a person approving what matters.",
+      "trust": [
+        "Built with GDPR in mind",
+        "DPA on request",
+        "You own your IP"
+      ],
+      "ctaPrimary": "Discuss an integration",
+      "scope": {
+        "included": [
+          {
+            "title": "Integration design.",
+            "body": "What moves, in which direction, how often, and what happens on failure."
+          },
+          {
+            "title": "Connectors.",
+            "body": "API connectors, or webhooks where the tools support them."
+          },
+          {
+            "title": "Error handling.",
+            "body": "Retries, logging and alerts when a sync fails."
+          },
+          {
+            "title": "Human review.",
+            "body": "A person approves high-impact or sensitive steps."
+          },
+          {
+            "title": "Handover.",
+            "body": "Documentation, data-retention notes and a handover session."
+          }
+        ],
+        "excluded": [
+          "Systems without usable API documentation or test access: we check this before quoting",
+          "Tool licences and subscriptions, which are billed separately",
+          "Bulk migration of historical data, unless quoted separately",
+          "24/7 on-call support"
+        ]
+      },
+      "overview": {
+        "label": "The problem",
+        "title": "Data typed in twice",
+        "body": [
+          "The same customer is entered in three tools. Invoices wait for someone to chase them. A sync fails at night and nobody notices until a client complains.",
+          "Each fix is small. Together they cost time every week and cause errors that are hard to trace."
+        ]
+      },
+      "routes": {
+        "label": "Starting point",
+        "title": "Choose your starting point",
+        "intro": "Two of our fixed-scope offers already cover automation. Pick the one that matches your need, or ask us to scope an integration on its own.",
+        "items": [
+          {
+            "need": "One repetitive task automated, or one AI copilot, to prove the value",
+            "name": "AI Ops Sprint",
+            "meta": "10 business days",
+            "href": "/ai-ops-sprint",
+            "cta": "See the AI Ops Sprint"
+          },
+          {
+            "need": "One automation across several tools, with approvals, monitoring and error handling",
+            "name": "Automation Build",
+            "meta": "4-6 weeks",
+            "href": "/automation-build",
+            "cta": "See the Automation Build"
+          },
+          {
+            "need": "Two systems that must exchange data reliably: a sync, an import or webhooks, with or without an AI step",
+            "name": "A scoped integration",
+            "meta": "Scoped on a call",
+            "href": "/contact?goal=integrate",
+            "cta": "Discuss an integration"
+          },
+          {
+            "need": "Ideas for what to automate",
+            "name": "Automation library",
+            "meta": "Example workflows, not client case studies",
+            "href": "/automations",
+            "cta": "Browse the example workflows"
+          }
+        ],
+        "note": "Not sure which one fits? Describe the task when you contact us. We tell you which option fits, or if none does."
+      },
+      "tools": {
+        "label": "Tools",
+        "title": "Tools we connect",
+        "body": "We can integrate most common business tools, for example HubSpot, Salesforce, Slack, Google Workspace, Microsoft 365, Notion, Airtable, Zendesk, Intercom, Stripe, Xero, QuickBooks, Zapier and Make. Internal APIs too, with documentation and test access. We confirm compatibility on the scoping call."
+      },
+      "process": {
+        "label": "Process",
+        "title": "How it works",
+        "steps": [
+          {
+            "title": "Scoping call",
+            "body": "Which systems, in which direction, what volume, and what happens today when something fails."
+          },
+          {
+            "title": "Written scope and fixed quote",
+            "body": "Work starts only after you approve both."
+          },
+          {
+            "title": "Build and test",
+            "body": "With your live tools, and human review on high-impact or sensitive steps."
+          },
+          {
+            "title": "Deploy and hand over",
+            "body": "With documentation, data-retention notes and a handover session."
+          }
+        ]
+      },
+      "faq": {
+        "label": "FAQ",
+        "title": "Frequently asked questions",
+        "items": [
+          {
+            "q": "What is the difference between automation and integration?",
+            "a": "An integration moves data between systems reliably. An automation adds the steps around it: rules, approvals, notifications, sometimes an AI step. Many projects need both, and the scoping call decides which offer fits."
+          },
+          {
+            "q": "Our vendor already offers a connector. Do we need you?",
+            "a": "Maybe not. If the vendor's connector covers your flows, use it. We step in where it does not, and we can review it with you first."
+          },
+          {
+            "q": "What if our tool has no API?",
+            "a": "We check that before quoting. Without usable API documentation or test access, we tell you so, and suggest an alternative where one exists."
+          },
+          {
+            "q": "How do you handle our data?",
+            "a": "Least-privilege access, a DPA on request, EU Standard Contractual Clauses where required, and human review on high-impact or sensitive steps. Project data is deleted or returned at the end of the project unless we agree otherwise."
+          },
+          {
+            "q": "How much does it cost?",
+            "a": "There is no off-the-shelf price list. You get a written scope and a fixed quote after the scoping call, and work starts only after you approve both."
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "Name the two systems, or the task your team likes least",
+        "body": "Tell us which tools are involved and what should happen. We tell you which starting point fits."
+      }
+    }
   }
 }

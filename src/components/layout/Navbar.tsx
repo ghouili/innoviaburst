@@ -47,6 +47,9 @@ const serviceLinks: NavChild[] = [
   { labelKey: "nav.automationBuild", href: "/automation-build", code: "S.02" },
   { labelKey: "nav.mvpLaunch", href: "/mvp-launch", code: "S.03" },
   { labelKey: "nav.training", href: "/training", code: "S.04" },
+  { labelKey: "nav.technicalAudit", href: "/technical-audit", code: "E.01", groupKey: "nav.engagements" },
+  { labelKey: "nav.automationIntegration", href: "/automation-integration", code: "E.02" },
+  { labelKey: "nav.partners", href: "/partners", code: "E.03" },
 ];
 
 const navItems: NavItem[] = [

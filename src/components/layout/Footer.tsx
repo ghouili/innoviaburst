@@ -30,8 +30,11 @@ const studioLinks: FooterLink[] = [
 
 const serviceLinks: FooterLink[] = [
   { labelKey: "footer.links.offers", href: "/capabilities#offers" },
+  { labelKey: "footer.links.automationIntegration", href: "/automation-integration" },
   { labelKey: "footer.links.automations", href: "/automations" },
   { labelKey: "footer.links.mvp", href: "/mvp-launch" },
+  { labelKey: "footer.links.technicalAudit", href: "/technical-audit" },
+  { labelKey: "footer.links.partners", href: "/partners" },
   { labelKey: "footer.links.training", href: "/training" },
   { labelKey: "footer.links.industries", href: "/industries" },
   { labelKey: "footer.links.resources", href: "/resources" },

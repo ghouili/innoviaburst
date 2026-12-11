@@ -28,6 +28,7 @@ import LandingPage from "./pages/LandingPage";
 import LpMvpPage from "./pages/LpMvpPage";
 import AboutPage from "./pages/AboutPage";
 import TrainingPage from "./pages/TrainingPage";
+import ServicePage from "./pages/ServicePage";
 
 const queryClient = new QueryClient();
 
@@ -76,6 +77,10 @@ export function AppShell() {
             <Route path="/terms" element={<TermsPage />} />
             <Route path="/404" element={<NotFound />} />
             <Route path="/training" element={<TrainingPage />} />
+            {/* Unpriced service pages (not OFFERS entries), declared before the /:slug offer catch-all. */}
+            <Route path="/partners" element={<ServicePage slug="partners" />} />
+            <Route path="/technical-audit" element={<ServicePage slug="technical-audit" />} />
+            <Route path="/automation-integration" element={<ServicePage slug="automation-integration" />} />
             <Route path="/:slug" element={<OfferPage />} />
             <Route path="*" element={<NotFound />} />
           </Routes>
