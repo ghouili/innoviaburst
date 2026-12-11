@@ -851,7 +851,10 @@
       "cookies": "Politique relative aux cookies",
       "terms": "Conditions d'utilisation",
       "accessibility": "Accessibilité",
-      "about": "À propos"
+      "about": "À propos",
+      "partners": "Partenariat agences",
+      "technicalAudit": "Audit technique",
+      "automationIntegration": "Automatisation et intégration"
     },
     "social": {
       "email": "Nous écrire",
@@ -2977,5 +2980,442 @@
   },
   "leadFailure": {
     "message": "L'envoi n'a pas abouti. Vous pouvez envoyer la même demande par e-mail :"
+  },
+  "servicePages": {
+    "ui": {
+      "back": "Retour aux expertises"
+    },
+    "partners": {
+      "seoTitle": "Développement en marque blanche | InnoviaBurst",
+      "seoDescription": "Applications web et mobiles, intégrations et IA développées sous la marque de votre agence, dans votre dépôt. Chaque mission est cadrée par écrit.",
+      "name": "Développement en marque blanche pour agences",
+      "eyebrow": "Partenariat agences",
+      "h1": "Votre équipe technique, sous votre marque",
+      "subheading": "Développement en marque blanche pour les agences web, digitales et marketing",
+      "intro": "Quand un client vous demande une application, une intégration ou une fonctionnalité IA et que vos développeurs sont pris, nous la développons pour vous : dans votre dépôt, avec vos outils, sous votre nom.",
+      "trust": [
+        "NDA sur demande",
+        "Périmètre validé par écrit avant tout travail",
+        "Code et propriété intellectuelle cédés au paiement final"
+      ],
+      "ctaPrimary": "Nous envoyer un brief",
+      "scope": {
+        "included": [
+          {
+            "title": "Travail dans votre dépôt.",
+            "body": "Avec vos outils et vos conventions, livré en pull requests que vous relisez."
+          },
+          {
+            "title": "Une estimation écrite par ticket.",
+            "body": "Périmètre, exclusions, charge et devis, validés avant de commencer."
+          },
+          {
+            "title": "Documentation à la livraison.",
+            "body": "Pour que votre équipe puisse maintenir ce que nous avons construit."
+          },
+          {
+            "title": "Un seul responsable technique.",
+            "body": "Walid Ghouili dirige chaque projet."
+          },
+          {
+            "title": "Confidentialité.",
+            "body": "Nous signons un NDA et un DPA sur demande."
+          }
+        ],
+        "excluded": [
+          "Le contact direct avec votre client, sauf si vous le demandez",
+          "Le travail sur site, sauf accord séparé",
+          "Le design, la rédaction et l'identité visuelle, sauf devis séparé"
+        ]
+      },
+      "overview": {
+        "label": "Le problème",
+        "title": "Plus de travail technique que de bras",
+        "body": [
+          "Un client demande quelque chose de technique, vos développeurs sont déjà pris, et recruter un profil senior prend des mois. Le projet est alors repoussé, réduit ou refusé.",
+          "Nous sommes une seconde équipe technique sur laquelle vous pouvez compter, au ticket ou au projet. Votre client continue de traiter avec vous."
+        ]
+      },
+      "audience": {
+        "label": "Public",
+        "title": "Pour qui",
+        "items": [
+          "Les agences web, digitales et marketing qui ont plus de travail technique que de bras",
+          "Les agences dont les clients demandent des choses hors de leur stack : une application mobile, une intégration API, une fonctionnalité IA",
+          "Les agences qui travaillent déjà avec des freelances et veulent un renfort plus stable, avec relecture senior"
+        ],
+        "note": "Ce n'est probablement pas pour vous si vous avez besoin d'une présence sur site tous les jours, ou si vous voulez que nous gérions votre client sans vous."
+      },
+      "capabilities": {
+        "label": "Services",
+        "title": "Ce que nous prenons en charge",
+        "items": [
+          "Applications web, portails et plateformes",
+          "Applications mobiles Android et iOS, en Flutter ou React Native",
+          "Intégrations API et outils tiers : CRM, paiement, facturation, réservation",
+          "Automatisation des flux de travail et fonctionnalités IA, avec une personne qui valide ce qui compte",
+          "Lots de maintenance : bugs, performance et correctifs de sécurité"
+        ]
+      },
+      "process": {
+        "label": "Processus",
+        "title": "Comment ça marche",
+        "steps": [
+          {
+            "title": "Vous envoyez un ticket ou un brief",
+            "body": "Une description courte, une capture d'écran ou un accès au dépôt suffisent pour commencer."
+          },
+          {
+            "title": "Nous envoyons une estimation écrite",
+            "body": "Périmètre, exclusions, charge et devis."
+          },
+          {
+            "title": "Vous validez, nous développons",
+            "body": "Dans votre dépôt, avec vos outils et vos conventions de nommage."
+          },
+          {
+            "title": "Vous relisez",
+            "body": "Chaque modification arrive sous forme de pull request."
+          },
+          {
+            "title": "Livraison",
+            "body": "Une documentation pour votre équipe. Puis le ticket suivant, quand vous en avez un."
+          }
+        ]
+      },
+      "faq": {
+        "label": "FAQ",
+        "title": "Questions fréquentes",
+        "items": [
+          {
+            "q": "Vos clients sauront-ils que nous travaillons avec vous ?",
+            "a": "Seulement si vous le souhaitez. Nous travaillons sous votre marque et dans vos outils, et vous restez le cocontractant de votre client."
+          },
+          {
+            "q": "À qui appartient le code ?",
+            "a": "À vous, ou à votre client selon votre contrat avec lui. Au paiement final, le code source et la propriété intellectuelle vous sont cédés par écrit."
+          },
+          {
+            "q": "Nous travaillons déjà avec des freelances. Pourquoi vous ajouter ?",
+            "a": "Gardez-les. Nous pouvons prendre le relais quand ils sont pris, ajouter une relecture senior du code et assurer la continuité quand quelqu'un part."
+          },
+          {
+            "q": "Comment le travail est-il facturé ?",
+            "a": "Chaque ticket ou projet est chiffré après un court échange, et le devis est validé par écrit avant de commencer. Il n'y a pas de grille tarifaire publique."
+          },
+          {
+            "q": "Sur quel fuseau horaire travaillez-vous ?",
+            "a": "Notre studio est à Tunis, à UTC+1 toute l'année : la même heure que Paris en hiver, une heure de moins en été."
+          },
+          {
+            "q": "Comment gérez-vous les données personnelles ?",
+            "a": "Nous signons un DPA sur demande lorsque nous traitons des données personnelles pour vous, appliquons les clauses contractuelles types de l'UE lorsqu'elles sont requises, et limitons les accès au strict nécessaire. Les détails sont sur notre page Confiance."
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "Envoyez-nous un ticket de votre backlog",
+        "body": "Dites-nous ce qu'il faut développer et où se trouve le code. Nous revenons vers vous avec des questions ou une estimation écrite."
+      }
+    },
+    "technical-audit": {
+      "seoTitle": "Audit technique de votre application | InnoviaBurst",
+      "seoDescription": "Une revue indépendante du code, de la sécurité et de l'infrastructure, avec un registre des risques classé et un plan d'action utilisable par toute équipe.",
+      "name": "Audit technique",
+      "eyebrow": "Regard indépendant",
+      "h1": "Audit technique",
+      "subheading": "Une revue indépendante de votre code, de la sécurité et de l'infrastructure",
+      "intro": "Sachez quoi garder, quoi corriger et quoi reconstruire avant d'investir davantage dans votre produit.",
+      "trust": [
+        "Accès en lecture seule",
+        "NDA sur demande",
+        "Un rapport utilisable avec n'importe quelle équipe"
+      ],
+      "ctaPrimary": "Demander un audit",
+      "scope": {
+        "included": [
+          {
+            "title": "Cartographie de l'architecture.",
+            "body": "Composants, flux de données et services tiers sur une seule page."
+          },
+          {
+            "title": "Revue du code.",
+            "body": "Structure, tests, duplication et état des dépendances."
+          },
+          {
+            "title": "Revue de sécurité.",
+            "body": "Authentification, secrets, validation des entrées, dépendances vulnérables et risques web courants."
+          },
+          {
+            "title": "Revue des données personnelles.",
+            "body": "Où elles se trouvent, où elles sont hébergées et quels sous-traitants y accèdent."
+          },
+          {
+            "title": "Revue de l'infrastructure et des coûts.",
+            "body": "Hébergement, déploiement, sauvegardes, supervision et coûts de fonctionnement."
+          },
+          {
+            "title": "Registre des risques.",
+            "body": "Chaque constat classé par impact et par effort, avec sa preuve : un fichier, une capture ou une mesure."
+          },
+          {
+            "title": "Plan d'action.",
+            "body": "Les corrections dans l'ordre, chiffrées, rédigées pour que n'importe quelle équipe puisse les suivre."
+          },
+          {
+            "title": "Restitution.",
+            "body": "Nous parcourons les constats avec vous et votre équipe."
+          }
+        ],
+        "excluded": [
+          "Plus d'un produit par audit",
+          "Toute modification de votre code : l'accès est en lecture seule",
+          "Un test d'intrusion certifié",
+          "Un avis juridique : nous signalons les écarts en matière de données personnelles, votre avocat ou votre DPO tranche",
+          "Les corrections pendant l'audit : c'est une mission séparée, avec nous ou l'équipe de votre choix"
+        ]
+      },
+      "overview": {
+        "label": "Le problème",
+        "title": "Un produit dont personne ne peut se porter garant",
+        "body": [
+          "Beaucoup de produits ont été construits par un freelance, une agence précédente ou une équipe partie depuis. Le produit fonctionne, à peu près. Mais personne ne sait dire s'il est sûr, s'il supportera davantage d'utilisateurs, ni pourquoi chaque évolution prend désormais autant de temps.",
+          "Les devis de refonte varient beaucoup, et sans regard indépendant il est difficile de les comparer. L'audit vous donne ce regard, par écrit."
+        ]
+      },
+      "audience": {
+        "label": "Public",
+        "title": "Pour qui",
+        "items": [
+          "Les fondateurs qui préparent une levée de fonds et s'attendent à une due diligence technique",
+          "Les entreprises qui ont hérité d'un code dont l'équipe est partie",
+          "Les équipes dont les livraisons ont ralenti sans raison claire",
+          "Les repreneurs ou investisseurs qui veulent un avis indépendant avant de s'engager",
+          "Toute personne sur le point de valider une refonte et qui veut savoir ce qui mérite d'être gardé"
+        ]
+      },
+      "process": {
+        "label": "Processus",
+        "title": "Comment ça marche",
+        "steps": [
+          {
+            "title": "Appel de découverte",
+            "body": "Ce qui déclenche l'audit, la décision qu'il doit éclairer et votre échéance."
+          },
+          {
+            "title": "Périmètre et prix écrits",
+            "body": "Validés par écrit avant de commencer. Nous signons un NDA si besoin."
+          },
+          {
+            "title": "Accès",
+            "body": "Accès en lecture seule au dépôt, et à l'hébergement et à la préproduction si utile."
+          },
+          {
+            "title": "Revue",
+            "body": "Nous lisons le code, l'infrastructure et l'historique, échangeons avec les personnes qui l'ont construit et reproduisons les problèmes qui comptent."
+          },
+          {
+            "title": "Rapport et restitution",
+            "body": "Vous recevez le rapport écrit et nous le parcourons ensemble."
+          }
+        ]
+      },
+      "inputs": {
+        "label": "Vos apports",
+        "title": "Ce dont nous avons besoin",
+        "items": [
+          "Un accès en lecture seule au code et, si possible, à l'hébergement et à un environnement de préproduction",
+          "Du temps avec la personne qui connaît le mieux le système",
+          "La documentation existante, même partielle"
+        ]
+      },
+      "related": {
+        "label": "Accompagnement dans la durée",
+        "title": "Besoin d'une direction technique dans la durée plutôt que d'une revue ponctuelle ?",
+        "body": "Un audit répond à une question précise. Si vous avez besoin de quelqu'un qui porte les décisions techniques avec vous sur plusieurs mois, notre fondateur Walid Ghouili intervient comme CTO à temps partagé, via son propre site.",
+        "linkLabel": "CTO à temps partagé sur walidghouili.com",
+        "href": "https://walidghouili.com/"
+      },
+      "faq": {
+        "label": "FAQ",
+        "title": "Questions fréquentes",
+        "items": [
+          {
+            "q": "Pourquoi payer un audit plutôt que demander un devis de refonte ?",
+            "a": "Un devis sans audit est une estimation posée sur des inconnues. L'audit montre ce qui existe vraiment, et le rapport vous appartient, quelle que soit l'équipe que vous choisissez ensuite."
+          },
+          {
+            "q": "Notre développeur dit que le code est bon. Pourquoi l'auditer ?",
+            "a": "Si le code est sain, l'audit le dit par écrit, ce qui sert quand des investisseurs ou des repreneurs posent la question."
+          },
+          {
+            "q": "Corrigez-vous ce que vous trouvez ?",
+            "a": "Pas pendant l'audit. Ensuite, vous pouvez nous le confier, ou le confier à votre équipe ou à un autre prestataire. Le plan est rédigé pour que n'importe qui puisse le suivre."
+          },
+          {
+            "q": "Quelles technologies pouvez-vous auditer ?",
+            "a": "Indiquez-nous votre stack lors de l'appel de découverte. Si nous ne sommes pas le bon choix pour elle, nous vous le disons avant tout engagement."
+          },
+          {
+            "q": "Avez-vous besoin d'un accès en écriture à nos systèmes ?",
+            "a": "Non. Nous travaillons avec un accès en lecture seule et ne modifions pas votre code. Les données du projet sont supprimées ou restituées à la fin du projet, sauf accord contraire."
+          },
+          {
+            "q": "Combien ça coûte ?",
+            "a": "Il n'y a pas de grille tarifaire publique. Le prix est fixé par écrit, pour un périmètre défini, après l'appel de découverte."
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "Dites-nous ce que vous devez décider",
+        "body": "Levée de fonds, refonte, rachat ou autre : décrivez la décision et le produit. Nous vous disons si un audit est la bonne étape, ou si quelque chose de plus léger suffit."
+      }
+    },
+    "automation-integration": {
+      "seoTitle": "Automatisation et intégration d'outils | InnoviaBurst",
+      "seoDescription": "Reliez CRM, support, facturation et ERP avec des intégrations qui journalisent, alertent et relancent. Trouvez le bon point de départ pour votre projet.",
+      "name": "Automatisation et intégration",
+      "eyebrow": "Automatisation métier",
+      "h1": "Automatisation et intégration",
+      "subheading": "Intégrations API et automatisation des flux pour les outils que vous utilisez déjà",
+      "intro": "Vos outils devraient partager leurs données sans que personne ne les ressaisisse. Nous relions votre CRM, votre support, votre facturation et votre ERP, et automatisons les étapes entre eux, avec journalisation, alertes et une personne qui valide ce qui compte.",
+      "trust": [
+        "Conçu en tenant compte du RGPD",
+        "DPA sur demande",
+        "Votre propriété intellectuelle vous appartient"
+      ],
+      "ctaPrimary": "Parler d'une intégration",
+      "scope": {
+        "included": [
+          {
+            "title": "Conception de l'intégration.",
+            "body": "Ce qui circule, dans quel sens, à quelle fréquence, et ce qui se passe en cas d'échec."
+          },
+          {
+            "title": "Connecteurs.",
+            "body": "Connecteurs API, ou webhooks quand les outils le permettent."
+          },
+          {
+            "title": "Gestion des erreurs.",
+            "body": "Nouvelles tentatives, journalisation et alertes quand une synchronisation échoue."
+          },
+          {
+            "title": "Validation humaine.",
+            "body": "Une personne valide les étapes à fort impact ou sensibles."
+          },
+          {
+            "title": "Passation.",
+            "body": "Documentation, notes sur la conservation des données et séance de passation."
+          }
+        ],
+        "excluded": [
+          "Les systèmes sans documentation API exploitable ni accès de test : nous le vérifions avant de chiffrer",
+          "Les licences et abonnements des outils, facturés à part",
+          "La migration en masse de l'historique, sauf devis séparé",
+          "L'astreinte 24 h/24, 7 j/7"
+        ]
+      },
+      "overview": {
+        "label": "Le problème",
+        "title": "Des données saisies deux fois",
+        "body": [
+          "Le même client est saisi dans trois outils. Les factures attendent que quelqu'un relance. Une synchronisation échoue la nuit et personne ne s'en aperçoit avant la réclamation d'un client.",
+          "Chaque correction est petite. Ensemble, elles coûtent du temps chaque semaine et créent des erreurs difficiles à retrouver."
+        ]
+      },
+      "routes": {
+        "label": "Point de départ",
+        "title": "Choisir son point de départ",
+        "intro": "Deux de nos offres à périmètre fixe couvrent déjà l'automatisation. Choisissez celle qui correspond à votre besoin, ou demandez-nous de cadrer une intégration à part.",
+        "items": [
+          {
+            "need": "Automatiser une tâche répétitive, ou mettre en place un copilote IA, pour en prouver l'intérêt",
+            "name": "AI Ops Sprint",
+            "meta": "10 jours ouvrés",
+            "href": "/ai-ops-sprint",
+            "cta": "Voir l'AI Ops Sprint"
+          },
+          {
+            "need": "Une automatisation qui relie plusieurs outils, avec validations, supervision et gestion des erreurs",
+            "name": "Automation Build",
+            "meta": "4 à 6 semaines",
+            "href": "/automation-build",
+            "cta": "Voir l'Automation Build"
+          },
+          {
+            "need": "Deux systèmes qui doivent échanger leurs données de façon fiable : synchronisation, import ou webhooks, avec ou sans étape d'IA",
+            "name": "Une intégration sur mesure",
+            "meta": "Cadrée lors d'un appel",
+            "href": "/contact?goal=integrate",
+            "cta": "Parler d'une intégration"
+          },
+          {
+            "need": "Des idées de tâches à automatiser",
+            "name": "Bibliothèque d'automatisations",
+            "meta": "Des exemples de flux, pas des études de cas clients",
+            "href": "/automations",
+            "cta": "Parcourir les exemples"
+          }
+        ],
+        "note": "Vous hésitez ? Décrivez la tâche en nous contactant. Nous vous disons quelle option convient, ou si aucune ne convient."
+      },
+      "tools": {
+        "label": "Outils",
+        "title": "Les outils que nous relions",
+        "body": "Nous pouvons intégrer la plupart des outils métier courants, par exemple HubSpot, Salesforce, Slack, Google Workspace, Microsoft 365, Notion, Airtable, Zendesk, Intercom, Stripe, Xero, QuickBooks, Zapier et Make. Vos API internes aussi, avec documentation et accès de test. Nous confirmons la compatibilité lors de l'appel de cadrage."
+      },
+      "process": {
+        "label": "Processus",
+        "title": "Comment ça marche",
+        "steps": [
+          {
+            "title": "Appel de cadrage",
+            "body": "Quels systèmes, dans quel sens, quel volume, et ce qui se passe aujourd'hui en cas d'échec."
+          },
+          {
+            "title": "Périmètre écrit et prix forfaitaire",
+            "body": "Le travail ne commence qu'après votre accord sur les deux."
+          },
+          {
+            "title": "Développement et tests",
+            "body": "Avec vos outils réels, et une validation humaine sur les étapes à fort impact ou sensibles."
+          },
+          {
+            "title": "Mise en service et passation",
+            "body": "Avec documentation, notes sur la conservation des données et séance de passation."
+          }
+        ]
+      },
+      "faq": {
+        "label": "FAQ",
+        "title": "Questions fréquentes",
+        "items": [
+          {
+            "q": "Quelle différence entre automatisation et intégration ?",
+            "a": "Une intégration fait circuler les données entre systèmes de façon fiable. Une automatisation ajoute les étapes autour : règles, validations, notifications, parfois une étape d'IA. Beaucoup de projets ont besoin des deux, et l'appel de cadrage détermine l'offre adaptée."
+          },
+          {
+            "q": "Notre éditeur propose déjà un connecteur. Avons-nous besoin de vous ?",
+            "a": "Peut-être pas. Si son connecteur couvre vos flux, utilisez-le. Nous intervenons là où il ne suffit pas, et nous pouvons d'abord l'examiner avec vous."
+          },
+          {
+            "q": "Et si notre outil n'a pas d'API ?",
+            "a": "Nous le vérifions avant de chiffrer. Sans documentation API exploitable ni accès de test, nous vous le disons, et proposons une alternative quand il en existe une."
+          },
+          {
+            "q": "Comment traitez-vous nos données ?",
+            "a": "Des accès limités au strict nécessaire, un DPA sur demande, les clauses contractuelles types de l'UE lorsqu'elles sont requises, et une validation humaine sur les étapes à fort impact ou sensibles. Les données du projet sont supprimées ou restituées à la fin du projet, sauf accord contraire."
+          },
+          {
+            "q": "Combien ça coûte ?",
+            "a": "Il n'y a pas de grille tarifaire toute faite. Vous recevez un périmètre écrit et un prix forfaitaire après l'appel de cadrage, et le travail ne commence qu'après votre accord sur les deux."
+          }
+        ]
+      },
+      "finalCta": {
+        "title": "Nommez les deux systèmes, ou la tâche que votre équipe aime le moins",
+        "body": "Dites-nous quels outils sont concernés et ce qui doit se passer. Nous vous disons par où commencer."
+      }
+    }
   }
 }
