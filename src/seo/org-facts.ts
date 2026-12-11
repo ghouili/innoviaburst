@@ -54,7 +54,7 @@ export const ORG_FACTS: OrgFacts = {
   foundingDate: "2023",
   founder: {
     name: "Walid Ghouili",
-    jobTitle: "Founder & CTO",
+    jobTitle: "Founder & Managing Director",
     sameAs: ["https://www.linkedin.com/in/walid-ghouili-b485b01b5/"],
   },
   address: {

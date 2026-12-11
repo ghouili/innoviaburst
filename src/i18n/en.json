@@ -62,6 +62,10 @@
     "pathIntegration": "Integration & automation",
     "byNeed": "By need",
     "fixedScope": "Fixed scope",
+    "engagements": "Engagements",
+    "technicalAudit": "Technical audit",
+    "automationIntegration": "Automation & integration",
+    "partners": "Agency partnerships",
     "toLight": "Switch to light theme",
     "toDark": "Switch to dark theme"
   },
@@ -2862,7 +2866,7 @@
         "ip": "You own your IP"
       },
       "founderName": "Walid Ghouili",
-      "founderRole": "Founder & CTO, InnoviaBurst",
+      "founderRole": "Founder & Managing Director, InnoviaBurst",
       "rhythm": "Weekly demos: you see the work as it is built."
     }
   },

@@ -92,7 +92,7 @@
 .fx { display: grid; gap: 7px; font: 500 15px/1.2 var(--font-mono); white-space: nowrap; text-align: left; }
 .fx span + span { padding-top: 7px; border-top: 1px solid #5f8a76; }
 @media (max-width: 767px) { .lesson-fig { gap: 12px; } .curve { width: 54px; height: 54px; } .fx { font-size: 13px; } }
-/* Zorro: a corporate site, drawn as a wireframe */
+/* client corporate site, drawn as a wireframe */
 .mock.site { grid-template-columns: 1fr; }
 .mock.site .top { display: flex; justify-content: space-between; padding: 14px 18px; border-bottom: 1px solid var(--line); font: 600 14px/1 var(--font-display); }
 .mock.site .top em { font: 400 12px/1 var(--font-mono); font-style: normal; color: var(--ink-muted); letter-spacing: 0.04em; }
